@@ -1,0 +1,40 @@
+
+  :: L0 SNAPSHOT TABLE / DEFAULT
+
+                    ID                                   Module                                 State
+                    001                                   core                                   done
+                    002                                   ascii                                running
+                    003                                   forms                                 queued
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -28,7 +28,9 @@ The working visual thesis is **ASCII + Unicode + Matrix Dot precision UI**:
 
 The design contract and open visual questions are in [DESIGN.md](DESIGN.md).
 The build plan is in [docs/ROADMAP.md](docs/ROADMAP.md), and the terminal
-(Cell) dialect is documented in [docs/TUI.md](docs/TUI.md).
+(Cell) dialect is documented in [docs/TUI.md](docs/TUI.md). Capability queries
+for both dialects live in [docs/DIALECT.md](docs/DIALECT.md), and the visual
+snapshot contract is in [docs/SNAPSHOTS.md](docs/SNAPSHOTS.md).
 
 One Rust component tree renders on every NSH target, including the terminal:
 `nsh run --target tui` draws the same components in their Cell dialect
@@ -125,6 +127,7 @@ nsh check examples/blocks
 nsh test examples/gallery
 nsh test examples/blocks
 nsh test examples/gallery --target tui --filter "terminal"
+python3 examples/snapshots/tools/snapshot.py check
 examples/gallery/tools/preview-tui.sh
 examples/gallery/tools/serve-web.sh
 ```
@@ -140,8 +143,9 @@ component page, LED/Skeleton/control adapters and menu marks). The blocks
 showcase runs on the web with `nsh run examples/blocks --target web`.
 
 Continuous integration in [.github/workflows/ci.yml](.github/workflows/ci.yml)
-runs the Rust, gallery and blocks checks on every push and pull request.
-Manual workflow runs also execute the TUI terminal-dialect suite. On `main` it
+runs the Rust, gallery and blocks checks on every push and pull request,
+including the TUI terminal-dialect suite and the L0 TUI + GUI snapshot
+baselines. On `main` it
 packages the web gallery and deploys it to
 [GitHub Pages](https://yuze0101.github.io/nsh-glyph/). Releases in
 [.github/workflows/release.yml](.github/workflows/release.yml) are tag-driven:

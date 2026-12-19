@@ -5,8 +5,8 @@ use nsh_core::geometry::Axis;
 use nsh_core::prelude::*;
 
 use crate::cn::cn;
+use crate::ui::foundation::dialect::Dialect;
 use crate::ui::foundation::motion::{Glow, Rung, motion_active};
-use crate::ui::foundation::terminal::is_terminal;
 
 const ROOT: &str = "flex w-full items-center select-none disabled:opacity-40";
 const ROOT_VERTICAL: &str = "h-full min-h-44 w-auto flex-col";
@@ -121,11 +121,13 @@ pub fn Slider(props: SliderProps, cx: Scope<SliderEvent>) -> impl IntoElement {
             cx.emit(SliderEvent::Change(*value));
         })
         .on_change_end(move |value: &SliderValue| cx.emit(SliderEvent::ChangeEnd(*value)))
-        .app_class(Some(SharedString::from(if is_terminal() {
-            root_terminal
-        } else {
-            classes[0]
-        })))
+        .app_class(Some(SharedString::from(
+            if !Dialect::current().has_pixel() {
+                root_terminal
+            } else {
+                classes[0]
+            },
+        )))
         .track_class(Some(SharedString::from(classes[1])))
         .indicator_class(Some(SharedString::from(format!(
             "{RAIL} {}",

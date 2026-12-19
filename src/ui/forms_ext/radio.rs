@@ -5,9 +5,9 @@ use std::rc::Rc;
 use nsh_core::geometry::Axis;
 use nsh_core::prelude::*;
 
+use crate::ui::foundation::dialect::Dialect;
 use crate::ui::foundation::matrix::{BLOOM_TICKS, LedTone, pixel_well_3x3, radio_well};
 use crate::ui::foundation::motion::{TickRun, motion_active};
-use crate::ui::foundation::terminal::is_terminal;
 
 const RADIO: &str = "flex cursor-pointer flex-row items-center gap-2.5 border-0 bg-transparent p-0 \
     font-mono text-sm font-bold text-foreground disabled:opacity-40";
@@ -178,7 +178,7 @@ pub fn Radio(props: RadioProps, cx: Scope<RadioEvent>) -> impl IntoElement {
                 .items_center()
                 .gap_2()
                 .child(dynamic(move || {
-                    if is_terminal() {
+                    if !Dialect::current().has_pixel() {
                         return None;
                     }
                     let selected_value = selected.get();

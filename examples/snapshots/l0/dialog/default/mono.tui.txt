@@ -1,0 +1,40 @@
+
+ :: L0 SNAPSHOT DIALOG / DEFAULT
+
+
+
+
+
+
+
+
+
+
+
+
+                            ┌──────────────────────────────────────────────────────────────┐
+                            │                                                              │
+                            │  Archive build 042?                                   Close  │
+                            │  The build stays available in local history.                 │
+                            │                                                              │
+                            │  dist/ · 214 files · 38.4 MB                                 │
+                            │  Archive keeps the transcript and marks the build            │
+                            │  read-only.                                                  │
+                            │                                                              │
+                            │                                           Cancel   Archive   │
+                            │                                                              │
+                            └──────────────────────────────────────────────────────────────┘
+
+
+
+
+
+
+
+
+
+
+
+
+
+

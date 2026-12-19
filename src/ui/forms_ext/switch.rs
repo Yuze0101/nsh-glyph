@@ -106,7 +106,7 @@ pub fn Switch(props: SwitchProps, cx: Scope<SwitchEvent>) -> impl IntoElement {
         }
     });
     let label = props.label;
-    let terminal = nsh_base::terminal::is_terminal();
+    let terminal = !crate::ui::foundation::dialect::Dialect::current().has_pixel();
     nsh_base::switch()
         .checked(move || shown.get())
         .disabled(props.disabled)

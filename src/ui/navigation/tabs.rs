@@ -6,8 +6,8 @@ use nsh_core::geometry::Axis;
 use nsh_core::prelude::*;
 
 use crate::cn::cn;
+use crate::ui::foundation::dialect::Dialect;
 use crate::ui::foundation::motion::{Rung, TickRun, motion_active};
-use crate::ui::foundation::terminal::is_terminal;
 
 /// The direction a tab list runs.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, PropEnum)]
@@ -265,7 +265,7 @@ pub fn TabsTrigger(props: TabsTriggerProps, _cx: Scope<NoEvent>) -> impl IntoEle
             label.get().map(|label| text(label).into_element())
         }))
         .child(props.children);
-    let body = if is_terminal() {
+    let body = if !Dialect::current().has_pixel() {
         top.into_element()
     } else {
         view()

@@ -101,6 +101,28 @@ system's controls on iOS and Android and need `nsh-system-controls`.
   primitives (`nsh test examples/gallery --target tui --filter "terminal"`).
 - Document the dialect contract and mappings in [TUI.md](TUI.md).
 
+## Phase 5.7: P0 library wave (in progress)
+
+The first P0 wave is split in two: Wave L0 fixes the rules and baseline,
+then the library pieces land against that baseline.
+
+- **Wave L0 (done)**: `Dialect` capability interface in
+  `src/ui/foundation/dialect.rs` with a source guard; L0 snapshot app and
+  tool for Button, Input, Checkbox, Select, Dialog, Tabs, Table and Toast at
+  120×40 and 80×24 in the terminal and 1200×800 in the GUI, in ascii light,
+  ascii dark and monochrome; `tui.cells.json` role maps; manifest and CI
+  gate. The naming and applicability matrix are confirmed with the reviewer.
+- **Wave P0 new components (in progress)**: `RefChip`, `AttachmentStrip`,
+  `QueueList`, `Checklist`, `QuestionForm`, `DecisionCard`, `ElapsedTimer`,
+  `ShimmerLabel`, `NoticeBanner`, `ErrorState`, `ReconnectBar`,
+  `SecretField`, `ListPicker`, `ReviewFileList`.
+- **Wave P0 enhancements (in progress)**: Resizable (step, reset, collapse,
+  remember), DiffView (scope toolbar, per-file reviewed, hunk accept/reject,
+  summary strip), Composer (toolbar/header/mode/ghost/queue/history slots),
+  Command (prefix trigger, source badges, descriptions, footer, recents),
+  ToolCall (live duration, background, collapsed preview, truncation,
+  re-run), Tree (file mode), ToggleGroup (single segmented mode).
+
 ## Phase 6: distribution and docs (planned)
 
 - Publish the Rust crate and verify `nsh add` installation.

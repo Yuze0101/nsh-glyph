@@ -3,8 +3,8 @@
 use nsh_core::prelude::*;
 
 use crate::cn::cn;
+use crate::ui::foundation::dialect::Dialect;
 use crate::ui::foundation::motion::{TickRun, motion_active};
-use crate::ui::foundation::terminal::is_terminal;
 
 const ROOT: &str = "inline-flex flex-row items-center";
 const LED_CHAR: &str = "flex flex-col";
@@ -370,7 +370,7 @@ pub fn DotDigits(props: DotDigitsProps, _cx: Scope<NoEvent>) -> impl IntoElement
             let size = props.size.get();
             let tone = props.tone.get();
             match style {
-                DotDigitsStyle::Led if is_terminal() => {
+                DotDigitsStyle::Led if !Dialect::current().has_pixel() => {
                     let [top, bottom] = encode_braille_string(raw.as_ref());
                     let cls = cn([BRAILLE_TEXT, size.text_class(), tone.text_class()]);
                     view()

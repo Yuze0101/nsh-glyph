@@ -1,0 +1,2292 @@
+{
+  "schema": 1,
+  "matrix": "matrix.json",
+  "coordinate": {
+    "tui": {
+      "width": 120,
+      "height": 40,
+      "narrow": {
+        "width": 80,
+        "height": 24
+      },
+      "formats": [
+        "txt",
+        "cells.json"
+      ]
+    },
+    "gui": {
+      "width": 1200,
+      "height": 800,
+      "formats": [
+        "png"
+      ]
+    }
+  },
+  "themes": {
+    "light": {
+      "id": "ascii",
+      "scheme": "light",
+      "files": {
+        "tui": "tui.txt",
+        "cells": "tui.cells.json",
+        "tui.80x24": "tui.80x24.txt",
+        "cells.80x24": "tui.80x24.cells.json",
+        "gui": "gui.png"
+      }
+    },
+    "dark": {
+      "id": "ascii",
+      "scheme": "dark",
+      "files": {
+        "tui": "dark.tui.txt",
+        "cells": "dark.tui.cells.json",
+        "tui.80x24": "dark.tui.80x24.txt",
+        "cells.80x24": "dark.tui.80x24.cells.json",
+        "gui": "dark.gui.png"
+      }
+    },
+    "mono": {
+      "id": "monochrome",
+      "scheme": "light",
+      "files": {
+        "tui": "mono.tui.txt",
+        "cells": "mono.tui.cells.json",
+        "tui.80x24": "mono.tui.80x24.txt",
+        "cells.80x24": "mono.tui.80x24.cells.json",
+        "gui": "mono.gui.png"
+      }
+    }
+  },
+  "applicability": {
+    "themes": [
+      "light",
+      "dark",
+      "mono"
+    ],
+    "dialects": [
+      "tui",
+      "gui"
+    ],
+    "components": {
+      "button": {
+        "default": {
+          "tui": {
+            "status": "applicable"
+          },
+          "gui": {
+            "status": "applicable"
+          }
+        },
+        "hover": {
+          "tui": {
+            "status": "n/a",
+            "reason": "Dialect.has_hover is false: the terminal has no pointer hover."
+          },
+          "gui": {
+            "status": "applicable"
+          }
+        },
+        "focus": {
+          "tui": {
+            "status": "applicable"
+          },
+          "gui": {
+            "status": "applicable"
+          }
+        },
+        "disabled": {
+          "tui": {
+            "status": "applicable"
+          },
+          "gui": {
+            "status": "applicable"
+          }
+        },
+        "selected": {
+          "tui": {
+            "status": "n/a",
+            "reason": "Button has no selected state; it is a press action."
+          },
+          "gui": {
+            "status": "n/a",
+            "reason": "Button has no selected state; it is a press action."
+          }
+        },
+        "invalid": {
+          "tui": {
+            "status": "n/a",
+            "reason": "Button has no invalid state."
+          },
+          "gui": {
+            "status": "n/a",
+            "reason": "Button has no invalid state."
+          }
+        }
+      },
+      "input": {
+        "default": {
+          "tui": {
+            "status": "applicable"
+          },
+          "gui": {
+            "status": "applicable"
+          }
+        },
+        "hover": {
+          "tui": {
+            "status": "n/a",
+            "reason": "Dialect.has_hover is false: the terminal has no pointer hover."
+          },
+          "gui": {
+            "status": "applicable"
+          }
+        },
+        "focus": {
+          "tui": {
+            "status": "applicable"
+          },
+          "gui": {
+            "status": "applicable"
+          }
+        },
+        "disabled": {
+          "tui": {
+            "status": "applicable"
+          },
+          "gui": {
+            "status": "applicable"
+          }
+        },
+        "selected": {
+          "tui": {
+            "status": "n/a",
+            "reason": "Text selection is native editor runtime state, not a field state."
+          },
+          "gui": {
+            "status": "n/a",
+            "reason": "Text selection is native editor runtime state, not a field state."
+          }
+        },
+        "invalid": {
+          "tui": {
+            "status": "applicable"
+          },
+          "gui": {
+            "status": "applicable"
+          }
+        }
+      },
+      "checkbox": {
+        "default": {
+          "tui": {
+            "status": "applicable"
+          },
+          "gui": {
+            "status": "applicable"
+          }
+        },
+        "hover": {
+          "tui": {
+            "status": "n/a",
+            "reason": "Dialect.has_hover is false: the terminal has no pointer hover."
+          },
+          "gui": {
+            "status": "applicable"
+          }
+        },
+        "focus": {
+          "tui": {
+            "status": "applicable"
+          },
+          "gui": {
+            "status": "applicable"
+          }
+        },
+        "disabled": {
+          "tui": {
+            "status": "applicable"
+          },
+          "gui": {
+            "status": "applicable"
+          }
+        },
+        "selected": {
+          "tui": {
+            "status": "applicable"
+          },
+          "gui": {
+            "status": "applicable"
+          }
+        },
+        "invalid": {
+          "tui": {
+            "status": "applicable"
+          },
+          "gui": {
+            "status": "applicable"
+          }
+        }
+      },
+      "select": {
+        "default": {
+          "tui": {
+            "status": "applicable"
+          },
+          "gui": {
+            "status": "applicable"
+          }
+        },
+        "hover": {
+          "tui": {
+            "status": "n/a",
+            "reason": "Dialect.has_hover is false: the terminal has no pointer hover."
+          },
+          "gui": {
+            "status": "applicable"
+          }
+        },
+        "focus": {
+          "tui": {
+            "status": "applicable"
+          },
+          "gui": {
+            "status": "applicable"
+          }
+        },
+        "disabled": {
+          "tui": {
+            "status": "applicable"
+          },
+          "gui": {
+            "status": "applicable"
+          }
+        },
+        "selected": {
+          "tui": {
+            "status": "applicable"
+          },
+          "gui": {
+            "status": "applicable"
+          }
+        },
+        "invalid": {
+          "tui": {
+            "status": "applicable"
+          },
+          "gui": {
+            "status": "applicable"
+          }
+        }
+      },
+      "dialog": {
+        "default": {
+          "tui": {
+            "status": "applicable"
+          },
+          "gui": {
+            "status": "applicable"
+          }
+        },
+        "hover": {
+          "tui": {
+            "status": "n/a",
+            "reason": "Dialect.has_hover is false: the terminal has no pointer hover."
+          },
+          "gui": {
+            "status": "applicable"
+          }
+        },
+        "focus": {
+          "tui": {
+            "status": "applicable"
+          },
+          "gui": {
+            "status": "applicable"
+          }
+        },
+        "disabled": {
+          "tui": {
+            "status": "applicable"
+          },
+          "gui": {
+            "status": "applicable"
+          }
+        },
+        "selected": {
+          "tui": {
+            "status": "n/a",
+            "reason": "Dialog has no selected state."
+          },
+          "gui": {
+            "status": "n/a",
+            "reason": "Dialog has no selected state."
+          }
+        },
+        "invalid": {
+          "tui": {
+            "status": "n/a",
+            "reason": "Dialog has no invalid state."
+          },
+          "gui": {
+            "status": "n/a",
+            "reason": "Dialog has no invalid state."
+          }
+        }
+      },
+      "tabs": {
+        "default": {
+          "tui": {
+            "status": "applicable"
+          },
+          "gui": {
+            "status": "applicable"
+          }
+        },
+        "hover": {
+          "tui": {
+            "status": "n/a",
+            "reason": "Dialect.has_hover is false: the terminal has no pointer hover."
+          },
+          "gui": {
+            "status": "applicable"
+          }
+        },
+        "focus": {
+          "tui": {
+            "status": "applicable"
+          },
+          "gui": {
+            "status": "applicable"
+          }
+        },
+        "disabled": {
+          "tui": {
+            "status": "applicable"
+          },
+          "gui": {
+            "status": "applicable"
+          }
+        },
+        "selected": {
+          "tui": {
+            "status": "applicable"
+          },
+          "gui": {
+            "status": "applicable"
+          }
+        },
+        "invalid": {
+          "tui": {
+            "status": "n/a",
+            "reason": "Tabs have no invalid state."
+          },
+          "gui": {
+            "status": "n/a",
+            "reason": "Tabs have no invalid state."
+          }
+        }
+      },
+      "table": {
+        "default": {
+          "tui": {
+            "status": "applicable"
+          },
+          "gui": {
+            "status": "applicable"
+          }
+        },
+        "hover": {
+          "tui": {
+            "status": "n/a",
+            "reason": "Dialect.has_hover is false: the terminal has no pointer hover."
+          },
+          "gui": {
+            "status": "applicable"
+          }
+        },
+        "focus": {
+          "tui": {
+            "status": "n/a",
+            "reason": "Table rows are not focusable; the grid has no focus state."
+          },
+          "gui": {
+            "status": "n/a",
+            "reason": "Table rows are not focusable; the grid has no focus state."
+          }
+        },
+        "disabled": {
+          "tui": {
+            "status": "n/a",
+            "reason": "Table has no disabled state."
+          },
+          "gui": {
+            "status": "n/a",
+            "reason": "Table has no disabled state."
+          }
+        },
+        "selected": {
+          "tui": {
+            "status": "applicable"
+          },
+          "gui": {
+            "status": "applicable"
+          }
+        },
+        "invalid": {
+          "tui": {
+            "status": "n/a",
+            "reason": "Table has no invalid state."
+          },
+          "gui": {
+            "status": "n/a",
+            "reason": "Table has no invalid state."
+          }
+        }
+      },
+      "toast": {
+        "default": {
+          "tui": {
+            "status": "applicable"
+          },
+          "gui": {
+            "status": "applicable"
+          }
+        },
+        "hover": {
+          "tui": {
+            "status": "n/a",
+            "reason": "Dialect.has_hover is false: the terminal has no pointer hover."
+          },
+          "gui": {
+            "status": "applicable"
+          }
+        },
+        "focus": {
+          "tui": {
+            "status": "applicable"
+          },
+          "gui": {
+            "status": "applicable"
+          }
+        },
+        "disabled": {
+          "tui": {
+            "status": "n/a",
+            "reason": "Toast has no disabled state."
+          },
+          "gui": {
+            "status": "n/a",
+            "reason": "Toast has no disabled state."
+          }
+        },
+        "selected": {
+          "tui": {
+            "status": "n/a",
+            "reason": "Toast has no selected state."
+          },
+          "gui": {
+            "status": "n/a",
+            "reason": "Toast has no selected state."
+          }
+        },
+        "invalid": {
+          "tui": {
+            "status": "n/a",
+            "reason": "Toast has no invalid state."
+          },
+          "gui": {
+            "status": "n/a",
+            "reason": "Toast has no invalid state."
+          }
+        }
+      }
+    }
+  },
+  "summary": {
+    "components": 8,
+    "states": 6,
+    "applicable": {
+      "tui": 28,
+      "gui": 36
+    },
+    "files": 444
+  },
+  "files": {
+    "button/default/dark.gui.png": {
+      "sha256": "24af9c04f6cf87b5d9834695b9f5b0a98a845cb0f52ed42650d8ed61a8c15489",
+      "bytes": 10616
+    },
+    "button/default/dark.tui.80x24.cells.json": {
+      "sha256": "3bc50898e13116e53f6e7b4412f2f6623c8e8a43d16e4f2c3a96bb1c7d02cf50",
+      "bytes": 9706
+    },
+    "button/default/dark.tui.80x24.txt": {
+      "sha256": "2fec9eb45ccf85466aece84e1d03809fd8ec298ba5bebc97ead4847d4e83dad6",
+      "bytes": 79
+    },
+    "button/default/dark.tui.cells.json": {
+      "sha256": "d4e1602ed02e7e121479f34835b6b9c23c0e17ecdf8fe65ee4961c0dd1fdd964",
+      "bytes": 14257
+    },
+    "button/default/dark.tui.txt": {
+      "sha256": "f5925e97b6d23fb1bcdcff70b53a0c810f4746c9d7411e28214bfd4d4ae0a6b8",
+      "bytes": 95
+    },
+    "button/default/gui.png": {
+      "sha256": "c6b4412d5cd681184a7f8c70039a7209900c46cea39223e08cad454c7b9674d7",
+      "bytes": 10638
+    },
+    "button/default/mono.gui.png": {
+      "sha256": "6db6f9b133b5e6146f9ef565cfb23755676fbff5c2c7fb99a20b005edc18e717",
+      "bytes": 10507
+    },
+    "button/default/mono.tui.80x24.cells.json": {
+      "sha256": "dd7a61faf5b83c93960d7152d8aba8a2e5d1f6587f25168f6a3cee686f9a66db",
+      "bytes": 9256
+    },
+    "button/default/mono.tui.80x24.txt": {
+      "sha256": "87ec7c63f1cef21a85c26407abf226dc48743425a31fa01af3ef7a9bc6b84afc",
+      "bytes": 76
+    },
+    "button/default/mono.tui.cells.json": {
+      "sha256": "2a2f229cd6befc35c6bc7aa781c5d83bbd16a52ca39a2ee249ec9f30f8c75442",
+      "bytes": 13808
+    },
+    "button/default/mono.tui.txt": {
+      "sha256": "a9c8f3169f35e057708cdeb27ac589d5a46042c8a1a95165347fbcbe49ccd636",
+      "bytes": 92
+    },
+    "button/default/tui.80x24.cells.json": {
+      "sha256": "06aaacc09a12713cfb2d53359d37a9680832e4c782cd8c98bf6c13acb0ea866c",
+      "bytes": 9707
+    },
+    "button/default/tui.80x24.txt": {
+      "sha256": "2fec9eb45ccf85466aece84e1d03809fd8ec298ba5bebc97ead4847d4e83dad6",
+      "bytes": 79
+    },
+    "button/default/tui.cells.json": {
+      "sha256": "ed216f863e94acdeb38adfd81540ca86c3973423cbe59715d8eb8343dec1a398",
+      "bytes": 14258
+    },
+    "button/default/tui.txt": {
+      "sha256": "f5925e97b6d23fb1bcdcff70b53a0c810f4746c9d7411e28214bfd4d4ae0a6b8",
+      "bytes": 95
+    },
+    "button/disabled/dark.gui.png": {
+      "sha256": "d798ee74d51548fb7af5b3c86e66639aa6458a6442103f3a09ff8ca98ee186d6",
+      "bytes": 10714
+    },
+    "button/disabled/dark.tui.80x24.cells.json": {
+      "sha256": "2187f1b4432f7b2d0c9308d1be16ca852c7453d885426c73c75a8cf1b3a17601",
+      "bytes": 10157
+    },
+    "button/disabled/dark.tui.80x24.txt": {
+      "sha256": "59773664aad419a68022b074036560b233195e10d0ea592e401eff66839fec8c",
+      "bytes": 80
+    },
+    "button/disabled/dark.tui.cells.json": {
+      "sha256": "964b6fa04298cf35c3b0b487ac3518b973d9151b1d5ea213ddc70478c58da7c8",
+      "bytes": 14708
+    },
+    "button/disabled/dark.tui.txt": {
+      "sha256": "acc89011ae497892ca1784a56c037be4d687bd96dd72f1fc70599e3867f8d671",
+      "bytes": 96
+    },
+    "button/disabled/gui.png": {
+      "sha256": "3db5703e9b394bdad40867047609c38cb1a75e0c8e5e8e265bab6dbad9717f7e",
+      "bytes": 10744
+    },
+    "button/disabled/mono.gui.png": {
+      "sha256": "4d706b2974c4a6e57086db90d46d481435ac6df66bc4312f2b7d707c5ce21bf7",
+      "bytes": 10629
+    },
+    "button/disabled/mono.tui.80x24.cells.json": {
+      "sha256": "1a7fad3681108fe50235cd4698a424f46592bc3f24c7f9954eeaab4e5d724a53",
+      "bytes": 9707
+    },
+    "button/disabled/mono.tui.80x24.txt": {
+      "sha256": "009317b64fc3df3e98f829815c1828c4578f0c84baf49142cb9cfb5239915948",
+      "bytes": 77
+    },
+    "button/disabled/mono.tui.cells.json": {
+      "sha256": "44f863f0fd22925e72a92538829b0456269f59b08c612ffa69bd91a7e2b8b56c",
+      "bytes": 14259
+    },
+    "button/disabled/mono.tui.txt": {
+      "sha256": "b1c8ac3447d150a22a970594bfb42b8b57000a12a45a0b44287f07c40b706d6c",
+      "bytes": 93
+    },
+    "button/disabled/tui.80x24.cells.json": {
+      "sha256": "a1087d278aeae14253e1a80fb06b7d14314916aaeb1c641b3a4840df2da32970",
+      "bytes": 10158
+    },
+    "button/disabled/tui.80x24.txt": {
+      "sha256": "59773664aad419a68022b074036560b233195e10d0ea592e401eff66839fec8c",
+      "bytes": 80
+    },
+    "button/disabled/tui.cells.json": {
+      "sha256": "e9f68b0b874c0f48ca01f684529c716a77993cd04649e43ac5a058c9f674d682",
+      "bytes": 14709
+    },
+    "button/disabled/tui.txt": {
+      "sha256": "acc89011ae497892ca1784a56c037be4d687bd96dd72f1fc70599e3867f8d671",
+      "bytes": 96
+    },
+    "button/focus/dark.gui.png": {
+      "sha256": "5774e4cd44b8185541c246cf87a78cb502f0563dc0313d19ae47a313ac0919ad",
+      "bytes": 10603
+    },
+    "button/focus/dark.tui.80x24.cells.json": {
+      "sha256": "4970bbe7d7d568bd26a18c683c0e4745140cebd2dbd6c61e3274dc97614ae96d",
+      "bytes": 9700
+    },
+    "button/focus/dark.tui.80x24.txt": {
+      "sha256": "a5b240466bbc8bd56f76c32fc07987b8674669f86e02cb0744710b12cc319cfa",
+      "bytes": 77
+    },
+    "button/focus/dark.tui.cells.json": {
+      "sha256": "c481b3f7536878683d004743bac2dc771c71d08f40ce2cacd8bcf34608290906",
+      "bytes": 14251
+    },
+    "button/focus/dark.tui.txt": {
+      "sha256": "368af3f7223130e9edf1526b0cb4a6483bcf79a5907779ef52784b6fad6a4398",
+      "bytes": 93
+    },
+    "button/focus/gui.png": {
+      "sha256": "7d076bd1fab5567c8350757de20b46a111b4a3551f1628649a30dc5a2ab98b8f",
+      "bytes": 10611
+    },
+    "button/focus/mono.gui.png": {
+      "sha256": "900200924aa39ac331e019237e5a0697afcd16916ecf82df90182e7d033240c3",
+      "bytes": 10456
+    },
+    "button/focus/mono.tui.80x24.cells.json": {
+      "sha256": "a8f3f2d43bc5e374eee084e73e5111c5a4ec137fa229d3fef8975e2eaac3378d",
+      "bytes": 9250
+    },
+    "button/focus/mono.tui.80x24.txt": {
+      "sha256": "a63cf5bb73da56b6fa941fd1cfe6874e805972ede91b0b7a9905940013140372",
+      "bytes": 74
+    },
+    "button/focus/mono.tui.cells.json": {
+      "sha256": "7b00806d2ba0e0106c3b13b5e26d91f4634577eb27237d9a956072d88c768962",
+      "bytes": 13802
+    },
+    "button/focus/mono.tui.txt": {
+      "sha256": "5ca1805e73db2575b920d173a21c02de877be5ad19791717f9a3d787c02d205d",
+      "bytes": 90
+    },
+    "button/focus/tui.80x24.cells.json": {
+      "sha256": "ad971e2200e3f38687921d56d087f718b6c245cfd271ed479c11ca13bf1f6978",
+      "bytes": 9701
+    },
+    "button/focus/tui.80x24.txt": {
+      "sha256": "a5b240466bbc8bd56f76c32fc07987b8674669f86e02cb0744710b12cc319cfa",
+      "bytes": 77
+    },
+    "button/focus/tui.cells.json": {
+      "sha256": "0156fae5ab4384c9d9b0a6ce75f683795df13643e4257d077e81759407616ecb",
+      "bytes": 14252
+    },
+    "button/focus/tui.txt": {
+      "sha256": "368af3f7223130e9edf1526b0cb4a6483bcf79a5907779ef52784b6fad6a4398",
+      "bytes": 93
+    },
+    "button/hover/dark.gui.png": {
+      "sha256": "1c1588cdc26f4d4aab6b565cbe19a64595d23457f6af67d09dc9090f69f34892",
+      "bytes": 10581
+    },
+    "button/hover/gui.png": {
+      "sha256": "09d65ea7bb9d214904f5b9de4b04666379e4b43d2db40b786ae13686b59f0cf3",
+      "bytes": 10616
+    },
+    "button/hover/mono.gui.png": {
+      "sha256": "2c3b9afa73e7a89f28eb64fea9efb8bcdf6cfdcee2af85e166a8b59b9a85f197",
+      "bytes": 10553
+    },
+    "checkbox/default/dark.gui.png": {
+      "sha256": "7088cae5724d9e12c1d80f5efcb742b574bc779a0bf7cf56243b1b97b2d8556d",
+      "bytes": 12615
+    },
+    "checkbox/default/dark.tui.80x24.cells.json": {
+      "sha256": "16ed805f841462c2670d17b5b73dffab27195590d51142d3bd6c89708eedf377",
+      "bytes": 9062
+    },
+    "checkbox/default/dark.tui.80x24.txt": {
+      "sha256": "7935b2cba22d6cec4518699a4a7ae3686dbed055033e05f22966f6034ba76bbc",
+      "bytes": 114
+    },
+    "checkbox/default/dark.tui.cells.json": {
+      "sha256": "8e0a7c6a8a2ed8ae56c62cbcca12a653be63b2dfe1cd6150425428b48df21664",
+      "bytes": 13612
+    },
+    "checkbox/default/dark.tui.txt": {
+      "sha256": "14528b09c88fed78bbf58c19230913d2fd3e0d98e675ad38c85bcdc8514b9d63",
+      "bytes": 130
+    },
+    "checkbox/default/gui.png": {
+      "sha256": "a40b3e731198f2fba99868d5d0dd4337cdc33a89b32aa745801ceec31c997ede",
+      "bytes": 12631
+    },
+    "checkbox/default/mono.gui.png": {
+      "sha256": "20df5124be30e14114aa8f4ebbd4941154f4abd46cd9ed84679dfc02d36ced62",
+      "bytes": 12518
+    },
+    "checkbox/default/mono.tui.80x24.cells.json": {
+      "sha256": "0cb433cbae272596de19b1fe0bdc7706ef44cc193c2a28f822efaa15fc06c190",
+      "bytes": 9065
+    },
+    "checkbox/default/mono.tui.80x24.txt": {
+      "sha256": "a7fb8af82879b55242018907fbb0ba130d3bc441a6ccf5ade0880daae6e9ca8e",
+      "bytes": 111
+    },
+    "checkbox/default/mono.tui.cells.json": {
+      "sha256": "6c3e89acaa7a7adc5e521ea65128476f4e4eed66a098a5d0860c22f39adb3248",
+      "bytes": 13615
+    },
+    "checkbox/default/mono.tui.txt": {
+      "sha256": "f79814031afa036e9a807dfc6596eab63021ced34437659693eabd11a02f851f",
+      "bytes": 127
+    },
+    "checkbox/default/tui.80x24.cells.json": {
+      "sha256": "a13a91166ddcebc09b18e3e7dd3b9004fdb7a70b20f7a44446ab27b7230333fd",
+      "bytes": 9063
+    },
+    "checkbox/default/tui.80x24.txt": {
+      "sha256": "7935b2cba22d6cec4518699a4a7ae3686dbed055033e05f22966f6034ba76bbc",
+      "bytes": 114
+    },
+    "checkbox/default/tui.cells.json": {
+      "sha256": "77e90ff84a7411f6ac7719f3b7667d094794fe5322609783a52b1f297106914a",
+      "bytes": 13613
+    },
+    "checkbox/default/tui.txt": {
+      "sha256": "14528b09c88fed78bbf58c19230913d2fd3e0d98e675ad38c85bcdc8514b9d63",
+      "bytes": 130
+    },
+    "checkbox/disabled/dark.gui.png": {
+      "sha256": "9a4cf6cc13e0e914b1964ffb732faebcdc2822987ad6046ec8535e8e908e6a31",
+      "bytes": 12618
+    },
+    "checkbox/disabled/dark.tui.80x24.cells.json": {
+      "sha256": "1d7d20ab9c83d49eda85ebe671091d79b10e5fec7aa22973c828558e70c6c442",
+      "bytes": 11101
+    },
+    "checkbox/disabled/dark.tui.80x24.txt": {
+      "sha256": "300a378b9a627c05637e5365c716320142006027630b6b54c5a0eacaaed780d2",
+      "bytes": 117
+    },
+    "checkbox/disabled/dark.tui.cells.json": {
+      "sha256": "c7481c4394710871a551e972b5b9f9b57645b3e7851c87f74b1bd07004943fa0",
+      "bytes": 15651
+    },
+    "checkbox/disabled/dark.tui.txt": {
+      "sha256": "e7e4a01f70a3c6df373707d45bd0d6241bebe51fcac3568863b6d0a3a52e592b",
+      "bytes": 133
+    },
+    "checkbox/disabled/gui.png": {
+      "sha256": "70912452581e9f7bedb57ec2dcb51009971790fffb394362030ef20f66b52882",
+      "bytes": 12645
+    },
+    "checkbox/disabled/mono.gui.png": {
+      "sha256": "a499ac690a2f9286e33d1773ef685aeccf4093635912924314292171045af400",
+      "bytes": 12497
+    },
+    "checkbox/disabled/mono.tui.80x24.cells.json": {
+      "sha256": "36999c1ff184e54825aa41c4701d7ba567057d2237554580cdc75bf192c43527",
+      "bytes": 11103
+    },
+    "checkbox/disabled/mono.tui.80x24.txt": {
+      "sha256": "7979b5e75def16adfdf781798556e1d70ac87886aaa3e8ed2275639dc721c6e6",
+      "bytes": 114
+    },
+    "checkbox/disabled/mono.tui.cells.json": {
+      "sha256": "cc384f591835f40f6204e4a4cf8f58b509806cd425dba0a841b368c30b7cc915",
+      "bytes": 15653
+    },
+    "checkbox/disabled/mono.tui.txt": {
+      "sha256": "219aa2560991ce5aab1ad6eacf31ea40988d5c0f4d94774a1bdaaa04384173e9",
+      "bytes": 130
+    },
+    "checkbox/disabled/tui.80x24.cells.json": {
+      "sha256": "854bf4c9a9a32dd6cb547e9f42fe454d9e64fb34458b7c7a9123e46a2f4c8ebe",
+      "bytes": 11102
+    },
+    "checkbox/disabled/tui.80x24.txt": {
+      "sha256": "300a378b9a627c05637e5365c716320142006027630b6b54c5a0eacaaed780d2",
+      "bytes": 117
+    },
+    "checkbox/disabled/tui.cells.json": {
+      "sha256": "36a158a22b8f57d2bd224277c7793ee74bc24afe4cf8f4cd26f6fcb54bd7f863",
+      "bytes": 15652
+    },
+    "checkbox/disabled/tui.txt": {
+      "sha256": "e7e4a01f70a3c6df373707d45bd0d6241bebe51fcac3568863b6d0a3a52e592b",
+      "bytes": 133
+    },
+    "checkbox/focus/dark.gui.png": {
+      "sha256": "36a5b4087fe9920f614b0e77c616d31ae315cbfdca4917763dcccbf11d00ba0a",
+      "bytes": 12535
+    },
+    "checkbox/focus/dark.tui.80x24.cells.json": {
+      "sha256": "bb3f45082b910c6ccf945b7f626b4984e7868649cd9a7d9bea9762f5e1432994",
+      "bytes": 8831
+    },
+    "checkbox/focus/dark.tui.80x24.txt": {
+      "sha256": "4a8782875fb21826256f798f7b60a39e9827928a57d7fe339edf64c2c52518d0",
+      "bytes": 112
+    },
+    "checkbox/focus/dark.tui.cells.json": {
+      "sha256": "59627d28b539dbbfbe1ba48cdf1216142137477e8457bab7454f41514b900547",
+      "bytes": 13381
+    },
+    "checkbox/focus/dark.tui.txt": {
+      "sha256": "22aba3044d1200fc704cb47f256acf7351383c914462e058db66ec8fb67d5e78",
+      "bytes": 128
+    },
+    "checkbox/focus/gui.png": {
+      "sha256": "daa7470960e0667fc17da313eff15009e1e1b34f60c451a6982c035ab86d34bc",
+      "bytes": 12546
+    },
+    "checkbox/focus/mono.gui.png": {
+      "sha256": "bf22482b5a6ced2b6e0a377d1cb9cb445a70170cab28ecdef7611c40deb927ba",
+      "bytes": 12427
+    },
+    "checkbox/focus/mono.tui.80x24.cells.json": {
+      "sha256": "8a3179bcd479cfa63bd27923fcb86b54ade4d9aeeba41e1cef3e7825408bb3f1",
+      "bytes": 8834
+    },
+    "checkbox/focus/mono.tui.80x24.txt": {
+      "sha256": "ce5139e39c67161c316e6e22ce9149dccf152ed7946a3f0b8fb69c519d5929d9",
+      "bytes": 109
+    },
+    "checkbox/focus/mono.tui.cells.json": {
+      "sha256": "46275205676954cbd6fcbd392e32d5660d8244465145593440748fa5a0d2d29e",
+      "bytes": 13384
+    },
+    "checkbox/focus/mono.tui.txt": {
+      "sha256": "533df5dac02080f939b107a92cb17e24e8bc1a9280f206dbc28032fce320800c",
+      "bytes": 125
+    },
+    "checkbox/focus/tui.80x24.cells.json": {
+      "sha256": "0c2186243b5fcadbb9563bf2174982312dc8d695851cef1c53fb13fac55890cb",
+      "bytes": 8832
+    },
+    "checkbox/focus/tui.80x24.txt": {
+      "sha256": "4a8782875fb21826256f798f7b60a39e9827928a57d7fe339edf64c2c52518d0",
+      "bytes": 112
+    },
+    "checkbox/focus/tui.cells.json": {
+      "sha256": "2c6585e8b4141b3bab2d35a16715796274dcdb034a0a339e4ea2e699ec1db6c3",
+      "bytes": 13382
+    },
+    "checkbox/focus/tui.txt": {
+      "sha256": "22aba3044d1200fc704cb47f256acf7351383c914462e058db66ec8fb67d5e78",
+      "bytes": 128
+    },
+    "checkbox/hover/dark.gui.png": {
+      "sha256": "47c2525bc6d13a5c74613fe9b6e6398eea723cfc2e65fbb34cd04832100aa101",
+      "bytes": 12565
+    },
+    "checkbox/hover/gui.png": {
+      "sha256": "fd30a87434911aff62dcb85c0e98cba515a737c0cc726bdb52636e1097729e78",
+      "bytes": 12577
+    },
+    "checkbox/hover/mono.gui.png": {
+      "sha256": "ab85413af640efbc523e8d8f1e7747aa2965587cb0f408d09159af0b08bc9144",
+      "bytes": 12458
+    },
+    "checkbox/invalid/dark.gui.png": {
+      "sha256": "9179dd30eccd4a10139ef263002491acc950c8d8498ab6f348805c3b9435d25e",
+      "bytes": 13049
+    },
+    "checkbox/invalid/dark.tui.80x24.cells.json": {
+      "sha256": "d1912ff2a51abdf3bb014a64ed620cc235b4779ab2a90ec55dd1bb1e48519fd3",
+      "bytes": 9304
+    },
+    "checkbox/invalid/dark.tui.80x24.txt": {
+      "sha256": "1866ef98412ec92a22afeb9a2224f4eac103092eb1f7b803f5b44388c64e4a32",
+      "bytes": 130
+    },
+    "checkbox/invalid/dark.tui.cells.json": {
+      "sha256": "b15593b785e002f1f7ef53fbba0f580086452c947803dca7c3bcbbbbdce21b2c",
+      "bytes": 13854
+    },
+    "checkbox/invalid/dark.tui.txt": {
+      "sha256": "ac7bfaf820a8d736145cb70107a3276761129cf3e73cc06b73dcb01fab8492ea",
+      "bytes": 146
+    },
+    "checkbox/invalid/gui.png": {
+      "sha256": "263dca084039a075d03e312cc0a1b711ef46b396a7c3bd5f389c1f60262e48f5",
+      "bytes": 13116
+    },
+    "checkbox/invalid/mono.gui.png": {
+      "sha256": "e4a9031a8f92e8c8d8ed71577c4d6c575b132c6b04b80b0db06bcf8240273460",
+      "bytes": 12958
+    },
+    "checkbox/invalid/mono.tui.80x24.cells.json": {
+      "sha256": "f35b6675d383f83d5948d39382a54ec72bdf18e08b86dd34cd76505aa073a863",
+      "bytes": 8850
+    },
+    "checkbox/invalid/mono.tui.80x24.txt": {
+      "sha256": "11dbad6f095ad5520b03bfaf5330be4918ecbdb08a5749a713d277a93afbfc18",
+      "bytes": 127
+    },
+    "checkbox/invalid/mono.tui.cells.json": {
+      "sha256": "d2bcd3b201b71aa4861bb24ce0454e70be0b118d91575c9baa1618b3026bca6f",
+      "bytes": 13401
+    },
+    "checkbox/invalid/mono.tui.txt": {
+      "sha256": "2cc5ab0960c7da2b6725e553bc8567c76006e358e3db8ac3000b9cc952b58b73",
+      "bytes": 143
+    },
+    "checkbox/invalid/tui.80x24.cells.json": {
+      "sha256": "08275576ad597b399ef5c12505ebb97079e55ffc27027f2a086559b57f606555",
+      "bytes": 9305
+    },
+    "checkbox/invalid/tui.80x24.txt": {
+      "sha256": "1866ef98412ec92a22afeb9a2224f4eac103092eb1f7b803f5b44388c64e4a32",
+      "bytes": 130
+    },
+    "checkbox/invalid/tui.cells.json": {
+      "sha256": "4b88b88fc8102a51b8fa1f5b1bb785750d51a7e7cd2fdf52eb7401c870a7a66a",
+      "bytes": 13855
+    },
+    "checkbox/invalid/tui.txt": {
+      "sha256": "ac7bfaf820a8d736145cb70107a3276761129cf3e73cc06b73dcb01fab8492ea",
+      "bytes": 146
+    },
+    "checkbox/selected/dark.gui.png": {
+      "sha256": "d0dddfe38e681fd630861b0cc8567127a5585239bb52381e067c4ac07489d264",
+      "bytes": 12499
+    },
+    "checkbox/selected/dark.tui.80x24.cells.json": {
+      "sha256": "c0fdbfba36551ce2f6d205f216504b624cbb18c1bf5460269ef8abd2f1dbec9a",
+      "bytes": 9289
+    },
+    "checkbox/selected/dark.tui.80x24.txt": {
+      "sha256": "a285dfe59a4b4acd86c9c01f25db273631115f7ff60a826cd5905c3241aaa523",
+      "bytes": 117
+    },
+    "checkbox/selected/dark.tui.cells.json": {
+      "sha256": "6919ec0496e12194805c5a64986e4adb86280fe0297b303f59efa1419b1d3f54",
+      "bytes": 13839
+    },
+    "checkbox/selected/dark.tui.txt": {
+      "sha256": "562eac76db9873d917ecc484b8beb09a5518b5579ff35d7fc1f9ec2b97ef1b0e",
+      "bytes": 133
+    },
+    "checkbox/selected/gui.png": {
+      "sha256": "3a6ebcadb9e775bc3694c262e99459748fba08392f3742843b0929c6af4e617c",
+      "bytes": 12538
+    },
+    "checkbox/selected/mono.gui.png": {
+      "sha256": "b623849a51629497ab208f5c4e6d5bc00dd669dd29115c1febb344ba4f641399",
+      "bytes": 12382
+    },
+    "checkbox/selected/mono.tui.80x24.cells.json": {
+      "sha256": "425ed39d4e651519d7b277a730caf3bd9ce6d5a4c1188dc08a3c7eaca822f93e",
+      "bytes": 9292
+    },
+    "checkbox/selected/mono.tui.80x24.txt": {
+      "sha256": "4ebe9bbb10052e104b6145245473b1cbf50414f5314bd53c82367cbce441df22",
+      "bytes": 114
+    },
+    "checkbox/selected/mono.tui.cells.json": {
+      "sha256": "644434644550f9e00cdf29ec17cbcd59f06b7f566a17911f227a51ef730f1f8f",
+      "bytes": 13842
+    },
+    "checkbox/selected/mono.tui.txt": {
+      "sha256": "73b250e94c8c571958854ec4fe18b0c9b45621794f6b942643571b76e120e243",
+      "bytes": 130
+    },
+    "checkbox/selected/tui.80x24.cells.json": {
+      "sha256": "ff15da5a13ac2317184361853e41caec5caad016262391839251a1b15b8abcc8",
+      "bytes": 9290
+    },
+    "checkbox/selected/tui.80x24.txt": {
+      "sha256": "a285dfe59a4b4acd86c9c01f25db273631115f7ff60a826cd5905c3241aaa523",
+      "bytes": 117
+    },
+    "checkbox/selected/tui.cells.json": {
+      "sha256": "0c96c392f0f1620ad7ddcb6965196950a50c1278c834c4f42684020e9287ba03",
+      "bytes": 13840
+    },
+    "checkbox/selected/tui.txt": {
+      "sha256": "562eac76db9873d917ecc484b8beb09a5518b5579ff35d7fc1f9ec2b97ef1b0e",
+      "bytes": 133
+    },
+    "dialog/default/dark.gui.png": {
+      "sha256": "4d3787ddb759b4542fcef032d7847d502dc0379f5b67257e6bf876bebcc3081d",
+      "bytes": 22207
+    },
+    "dialog/default/dark.tui.80x24.cells.json": {
+      "sha256": "008a8fc7d2d545aeed98129f1ed3cf09d93767d2285915c09476731dc41123e4",
+      "bytes": 21689
+    },
+    "dialog/default/dark.tui.80x24.txt": {
+      "sha256": "8f5a24aa4a5fabb6a0c1677319f37517cefc95c685affd1eb3e03b0510f5c9bf",
+      "bytes": 1162
+    },
+    "dialog/default/dark.tui.cells.json": {
+      "sha256": "dd1658d9f6541c8e0ebbe91762a44a21e1b63c156cf6329ab333011885957bc9",
+      "bytes": 26492
+    },
+    "dialog/default/dark.tui.txt": {
+      "sha256": "3f8bb2aa86152cf4267b58c5503d73813c20129925a3b2d285951db1445bd0eb",
+      "bytes": 1398
+    },
+    "dialog/default/gui.png": {
+      "sha256": "29304b3d9214a26f5287e6ad60146b54e7d9bc21e47a11dd19645cdb93acac6d",
+      "bytes": 22301
+    },
+    "dialog/default/mono.gui.png": {
+      "sha256": "e1f6c9440492c1e0d2aeeba63bd9d33ba9b947d0017181dbab1e24499cec5968",
+      "bytes": 21219
+    },
+    "dialog/default/mono.tui.80x24.cells.json": {
+      "sha256": "7d8cee7390a11593b55de37a27d64b785bc9b60b1e43107d50160362733a3644",
+      "bytes": 22664
+    },
+    "dialog/default/mono.tui.80x24.txt": {
+      "sha256": "e079db0f5304d5a720c1fba483159b4ba41b5f64bb7b9b14a4394731a6372f78",
+      "bytes": 1218
+    },
+    "dialog/default/mono.tui.cells.json": {
+      "sha256": "26363fe7fc5277ea034c22188b8973306922197ffe61e81864f174e127d2b8ef",
+      "bytes": 27490
+    },
+    "dialog/default/mono.tui.txt": {
+      "sha256": "df3fb56f05d7eec42270ff8a4a42301eea93dea8f5a2e58224d8412fee349351",
+      "bytes": 1474
+    },
+    "dialog/default/tui.80x24.cells.json": {
+      "sha256": "b591a4306cbeb8c5a6114eab0e122f0b0fc6b14ba7dd7fd3be998a6c52f4579d",
+      "bytes": 23112
+    },
+    "dialog/default/tui.80x24.txt": {
+      "sha256": "e55805b98d740afc0e6d0c7b96df5d186c14b93088a2504305ecc0b46ad64d90",
+      "bytes": 1219
+    },
+    "dialog/default/tui.cells.json": {
+      "sha256": "f71902765b6b28993c9c769b2c2400c62e1ab3418a44d6a5c262fa443769d762",
+      "bytes": 27938
+    },
+    "dialog/default/tui.txt": {
+      "sha256": "30c95060274e319efce76ee0ad355ab1567c6592a5a16d67fefb9f406620a563",
+      "bytes": 1475
+    },
+    "dialog/disabled/dark.gui.png": {
+      "sha256": "a0b7e55a7bfcc8b7d81a453b57eaf87a06c7d7636ef1de46be9da7e14e6bb77c",
+      "bytes": 22253
+    },
+    "dialog/disabled/dark.tui.80x24.cells.json": {
+      "sha256": "103f5e1414b06d03008a31ce2e43189cf96314a692279cc3fec6ee34bade73a3",
+      "bytes": 21690
+    },
+    "dialog/disabled/dark.tui.80x24.txt": {
+      "sha256": "5ead30c4691e545fa59ddcd595e355d638416d1740b4f7af7c3a5473fa7db26c",
+      "bytes": 1163
+    },
+    "dialog/disabled/dark.tui.cells.json": {
+      "sha256": "2121b740862e2540a197afe0de334ffe21fc0a1d9f468a2076395a6e1a8be4f8",
+      "bytes": 26493
+    },
+    "dialog/disabled/dark.tui.txt": {
+      "sha256": "793117a374d219e6f843921ef09321e2522c9d87cb6c28db7bba39e2e6ce28ae",
+      "bytes": 1399
+    },
+    "dialog/disabled/gui.png": {
+      "sha256": "1bef3fb018f18fe18417e54526c8e2dd1a09868f4eaca0b9cbe8699d61d325a5",
+      "bytes": 22338
+    },
+    "dialog/disabled/mono.gui.png": {
+      "sha256": "30cf05660095424d27871a880bbecf15b385297ca82c760b96facfe286b3c71d",
+      "bytes": 21239
+    },
+    "dialog/disabled/mono.tui.80x24.cells.json": {
+      "sha256": "3657680600bf63fab4b8f102f18916259040f150cd311ac9bbeac299c8101c59",
+      "bytes": 22665
+    },
+    "dialog/disabled/mono.tui.80x24.txt": {
+      "sha256": "4e9fc5fecf3da7badc2308bfd02b6c1f3f8e1a6930339b64c514bc3d3f5ce256",
+      "bytes": 1219
+    },
+    "dialog/disabled/mono.tui.cells.json": {
+      "sha256": "237ccb3869f47a6c27a0a7ffa629be2b3d8c82dbdc843bd7f5933f5578781523",
+      "bytes": 27491
+    },
+    "dialog/disabled/mono.tui.txt": {
+      "sha256": "4ec1bc70d41e559e05858dc91ff4930f706ede02cb54e6f0683c20da58b294a9",
+      "bytes": 1475
+    },
+    "dialog/disabled/tui.80x24.cells.json": {
+      "sha256": "a2867894de8fd1a8ed73a836160d3e0159586066bb920d286e0c1c9b030cff37",
+      "bytes": 23113
+    },
+    "dialog/disabled/tui.80x24.txt": {
+      "sha256": "210305b39071b43f01719290da163657348d08bd1f78d515d9f79c5065053e9d",
+      "bytes": 1220
+    },
+    "dialog/disabled/tui.cells.json": {
+      "sha256": "d0396d6784342793c765d7f6492f1ba8894374b15aa3aaf7ff9fb14e96deb126",
+      "bytes": 27939
+    },
+    "dialog/disabled/tui.txt": {
+      "sha256": "6ac71a769a568b181a1d6e0baf34febe96a1ce6f20bdea178c4f4e774e10587a",
+      "bytes": 1476
+    },
+    "dialog/focus/dark.gui.png": {
+      "sha256": "3f2cc20fb60364ce57b26aff0b3941504b57d7896f09a45dda5853666ba70ca8",
+      "bytes": 22352
+    },
+    "dialog/focus/dark.tui.80x24.cells.json": {
+      "sha256": "825c62902c0ae06cd06368ed6af76e7663d1e62f81f6ecd3280ae691e6c644a8",
+      "bytes": 21679
+    },
+    "dialog/focus/dark.tui.80x24.txt": {
+      "sha256": "758c6616f13056ffdd627153d1b99cb5e6679ab71cb6d5ff2835e678d31a26db",
+      "bytes": 1160
+    },
+    "dialog/focus/dark.tui.cells.json": {
+      "sha256": "7f94dced91c488d9f55b4d75fbd6f8781bf2df9292f43597c46d7afc3a331d91",
+      "bytes": 26482
+    },
+    "dialog/focus/dark.tui.txt": {
+      "sha256": "009adb8d0aff9c49afef2e35709150f20604f4c7955bbe961fa69d1d8e288750",
+      "bytes": 1396
+    },
+    "dialog/focus/gui.png": {
+      "sha256": "2090ef8564d922d745d2f9ee4b6de1886138ca7591048ebfc49299ef0c6b3fb3",
+      "bytes": 22467
+    },
+    "dialog/focus/mono.gui.png": {
+      "sha256": "120ad9bf7ed3099d9850a6b30d8f11b97ee417eb3ef38727fdf70e5a9b4dd865",
+      "bytes": 21254
+    },
+    "dialog/focus/mono.tui.80x24.cells.json": {
+      "sha256": "cb107c1446dda6b7c6ef5f7cefb7a551e8b4156385bd077a90c65a8db168ad77",
+      "bytes": 22662
+    },
+    "dialog/focus/mono.tui.80x24.txt": {
+      "sha256": "43e9e4ec84af85509b994cb6f9d4aa720341e85b55f53270c13bda375e3129e8",
+      "bytes": 1216
+    },
+    "dialog/focus/mono.tui.cells.json": {
+      "sha256": "01ed8c4978bb6faff5cdd5498013d470dccd639398728ed1b97c638ca78b470c",
+      "bytes": 27488
+    },
+    "dialog/focus/mono.tui.txt": {
+      "sha256": "e6ed5e93488892d3ded9b537c35f13b0a4adec870f7251002912c42dbbe3b67a",
+      "bytes": 1472
+    },
+    "dialog/focus/tui.80x24.cells.json": {
+      "sha256": "fffc3d5fb1bee5c3b946fef415bb7f9473ef2cf6c5f40f514395ceb88e8f31ab",
+      "bytes": 23102
+    },
+    "dialog/focus/tui.80x24.txt": {
+      "sha256": "fed9e6b845372911654d43e92218a674259818e5289a18ec1ee932ed4cad4df3",
+      "bytes": 1217
+    },
+    "dialog/focus/tui.cells.json": {
+      "sha256": "d340e78a663b0de537f208328fc95ff4b119482f7529363c9350f03950a9b8b3",
+      "bytes": 27928
+    },
+    "dialog/focus/tui.txt": {
+      "sha256": "c02252c4488b34ddb83bc441311c12b1417caf75c854a6787b949a01664df841",
+      "bytes": 1473
+    },
+    "dialog/hover/dark.gui.png": {
+      "sha256": "de1eeca4d8029c7239e707bd82cbf25fb766af023a9b8ebe4be1dc74f3cb2aa0",
+      "bytes": 22210
+    },
+    "dialog/hover/gui.png": {
+      "sha256": "03293bfec7f710a26f5a7e34da445fb7843478583732417eb0f2e5505d558db0",
+      "bytes": 22333
+    },
+    "dialog/hover/mono.gui.png": {
+      "sha256": "d214893f13999db73a98b1cf25637ab1776470bbd0a5bd75f1a4833907fac528",
+      "bytes": 21297
+    },
+    "input/default/dark.gui.png": {
+      "sha256": "cee4682ab4728acc46ede5252fbbe201563af4f4cad9af4536627ba2040ef101",
+      "bytes": 13806
+    },
+    "input/default/dark.tui.80x24.cells.json": {
+      "sha256": "8eb65a619f972bef4df21092e5ffa78ea8567954698c79451cf47d58e4150a89",
+      "bytes": 9752
+    },
+    "input/default/dark.tui.80x24.txt": {
+      "sha256": "0377fa300ddd3047c993f61e9199cadbcbdbae7ed5207aebc95c5388fcc871e8",
+      "bytes": 121
+    },
+    "input/default/dark.tui.cells.json": {
+      "sha256": "21403ed7cb60c7162626402225a594fef1c1a7b1c636ec72e57d397eb42e04a8",
+      "bytes": 14302
+    },
+    "input/default/dark.tui.txt": {
+      "sha256": "15ac520b4e6489654b63c02f7b08b7b33114d95e3984a5246f4162c618d751f4",
+      "bytes": 137
+    },
+    "input/default/gui.png": {
+      "sha256": "8479cc21f5eaf4eb0c41ad7610ab4fe2cab84b470357bdaccff1e76c59c36ee3",
+      "bytes": 13921
+    },
+    "input/default/mono.gui.png": {
+      "sha256": "7c5883557845129321093e92942f8c06576b66b243def2dd43a7c9c1c642c0c7",
+      "bytes": 13668
+    },
+    "input/default/mono.tui.80x24.cells.json": {
+      "sha256": "6cb91ee7a24467ad8767d91b08e0580079c3317deff22e5c6a7c4141da059f98",
+      "bytes": 9754
+    },
+    "input/default/mono.tui.80x24.txt": {
+      "sha256": "d55095c693aee9c6d39d9d069d367ef93dd1d08bb75a9af441aa3a3f4c848511",
+      "bytes": 117
+    },
+    "input/default/mono.tui.cells.json": {
+      "sha256": "51b2f9b4d7853dee51a96731d72b86e02f72b813eab83bc7381982b057b8a93b",
+      "bytes": 14304
+    },
+    "input/default/mono.tui.txt": {
+      "sha256": "fcb60f30f1ab91b7c8c0617ee4ed01766921524dc224f37b3481b6ad0cf9fa20",
+      "bytes": 133
+    },
+    "input/default/tui.80x24.cells.json": {
+      "sha256": "c926c5db7d8247792e1b1e1e8d1c6d717286388030fa60036fd57687c7949edf",
+      "bytes": 9753
+    },
+    "input/default/tui.80x24.txt": {
+      "sha256": "0377fa300ddd3047c993f61e9199cadbcbdbae7ed5207aebc95c5388fcc871e8",
+      "bytes": 121
+    },
+    "input/default/tui.cells.json": {
+      "sha256": "d5d0c799f9f71f47fb5c47156b45781605977a3b29eb6d0ed4b722825327d846",
+      "bytes": 14303
+    },
+    "input/default/tui.txt": {
+      "sha256": "15ac520b4e6489654b63c02f7b08b7b33114d95e3984a5246f4162c618d751f4",
+      "bytes": 137
+    },
+    "input/disabled/dark.gui.png": {
+      "sha256": "db18f5fbade4e31aa3fe60d899326dcb86ff0d983bdb9fe8a17dface9c79faa8",
+      "bytes": 15382
+    },
+    "input/disabled/dark.tui.80x24.cells.json": {
+      "sha256": "ee15f678bb2581061637a3bfe98a7bf3019160f9c92e00d67fa45b1b33fe194c",
+      "bytes": 9310
+    },
+    "input/disabled/dark.tui.80x24.txt": {
+      "sha256": "0687896a7262c50fecc99af03406b5806a4bc7c7a4d087f0d6f11d1ee6d93f9f",
+      "bytes": 132
+    },
+    "input/disabled/dark.tui.cells.json": {
+      "sha256": "21cacfb853c9e111c9901584fe43aab46cbbe7d269a63f454536ea662dffa9a3",
+      "bytes": 13860
+    },
+    "input/disabled/dark.tui.txt": {
+      "sha256": "6c80c5facba1b811cc50bfd0499c5d8b9f50ff7fc269781675b7e47807cc1a24",
+      "bytes": 148
+    },
+    "input/disabled/gui.png": {
+      "sha256": "d6231fa9e80afd31e8755d83431ea90bb3c409fb6e656da67e3d03cbaaa26f0a",
+      "bytes": 15600
+    },
+    "input/disabled/mono.gui.png": {
+      "sha256": "b0cc840ffb59fa8c12a9acf82cf27880ffa8facd34829a9917c08c48f032bd8e",
+      "bytes": 15280
+    },
+    "input/disabled/mono.tui.80x24.cells.json": {
+      "sha256": "568a2affb7cbab4b65eb2a04ed0cbc0110bebbfaef25e1e1d7ffa2ea0f678a53",
+      "bytes": 9312
+    },
+    "input/disabled/mono.tui.80x24.txt": {
+      "sha256": "da9aab18dcc4cc6643cd6578220e9c7ca7c6401bf9a585343aacea5e03fb5079",
+      "bytes": 128
+    },
+    "input/disabled/mono.tui.cells.json": {
+      "sha256": "68c319b60d6019adf3a8810d8e5818903f0cbe76c1197987bfe5c86e79ca83a5",
+      "bytes": 13862
+    },
+    "input/disabled/mono.tui.txt": {
+      "sha256": "26e40444caa906aa51b5d9205261a1e4bdc19d31953457386f1c44b7289f4aa5",
+      "bytes": 144
+    },
+    "input/disabled/tui.80x24.cells.json": {
+      "sha256": "03d959b83496da57b14dabbada32591cb264939f3bd9f8a5f13eeb25e9db70ef",
+      "bytes": 9311
+    },
+    "input/disabled/tui.80x24.txt": {
+      "sha256": "0687896a7262c50fecc99af03406b5806a4bc7c7a4d087f0d6f11d1ee6d93f9f",
+      "bytes": 132
+    },
+    "input/disabled/tui.cells.json": {
+      "sha256": "54cb6598291bcf57250d240755726bd6f34366744e7937f5fdb5bf26c2eac8af",
+      "bytes": 13861
+    },
+    "input/disabled/tui.txt": {
+      "sha256": "6c80c5facba1b811cc50bfd0499c5d8b9f50ff7fc269781675b7e47807cc1a24",
+      "bytes": 148
+    },
+    "input/focus/dark.gui.png": {
+      "sha256": "2f26b7f17b4ee7f4a29c774ba5817cd349c3df334e57d3083258eb60ebc819e6",
+      "bytes": 13801
+    },
+    "input/focus/dark.tui.80x24.cells.json": {
+      "sha256": "44f03db6613c3d70170c90f3d6dba34ebd3fe59c0300867b8806668a02a6dfdf",
+      "bytes": 9293
+    },
+    "input/focus/dark.tui.80x24.txt": {
+      "sha256": "156a9f1c7172d666d2b9b74fe233bb2399d1e99cc8b12a020a056cc66a36095f",
+      "bytes": 119
+    },
+    "input/focus/dark.tui.cells.json": {
+      "sha256": "b37a4b466705c7c4e93c4c4921733cbd2f93455f9520790670a10ceb5e8110e7",
+      "bytes": 13843
+    },
+    "input/focus/dark.tui.txt": {
+      "sha256": "a1471551999a3f8ffc8469fe7a06527e585ef0e4f01dbf9ea12a067529acab44",
+      "bytes": 135
+    },
+    "input/focus/gui.png": {
+      "sha256": "4777164dd13b63977b7be8ad5a7fd2abf71ac589a2533939ff74974b431231bf",
+      "bytes": 13843
+    },
+    "input/focus/mono.gui.png": {
+      "sha256": "cf27b1bdba01e8bf2410e907e3d302c8e60461e2a3fb7706a91f0cee83640a88",
+      "bytes": 13650
+    },
+    "input/focus/mono.tui.80x24.cells.json": {
+      "sha256": "46ad70db2650f1f02cb7fb5274f21ef37c77600c3feb3d810e3ccdd72c723d3d",
+      "bytes": 9295
+    },
+    "input/focus/mono.tui.80x24.txt": {
+      "sha256": "53ba5ce712ff053270c74c87d74cbde5480b9c377dcc191d4cf375ccecbbd5bf",
+      "bytes": 115
+    },
+    "input/focus/mono.tui.cells.json": {
+      "sha256": "e03d9cbbb3cedd5322ce1422fc2e4c7770b7eff984212d7b6b038360e9406bcb",
+      "bytes": 13845
+    },
+    "input/focus/mono.tui.txt": {
+      "sha256": "73e36b8979afd7700f66a013cdd78a7f5b740254e79e019c6b30034ee806b981",
+      "bytes": 131
+    },
+    "input/focus/tui.80x24.cells.json": {
+      "sha256": "89e4da3691e48df58f3e57528e6a5d77c6db9e253a8e1c41cbf3f3a44f8dd9f2",
+      "bytes": 9294
+    },
+    "input/focus/tui.80x24.txt": {
+      "sha256": "156a9f1c7172d666d2b9b74fe233bb2399d1e99cc8b12a020a056cc66a36095f",
+      "bytes": 119
+    },
+    "input/focus/tui.cells.json": {
+      "sha256": "7c5264937a134861147a0c71e5854b940d186cb2345742a2f9ab906357439267",
+      "bytes": 13844
+    },
+    "input/focus/tui.txt": {
+      "sha256": "a1471551999a3f8ffc8469fe7a06527e585ef0e4f01dbf9ea12a067529acab44",
+      "bytes": 135
+    },
+    "input/hover/dark.gui.png": {
+      "sha256": "20aae5770ce7a3b6a3ad26081de208837e3f3a0671ab50ae2ad3f8a1bc178f95",
+      "bytes": 13831
+    },
+    "input/hover/gui.png": {
+      "sha256": "acec89ea27c14ce9a599dbfa1575720601abbfa6a1db231595fe23c4d542a28a",
+      "bytes": 13948
+    },
+    "input/hover/mono.gui.png": {
+      "sha256": "157cec9fc4ca3df38126189abd360bd8a02c89721e2cab8f9765d0aee3e34086",
+      "bytes": 13706
+    },
+    "input/invalid/dark.gui.png": {
+      "sha256": "db47b974a593549612dcbe3e197bca52f531cc29ca62354ceec74aa72948001d",
+      "bytes": 15785
+    },
+    "input/invalid/dark.tui.80x24.cells.json": {
+      "sha256": "4dd3b55721d99f9d577da07bd60c0e4910045b105adabb360531e75a767bc02d",
+      "bytes": 9320
+    },
+    "input/invalid/dark.tui.80x24.txt": {
+      "sha256": "04540cee2a9c680eb64e2a280c6889e9a1e7faec149c08dbfcbbc2d4fa47a4c0",
+      "bytes": 140
+    },
+    "input/invalid/dark.tui.cells.json": {
+      "sha256": "dfc001c31511c88aa3e68e9bfa6fc01f5058d3bbf6d3f6caf6ce05a0af13ff97",
+      "bytes": 13870
+    },
+    "input/invalid/dark.tui.txt": {
+      "sha256": "206cf12051277762a121fe17f6a396021b6508b05baa1321d3af8056bae176d2",
+      "bytes": 156
+    },
+    "input/invalid/gui.png": {
+      "sha256": "a39311303fbe42cb190b85ba7dd44ed8824fff614f0b2ce405eee00cbe695581",
+      "bytes": 15850
+    },
+    "input/invalid/mono.gui.png": {
+      "sha256": "4ac6b5e2a9e519930871df644db913e65e47296cd1d56d3bd1e255e32a25fb56",
+      "bytes": 15482
+    },
+    "input/invalid/mono.tui.80x24.cells.json": {
+      "sha256": "3a08eaaddee5452acf09366bb78c1141fe1230ef89b8f0280778ee9fad21a2b9",
+      "bytes": 8865
+    },
+    "input/invalid/mono.tui.80x24.txt": {
+      "sha256": "9c8a7a78b1618125b2c00aaa238a580510a711961875a2aeaa6b892111454acc",
+      "bytes": 136
+    },
+    "input/invalid/mono.tui.cells.json": {
+      "sha256": "75f60d816583a9b24bb52986f09cd7058b0d9cbdf2b1fb3194f4a70a078e1f32",
+      "bytes": 13416
+    },
+    "input/invalid/mono.tui.txt": {
+      "sha256": "037604debd0f0304af13804f2627907deb12b2407aa53955b3bb225699e3b099",
+      "bytes": 152
+    },
+    "input/invalid/tui.80x24.cells.json": {
+      "sha256": "87cde103d1e47e2ad95f3e3e8519d8d65e2de2e7e0dea698920dd8851636ef7a",
+      "bytes": 9321
+    },
+    "input/invalid/tui.80x24.txt": {
+      "sha256": "04540cee2a9c680eb64e2a280c6889e9a1e7faec149c08dbfcbbc2d4fa47a4c0",
+      "bytes": 140
+    },
+    "input/invalid/tui.cells.json": {
+      "sha256": "2151224c75ef543cfd747c16a968e6fdfc2be55c73f89461346dbcebcf6fbd8b",
+      "bytes": 13871
+    },
+    "input/invalid/tui.txt": {
+      "sha256": "206cf12051277762a121fe17f6a396021b6508b05baa1321d3af8056bae176d2",
+      "bytes": 156
+    },
+    "select/default/dark.gui.png": {
+      "sha256": "4fde852db261d338cfd087189b4bccf4626e3e688d5c6d710ff5b72288393504",
+      "bytes": 11793
+    },
+    "select/default/dark.tui.80x24.cells.json": {
+      "sha256": "7ff515a375a75b7f04d4654b1126477751b3b1e053f0aac8e270d3292949003c",
+      "bytes": 9757
+    },
+    "select/default/dark.tui.80x24.txt": {
+      "sha256": "9d773faedfffab7121170d5dc7a2801129b6afabe9490a48872b85238dd0ce69",
+      "bytes": 129
+    },
+    "select/default/dark.tui.cells.json": {
+      "sha256": "5e6ef6723c4903d48547bdac0db638a5939a7ad3d80c69a6b7580270c29132a3",
+      "bytes": 14307
+    },
+    "select/default/dark.tui.txt": {
+      "sha256": "b4cdd2e63d3376502ca770a2516922610e0872ec045c07162b16d8a92c3ac7e2",
+      "bytes": 145
+    },
+    "select/default/gui.png": {
+      "sha256": "837c95bab00de0c2f6986f10245535505e63fa2ccd2807b094f079dfee241b1c",
+      "bytes": 11861
+    },
+    "select/default/mono.gui.png": {
+      "sha256": "05f28f63cf6f7bb7fe30c6f89e5df259a0151ccc60012632b61c2a2430de1791",
+      "bytes": 11633
+    },
+    "select/default/mono.tui.80x24.cells.json": {
+      "sha256": "38013b3641d56cddd59afd475d24160c8c31aa6ead422f63c3611cc6dbe1931c",
+      "bytes": 9310
+    },
+    "select/default/mono.tui.80x24.txt": {
+      "sha256": "de621cb2f56371e529009c10cc7853859b5562b6dd7c63d6e8fdb25e3e96fe4b",
+      "bytes": 126
+    },
+    "select/default/mono.tui.cells.json": {
+      "sha256": "f83976fefa0ecba9c673587e0792b8b0b24aca93694e58cdf2e5aa11e9e5e6a2",
+      "bytes": 13860
+    },
+    "select/default/mono.tui.txt": {
+      "sha256": "1826e1a2de9be8b095e503d10277fbc5b35279926d277235f36efe4cbbf6a915",
+      "bytes": 142
+    },
+    "select/default/tui.80x24.cells.json": {
+      "sha256": "0b3f98444db9ebebe2fceeedd3ea94acaf3d2e622c392c45b34f9b333975d72b",
+      "bytes": 9758
+    },
+    "select/default/tui.80x24.txt": {
+      "sha256": "9d773faedfffab7121170d5dc7a2801129b6afabe9490a48872b85238dd0ce69",
+      "bytes": 129
+    },
+    "select/default/tui.cells.json": {
+      "sha256": "a3609254eb6c09d8eea7f48d08cd165fe15a1f09792407f0ea1a9887e1cf2130",
+      "bytes": 14308
+    },
+    "select/default/tui.txt": {
+      "sha256": "b4cdd2e63d3376502ca770a2516922610e0872ec045c07162b16d8a92c3ac7e2",
+      "bytes": 145
+    },
+    "select/disabled/dark.gui.png": {
+      "sha256": "8d2c73d6264d0a6c94d65ea4f83a4eaecfd23505b3b18e182079f1789df8fd24",
+      "bytes": 11732
+    },
+    "select/disabled/dark.tui.80x24.cells.json": {
+      "sha256": "74d13130f5835d10f0dd68fae2c3a92ff231132effb1f23a309395598ab704ef",
+      "bytes": 10659
+    },
+    "select/disabled/dark.tui.80x24.txt": {
+      "sha256": "13c3382a7218b624ff09ace1818c257d59d58c476611dfe6712cfa4aa038b312",
+      "bytes": 130
+    },
+    "select/disabled/dark.tui.cells.json": {
+      "sha256": "3ed2bf03de48797f5875641dc63b06661de222215391f4f1751784e4444f4c1d",
+      "bytes": 15209
+    },
+    "select/disabled/dark.tui.txt": {
+      "sha256": "eed32bd123eecd61577da9b66180152eef1a53b6a1570c7b3ca348b696c132a5",
+      "bytes": 146
+    },
+    "select/disabled/gui.png": {
+      "sha256": "a028fa96617443e89833f8142cf95c848f3271d11fc94bc03b9d5683da4301b4",
+      "bytes": 11735
+    },
+    "select/disabled/mono.gui.png": {
+      "sha256": "9e39a68b5f78eb2b771afd4144d08c7b802408c006b753813f6f87dcc7c3d604",
+      "bytes": 11646
+    },
+    "select/disabled/mono.tui.80x24.cells.json": {
+      "sha256": "7d2c6d73cea5a5971f4157a0d3af0457faf746203ccc9271169c46f8db041b83",
+      "bytes": 10215
+    },
+    "select/disabled/mono.tui.80x24.txt": {
+      "sha256": "7fff2b40b38b9e93ed15a9dd0b7ed68c3b6918353cbd8bc6cb39ba6363ce2ecb",
+      "bytes": 127
+    },
+    "select/disabled/mono.tui.cells.json": {
+      "sha256": "788fb3909e19b46b06c7caa1791b7968a3f94a0057ae69607a1eebdf4c129b9e",
+      "bytes": 14765
+    },
+    "select/disabled/mono.tui.txt": {
+      "sha256": "fe9b91db86d41ab831d8ce9cf8488e99b333b233b651a4080be5a72628c8364d",
+      "bytes": 143
+    },
+    "select/disabled/tui.80x24.cells.json": {
+      "sha256": "478d0500164481e607a0602165585aa2abbf736f7f8b363dd072188d1a6a55ea",
+      "bytes": 10660
+    },
+    "select/disabled/tui.80x24.txt": {
+      "sha256": "13c3382a7218b624ff09ace1818c257d59d58c476611dfe6712cfa4aa038b312",
+      "bytes": 130
+    },
+    "select/disabled/tui.cells.json": {
+      "sha256": "64de948a099c79d8c50ca55748b849510f3345ffd002558bd5a30b08d89e5438",
+      "bytes": 15210
+    },
+    "select/disabled/tui.txt": {
+      "sha256": "eed32bd123eecd61577da9b66180152eef1a53b6a1570c7b3ca348b696c132a5",
+      "bytes": 146
+    },
+    "select/focus/dark.gui.png": {
+      "sha256": "06b8509d41bea2bc283610742477c1890f6191391d7c39fce4c6cbf20e3fe2f7",
+      "bytes": 11654
+    },
+    "select/focus/dark.tui.80x24.cells.json": {
+      "sha256": "c928e1ee546cabcf9102c824e33c06036de8909e54757ed94f61ca92fd550321",
+      "bytes": 9522
+    },
+    "select/focus/dark.tui.80x24.txt": {
+      "sha256": "97b782c4b9bcf45d81b446177d48f3c182faba7fa7a1ebace08edf01d2484013",
+      "bytes": 127
+    },
+    "select/focus/dark.tui.cells.json": {
+      "sha256": "6563d20458f709dd5012d56ea9ed415e0523d3ab7288cf431f6608a3be826392",
+      "bytes": 14072
+    },
+    "select/focus/dark.tui.txt": {
+      "sha256": "1d8ae0e51066b0b04b7942b19e4b89f5c9dd62caa24e24588ead6b53deba6b6e",
+      "bytes": 143
+    },
+    "select/focus/gui.png": {
+      "sha256": "fadb73d50b8137e05a5505d3f79ae55c71cbcfc5c4bf336094a518823eb0324d",
+      "bytes": 11614
+    },
+    "select/focus/mono.gui.png": {
+      "sha256": "b2bb536a38814bd1c1a01fcb4e4e3729dfd9d522ace4865a020bf7ce5fb8fff3",
+      "bytes": 11485
+    },
+    "select/focus/mono.tui.80x24.cells.json": {
+      "sha256": "b75f59d02a83419ebe2235dfb994b5d0f17616a53307cd82454cbe0da575615c",
+      "bytes": 9074
+    },
+    "select/focus/mono.tui.80x24.txt": {
+      "sha256": "41f3e947a334f7cae3def885914503b36184224c62721f5669b3276e8b37284e",
+      "bytes": 124
+    },
+    "select/focus/mono.tui.cells.json": {
+      "sha256": "8eb5dbac6887f6920a1c0c2dc227ef27f3b6d7ccf76aa538ed7b65bb47f443ce",
+      "bytes": 13624
+    },
+    "select/focus/mono.tui.txt": {
+      "sha256": "1acc3c4ecef26ae18c71dc12cbcb521cff10fefc7b53b685a241df2ec14e9fda",
+      "bytes": 140
+    },
+    "select/focus/tui.80x24.cells.json": {
+      "sha256": "77c5dede4a9515c041755fda94176b998ba336e729f71803f1ba8126cd4d698c",
+      "bytes": 9523
+    },
+    "select/focus/tui.80x24.txt": {
+      "sha256": "97b782c4b9bcf45d81b446177d48f3c182faba7fa7a1ebace08edf01d2484013",
+      "bytes": 127
+    },
+    "select/focus/tui.cells.json": {
+      "sha256": "5ebbbdf7685e37f08150c59c945a921f51b053c2207b4ab7c6ae2278a33cda68",
+      "bytes": 14073
+    },
+    "select/focus/tui.txt": {
+      "sha256": "1d8ae0e51066b0b04b7942b19e4b89f5c9dd62caa24e24588ead6b53deba6b6e",
+      "bytes": 143
+    },
+    "select/hover/dark.gui.png": {
+      "sha256": "63491622204b1a29bfb423e659b93eac8399022ddadd7da1df60d11a93c1a67c",
+      "bytes": 11739
+    },
+    "select/hover/gui.png": {
+      "sha256": "eb704290e62ba312ccef31e2a6cec0473cceddf7c38d491b1c5b26a61d37ba08",
+      "bytes": 11796
+    },
+    "select/hover/mono.gui.png": {
+      "sha256": "238a22b12f07f8a429a088f70c663be3407a9792e3944dbdff3095c3c419f254",
+      "bytes": 11575
+    },
+    "select/invalid/dark.gui.png": {
+      "sha256": "2962b24ae838cd4e2292c329277beb8b156f5778b8fbdeaf068b0a4e6e45a370",
+      "bytes": 11062
+    },
+    "select/invalid/dark.tui.80x24.cells.json": {
+      "sha256": "583216ee1796134473f0021f600b75e8cae4be46e42359beb128de4ab3227a20",
+      "bytes": 9763
+    },
+    "select/invalid/dark.tui.80x24.txt": {
+      "sha256": "0ebf5167070ab1788885dba4a630b932ecb9b6315d69631a20df4d88e4ac7c86",
+      "bytes": 134
+    },
+    "select/invalid/dark.tui.cells.json": {
+      "sha256": "053d8ec05c1dd4012cb4910e48cb9b3cf2b7b18f814c32cd9e461da320522b0b",
+      "bytes": 14313
+    },
+    "select/invalid/dark.tui.txt": {
+      "sha256": "10228d10348c2c8604891af471f34648d9a93a952a5811a721b1d9af3a803ac1",
+      "bytes": 150
+    },
+    "select/invalid/gui.png": {
+      "sha256": "d918a4bc0223daf2f1c7026e3eeb4f2da60b34cb3884d0da2f9d495f8f8f1bc9",
+      "bytes": 11161
+    },
+    "select/invalid/mono.gui.png": {
+      "sha256": "424b67ef2818e00fd1e839835a1ff13b9dd4a9bd8692f3df5b2b363efe50a5ce",
+      "bytes": 10968
+    },
+    "select/invalid/mono.tui.80x24.cells.json": {
+      "sha256": "d687ca82d28a028a701ee45b328a39ed8bdba5106ef6b86fba7d332764c85c53",
+      "bytes": 8859
+    },
+    "select/invalid/mono.tui.80x24.txt": {
+      "sha256": "51371f907d16632ccc121d63859b23c95bbe3de80824b3eac403c353efceeab3",
+      "bytes": 131
+    },
+    "select/invalid/mono.tui.cells.json": {
+      "sha256": "33a2b740aada70663f31879f7875f5621cfe61e3c2ad5f9caa5b83df82084c87",
+      "bytes": 13410
+    },
+    "select/invalid/mono.tui.txt": {
+      "sha256": "98e3e2eaa891d12b657b29d4c2064c4f210250fa6f15a0bcfb826bded635a187",
+      "bytes": 147
+    },
+    "select/invalid/tui.80x24.cells.json": {
+      "sha256": "01e39da9f21e76a93aff0465f94b0a31cd5c6b06c3495390b3e8b153ee354605",
+      "bytes": 9764
+    },
+    "select/invalid/tui.80x24.txt": {
+      "sha256": "0ebf5167070ab1788885dba4a630b932ecb9b6315d69631a20df4d88e4ac7c86",
+      "bytes": 134
+    },
+    "select/invalid/tui.cells.json": {
+      "sha256": "15a68f86776fcd1edb1694567504cf95da2b2e36dffc649e6307798c89bb4664",
+      "bytes": 14314
+    },
+    "select/invalid/tui.txt": {
+      "sha256": "10228d10348c2c8604891af471f34648d9a93a952a5811a721b1d9af3a803ac1",
+      "bytes": 150
+    },
+    "select/selected/dark.gui.png": {
+      "sha256": "f3954cafe64ac5c8795dfccb08eb04e8a985143260cc37ede0b5291af0f1fb54",
+      "bytes": 10806
+    },
+    "select/selected/dark.tui.80x24.cells.json": {
+      "sha256": "ebe33321fe81f9fb5b05a0ec25ff0f58c3ac3efff9d84e7f32f0fd7d69f623d7",
+      "bytes": 9757
+    },
+    "select/selected/dark.tui.80x24.txt": {
+      "sha256": "b1ba13b868793428b6907697a37abac19ad1029d3e25f3f638e57bab1542a73c",
+      "bytes": 130
+    },
+    "select/selected/dark.tui.cells.json": {
+      "sha256": "8119ca55ad52e90d24ab87305d6977faba18cd0fdd433bc1972adc298f329782",
+      "bytes": 14307
+    },
+    "select/selected/dark.tui.txt": {
+      "sha256": "aa30ecf6bdc587810a590f6e4e31e9ef967e2fd663991586c3dcd9ba88a4e89c",
+      "bytes": 146
+    },
+    "select/selected/gui.png": {
+      "sha256": "edad2b43ce3b3988bc9f1a859d2c85b8bc7ef59245f5f5765a101b62ee996efe",
+      "bytes": 10845
+    },
+    "select/selected/mono.gui.png": {
+      "sha256": "6684d8a27bd75e6c83429a1beee5420665694397b04dde05f260788a87565202",
+      "bytes": 10711
+    },
+    "select/selected/mono.tui.80x24.cells.json": {
+      "sha256": "7d024b6f62073bc893287f038fc48139084c7faf1a4fb0b0737c6d2d802e7d88",
+      "bytes": 9310
+    },
+    "select/selected/mono.tui.80x24.txt": {
+      "sha256": "d0a627ca9071b91fcf6e749b4a625a627bac8588782fab8a42cf81e128e0de4a",
+      "bytes": 127
+    },
+    "select/selected/mono.tui.cells.json": {
+      "sha256": "c92368b357bdad586835762cc5dd9c157bfb62486420bbbed7f77f51db83e81e",
+      "bytes": 13860
+    },
+    "select/selected/mono.tui.txt": {
+      "sha256": "e360355815629c08d8cdeab3ac8902da5f80f1899d395c63e039c8d531242810",
+      "bytes": 143
+    },
+    "select/selected/tui.80x24.cells.json": {
+      "sha256": "28a79a7753ea5c8074c7eb3b484421e357ed7152b914eb05a0d4a05e63191192",
+      "bytes": 9758
+    },
+    "select/selected/tui.80x24.txt": {
+      "sha256": "b1ba13b868793428b6907697a37abac19ad1029d3e25f3f638e57bab1542a73c",
+      "bytes": 130
+    },
+    "select/selected/tui.cells.json": {
+      "sha256": "47630eac2452b9e016df1f06f8272e6e85cf342ec34321a6076b2058c2671ad3",
+      "bytes": 14308
+    },
+    "select/selected/tui.txt": {
+      "sha256": "aa30ecf6bdc587810a590f6e4e31e9ef967e2fd663991586c3dcd9ba88a4e89c",
+      "bytes": 146
+    },
+    "table/default/dark.gui.png": {
+      "sha256": "aa75791e8bb4d866589f78efeb4547d01ed219e501585941f00e7da7e6300e0a",
+      "bytes": 14426
+    },
+    "table/default/dark.tui.80x24.cells.json": {
+      "sha256": "d2a182482ef52d6058b4af617ec3c85c21d094ccb00a1b9c3f00cdb0a44e37fe",
+      "bytes": 9954
+    },
+    "table/default/dark.tui.80x24.txt": {
+      "sha256": "4b96b48b63a336d42b497493915a5400d8c9736f00c5e8ac4b41524f3b5a34ab",
+      "bytes": 328
+    },
+    "table/default/dark.tui.cells.json": {
+      "sha256": "60ee273d29e69461d95343118dcd23d13e9451a06a194b173769c264dc0aa5a1",
+      "bytes": 14641
+    },
+    "table/default/dark.tui.txt": {
+      "sha256": "42a30ac47e3c49fdc18fd3653ed0659de84efc5f76307c1ba9629b76e6d71db4",
+      "bytes": 478
+    },
+    "table/default/gui.png": {
+      "sha256": "023b1a0bb225d64ef128ea2035c4cabfa7393273069c259e7d13847d4e29c1c9",
+      "bytes": 14454
+    },
+    "table/default/mono.gui.png": {
+      "sha256": "33cfeb8b53775239825799b5e1d133fed3a7739c0288463ef4ace836d3536d78",
+      "bytes": 14135
+    },
+    "table/default/mono.tui.80x24.cells.json": {
+      "sha256": "9f4ee6744e534781d06b9b53c5ab64e7dbf1a0ed2912c3759c5292256d785dfd",
+      "bytes": 14574
+    },
+    "table/default/mono.tui.80x24.txt": {
+      "sha256": "f19d4e4865798a724a1f37356da642aea3cff6bcd1cc91fe0d8ad1a46c3a1e11",
+      "bytes": 857
+    },
+    "table/default/mono.tui.cells.json": {
+      "sha256": "bde946961494b2745491a09cc859efa0dafe7380dedb252f1294c911720c13ba",
+      "bytes": 19536
+    },
+    "table/default/mono.tui.txt": {
+      "sha256": "08063c8b8b7cb2b13b96fecdff1d049e0751e280088b42a93a0f744182476743",
+      "bytes": 1273
+    },
+    "table/default/tui.80x24.cells.json": {
+      "sha256": "d9e22fd7e086a242c7b3a2ba6c6ca769e24ef4c41628c3473cc5f1422a3bd433",
+      "bytes": 9955
+    },
+    "table/default/tui.80x24.txt": {
+      "sha256": "4b96b48b63a336d42b497493915a5400d8c9736f00c5e8ac4b41524f3b5a34ab",
+      "bytes": 328
+    },
+    "table/default/tui.cells.json": {
+      "sha256": "60616c6c42c8b1a46f0478913892690b5cee0938ffb386d56b00ede1f3fa9375",
+      "bytes": 14642
+    },
+    "table/default/tui.txt": {
+      "sha256": "42a30ac47e3c49fdc18fd3653ed0659de84efc5f76307c1ba9629b76e6d71db4",
+      "bytes": 478
+    },
+    "table/hover/dark.gui.png": {
+      "sha256": "814fc852cfa3b97219d0eb3a4239018756baf3d05ab65f8f74413ff9209c6241",
+      "bytes": 14406
+    },
+    "table/hover/gui.png": {
+      "sha256": "9fbf5b0f05eee8ee140d407489f0319778b42973d22f4750179476d654ebf4a1",
+      "bytes": 14431
+    },
+    "table/hover/mono.gui.png": {
+      "sha256": "7b31b984ed469a4fd90cd75e3b8e27d4e2deb60c405cd278279553258b28129b",
+      "bytes": 14131
+    },
+    "table/selected/dark.gui.png": {
+      "sha256": "a8e586d55ebda280db48b5e298da8f572253ac7a888ce35aadd7696bcf067f80",
+      "bytes": 14579
+    },
+    "table/selected/dark.tui.80x24.cells.json": {
+      "sha256": "a61bde2ac505ba177fb55ed19187775d557389a3f9dde8f54ded66ad3cb9d5ec",
+      "bytes": 11794
+    },
+    "table/selected/dark.tui.80x24.txt": {
+      "sha256": "7633ef26ac87eb6a5fcb114db531d1d2dff1fe83241a8899a217456b961df759",
+      "bytes": 329
+    },
+    "table/selected/dark.tui.cells.json": {
+      "sha256": "d7b3f6c943b42c9d07799f7f597804075d312832b37dc449ab394af5d22d7b79",
+      "bytes": 16483
+    },
+    "table/selected/dark.tui.txt": {
+      "sha256": "069ea4036fef324fcd6bcd3ae11e266a026815ff5ac50a5302133409fd7fda50",
+      "bytes": 479
+    },
+    "table/selected/gui.png": {
+      "sha256": "2aefe923051b8ce18ff56db07cc1c52db4c41993f8d61614ae3ad66e1683b661",
+      "bytes": 14575
+    },
+    "table/selected/mono.gui.png": {
+      "sha256": "9212be58895bbc9a158fed59907bcd2f686ece705f7e2f13abc855abb6e0bfd1",
+      "bytes": 14265
+    },
+    "table/selected/mono.tui.80x24.cells.json": {
+      "sha256": "410a8fdd6a10452b76035e8383b1d6f684f5510ef3f4a2b511d9b6faf9e02748",
+      "bytes": 14574
+    },
+    "table/selected/mono.tui.80x24.txt": {
+      "sha256": "0a78ec3292b3929c04593056ae726788f9b30a62b85aaeb22588d24d9a0c3f83",
+      "bytes": 858
+    },
+    "table/selected/mono.tui.cells.json": {
+      "sha256": "fb67848b02f046d1d41922079458c84885ed77b5434d4f65625b39d900a0838b",
+      "bytes": 19536
+    },
+    "table/selected/mono.tui.txt": {
+      "sha256": "352c6da7b9a2a76702e94bcefb7931b2dc63495b1fbdcd04cbaf27d5f46c2b7f",
+      "bytes": 1274
+    },
+    "table/selected/tui.80x24.cells.json": {
+      "sha256": "590f82d5b319b254848ddc4dc0433ccfc8994b3ed4f9fe9a73320f3c82718ba9",
+      "bytes": 11795
+    },
+    "table/selected/tui.80x24.txt": {
+      "sha256": "7633ef26ac87eb6a5fcb114db531d1d2dff1fe83241a8899a217456b961df759",
+      "bytes": 329
+    },
+    "table/selected/tui.cells.json": {
+      "sha256": "9c55daec16dc51aaa38673fca2f0fe696a4e8be70b97b12202fc819bd492b2f0",
+      "bytes": 16484
+    },
+    "table/selected/tui.txt": {
+      "sha256": "069ea4036fef324fcd6bcd3ae11e266a026815ff5ac50a5302133409fd7fda50",
+      "bytes": 479
+    },
+    "tabs/default/dark.gui.png": {
+      "sha256": "51cbb0721ceabdf5ddff86e39fc327d0e6b6a0bbd60d513aab2da63861eb7214",
+      "bytes": 12469
+    },
+    "tabs/default/dark.tui.80x24.cells.json": {
+      "sha256": "637c0e6bcc8fd36f5078a1d5d6f1a3cdecc5e389dae8c1c9fca45bf45759ae76",
+      "bytes": 10650
+    },
+    "tabs/default/dark.tui.80x24.txt": {
+      "sha256": "79f44759cca44e2e2b14e6fa7ba1c4dbe62144b1153ba35a862536908b31c760",
+      "bytes": 122
+    },
+    "tabs/default/dark.tui.cells.json": {
+      "sha256": "a766e07bb1048009246fc944d9e98123b614b7acda2ad50c4274eb87c1a709df",
+      "bytes": 15200
+    },
+    "tabs/default/dark.tui.txt": {
+      "sha256": "6a562a3c522049f0ea6713b83d36fc689cf66a24c11e882cd63eb6eb527e1431",
+      "bytes": 138
+    },
+    "tabs/default/gui.png": {
+      "sha256": "398ed3f72a49d042bfff4b7f1b1f73762a6dff6f4269095a94559d5b14889c11",
+      "bytes": 12536
+    },
+    "tabs/default/mono.gui.png": {
+      "sha256": "3b9d32fbd5e1b238104ab70504337382f7d62fc832b91db583b1b862f12cd620",
+      "bytes": 12320
+    },
+    "tabs/default/mono.tui.80x24.cells.json": {
+      "sha256": "81cb7f3fd90a6e837e4be0341d2d683c81e3ff4a75a8b947102343c00d9df1d0",
+      "bytes": 10652
+    },
+    "tabs/default/mono.tui.80x24.txt": {
+      "sha256": "19458a61f8e6d1d6d96ffca180ec81069d25ba2d117b1cf988233d1449246741",
+      "bytes": 119
+    },
+    "tabs/default/mono.tui.cells.json": {
+      "sha256": "e06aedde05da88f17b8494f9da09cf98f505051020bebe9cc1597c49fca6bc16",
+      "bytes": 15202
+    },
+    "tabs/default/mono.tui.txt": {
+      "sha256": "88b19c249b3bd020e7f11a46575a7733f604d108b069ee0f7f59a42545a1d420",
+      "bytes": 135
+    },
+    "tabs/default/tui.80x24.cells.json": {
+      "sha256": "7eaf342bfbada94efcf34bdcb1a5ff2d293281d9a566bb1d28c3dc68f31dd570",
+      "bytes": 10651
+    },
+    "tabs/default/tui.80x24.txt": {
+      "sha256": "79f44759cca44e2e2b14e6fa7ba1c4dbe62144b1153ba35a862536908b31c760",
+      "bytes": 122
+    },
+    "tabs/default/tui.cells.json": {
+      "sha256": "93f9dadbfdd7c652cc49e0116a54a0904faaebea2c645147540344c4cea85ee8",
+      "bytes": 15201
+    },
+    "tabs/default/tui.txt": {
+      "sha256": "6a562a3c522049f0ea6713b83d36fc689cf66a24c11e882cd63eb6eb527e1431",
+      "bytes": 138
+    },
+    "tabs/disabled/dark.gui.png": {
+      "sha256": "5deeff2bdfda8cb4f6d14533857e430b93a86b382e440c64b2bd750c867a5d70",
+      "bytes": 12565
+    },
+    "tabs/disabled/dark.tui.80x24.cells.json": {
+      "sha256": "ee3a580fe57fc1331ce70fb10cb5dd49e8204ca45005a8c7a4c2f9ee15cfe93b",
+      "bytes": 10652
+    },
+    "tabs/disabled/dark.tui.80x24.txt": {
+      "sha256": "52d6baa7b2c35df0b6fc73a7813f67ca119e7755c6e4f154ae98a301edbf04a0",
+      "bytes": 123
+    },
+    "tabs/disabled/dark.tui.cells.json": {
+      "sha256": "6f0953c2b9607d4032778e905140da9bcdfce969b007441125b161f4e2593a71",
+      "bytes": 15202
+    },
+    "tabs/disabled/dark.tui.txt": {
+      "sha256": "973f2ad33269337103442f18a3c29574d9115d08a7b67425227a0985a3bae41b",
+      "bytes": 139
+    },
+    "tabs/disabled/gui.png": {
+      "sha256": "fdfe93345abcb3fac57602259e2d4f1cd51da9cdd06a1fe18f2f0be2fe8dd8dc",
+      "bytes": 12551
+    },
+    "tabs/disabled/mono.gui.png": {
+      "sha256": "1bf8f49fa492f7b5f93c86f4d44ce0feb259f1fbf45dbbe14fa9fcc683b30b12",
+      "bytes": 12372
+    },
+    "tabs/disabled/mono.tui.80x24.cells.json": {
+      "sha256": "8e7daa84944d3f55864e55980dac000e3205f3d6d26952d545d2bd67fc810f24",
+      "bytes": 10654
+    },
+    "tabs/disabled/mono.tui.80x24.txt": {
+      "sha256": "797ead819dc25fe695ed57890e0e3ba38d894f4f4bc2464e386dea4cf7969f5b",
+      "bytes": 120
+    },
+    "tabs/disabled/mono.tui.cells.json": {
+      "sha256": "4bd74e5fbf3fb720a9061b90c92d670d228bf4d66215edddfdeb1ed70fef504f",
+      "bytes": 15204
+    },
+    "tabs/disabled/mono.tui.txt": {
+      "sha256": "54e56bf013cdab42e99da3a83ecf68e7eeb81bb4b09b211e0d0cc70082184932",
+      "bytes": 136
+    },
+    "tabs/disabled/tui.80x24.cells.json": {
+      "sha256": "3db083bb79c6e88d510a39a21f07ca5dc930d8ebfc55b861c44a6f1bf4a3e6b1",
+      "bytes": 10653
+    },
+    "tabs/disabled/tui.80x24.txt": {
+      "sha256": "52d6baa7b2c35df0b6fc73a7813f67ca119e7755c6e4f154ae98a301edbf04a0",
+      "bytes": 123
+    },
+    "tabs/disabled/tui.cells.json": {
+      "sha256": "41efd1b03b569f9acbcfb6a1b7226e5a7f9ddfcc8688ad250939d27ba79bfa33",
+      "bytes": 15203
+    },
+    "tabs/disabled/tui.txt": {
+      "sha256": "973f2ad33269337103442f18a3c29574d9115d08a7b67425227a0985a3bae41b",
+      "bytes": 139
+    },
+    "tabs/focus/dark.gui.png": {
+      "sha256": "d8bdef27931691831073945d4280513b70ef45291240818486702f2bd6a0213d",
+      "bytes": 12459
+    },
+    "tabs/focus/dark.tui.80x24.cells.json": {
+      "sha256": "7f3ae1e239d48a55e10401a5f7b7d17c6ff7a213d3c544e9d7e4226046ae7c68",
+      "bytes": 10639
+    },
+    "tabs/focus/dark.tui.80x24.txt": {
+      "sha256": "ccda025c1855afabda33010e5ed3e83f960dd68d8bd667062418f5f925f94c16",
+      "bytes": 120
+    },
+    "tabs/focus/dark.tui.cells.json": {
+      "sha256": "7f48bcadb33fc541f101bfd6bb49517137870c32658e3ce2a89039a3bcd04cfb",
+      "bytes": 15189
+    },
+    "tabs/focus/dark.tui.txt": {
+      "sha256": "88947113d5bdc5bd4d51ed61c1c9b4ad708328a2435c68b2b9aaf077c8783b2a",
+      "bytes": 136
+    },
+    "tabs/focus/gui.png": {
+      "sha256": "16a5b19f936180cf69c0fbb1e6e4f9fdd1e7cf1c4622e522208b847be844a5f8",
+      "bytes": 12515
+    },
+    "tabs/focus/mono.gui.png": {
+      "sha256": "6f0f18ccf25fc6cb61ee3bbcfd266a5d079256f1a2653492ffc43ddeca355ca4",
+      "bytes": 12328
+    },
+    "tabs/focus/mono.tui.80x24.cells.json": {
+      "sha256": "fb387ef8968bf1f80a0fe7f6b863ba50079400eb6b241b462f11d486ac84dfb6",
+      "bytes": 10641
+    },
+    "tabs/focus/mono.tui.80x24.txt": {
+      "sha256": "c9ef6a46c4c54b42a7cdf6a9db9fdc7c121d064615c99020e50eba9c95c876ad",
+      "bytes": 117
+    },
+    "tabs/focus/mono.tui.cells.json": {
+      "sha256": "ba4fe78a561436ff896a9c8f1941cc5732016d9e4a56ad2d1e45537d8be2469b",
+      "bytes": 15191
+    },
+    "tabs/focus/mono.tui.txt": {
+      "sha256": "9c5acc37d0597462afc8247196b22c330d0aa550cc8e0bc948b093a5c5366833",
+      "bytes": 133
+    },
+    "tabs/focus/tui.80x24.cells.json": {
+      "sha256": "387f0ec31b131b8e95d5cbaa57281594bfd1ca052c6cad920a0b3190cf6ef972",
+      "bytes": 10640
+    },
+    "tabs/focus/tui.80x24.txt": {
+      "sha256": "ccda025c1855afabda33010e5ed3e83f960dd68d8bd667062418f5f925f94c16",
+      "bytes": 120
+    },
+    "tabs/focus/tui.cells.json": {
+      "sha256": "99286071a6ae63a8b6ca73ced2e75fdf0c1346bb67d3a1659cc8c99a7cbab782",
+      "bytes": 15190
+    },
+    "tabs/focus/tui.txt": {
+      "sha256": "88947113d5bdc5bd4d51ed61c1c9b4ad708328a2435c68b2b9aaf077c8783b2a",
+      "bytes": 136
+    },
+    "tabs/hover/dark.gui.png": {
+      "sha256": "e0ba7b2c446e13dd7c52cb182d118c5c75d897f54cbee37e5c6fba968b9866b0",
+      "bytes": 11963
+    },
+    "tabs/hover/gui.png": {
+      "sha256": "dfdfcb28e958791858fdaac8756c9c20e469c536d2e3729538011e1ad69e4759",
+      "bytes": 12003
+    },
+    "tabs/hover/mono.gui.png": {
+      "sha256": "de0a04e78a2c9c97be5c37a4ea2053e6c77d6ce67096999911cf26af2fe38841",
+      "bytes": 11805
+    },
+    "tabs/selected/dark.gui.png": {
+      "sha256": "99bcd3b54c12e7b9b7d6364872ff2460c86da59b42b17b10c75cfccd201e71fd",
+      "bytes": 12281
+    },
+    "tabs/selected/dark.tui.80x24.cells.json": {
+      "sha256": "9f1c9d894122e2acf76a8876196a5fe8ec7d718d7a09c3ee30a70e1d6998398a",
+      "bytes": 10643
+    },
+    "tabs/selected/dark.tui.80x24.txt": {
+      "sha256": "7e4fb780fde6940b0e88b780b0f37839eabe5488488b5a5b8c3137bb976a2f6a",
+      "bytes": 114
+    },
+    "tabs/selected/dark.tui.cells.json": {
+      "sha256": "8457508b2ce246870d3b6d3de45f635aaec604ce114684c47d0de4da822ea7c4",
+      "bytes": 15193
+    },
+    "tabs/selected/dark.tui.txt": {
+      "sha256": "cde800f0315f1d6415fbb5076a0b824f51f736899228d0b767e2d0523406240a",
+      "bytes": 130
+    },
+    "tabs/selected/gui.png": {
+      "sha256": "e29338b1f0e165788847aeacf93a13cdf07f7c8f4ec5a45eb18518024afa47c4",
+      "bytes": 12310
+    },
+    "tabs/selected/mono.gui.png": {
+      "sha256": "c7a0c8f2983ca4917bafd282cdba4d77f8ccc7c0e7fed152b95db0ddec7cebc3",
+      "bytes": 12153
+    },
+    "tabs/selected/mono.tui.80x24.cells.json": {
+      "sha256": "e0124b4a042d7f1a2338b81242dde9e563e93fe5bf51c642488cce1d548ee564",
+      "bytes": 10645
+    },
+    "tabs/selected/mono.tui.80x24.txt": {
+      "sha256": "845d236ef30d1de998dd2e6b68dfe5f2db72e6eecef6541a832092af24c51f84",
+      "bytes": 111
+    },
+    "tabs/selected/mono.tui.cells.json": {
+      "sha256": "a2ea3df4fa14f5a2df11b89e85d250cf55a498d25dd621ccb71640ff252f064c",
+      "bytes": 15195
+    },
+    "tabs/selected/mono.tui.txt": {
+      "sha256": "c2096f5e301780d53be3d212818e98f05181cf0a8219048df924942e21c23007",
+      "bytes": 127
+    },
+    "tabs/selected/tui.80x24.cells.json": {
+      "sha256": "24a06ded1751ad2689b0397da306c3b7f36af803d8cf862c96a6686c97c31485",
+      "bytes": 10644
+    },
+    "tabs/selected/tui.80x24.txt": {
+      "sha256": "7e4fb780fde6940b0e88b780b0f37839eabe5488488b5a5b8c3137bb976a2f6a",
+      "bytes": 114
+    },
+    "tabs/selected/tui.cells.json": {
+      "sha256": "f266fd5ba420e6ed4b36e2cb821139bebb8ae81bc5135f146dbe008e43eb836e",
+      "bytes": 15194
+    },
+    "tabs/selected/tui.txt": {
+      "sha256": "cde800f0315f1d6415fbb5076a0b824f51f736899228d0b767e2d0523406240a",
+      "bytes": 130
+    },
+    "toast/default/dark.gui.png": {
+      "sha256": "08862d393da8a6d34d1ee7cfeeaa95f3e6be15ab2d0ef6d5cae590ca46bcb645",
+      "bytes": 12913
+    },
+    "toast/default/dark.tui.80x24.cells.json": {
+      "sha256": "84dcd2c77cbee1d3caab1df2b9a36fed9bf41bfdf0a0f5f915acbba683ca7007",
+      "bytes": 10229
+    },
+    "toast/default/dark.tui.80x24.txt": {
+      "sha256": "f9df22310fc8be6c500910c5f118862b0ab2ad345569bcfcb67e3ce65a0e6ac9",
+      "bytes": 143
+    },
+    "toast/default/dark.tui.cells.json": {
+      "sha256": "a324e109e253a0b53a479a9a6bfa16be499a8a7cb17056c9513fb431cb781ad4",
+      "bytes": 14779
+    },
+    "toast/default/dark.tui.txt": {
+      "sha256": "c44f6ea78de987d0f63ddbe4c813c4e6f804fddda2cc95d9b6558bc3937da647",
+      "bytes": 159
+    },
+    "toast/default/gui.png": {
+      "sha256": "ca66b5ba01c8eb769b281cc6169347d85bc6e50b344a66ca6dac3b868259f937",
+      "bytes": 12937
+    },
+    "toast/default/mono.gui.png": {
+      "sha256": "15d8dbb45c7edd49e50d3e365d4cf60a51db8eb5610dcac9ed3641bb04bd1706",
+      "bytes": 12513
+    },
+    "toast/default/mono.tui.80x24.cells.json": {
+      "sha256": "064f836ecaf81f0ff0a917072152322bb4c84bd91efd7cf8a48e68089d77f84d",
+      "bytes": 15749
+    },
+    "toast/default/mono.tui.80x24.txt": {
+      "sha256": "1b644588156d38f1bac8aead8772d588163db2989941c5a9a5bbcac4accb28df",
+      "bytes": 655
+    },
+    "toast/default/mono.tui.cells.json": {
+      "sha256": "187f107948db7a534e92bedfb51a94ca5e9a3b1801c4004fc20bdcd63ef9ee17",
+      "bytes": 20294
+    },
+    "toast/default/mono.tui.txt": {
+      "sha256": "f0827df7323991854c09537af4051b4316eec0ad978fbca9924b4ab63d7ecee7",
+      "bytes": 671
+    },
+    "toast/default/tui.80x24.cells.json": {
+      "sha256": "2fc419f15c12a8bf6e113ed8c31968b183417c34e8613f986fb6ac3a0d311067",
+      "bytes": 10230
+    },
+    "toast/default/tui.80x24.txt": {
+      "sha256": "f9df22310fc8be6c500910c5f118862b0ab2ad345569bcfcb67e3ce65a0e6ac9",
+      "bytes": 143
+    },
+    "toast/default/tui.cells.json": {
+      "sha256": "16a900580044d154d46ca51180336aa1cb0982cbeb5ba3b66b1a7f47105af370",
+      "bytes": 14780
+    },
+    "toast/default/tui.txt": {
+      "sha256": "c44f6ea78de987d0f63ddbe4c813c4e6f804fddda2cc95d9b6558bc3937da647",
+      "bytes": 159
+    },
+    "toast/focus/dark.gui.png": {
+      "sha256": "060134b18e47d12b48cfcb2447bb80cd06b52a1c6cd7ee66071b74a4e0ce1e6c",
+      "bytes": 12863
+    },
+    "toast/focus/dark.tui.80x24.cells.json": {
+      "sha256": "9f33942f2c45694cb748de6c4c69608c286cbbbdece1c64c9aeac548d6bb2fb7",
+      "bytes": 10680
+    },
+    "toast/focus/dark.tui.80x24.txt": {
+      "sha256": "bc6f8beff8b52acdee9d768944050ae682db9f5045dc7729be30c402fe2f20b0",
+      "bytes": 141
+    },
+    "toast/focus/dark.tui.cells.json": {
+      "sha256": "4edfb11b67a071005b89c7145be182df7cf59c22e7ad94e29e6d5fb2f3f59b27",
+      "bytes": 15230
+    },
+    "toast/focus/dark.tui.txt": {
+      "sha256": "6e62be4ebc18bdd662e465c456b7f3dcc2712101d05cee875b0991a1764b1392",
+      "bytes": 157
+    },
+    "toast/focus/gui.png": {
+      "sha256": "a695dfad6c7e5d13666c6eadcb7f0d01bbc2b4bfda4b38edc62a8e8557b23d54",
+      "bytes": 12916
+    },
+    "toast/focus/mono.gui.png": {
+      "sha256": "c29c0dc28f8d4ad1fa2146a3fc563f26a3643bf3e936d4e9a8139cdfd87b97b9",
+      "bytes": 12468
+    },
+    "toast/focus/mono.tui.80x24.cells.json": {
+      "sha256": "6e5cf17f93b469bd6b54f3cbf2be3a7069706458cc51d5bad55a2567379059e8",
+      "bytes": 15743
+    },
+    "toast/focus/mono.tui.80x24.txt": {
+      "sha256": "a74452cb1d58ceb5730a89ef30bab3969170137c6ee7b87659249a80714a2807",
+      "bytes": 653
+    },
+    "toast/focus/mono.tui.cells.json": {
+      "sha256": "21ee7a4e376657d424d1c650af33afeadcfd1e597c968e4d937d6c4be25d7450",
+      "bytes": 20288
+    },
+    "toast/focus/mono.tui.txt": {
+      "sha256": "0ffa556d4cebc8a859c8145d87d6acefa503feab2ce803e3efd53adef5a6cd6c",
+      "bytes": 669
+    },
+    "toast/focus/tui.80x24.cells.json": {
+      "sha256": "b6f33ad0efd50829e7e787b9ba382369891e79c08378ac75d0d50abca1a7e118",
+      "bytes": 10224
+    },
+    "toast/focus/tui.80x24.txt": {
+      "sha256": "bc6f8beff8b52acdee9d768944050ae682db9f5045dc7729be30c402fe2f20b0",
+      "bytes": 141
+    },
+    "toast/focus/tui.cells.json": {
+      "sha256": "7bbeeb69cc40179a932981deca3036e0c5191d57c375eaa184d80758429798a7",
+      "bytes": 14774
+    },
+    "toast/focus/tui.txt": {
+      "sha256": "6e62be4ebc18bdd662e465c456b7f3dcc2712101d05cee875b0991a1764b1392",
+      "bytes": 157
+    },
+    "toast/hover/dark.gui.png": {
+      "sha256": "0d4e0ab683ea958fe6a0d5f9bcddf36a339046c32d914b30bf19eddf7f91b115",
+      "bytes": 12855
+    },
+    "toast/hover/gui.png": {
+      "sha256": "fddfc9d3db90009d635dd82a03edc0741c57745cdf4cc4cd16c319a5b7fce9e8",
+      "bytes": 12915
+    },
+    "toast/hover/mono.gui.png": {
+      "sha256": "1bbad8a17165c2c5269b31e1b3b5ce7d361a52da6d78db3b6c5fac6563f8aaf9",
+      "bytes": 12691
+    }
+  }
+}
