@@ -633,11 +633,11 @@
       "bytes": 96
     },
     "button/focus/dark.gui.png": {
-      "sha256": "5774e4cd44b8185541c246cf87a78cb502f0563dc0313d19ae47a313ac0919ad",
-      "bytes": 10603
+      "sha256": "b9ee41bd9e2cfaf5b56d2b9f04bf325aeb344aea17e80ef2b14121ff0c213e5a",
+      "bytes": 10606
     },
     "button/focus/dark.tui.80x24.cells.json": {
-      "sha256": "4970bbe7d7d568bd26a18c683c0e4745140cebd2dbd6c61e3274dc97614ae96d",
+      "sha256": "c2d8d14ab2f8de8d0e197117a7a08b1106b5c3145adefbbe7b1a7c93107972e9",
       "bytes": 9700
     },
     "button/focus/dark.tui.80x24.txt": {
@@ -645,7 +645,7 @@
       "bytes": 77
     },
     "button/focus/dark.tui.cells.json": {
-      "sha256": "c481b3f7536878683d004743bac2dc771c71d08f40ce2cacd8bcf34608290906",
+      "sha256": "44881fa5df4038ace0083ded35f91f4733da4b6072537419b0055fa015c619f3",
       "bytes": 14251
     },
     "button/focus/dark.tui.txt": {
@@ -765,8 +765,8 @@
       "bytes": 130
     },
     "checkbox/disabled/dark.gui.png": {
-      "sha256": "9a4cf6cc13e0e914b1964ffb732faebcdc2822987ad6046ec8535e8e908e6a31",
-      "bytes": 12618
+      "sha256": "138a80f1f0a1bb8c6a609e54f37e71b3d9a5a37c39c01d19260e5f951a599d32",
+      "bytes": 12616
     },
     "checkbox/disabled/dark.tui.80x24.cells.json": {
       "sha256": "1d7d20ab9c83d49eda85ebe671091d79b10e5fec7aa22973c828558e70c6c442",
@@ -789,7 +789,7 @@
       "bytes": 12645
     },
     "checkbox/disabled/mono.gui.png": {
-      "sha256": "a499ac690a2f9286e33d1773ef685aeccf4093635912924314292171045af400",
+      "sha256": "f93f3af53e52fddf596c239028d81f3fc9e6d75d73a43409d2fd8545bfbacfa3",
       "bytes": 12497
     },
     "checkbox/disabled/mono.tui.80x24.cells.json": {
@@ -1157,31 +1157,31 @@
       "bytes": 1396
     },
     "dialog/focus/gui.png": {
-      "sha256": "2090ef8564d922d745d2f9ee4b6de1886138ca7591048ebfc49299ef0c6b3fb3",
-      "bytes": 22467
+      "sha256": "cb260e95a01ecddd49a96590da01c80b180572ba6a285383f8b9f63b1b865bda",
+      "bytes": 22461
     },
     "dialog/focus/mono.gui.png": {
-      "sha256": "120ad9bf7ed3099d9850a6b30d8f11b97ee417eb3ef38727fdf70e5a9b4dd865",
-      "bytes": 21254
+      "sha256": "74dc60af56e2f5826b271348eded2ae5d8c9133e9ed19cb2460c428e37242e3b",
+      "bytes": 21257
     },
     "dialog/focus/mono.tui.80x24.cells.json": {
-      "sha256": "cb107c1446dda6b7c6ef5f7cefb7a551e8b4156385bd077a90c65a8db168ad77",
-      "bytes": 22662
+      "sha256": "95ef6c819c63c1d96169aa47720862431ad5cae7c863d1f52d683df6ccbd6102",
+      "bytes": 22198
     },
     "dialog/focus/mono.tui.80x24.txt": {
       "sha256": "43e9e4ec84af85509b994cb6f9d4aa720341e85b55f53270c13bda375e3129e8",
       "bytes": 1216
     },
     "dialog/focus/mono.tui.cells.json": {
-      "sha256": "01ed8c4978bb6faff5cdd5498013d470dccd639398728ed1b97c638ca78b470c",
-      "bytes": 27488
+      "sha256": "c767b2f3b22cab03e951f65f8d75ee454f166518089f1b3451a03f5d2c44ef40",
+      "bytes": 27024
     },
     "dialog/focus/mono.tui.txt": {
       "sha256": "e6ed5e93488892d3ded9b537c35f13b0a4adec870f7251002912c42dbbe3b67a",
       "bytes": 1472
     },
     "dialog/focus/tui.80x24.cells.json": {
-      "sha256": "fffc3d5fb1bee5c3b946fef415bb7f9473ef2cf6c5f40f514395ceb88e8f31ab",
+      "sha256": "bad00768301d7e700397bd348ebcb125ac3a08498407144228a55c326fe1a350",
       "bytes": 23102
     },
     "dialog/focus/tui.80x24.txt": {
@@ -1189,7 +1189,7 @@
       "bytes": 1217
     },
     "dialog/focus/tui.cells.json": {
-      "sha256": "d340e78a663b0de537f208328fc95ff4b119482f7529363c9350f03950a9b8b3",
+      "sha256": "a31f150a41604415bac54cf0ff5c2c6139ee148de5cbd574648c5d4432f2aa82",
       "bytes": 27928
     },
     "dialog/focus/tui.txt": {
@@ -1269,7 +1269,7 @@
       "bytes": 137
     },
     "input/disabled/dark.gui.png": {
-      "sha256": "db18f5fbade4e31aa3fe60d899326dcb86ff0d983bdb9fe8a17dface9c79faa8",
+      "sha256": "c965444a5b92673621c279fdca70e7729a5c99df8742791e8afbf8271133e3a1",
       "bytes": 15382
     },
     "input/disabled/dark.tui.80x24.cells.json": {
@@ -1293,7 +1293,7 @@
       "bytes": 15600
     },
     "input/disabled/mono.gui.png": {
-      "sha256": "b0cc840ffb59fa8c12a9acf82cf27880ffa8facd34829a9917c08c48f032bd8e",
+      "sha256": "4af5507a67b91993d5a55675bcd3ef4c75b052bb2f966acf14d6bd2bcbcd8c66",
       "bytes": 15280
     },
     "input/disabled/mono.tui.80x24.cells.json": {
@@ -1329,8 +1329,8 @@
       "bytes": 148
     },
     "input/focus/dark.gui.png": {
-      "sha256": "2f26b7f17b4ee7f4a29c774ba5817cd349c3df334e57d3083258eb60ebc819e6",
-      "bytes": 13801
+      "sha256": "5fadc805b7d0f3d3097c0d9f7df8e3ef456f479747af77b212e362484290fc2a",
+      "bytes": 13799
     },
     "input/focus/dark.tui.80x24.cells.json": {
       "sha256": "44f03db6613c3d70170c90f3d6dba34ebd3fe59c0300867b8806668a02a6dfdf",
@@ -1353,8 +1353,8 @@
       "bytes": 13843
     },
     "input/focus/mono.gui.png": {
-      "sha256": "cf27b1bdba01e8bf2410e907e3d302c8e60461e2a3fb7706a91f0cee83640a88",
-      "bytes": 13650
+      "sha256": "84e4a6c43f672b553dc9c5e9f4cbb3c8d320dfa275bb32ad4733636122d88fee",
+      "bytes": 13648
     },
     "input/focus/mono.tui.80x24.cells.json": {
       "sha256": "46ad70db2650f1f02cb7fb5274f21ef37c77600c3feb3d810e3ccdd72c723d3d",
@@ -1401,7 +1401,7 @@
       "bytes": 13706
     },
     "input/invalid/dark.gui.png": {
-      "sha256": "db47b974a593549612dcbe3e197bca52f531cc29ca62354ceec74aa72948001d",
+      "sha256": "cb04898aece31ef45c42753c78d5a1ae0917fb738294522f2f47c33370445f5d",
       "bytes": 15785
     },
     "input/invalid/dark.tui.80x24.cells.json": {
@@ -1425,7 +1425,7 @@
       "bytes": 15850
     },
     "input/invalid/mono.gui.png": {
-      "sha256": "4ac6b5e2a9e519930871df644db913e65e47296cd1d56d3bd1e255e32a25fb56",
+      "sha256": "424f2c9ceebc3a1dad4b73a40248e2bcc4cd0ab250cd22ca74911510f4f5976e",
       "bytes": 15482
     },
     "input/invalid/mono.tui.80x24.cells.json": {
@@ -2217,20 +2217,20 @@
       "bytes": 159
     },
     "toast/focus/dark.gui.png": {
-      "sha256": "060134b18e47d12b48cfcb2447bb80cd06b52a1c6cd7ee66071b74a4e0ce1e6c",
-      "bytes": 12863
+      "sha256": "45cf07a205832261300a0e6e3838a85dcf954f42a7fa3cc0132f1f7acafc3f5d",
+      "bytes": 12892
     },
     "toast/focus/dark.tui.80x24.cells.json": {
-      "sha256": "9f33942f2c45694cb748de6c4c69608c286cbbbdece1c64c9aeac548d6bb2fb7",
-      "bytes": 10680
+      "sha256": "1d6875c01651ba5ae2ce1f0e223343f0205511623ca9fbc580d65bc95924eed5",
+      "bytes": 10223
     },
     "toast/focus/dark.tui.80x24.txt": {
       "sha256": "bc6f8beff8b52acdee9d768944050ae682db9f5045dc7729be30c402fe2f20b0",
       "bytes": 141
     },
     "toast/focus/dark.tui.cells.json": {
-      "sha256": "4edfb11b67a071005b89c7145be182df7cf59c22e7ad94e29e6d5fb2f3f59b27",
-      "bytes": 15230
+      "sha256": "30c010acc2f4d0c17525dfba17214ca637e690cc0afa9117e6bce0c4cc0bc3a3",
+      "bytes": 14773
     },
     "toast/focus/dark.tui.txt": {
       "sha256": "6e62be4ebc18bdd662e465c456b7f3dcc2712101d05cee875b0991a1764b1392",

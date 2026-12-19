@@ -2,7 +2,7 @@ import { host, mount, Text, View } from "nsh";
 import { Theme } from "nsh-glyph";
 
 import { scenarioComponent, scenarioState, setScenario } from "./src/scenario";
-import type { SnapshotComponent, SnapshotState } from "./src/matrix";
+import type { SnapshotComponent, SnapshotState, Theme as SnapshotTheme } from "./src/matrix";
 import { Specimen } from "./src/specimen";
 
 function App() {
@@ -10,11 +10,13 @@ function App() {
     const data = payload as {
       component?: SnapshotComponent;
       state?: SnapshotState;
-      theme?: "ascii" | "monochrome";
+      theme?: SnapshotTheme;
     };
-    if (data.theme) Theme.selectTheme(data.theme);
-    if (data.component && data.state) {
-      setScenario(data.component, data.state);
+    if (data.theme) {
+      Theme.selectTheme(data.theme === "mono" ? "monochrome" : "ascii");
+    }
+    if (data.component && data.state && data.theme) {
+      setScenario(data.component, data.state, data.theme);
     }
   });
   return (

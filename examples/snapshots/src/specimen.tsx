@@ -29,7 +29,7 @@ import {
 } from "nsh-glyph";
 
 import type { SnapshotState } from "./matrix";
-import { scenarioComponent, scenarioState } from "./scenario";
+import { scenarioComponent, scenarioState, scenarioTheme } from "./scenario";
 
 const HINT = "font-mono text-[11px] text-muted-foreground";
 const ERROR = "font-mono text-[11px] text-destructive";
@@ -258,7 +258,13 @@ function specimenFor(component: string, state: SnapshotState) {
 export function Specimen() {
   return (
     <View class="w-full flex-1 flex-col gap-4">
-      {() => specimenFor(scenarioComponent(), scenarioState())}
+      {() => {
+        // Reading the theme remounts the specimen on every capture, including
+        // theme switches, so keyboard focus and transient state never leak
+        // from one frame into the next.
+        scenarioTheme();
+        return specimenFor(scenarioComponent(), scenarioState());
+      }}
     </View>
   );
 }

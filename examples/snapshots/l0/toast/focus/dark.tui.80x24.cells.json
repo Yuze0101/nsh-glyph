@@ -150,11 +150,11 @@
         {
           "col": 28,
           "len": 4,
-          "fg": "foreground",
+          "fg": "primary",
           "bg": "secondary",
           "bold": true,
           "dim": false,
-          "reverse": false,
+          "reverse": true,
           "underline": false
         },
         {
@@ -169,27 +169,7 @@
         },
         {
           "col": 33,
-          "len": 1,
-          "fg": "foreground",
-          "bg": "background",
-          "bold": false,
-          "dim": false,
-          "reverse": false,
-          "underline": false
-        },
-        {
-          "col": 34,
-          "len": 18,
-          "fg": "primary",
-          "bg": "background",
-          "bold": false,
-          "dim": false,
-          "reverse": true,
-          "underline": false
-        },
-        {
-          "col": 52,
-          "len": 28,
+          "len": 47,
           "fg": "foreground",
           "bg": "background",
           "bold": false,

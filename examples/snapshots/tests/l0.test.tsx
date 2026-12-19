@@ -13,13 +13,20 @@ async function apply(app: App, capture: Capture) {
   await app.host.send("l0:scenario", {
     component: capture.component,
     state: capture.state,
-    theme: capture.theme === "mono" ? "monochrome" : "ascii",
+    theme: capture.theme,
   });
   await app.wait(90);
 }
 
-async function focus(app: App) {
-  await app.keyboard.press("tab");
+const FOCUS_TABS: Partial<Record<SnapshotComponent, number>> = {
+  dialog: 2,
+};
+
+async function focus(app: App, capture: Capture) {
+  const tabs = FOCUS_TABS[capture.component] ?? 1;
+  for (let step = 0; step < tabs; step += 1) {
+    await app.keyboard.press("tab");
+  }
   await app.wait(50);
 }
 
@@ -38,7 +45,7 @@ async function captureTui(
   height: number,
 ) {
   await apply(app, capture);
-  if (capture.state === "focus") await focus(app);
+  if (capture.state === "focus") await focus(app, capture);
   const bytes = await app.screenshot(tuiPath(capture, width, height));
   const picture = JSON.parse(new TextDecoder().decode(new Uint8Array(bytes)));
   expect(picture.format).toBe("nsh-tui-cells");
@@ -54,7 +61,7 @@ async function captureGui(app: App, capture: Capture) {
   } else {
     await app.hover("id:l0-header");
     await app.wait(20);
-    if (capture.state === "focus") await focus(app);
+    if (capture.state === "focus") await focus(app, capture);
   }
   const bytes = await app.screenshot(guiPath(capture));
   expect(bytes[0]).toBe(0x89);

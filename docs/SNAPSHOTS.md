@@ -34,6 +34,21 @@ This gives 28 applicable TUI states (84 TUI frames) and 36 applicable GUI
 states (108 GUI frames). Applicable states are complete; n/a entries cannot
 receive a fabricated file.
 
+## Focus determinism
+
+Every capture mounts a fresh specimen, including when only the theme changes:
+`scenarioTheme()` is a dependency of the specimen render and changes for each
+of `light`, `dark` and `mono`. Keyboard focus and transient component state
+therefore cannot carry from one frame into the next.
+
+The `focus` state is produced by a fixed number of Tab presses after that fresh
+mount (`FOCUS_TABS` in `examples/snapshots/tests/l0.test.tsx`): one for a
+single-control specimen, and two for Dialog, where opening auto-focuses Close
+and two Tabs reach the primary Archive action. A `focus` capture must land on
+the same control in `light`, `dark` and `mono`, in both TUI and GUI. Roving
+groups such as Tabs land on their selected entry tab, which is the list's
+intended keyboard-focus stop.
+
 ## Golden layout
 
 Goldens live at `examples/snapshots/l0/`, with `l1/` and `l2/` reserved as
@@ -152,8 +167,9 @@ snapshots are both required.
 
 1. Add the state to `matrix.json` with an applicability reason or an empty
    object for both dialects.
-2. Render the state in `examples/snapshots/src/specimen.tsx` and give
-   hover/focus targets `testID="l0-target"`.
+2. Render the state in `examples/snapshots/src/specimen.tsx`, give pointer
+   targets `testID="l0-target"`, and keep the Tab count in `FOCUS_TABS` so the
+   `focus` state lands on the intended control in every theme and dialect.
 3. Run `snapshot.py update`, review the changed PNGs and role files, then
    commit the goldens, manifest and matrix together.
 4. Keep every `.txt` row within its Cell width and keep every role in the

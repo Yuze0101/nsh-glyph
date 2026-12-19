@@ -115,11 +115,11 @@
         {
           "col": 3,
           "len": 9,
-          "fg": "foreground",
+          "fg": "primary",
           "bg": "secondary",
           "bold": true,
           "dim": false,
-          "reverse": false,
+          "reverse": true,
           "underline": false
         },
         {
@@ -155,11 +155,11 @@
         {
           "col": 16,
           "len": 6,
-          "fg": "primary",
+          "fg": "foreground",
           "bg": "secondary",
           "bold": true,
           "dim": false,
-          "reverse": true,
+          "reverse": false,
           "underline": false
         },
         {
