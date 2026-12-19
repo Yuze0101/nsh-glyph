@@ -1,0 +1,24 @@
+
+  :: L1 SNAPSHOT ERROR-STATE / DETAILS
+
+   [ERR] E_NET · NETWORK The stream closed before the response finished.
+
+   ▾ Hide details
+    authorization: Bearer [REDACTED]
+    connection reset by peer · retry 1 of 3
+
+    Retry network   Copy details
+
+
+
+
+
+
+
+
+
+
+
+
+
+

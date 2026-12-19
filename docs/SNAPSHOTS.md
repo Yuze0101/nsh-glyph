@@ -1,12 +1,20 @@
-# L0 visual snapshots
+# Snapshot baselines
 
-`examples/snapshots` is the golden-image and text-frame baseline for the
-eight core `nsh-glyph` components. It is the Wave L0 gate before new P0
-components are added: every applicable state of Button, Input, Checkbox,
-Select, Dialog, Tabs, Table and Toast is captured in both presentation
-dialects and all three themes.
+`examples/snapshots` is the golden-image and text-frame baseline for
+`nsh-glyph`. Goldens are split into independent sibling waves, each with its
+own `matrix.json` and `manifest.json`:
 
-## Matrix and coordinates
+| Wave | Goldens | Coverage |
+|---|---|---|
+| L0 | `examples/snapshots/l0/` | The eight core controls across six states: Button, Input, Checkbox, Select, Dialog, Tabs, Table and Toast. |
+| L1 | `examples/snapshots/l1/` | The P0 library wave: 14 new agent exports, enhanced Resizable / DiffView / Composer / Command / ToolCall / Tree / ToggleGroup, and the v0.4-aligned Kbd / Switch / Input controls. |
+
+Every capture is rendered in the GUI at 1200×800 and in the TUI at 120×40
+plus an 80×24 narrow frame, in all three themes: ascii light, ascii dark and
+monochrome light. The TUI capture also writes a `.cells.json` role file beside
+each text frame.
+
+## L0 matrix
 
 - **Components** (directory names are kebab-case): `button`, `input`,
   `checkbox`, `select`, `dialog`, `tabs`, `table`, `toast`.
@@ -17,10 +25,9 @@ dialects and all three themes.
 - **TUI**: 120×40 Cell text frame, plus an 80×24 narrow frame for layout
   collapse.
 
-The source of truth for applicability is
-`examples/snapshots/l0/matrix.json`. A state is either applicable in both
-dialects, globally n/a with a reason, or n/a in one dialect with a reason.
-In L0:
+The source of truth for applicability is `examples/snapshots/l0/matrix.json`.
+A state is either applicable in both dialects, globally n/a with a reason, or
+n/a in one dialect with a reason. In L0:
 
 - TUI `hover` is n/a because `Dialect.has_hover()` is false in the terminal.
 - Button has no `selected` or `invalid` state.
@@ -31,29 +38,57 @@ In L0:
 - Toast has no `disabled`, `selected` or `invalid` state.
 
 This gives 28 applicable TUI states (84 TUI frames) and 36 applicable GUI
-states (108 GUI frames). Applicable states are complete; n/a entries cannot
-receive a fabricated file.
+states (108 GUI frames), or 444 artifacts. Applicable states are complete;
+n/a entries cannot receive a fabricated file.
 
-## Focus determinism
+## L1 matrix
 
-Every capture mounts a fresh specimen, including when only the theme changes:
-`scenarioTheme()` is a dependency of the specimen render and changes for each
-of `light`, `dark` and `mono`. Keyboard focus and transient component state
-therefore cannot carry from one frame into the next.
+L1 covers the P0 library deliverable. Each component has its own applicable
+state names in `examples/snapshots/l1/matrix.json`; a component-state pair is
+captured in all three themes and both dialects (120×40 and 80×24 TUI plus
+1200×800 GUI). The current matrix has 24 components, 52 component-state pairs,
+156 TUI captures and 156 GUI captures, or 780 artifacts.
 
-The `focus` state is produced by a fixed number of Tab presses after that fresh
-mount (`FOCUS_TABS` in `examples/snapshots/tests/l0.test.tsx`): one for a
-single-control specimen, and two for Dialog, where opening auto-focuses Close
-and two Tabs reach the primary Archive action. A `focus` capture must land on
-the same control in `light`, `dark` and `mono`, in both TUI and GUI. Roving
-groups such as Tabs land on their selected entry tab, which is the list's
-intended keyboard-focus stop.
+| Component | L1 states | Evidence carried by the frames |
+|---|---|---|
+| `ref-chip` | `default`, `failed`, `removed` | `@path#range`, preview failure `[!]`, plain-text write-back |
+| `attachment-strip` | `optimized`, `rejected` | file-kind tiles, optimized before/after sizes, budget rejection reason |
+| `queue-list` | `editing`, `collapsed` | editing mark, take-back/delete actions, collapsed count and expand |
+| `checklist` | `mixed`, `completed` | `[x]`/`[ ]`/`[!]`, blocked reason, counts, automatic completion collapse |
+| `decision-card` | `pending`, `expired` | safe default focus, danger bar, note field, expired state |
+| `question-form` | `single`, `answered` | radio/checkbox marks, progress marks, read-only answer read-back |
+| `elapsed-timer` | `running`, `timeout` | tabular duration, Braille frame, timeout `[!]` and underline |
+| `shimmer-label` | `running`, `failed` | static reduced-motion frame, count, `[ERR]` failure mark |
+| `notice-banner` | `info`, `warning`, `danger` | tone symbol + word, actions, collapsible details, wrapping |
+| `error-state` | `rate-limit`, `details` | code + tone, retry actions, sanitized expanded details |
+| `reconnect-bar` | `reconnecting`, `recovered` | attempt count, cancel/retry actions, recovery confirmation |
+| `secret-field` | `masked`, `invalid` | masked saved key, env-var source, retained invalid draft and reason |
+| `list-picker` | `default`, `unavailable` | group headings, favorites, meta and badges, disabled reasons |
+| `review-file-list` | `default`, `empty` | M/A/D letters, ± counts, reviewed marks, empty state |
+| `resizable` | `default`, `collapsed` | matrix grip, step rules, collapsed rail and Expand control; 80×24 stacks below 620px |
+| `diff-view` | `review`, `invalid` | scope tabs, reviewed count and marks, Accept/Reject hunk actions, summary strip, parse fallback |
+| `composer` | `slots`, `shell`, `invalid` | header/queue/toolbar/ghost/history slots, `! SHELL`, invalid frame and error |
+| `command` | `default`, `empty` | `/` trigger, recent/group rows, source badges, detail, footer hints, no-match suggestion |
+| `tool-call` | `running`, `error` | `[BG]`, fixed duration, tail preview, truncation note, re-run action, auto-expanded error output |
+| `tree` | `files`, `error` | file mode status letters, ± counts, reviewed marks, lazy loading, unreadable folder |
+| `toggle-group` | `single`, `disabled` | ink-filled segmented selection, dot, disabled item with visible reason, multiple row |
+| `kbd` | `labels`, `symbols` | thin flat text keycaps and symbol keycaps |
+| `switch` | `off`, `on`, `disabled` | 32×18 rectangular track, square thumb, on fill, disabled label |
+| `input` | `invalid`, `disabled` | hairline input border, destructive invalid frame, muted disabled state |
+
+L1 frames are deterministic by construction: each theme change remounts the
+specimen, `ShimmerLabel` and `ReconnectBar` disable animation, timers use
+injected values (`nowMs`, `durationMs`) rather than wall-clock prefixes,
+`ErrorState` has no countdown or retry pending, `QueueList` has no transient
+inserted badge, and no specimen uses a loading shimmer. The L1 capture tests
+also open the app with `reducedMotion: true`, so `Checklist` and
+`ElapsedTimer` rest on their first Braille frame instead of depending on
+capture timing.
 
 ## Golden layout
 
-Goldens live at `examples/snapshots/l0/`, with `l1/` and `l2/` reserved as
-siblings for later waves. Each capture sits at
-`<component>/<state>/<file>`:
+Goldens live at `examples/snapshots/l0/` and `examples/snapshots/l1/`. Each
+capture sits at `<component>/<state>/<file>`:
 
 | Theme | TUI 120×40 | TUI 80×24 | GUI |
 |---|---|---|---|
@@ -61,10 +96,11 @@ siblings for later waves. Each capture sits at
 | ascii dark | `dark.tui.txt`, `dark.tui.cells.json` | `dark.tui.80x24.txt`, `dark.tui.80x24.cells.json` | `dark.gui.png` |
 | monochrome | `mono.tui.txt`, `mono.tui.cells.json` | `mono.tui.80x24.txt`, `mono.tui.80x24.cells.json` | `mono.gui.png` |
 
-`manifest.json` records the coordinate, theme-to-file map, applicability
-matrix, and the byte size and SHA-256 of every golden. It contains no
-timestamps or machine paths. `matrix.json` remains the editable input; the
-manifest embeds the resolved matrix.
+Each wave has a `manifest.json` that records the coordinate, theme-to-file
+map, applicability matrix, and the byte size and SHA-256 of every golden. It
+contains no timestamps or machine paths. `matrix.json` remains the editable
+input; the manifest embeds the resolved matrix. The manifest `summary.states`
+counts distinct state names in that wave (6 for L0, 36 for L1).
 
 ### Text frames
 
@@ -135,42 +171,59 @@ window at that size. They cover ascii light, ascii dark and monochrome
 light. The GUI frames are pixel-complete; the role mapping applies only to
 the TUI side.
 
+## Focus determinism (L0)
+
+Every L0 capture mounts a fresh specimen, including when only the theme
+changes: `scenarioTheme()` is a dependency of the specimen render and changes
+for each of `light`, `dark` and `mono`. Keyboard focus and transient component
+state therefore cannot carry from one frame into the next.
+
+The `focus` state is produced by a fixed number of Tab presses after that
+fresh mount (`FOCUS_TABS` in `examples/snapshots/tests/l0.test.tsx`): one for
+a single-control specimen, and two for Dialog, where opening auto-focuses
+Close and two Tabs reach the primary Archive action. A `focus` capture must
+land on the same control in `light`, `dark` and `mono`, in both TUI and GUI.
+Roving groups such as Tabs land on their selected entry tab, which is the
+list's intended keyboard-focus stop.
+
 ## Checking and updating
 
 ```sh
-# Run both dialects and verify every golden, manifest hash and n/a entry.
+# Run both waves and verify every golden, manifest hash and n/a entry.
 python3 examples/snapshots/tools/snapshot.py check
 
-# Capture and rewrite goldens and manifest. Refused when CI is set.
-python3 examples/snapshots/tools/snapshot.py update
+# Limit a run to one wave or one dialect while iterating.
+python3 examples/snapshots/tools/snapshot.py check --wave l0
+python3 examples/snapshots/tools/snapshot.py check --wave l1
+python3 examples/snapshots/tools/snapshot.py check --wave l1 --targets tui
+
+# Capture and rewrite one wave. Refused when CI is set.
+python3 examples/snapshots/tools/snapshot.py update --wave l1
 
 # Re-check already captured raw frames without running NSH again.
 python3 examples/snapshots/tools/snapshot.py check --no-run
-
-# Capture only one dialect (useful while iterating; check fills the other
-# from committed goldens).
-python3 examples/snapshots/tools/snapshot.py check --targets tui
 ```
 
-Raw captures and GUI diff images are written under
-`examples/snapshots/.out/`, which is ignored by git. `check` stops at the
-first difference and prints the golden path, the line number, and the
-expected and actual line. A GUI mismatch prints the first differing pixel
-and total pixel count, and writes a diff image to
-`examples/snapshots/.out/diffs/<component>/<state>/<file>.png`.
+Raw captures and GUI diff images are written under `examples/snapshots/.out/`
+(namespaced by wave), which is ignored by git. `check` stops at the first
+difference and prints the golden path, the line number, and the expected and
+actual line. A GUI mismatch prints the first differing pixel and total pixel
+count, and writes a diff image to
+`examples/snapshots/.out/diffs/<wave>/<component>/<state>/<file>.png`.
 
 `update` is refused when `CI` or `GITHUB_ACTIONS` is set. CI runs
-`snapshot.py check` for both dialects on pull requests; TUI and GUI
-snapshots are both required.
+`snapshot.py check` for both waves on pull requests; TUI and GUI snapshots are
+both required.
 
 ## Adding a capture
 
-1. Add the state to `matrix.json` with an applicability reason or an empty
-   object for both dialects.
-2. Render the state in `examples/snapshots/src/specimen.tsx`, give pointer
-   targets `testID="l0-target"`, and keep the Tab count in `FOCUS_TABS` so the
-   `focus` state lands on the intended control in every theme and dialect.
-3. Run `snapshot.py update`, review the changed PNGs and role files, then
-   commit the goldens, manifest and matrix together.
+1. Add the state to the wave's `matrix.json` with an applicability reason or
+   an empty object for both dialects.
+2. Render the state in the wave's specimen file
+   (`examples/snapshots/src/specimen.tsx` for L0,
+   `examples/snapshots/src/l1-specimen.tsx` for L1). Use deterministic inputs
+   and disable timers or animations that would vary between runs.
+3. Run `snapshot.py update --wave <wave>`, review the changed PNGs and role
+   files, then commit the goldens, manifest and matrix together.
 4. Keep every `.txt` row within its Cell width and keep every role in the
    theme palette; the tool rejects unmapped terminal colors.

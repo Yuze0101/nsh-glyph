@@ -1,0 +1,40 @@
+
+  :: L1 SNAPSHOT COMMAND / DEFAULT
+
+  ┌─────────────────────────────────────────────────────────────────────────┐
+  │ / Commands                                                              │
+  │ Type a slash command...                                                 │
+  ├─────────────────────────────────────────────────────────────────────────┤
+  │  :: Recent                                                              │
+  │▸  review            Review working tree changes [project]  Ctrl+Shift+R │
+  │  compact [builtin]                                         Ctrl+Shift+C │
+  │  :: Session                                                             │
+  │  new [builtin]                                                          │
+  │  :: Project                                                             │
+  │  deploy [skill]                                                         │
+  │  ↑↓ Select Enter Run Esc Close                                          │
+  └─────────────────────────────────────────────────────────────────────────┘
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

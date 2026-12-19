@@ -6,7 +6,7 @@ import {
   type SnapshotComponent,
 } from "../src/matrix";
 
-const OUT = "examples/snapshots/.out/raw/";
+const OUT = "examples/snapshots/.out/raw/l0/";
 
 async function apply(app: App, capture: Capture) {
   await app.setColorScheme(capture.theme === "dark" ? "dark" : "light");

@@ -1,0 +1,24 @@
+
+ :: L1 SNAPSHOT ERROR-STATE / RATE-LIMIT
+
+ │ [ERR] 429 · RATE LIMIT
+ │ Too many requests. The provider asked for a short pause.
+ │ ▸ Show details
+ │  Retry request   Switch model   Edit prompt   Copy details
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

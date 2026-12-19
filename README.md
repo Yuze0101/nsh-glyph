@@ -4,7 +4,7 @@ A glyph-drawn and dot-pixel component library for [NSH (Native Shell)](https://n
 with ASCII art as part of the visual and interaction language.
 
 Status: **planned catalog complete**. The Rust nshm and TSX web showcase cover
-all 126 catalog entries: 93 top-level pages (103 selectable variants) and 23
+all 140 catalog entries: 107 top-level pages (117 selectable variants) and 23
 composition-only parts. The API is still allowed to evolve.
 
 ## Direction
@@ -66,15 +66,18 @@ The showcase follows the reference `nsh-shadcn` families and page order:
   with their composable parts.
 - Forms: input, textarea, composer, checkbox, radio group, switch, slider,
   toggle, toggle group, button group, native select, input OTP, input group and
-  field.
+  field, plus the masked secret field.
 - Overlays: dialog, alert dialog, sheet, drawer, popover, hover card, tooltip
   and toast.
-- Menus: dropdown menu, context menu, menubar, select, combobox, command and
-  navigation menu, plus the platform application menu and emoji picker.
+- Menus: dropdown menu, context menu, menubar, select, combobox, command,
+  list picker and navigation menu, plus the platform application menu and
+  emoji picker.
 - Layout: tabs, accordion, collapsible, scroll area, resizable, sidebar,
   carousel, calendar and chart.
 - Chat: message, message scroller, tool call, bubble, attachment, marker and
-  direction.
+  direction, plus the P0 agent surface: ref chip, attachment strip, queue list,
+  checklist, decision card, question form, elapsed timer, shimmer label, notice
+  banner, error state, reconnect bar and review file list.
 
 The runtime theme module ships three built-in palettes (ASCII Terminal,
 Amber Phosphor and Monochrome) and switches them with `selectTheme(id)`,
@@ -88,8 +91,8 @@ dither, dot matrix, cursor, pixel icons and LED frame motion).
 - Recipes: terminal windows, boot sequences, log viewers, process tables and
   status dashboards.
 
-The completion checklist contains **126 catalog entries**: 93 top-level pages
-(103 selectable variants) plus exported composition parts such as menu
+The completion checklist contains **140 catalog entries**: 107 top-level pages
+(117 selectable variants) plus exported composition parts such as menu
 checkbox rows, table captions, dialog bodies and the individual color-picker
 controls. The Plot catalog entry exposes the native NSH plot
 engine with line, area, bar, rule, dot, cell, grid, axis, label, pie, arc,
@@ -144,8 +147,8 @@ showcase runs on the web with `nsh run examples/blocks --target web`.
 
 Continuous integration in [.github/workflows/ci.yml](.github/workflows/ci.yml)
 runs the Rust, gallery and blocks checks on every push and pull request,
-including the TUI terminal-dialect suite and the L0 TUI + GUI snapshot
-baselines. On `main` it
+including the TUI terminal-dialect suite and the L0 core plus L1 P0 TUI + GUI
+snapshot baselines. On `main` it
 packages the web gallery and deploys it to
 [GitHub Pages](https://yuze0101.github.io/nsh-glyph/). Releases in
 [.github/workflows/release.yml](.github/workflows/release.yml) are tag-driven:

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Capture, verify and update the nsh-glyph L0 snapshot matrix."""
+"""Capture, verify and update the nsh-glyph snapshot matrices."""
 
 from __future__ import annotations
 
@@ -16,13 +16,14 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
 APP = ROOT / "examples" / "snapshots"
-GOLD = APP / "l0"
+WAVES = {
+    "l0": {"dir": APP / "l0", "label": "L0"},
+    "l1": {"dir": APP / "l1", "label": "L1"},
+}
 OUT = APP / ".out"
 RAW = OUT / "raw"
 DIFFS = OUT / "diffs"
-MATRIX_PATH = GOLD / "matrix.json"
 
-STATES = ["default", "hover", "focus", "disabled", "selected", "invalid"]
 THEMES = ["light", "dark", "mono"]
 
 THEME_CONFIG = {
@@ -100,18 +101,22 @@ def state_reason(entry, dialect: str) -> str | None:
     return entry.get(dialect)
 
 
-def load_matrix():
-    return load_json(MATRIX_PATH)
+def load_matrix(wave: str):
+    return load_json(WAVES[wave]["dir"] / "matrix.json")
 
 
 def component_names(matrix) -> list[str]:
     return list(matrix["components"].keys())
 
 
+def states_for_component(matrix, component: str) -> list[str]:
+    return list(matrix["components"][component].keys())
+
+
 def captures(matrix, dialect: str):
     result = []
     for component in component_names(matrix):
-        for state in STATES:
+        for state in states_for_component(matrix, component):
             entry = matrix["components"][component].get(state)
             if entry is None:
                 raise SystemExit(f"matrix is missing {component}/{state}")
@@ -222,15 +227,27 @@ def png_mode_name(theme_key: str) -> str:
     return theme_key
 
 
-def raw_tui_path(component: str, state: str, theme: str, width: int, height: int) -> Path:
-    return RAW / "tui" / f"{component}__{state}__{theme}__{width}x{height}.json"
+def raw_tui_path(
+    wave: str,
+    component: str,
+    state: str,
+    theme: str,
+    width: int,
+    height: int,
+) -> Path:
+    return (
+        RAW
+        / wave
+        / "tui"
+        / f"{component}__{state}__{theme}__{width}x{height}.json"
+    )
 
 
-def raw_gui_path(component: str, state: str, theme: str) -> Path:
-    return RAW / "gui" / f"{component}__{state}__{theme}.png"
+def raw_gui_path(wave: str, component: str, state: str, theme: str) -> Path:
+    return RAW / wave / "gui" / f"{component}__{state}__{theme}.png"
 
 
-def build_artifacts(matrix, targets) -> dict[str, bytes]:
+def build_artifacts(wave: str, matrix, targets) -> dict[str, bytes]:
     artifacts: dict[str, bytes] = {}
     if "tui" in targets:
         for component, state, theme in captures(matrix, "tui"):
@@ -239,7 +256,7 @@ def build_artifacts(matrix, targets) -> dict[str, bytes]:
                 (120, 40, "tui"),
                 (80, 24, "tui.80x24"),
             ):
-                raw_path = raw_tui_path(component, state, theme, width, height)
+                raw_path = raw_tui_path(wave, component, state, theme, width, height)
                 if not raw_path.exists():
                     raise SystemExit(f"missing TUI capture: {raw_path}")
                 raw = load_json(raw_path)
@@ -249,7 +266,7 @@ def build_artifacts(matrix, targets) -> dict[str, bytes]:
                 artifacts[f"{component}/{state}/{names[cells_key]}"] = cells
     if "gui" in targets:
         for component, state, theme in captures(matrix, "gui"):
-            raw_path = raw_gui_path(component, state, theme)
+            raw_path = raw_gui_path(wave, component, state, theme)
             if not raw_path.exists():
                 raise SystemExit(f"missing GUI capture: {raw_path}")
             data = raw_path.read_bytes()
@@ -273,12 +290,13 @@ def expected_golden_paths(matrix) -> dict[str, str]:
     return paths
 
 
-def fill_from_goldens(matrix, targets, artifacts: dict[str, bytes]):
+def fill_from_goldens(wave: str, matrix, targets, artifacts: dict[str, bytes]):
     expected = expected_golden_paths(matrix)
+    gold = WAVES[wave]["dir"]
     for relative, dialect in expected.items():
         if dialect in targets or relative in artifacts:
             continue
-        path = GOLD / relative
+        path = gold / relative
         if not path.exists():
             raise SystemExit(f"missing golden for untouched target: {path}")
         artifacts[relative] = path.read_bytes()
@@ -435,9 +453,11 @@ def first_line_difference(expected: bytes, actual: bytes):
 def build_manifest(matrix, artifacts: dict[str, bytes]):
     matrix_out = {}
     applicable = {"tui": 0, "gui": 0}
+    unique_states = set()
     for component in component_names(matrix):
         states_out = {}
-        for state in STATES:
+        for state in states_for_component(matrix, component):
+            unique_states.add(state)
             entry = matrix["components"][component].get(state)
             if entry is None:
                 raise SystemExit(f"matrix is missing {component}/{state}")
@@ -484,7 +504,7 @@ def build_manifest(matrix, artifacts: dict[str, bytes]):
         },
         "summary": {
             "components": len(component_names(matrix)),
-            "states": len(STATES),
+            "states": len(unique_states),
             "applicable": applicable,
             "files": len(artifacts),
         },
@@ -492,11 +512,13 @@ def build_manifest(matrix, artifacts: dict[str, bytes]):
     }
 
 
-def run_capture(targets):
-    if DIFFS.exists():
-        shutil.rmtree(DIFFS)
+def run_capture(wave: str, targets):
+    label = WAVES[wave]["label"]
+    wave_diffs = DIFFS / wave
+    if wave_diffs.exists():
+        shutil.rmtree(wave_diffs)
     for target in targets:
-        path = RAW / target
+        path = RAW / wave / target
         if path.exists():
             shutil.rmtree(path)
         path.mkdir(parents=True, exist_ok=True)
@@ -509,7 +531,7 @@ def run_capture(targets):
                 "--target",
                 "tui",
                 "--filter",
-                "snapshot: L0 TUI",
+                f"snapshot: {label} TUI",
             ],
             cwd=ROOT,
             check=True,
@@ -524,23 +546,29 @@ def run_capture(targets):
                 "linux",
                 "--headless",
                 "--filter",
-                "snapshot: L0 GUI",
+                f"snapshot: {label} GUI",
             ],
             cwd=ROOT,
             check=True,
         )
 
 
-def write_goldens(artifacts: dict[str, bytes], manifest: dict):
-    for component in component_names(load_matrix()):
-        target = GOLD / component
+def write_goldens(
+    wave: str,
+    matrix,
+    artifacts: dict[str, bytes],
+    manifest: dict,
+):
+    gold = WAVES[wave]["dir"]
+    for component in component_names(matrix):
+        target = gold / component
         if target.exists():
             shutil.rmtree(target)
     for relative, data in artifacts.items():
-        path = GOLD / relative
+        path = gold / relative
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes(data)
-    (GOLD / "manifest.json").write_text(
+    (gold / "manifest.json").write_text(
         json.dumps(manifest, indent=2, ensure_ascii=False) + "\n",
         encoding="utf-8",
     )
@@ -558,11 +586,18 @@ def report_text_diff(label: str, expected: bytes, actual: bytes):
     print(f"  actual:   {a!r}", file=sys.stderr)
 
 
-def check_goldens(artifacts: dict[str, bytes], manifest: dict):
+def check_goldens(
+    wave: str,
+    matrix,
+    artifacts: dict[str, bytes],
+    manifest: dict,
+):
+    gold = WAVES[wave]["dir"]
+    matrix_path = gold / "matrix.json"
     failures = 0
     for relative, actual in artifacts.items():
-        path = GOLD / relative
-        label = f"examples/snapshots/l0/{relative}"
+        path = gold / relative
+        label = f"examples/snapshots/{wave}/{relative}"
         if not path.exists():
             print(f"FAIL {label}: missing golden", file=sys.stderr)
             failures += 1
@@ -576,7 +611,7 @@ def check_goldens(artifacts: dict[str, bytes], manifest: dict):
             diff_png, message = gui_diff(expected, actual)
             if diff_png is None and message.startswith("pixels match"):
                 continue
-            diff_path = DIFFS / relative
+            diff_path = DIFFS / wave / relative
             if diff_png is not None:
                 diff_path.parent.mkdir(parents=True, exist_ok=True)
                 diff_path.write_bytes(diff_png)
@@ -590,35 +625,40 @@ def check_goldens(artifacts: dict[str, bytes], manifest: dict):
             report_text_diff(label, expected, actual)
         return False
     expected_files = set(artifacts)
-    if GOLD.exists():
-        for path in sorted(GOLD.rglob("*")):
-            if not path.is_file() or path == MATRIX_PATH or path.name == "manifest.json":
+    if gold.exists():
+        for path in sorted(gold.rglob("*")):
+            if (
+                not path.is_file()
+                or path == matrix_path
+                or path.name == "manifest.json"
+            ):
                 continue
-            relative = path.relative_to(GOLD).as_posix()
+            relative = path.relative_to(gold).as_posix()
             if relative not in expected_files:
                 print(
-                    f"FAIL examples/snapshots/l0/{relative}: golden is not in the matrix",
+                    f"FAIL examples/snapshots/{wave}/{relative}: "
+                    "golden is not in the matrix",
                     file=sys.stderr,
                 )
                 return False
-    manifest_path = GOLD / "manifest.json"
+    manifest_path = gold / "manifest.json"
     expected_manifest = (
         json.dumps(manifest, indent=2, ensure_ascii=False) + "\n"
     ).encode("utf-8")
     if not manifest_path.exists():
         print(
-            "FAIL examples/snapshots/l0/manifest.json: missing manifest",
+            f"FAIL examples/snapshots/{wave}/manifest.json: missing manifest",
             file=sys.stderr,
         )
         return False
     if manifest_path.read_bytes() != expected_manifest:
         report_text_diff(
-            "examples/snapshots/l0/manifest.json",
+            f"examples/snapshots/{wave}/manifest.json",
             expected_manifest,
             manifest_path.read_bytes(),
         )
         return False
-    print(f"OK: {len(artifacts)} snapshot artifacts match")
+    print(f"OK {wave}: {len(artifacts)} snapshot artifacts match")
     return True
 
 
@@ -629,6 +669,12 @@ def main() -> int:
         "--targets",
         default="tui,gui",
         help="comma-separated dialects to run (default: tui,gui)",
+    )
+    parser.add_argument(
+        "--wave",
+        choices=["l0", "l1", "all"],
+        default="all",
+        help="snapshot wave to check or update (default: all)",
     )
     parser.add_argument(
         "--no-run",
@@ -646,25 +692,27 @@ def main() -> int:
         raise SystemExit("--update is refused in CI; only commit reviewed goldens")
     if args.mode == "update" and sorted(targets) != ["gui", "tui"]:
         raise SystemExit("--update needs both targets: tui,gui")
-    matrix = load_matrix()
-    if not args.no_run:
-        run_capture(targets)
-    artifacts = build_artifacts(matrix, targets)
-    if args.mode == "check":
-        artifacts = fill_from_goldens(matrix, targets, artifacts)
-    manifest = build_manifest(matrix, artifacts)
-    if args.mode == "update":
-        write_goldens(artifacts, manifest)
-        print(f"updated {len(artifacts)} snapshot artifacts and manifest")
-        return 0
-    ok = check_goldens(artifacts, manifest)
-    if not ok:
-        print(
-            "hint: run `python3 examples/snapshots/tools/snapshot.py update` "
-            "locally after reviewing the visual diff",
-            file=sys.stderr,
-        )
-    return 0 if ok else 1
+    waves = ["l0", "l1"] if args.wave == "all" else [args.wave]
+    for wave in waves:
+        matrix = load_matrix(wave)
+        if not args.no_run:
+            run_capture(wave, targets)
+        artifacts = build_artifacts(wave, matrix, targets)
+        if args.mode == "check":
+            artifacts = fill_from_goldens(wave, matrix, targets, artifacts)
+        manifest = build_manifest(matrix, artifacts)
+        if args.mode == "update":
+            write_goldens(wave, matrix, artifacts, manifest)
+            print(f"updated {wave}: {len(artifacts)} snapshot artifacts and manifest")
+            continue
+        if not check_goldens(wave, matrix, artifacts, manifest):
+            print(
+                "hint: run `python3 examples/snapshots/tools/snapshot.py "
+                f"--wave {wave} update` locally after reviewing the visual diff",
+                file=sys.stderr,
+            )
+            return 1
+    return 0
 
 
 if __name__ == "__main__":

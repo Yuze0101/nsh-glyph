@@ -443,6 +443,12 @@ export const apiByComponent: Record<string, ApiProp[]> = {
       "event": false
     },
     {
+      "name": "readonly",
+      "type": "boolean",
+      "doc": "Focusable but not changeable.",
+      "event": false
+    },
+    {
       "name": "variant",
       "type": "ToggleVariant",
       "doc": "The visual treatment shared by the items.",
@@ -1879,6 +1885,48 @@ export const apiByComponent: Record<string, ApiProp[]> = {
       "event": false
     },
     {
+      "name": "header",
+      "type": "JSX.Element",
+      "doc": "Content above the field for mode tags or reference chips.",
+      "event": false
+    },
+    {
+      "name": "toolbar",
+      "type": "JSX.Element",
+      "doc": "A chip row below the input and above the actions.",
+      "event": false
+    },
+    {
+      "name": "queue",
+      "type": "JSX.Element",
+      "doc": "Queued follow-up content shown above the input row.",
+      "event": false
+    },
+    {
+      "name": "mode",
+      "type": "ComposerMode",
+      "doc": "Normal, shell, waiting or invalid.",
+      "event": false
+    },
+    {
+      "name": "ghostSuggestion",
+      "type": "string | null",
+      "doc": "A muted inline suggestion accepted with Tab.",
+      "event": false
+    },
+    {
+      "name": "history",
+      "type": "(string)[]",
+      "doc": "Earlier submitted prompts available with Up/Down.",
+      "event": false
+    },
+    {
+      "name": "historySearch",
+      "type": "boolean",
+      "doc": "Enables Up/Down history navigation.",
+      "event": false
+    },
+    {
       "name": "onChange",
       "type": "(event: { value: string }) => void",
       "doc": "The text changed.",
@@ -2268,6 +2316,134 @@ export const apiByComponent: Record<string, ApiProp[]> = {
       "name": "onChangeEnd",
       "type": "(event: { value: string; formatted: string }) => void",
       "doc": "The user finished a color edit.",
+      "event": true
+    }
+  ],
+  "SecretField": [
+    {
+      "name": "value",
+      "type": "string | null",
+      "doc": "Controlled secret value.",
+      "event": false
+    },
+    {
+      "name": "defaultValue",
+      "type": "string | null",
+      "doc": "Initial value when uncontrolled.",
+      "event": false
+    },
+    {
+      "name": "label",
+      "type": "string | null",
+      "doc": "Prefix label such as `API KEY` or `TOKEN`.",
+      "event": false
+    },
+    {
+      "name": "placeholder",
+      "type": "string | null",
+      "doc": "Placeholder shown while empty.",
+      "event": false
+    },
+    {
+      "name": "status",
+      "type": "SecretFieldStatus",
+      "doc": "Current validation state.",
+      "event": false
+    },
+    {
+      "name": "error",
+      "type": "string | null",
+      "doc": "Concrete validation failure reason.",
+      "event": false
+    },
+    {
+      "name": "envVar",
+      "type": "string | null",
+      "doc": "Environment variable backing this secret. When set the field is read-only and displays only the variable name.",
+      "event": false
+    },
+    {
+      "name": "masked",
+      "type": "boolean",
+      "doc": "Masks the visible characters.",
+      "event": false
+    },
+    {
+      "name": "showSecret",
+      "type": "boolean | null",
+      "doc": "Controlled reveal state.",
+      "event": false
+    },
+    {
+      "name": "defaultRevealed",
+      "type": "boolean",
+      "doc": "Starts revealed when uncontrolled.",
+      "event": false
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "doc": "Blocks editing, revealing and submission.",
+      "event": false
+    },
+    {
+      "name": "readonly",
+      "type": "boolean",
+      "doc": "Keeps the value selectable but not editable.",
+      "event": false
+    },
+    {
+      "name": "autoFocus",
+      "type": "boolean",
+      "doc": "Focuses the field when it appears.",
+      "event": false
+    },
+    {
+      "name": "showLabel",
+      "type": "string | null",
+      "doc": "Show-reveal button copy.",
+      "event": false
+    },
+    {
+      "name": "hideLabel",
+      "type": "string | null",
+      "doc": "Hide-reveal button copy.",
+      "event": false
+    },
+    {
+      "name": "accessibilityLabel",
+      "type": "string | null",
+      "doc": "Spoken field label. Never include the secret value here.",
+      "event": false
+    },
+    {
+      "name": "onChange",
+      "type": "(event: { value: string }) => void",
+      "doc": "The secret text changed.",
+      "event": true
+    },
+    {
+      "name": "onSubmit",
+      "type": "(event: { value: string }) => void",
+      "doc": "Return was pressed in the field.",
+      "event": true
+    },
+    {
+      "name": "onRevealChange",
+      "type": "(event: { revealed: boolean }) => void",
+      "doc": "Reveal state changed.",
+      "event": true
+    },
+    {
+      "name": "onFocus",
+      "type": "() => void",
+      "doc": "Focus entered the field.",
+      "event": true
+    },
+    {
+      "name": "onBlur",
+      "type": "() => void",
+      "doc": "Focus left the field.",
       "event": true
     }
   ],
@@ -3718,6 +3894,42 @@ export const apiByComponent: Record<string, ApiProp[]> = {
       "event": false
     },
     {
+      "name": "trigger",
+      "type": "string | null",
+      "doc": "The typed trigger character that opened the palette, such as `/`, `@` or `#`.",
+      "event": false
+    },
+    {
+      "name": "meta",
+      "type": "(CommandMeta)[]",
+      "doc": "Optional descriptions, source badges and recent flags keyed by item id.",
+      "event": false
+    },
+    {
+      "name": "showRecent",
+      "type": "boolean",
+      "doc": "Places recent metadata items in a leading `Recent` group.",
+      "event": false
+    },
+    {
+      "name": "showDetail",
+      "type": "boolean",
+      "doc": "Shows the selected row's description on the right.",
+      "event": false
+    },
+    {
+      "name": "showFooterHints",
+      "type": "boolean",
+      "doc": "Shows the footer key hints.",
+      "event": false
+    },
+    {
+      "name": "emptySuggestion",
+      "type": "string | null",
+      "doc": "A suggested command or hint shown under the empty message.",
+      "event": false
+    },
+    {
       "name": "onSelect",
       "type": "(event: { id: string }) => void",
       "doc": "A command was chosen.",
@@ -3733,6 +3945,12 @@ export const apiByComponent: Record<string, ApiProp[]> = {
       "name": "onCancel",
       "type": "() => void",
       "doc": "Escape was pressed with an empty query.",
+      "event": true
+    },
+    {
+      "name": "onHighlightChange",
+      "type": "(event: { id: string | null }) => void",
+      "doc": "The highlighted row changed.",
       "event": true
     }
   ],
@@ -4120,6 +4338,128 @@ export const apiByComponent: Record<string, ApiProp[]> = {
       "name": "onOpenChange",
       "type": "(event: { open: boolean; reason: OpenChangeReason }) => void",
       "doc": "The user opened or closed the submenu.",
+      "event": true
+    }
+  ],
+  "ListPicker": [
+    {
+      "name": "items",
+      "type": "(ListPickerItem)[]",
+      "doc": "Rows supplied by the caller.",
+      "event": false
+    },
+    {
+      "name": "value",
+      "type": "string | null",
+      "doc": "Controlled selected id.",
+      "event": false
+    },
+    {
+      "name": "defaultValue",
+      "type": "string | null",
+      "doc": "Initial selected id when uncontrolled.",
+      "event": false
+    },
+    {
+      "name": "query",
+      "type": "string | null",
+      "doc": "Controlled search query.",
+      "event": false
+    },
+    {
+      "name": "defaultQuery",
+      "type": "string | null",
+      "doc": "Initial search query.",
+      "event": false
+    },
+    {
+      "name": "placeholder",
+      "type": "string | null",
+      "doc": "Search box placeholder.",
+      "event": false
+    },
+    {
+      "name": "emptyLabel",
+      "type": "string | null",
+      "doc": "Empty-state copy.",
+      "event": false
+    },
+    {
+      "name": "noResultsLabel",
+      "type": "string | null",
+      "doc": "Filtered empty-state copy; `{query}` is substituted.",
+      "event": false
+    },
+    {
+      "name": "loading",
+      "type": "boolean",
+      "doc": "A data load is in progress.",
+      "event": false
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "doc": "Blocks selection, search and favorites.",
+      "event": false
+    },
+    {
+      "name": "filterable",
+      "type": "boolean",
+      "doc": "Filters rows by the query.",
+      "event": false
+    },
+    {
+      "name": "favoritesEnabled",
+      "type": "boolean",
+      "doc": "Shows favorite stars and accepts favorite changes.",
+      "event": false
+    },
+    {
+      "name": "favorites",
+      "type": "(string)[] | null",
+      "doc": "Controlled favorites ids.",
+      "event": false
+    },
+    {
+      "name": "defaultFavorites",
+      "type": "(string)[]",
+      "doc": "Initial favorites ids; item-level `favorite` also contributes.",
+      "event": false
+    },
+    {
+      "name": "accessibilityLabel",
+      "type": "string | null",
+      "doc": "Spoken name for the listbox.",
+      "event": false
+    },
+    {
+      "name": "onSelect",
+      "type": "(event: { id: string }) => void",
+      "doc": "An enabled row was chosen.",
+      "event": true
+    },
+    {
+      "name": "onQueryChange",
+      "type": "(event: { query: string }) => void",
+      "doc": "The search query changed.",
+      "event": true
+    },
+    {
+      "name": "onHighlightChange",
+      "type": "(event: { id: string | null }) => void",
+      "doc": "The highlighted row changed.",
+      "event": true
+    },
+    {
+      "name": "onFavoriteChange",
+      "type": "(event: { id: string; favorite: boolean }) => void",
+      "doc": "A row's favorite state was toggled.",
+      "event": true
+    },
+    {
+      "name": "onCancel",
+      "type": "() => void",
+      "doc": "Escape was pressed or the picker was dismissed.",
       "event": true
     }
   ],
@@ -4603,6 +4943,36 @@ export const apiByComponent: Record<string, ApiProp[]> = {
       "event": false
     },
     {
+      "name": "fileMode",
+      "type": "boolean",
+      "doc": "Switches rows to file-review mode with status, counts and reviewed marks.",
+      "event": false
+    },
+    {
+      "name": "fileMeta",
+      "type": "(TreeFile)[]",
+      "doc": "Metadata for file rows, keyed by item id.",
+      "event": false
+    },
+    {
+      "name": "fileFilter",
+      "type": "TreeFileFilter",
+      "doc": "Which file rows to show.",
+      "event": false
+    },
+    {
+      "name": "fileQuery",
+      "type": "string | null",
+      "doc": "Case-insensitive file name filter.",
+      "event": false
+    },
+    {
+      "name": "showReviewed",
+      "type": "boolean",
+      "doc": "Draws the `[✓]` / `[ ]` reviewed mark on file rows.",
+      "event": false
+    },
+    {
       "name": "listClass",
       "type": "string | null",
       "doc": "Extra classes for the scrolling row list.",
@@ -4648,6 +5018,18 @@ export const apiByComponent: Record<string, ApiProp[]> = {
       "name": "onAction",
       "type": "(event: { id: string }) => void",
       "doc": "The item was activated.",
+      "event": true
+    },
+    {
+      "name": "onLoadChildren",
+      "type": "(event: { id: string }) => void",
+      "doc": "An expandable folder with no loaded children was expanded.",
+      "event": true
+    },
+    {
+      "name": "onContextMenu",
+      "type": "(event: { id: string }) => void",
+      "doc": "A context menu was requested for a row.",
       "event": true
     }
   ],
@@ -4783,7 +5165,7 @@ export const apiByComponent: Record<string, ApiProp[]> = {
     {
       "name": "contentInset",
       "type": "number | Partial<Edges>",
-      "doc": "Extra space around the diff content in its scroll view (e.g. `top` to scroll under a translucent header, `bottom` for controls floating over the diff, `left`/`right` for horizontal margins).",
+      "doc": "Extra space around the diff content in its scroll view.",
       "event": false
     },
     {
@@ -4807,31 +5189,91 @@ export const apiByComponent: Record<string, ApiProp[]> = {
     {
       "name": "renderAddAnnotation",
       "type": "(value: DiffLineRange) => JSX.Element",
-      "doc": "The app's control to add an annotation (a `+`), at the right of the gutter of the line the pointer is over and of the last selected line: for the selected lines when the line is one of them, else for that line.",
+      "doc": "The app's control to add an annotation (a `+`), at the right of the gutter of the line the pointer is over and of the last selected line.",
       "event": false
     },
     {
       "name": "renderFileHeader",
       "type": "(value: DiffFile) => JSX.Element",
-      "doc": "The header above each file of a `patch`, drawn by the app across the view, one row tall (by default the path, `+` and `−` counts, and a press collapses or expands the file; the app's header calls the ref's `toggleFile`). Headers show when the patch has several files or this is set.",
+      "doc": "The header above each file of a `patch`, drawn by the app across the view, one row tall.",
       "event": false
     },
     {
       "name": "decorations",
       "type": "(DiffDecoration)[]",
-      "doc": "Ranges of either side's text the app styles: the colors of its own highlighter (a TextMate theme's, a language server's semantic tokens), a symbol it marks. New texts keep them on the same lines and columns, until the app sets new ones.",
+      "doc": "Ranges of either side's text the app styles.",
       "event": false
     },
     {
       "name": "highlighting",
       "type": "boolean",
-      "doc": "The built-in syntax highlighting (default true). Off, the texts are not parsed, and the app's decorations color them alone.",
+      "doc": "The built-in syntax highlighting (default true).",
       "event": false
     },
     {
       "name": "maxHeight",
       "type": "number | null",
-      "doc": "The tallest the viewport grows, in points, before its rows scroll. Content shorter than this keeps its natural height; unset keeps the upstream natural height.",
+      "doc": "The tallest the viewport grows, in points, before its rows scroll.",
+      "event": false
+    },
+    {
+      "name": "toolbarTabs",
+      "type": "(string)[]",
+      "doc": "Caller-supplied scope labels, such as `All`, `Committed`, `Base`.",
+      "event": false
+    },
+    {
+      "name": "activeTab",
+      "type": "string | null",
+      "doc": "Controlled active toolbar scope.",
+      "event": false
+    },
+    {
+      "name": "defaultTab",
+      "type": "string | null",
+      "doc": "Initial active toolbar scope.",
+      "event": false
+    },
+    {
+      "name": "reviewedFiles",
+      "type": "(string)[] | null",
+      "doc": "Controlled reviewed file paths.",
+      "event": false
+    },
+    {
+      "name": "defaultReviewedFiles",
+      "type": "(string)[]",
+      "doc": "Initial reviewed file paths.",
+      "event": false
+    },
+    {
+      "name": "showReviewed",
+      "type": "boolean",
+      "doc": "Enables the per-file reviewed bar and mark.",
+      "event": false
+    },
+    {
+      "name": "showHunkActions",
+      "type": "boolean",
+      "doc": "Renders built-in Accept and Reject buttons on each hunk.",
+      "event": false
+    },
+    {
+      "name": "acceptLabel",
+      "type": "string | null",
+      "doc": "Accept action copy.",
+      "event": false
+    },
+    {
+      "name": "rejectLabel",
+      "type": "string | null",
+      "doc": "Reject action copy.",
+      "event": false
+    },
+    {
+      "name": "summaryStrip",
+      "type": "JSX.Element",
+      "doc": "Content below the diff, inside the card.",
       "event": false
     },
     {
@@ -4849,37 +5291,61 @@ export const apiByComponent: Record<string, ApiProp[]> = {
     {
       "name": "onStatsChange",
       "type": "(event: { stats: DiffStats }) => void",
-      "doc": "The texts were diffed: the lines added and deleted and the changes, when they differ from those reported last (first when the view is made).",
+      "doc": "The texts were diffed: the lines added and deleted and the changes.",
       "event": true
     },
     {
       "name": "onLineSelectionChange",
       "type": "(event: { range: DiffLineRange | null }) => void",
-      "doc": "The lines selected on the line numbers changed (a press, a drag, a Shift-press, other texts): the lines, `null` for none.",
+      "doc": "The lines selected on the line numbers changed.",
       "event": true
     },
     {
       "name": "onFileToggle",
       "type": "(event: { file: DiffFile }) => void",
-      "doc": "A file of the patch was collapsed or expanded (its header pressed, or the ref's `collapseFile`, `expandFile`, `toggleFile`): the file now.",
+      "doc": "A file of the patch was collapsed or expanded.",
       "event": true
     },
     {
       "name": "onScroll",
       "type": "(event: { offset: Point; contentSize: Size; size: Size }) => void",
-      "doc": "The rows scrolled, or the viewport or the rows changed size (a resize; other texts, layout or wrapping; a file or separator expanded or collapsed; an annotation laid out): the rows' offset, their size and the viewport's, as a `Scroll`'s `onScroll` gives them, when one differs from those reported last (first once the view is laid out). The rows scroll vertically, as wide as the viewport: `offset.x` is 0.",
+      "doc": "The rows scrolled, or the viewport or the rows changed size.",
       "event": true
     },
     {
       "name": "onHunkBoundsChange",
       "type": "(event: { hunkBounds: (DiffHunkBounds)[] }) => void",
-      "doc": "Where the changes are in the rows (`hunkBounds()`'s list) changed: other texts, layout or wrapping, a file or separator expanded or collapsed, an annotation laid out or a resize moved or resized one, even when the rows kept their height (first once the view is laid out). An overview ruler redraws its marks from it.",
+      "doc": "Where the changes are in the rows changed.",
       "event": true
     },
     {
       "name": "onParseError",
       "type": "(event: { message: string }) => void",
-      "doc": "A unified `patch` failed structural validation. The view shows a plain-language fallback; this reports the same message to the app.",
+      "doc": "A unified `patch` failed structural validation.",
+      "event": true
+    },
+    {
+      "name": "onScopeChange",
+      "type": "(event: { scope: string }) => void",
+      "doc": "A toolbar scope tab was pressed.",
+      "event": true
+    },
+    {
+      "name": "onReviewChange",
+      "type": "(event: { path: string; reviewed: boolean }) => void",
+      "doc": "A file's reviewed state changed.",
+      "event": true
+    },
+    {
+      "name": "onHunkAccept",
+      "type": "(event: { path: string; index: number }) => void",
+      "doc": "A hunk was accepted.",
+      "event": true
+    },
+    {
+      "name": "onHunkReject",
+      "type": "(event: { path: string; index: number }) => void",
+      "doc": "A hunk was rejected.",
       "event": true
     }
   ],
@@ -6236,9 +6702,33 @@ export const apiByComponent: Record<string, ApiProp[]> = {
       "event": false
     },
     {
+      "name": "startedAtMs",
+      "type": "number | null",
+      "doc": "Start timestamp in milliseconds for a live duration while running.",
+      "event": false
+    },
+    {
       "name": "exitCode",
       "type": "number | null",
       "doc": "Process exit code when the tool ran one.",
+      "event": false
+    },
+    {
+      "name": "background",
+      "type": "boolean",
+      "doc": "Marks the call as running in the background.",
+      "event": false
+    },
+    {
+      "name": "canRerun",
+      "type": "boolean",
+      "doc": "Shows a re-run action.",
+      "event": false
+    },
+    {
+      "name": "rerunLabel",
+      "type": "string | null",
+      "doc": "Label of the re-run action.",
       "event": false
     },
     {
@@ -6252,6 +6742,12 @@ export const apiByComponent: Record<string, ApiProp[]> = {
       "type": "JSX.Element",
       "doc": "Additional trailing content.",
       "event": false
+    },
+    {
+      "name": "onRerun",
+      "type": "() => void",
+      "doc": "The user asked to run the tool again.",
+      "event": true
     }
   ],
   "ToolCallCommand": [
@@ -6388,6 +6884,24 @@ export const apiByComponent: Record<string, ApiProp[]> = {
       "event": false
     },
     {
+      "name": "autoExpandOnError",
+      "type": "boolean",
+      "doc": "Starts expanded on an error when uncontrolled.",
+      "event": false
+    },
+    {
+      "name": "previewFromTail",
+      "type": "boolean",
+      "doc": "Shows the tail (true) or the head (false) of long output when collapsed.",
+      "event": false
+    },
+    {
+      "name": "truncatedLines",
+      "type": "number | null",
+      "doc": "Lines the host has not loaded; shown as a truncation note.",
+      "event": false
+    },
+    {
       "name": "eof",
       "type": "boolean",
       "doc": "Every chunk has loaded; false offers the load-more action.",
@@ -6478,6 +6992,1056 @@ export const apiByComponent: Record<string, ApiProp[]> = {
       "type": "JSX.Element",
       "doc": "The content whose direction is set.",
       "event": false
+    }
+  ],
+  "RefChip": [
+    {
+      "name": "kind",
+      "type": "RefChipKind",
+      "doc": "What kind of reference this is.",
+      "event": false
+    },
+    {
+      "name": "label",
+      "type": "string | null",
+      "doc": "Path or reference text after the leading `@`.",
+      "event": false
+    },
+    {
+      "name": "range",
+      "type": "string | null",
+      "doc": "Optional line or range suffix (`20-45` or `#20-45`).",
+      "event": false
+    },
+    {
+      "name": "loading",
+      "type": "boolean",
+      "doc": "A preview request is in flight.",
+      "event": false
+    },
+    {
+      "name": "failed",
+      "type": "boolean",
+      "doc": "The preview request failed.",
+      "event": false
+    },
+    {
+      "name": "removed",
+      "type": "boolean | null",
+      "doc": "Controlled removed state; when removed the chip renders as plain text.",
+      "event": false
+    },
+    {
+      "name": "accessibilityLabel",
+      "type": "string | null",
+      "doc": "Spoken label.",
+      "event": false
+    },
+    {
+      "name": "onOpen",
+      "type": "() => void",
+      "doc": "The reference was activated for preview.",
+      "event": true
+    },
+    {
+      "name": "onRemove",
+      "type": "() => void",
+      "doc": "The reference was removed by its control or by Backspace.",
+      "event": true
+    }
+  ],
+  "AttachmentStrip": [
+    {
+      "name": "items",
+      "type": "(AttachmentItem)[]",
+      "doc": "Attachments currently staged for the next message.",
+      "event": false
+    },
+    {
+      "name": "adding",
+      "type": "boolean",
+      "doc": "A file picker or transfer is in progress.",
+      "event": false
+    },
+    {
+      "name": "maxCount",
+      "type": "number",
+      "doc": "Maximum number of files accepted in one message.",
+      "event": false
+    },
+    {
+      "name": "maxBytes",
+      "type": "number",
+      "doc": "Total byte budget for one message.",
+      "event": false
+    },
+    {
+      "name": "optimizeAboveBytes",
+      "type": "number",
+      "doc": "Files above this size offer an optimized size.",
+      "event": false
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "doc": "Blocks adding and removing.",
+      "event": false
+    },
+    {
+      "name": "emptyLabel",
+      "type": "string | null",
+      "doc": "Empty-state copy.",
+      "event": false
+    },
+    {
+      "name": "addLabel",
+      "type": "string | null",
+      "doc": "Add action label.",
+      "event": false
+    },
+    {
+      "name": "removeLabel",
+      "type": "string | null",
+      "doc": "Remove action label prefix.",
+      "event": false
+    },
+    {
+      "name": "accessibilityLabel",
+      "type": "string | null",
+      "doc": "Spoken name for the strip.",
+      "event": false
+    },
+    {
+      "name": "onAdd",
+      "type": "() => void",
+      "doc": "The user asked to add files.",
+      "event": true
+    },
+    {
+      "name": "onRemove",
+      "type": "(event: { id: string }) => void",
+      "doc": "The user removed an attachment.",
+      "event": true
+    },
+    {
+      "name": "onInspect",
+      "type": "(event: { id: string }) => void",
+      "doc": "The user tapped an attachment to inspect its optimization details.",
+      "event": true
+    }
+  ],
+  "QueueList": [
+    {
+      "name": "items",
+      "type": "(QueueItem)[]",
+      "doc": "Pending follow-up messages in queue order.",
+      "event": false
+    },
+    {
+      "name": "editing",
+      "type": "string | null",
+      "doc": "The message currently being edited.",
+      "event": false
+    },
+    {
+      "name": "inserted",
+      "type": "string | null",
+      "doc": "A message just inserted into the active turn.",
+      "event": false
+    },
+    {
+      "name": "collapsed",
+      "type": "boolean | null",
+      "doc": "Controlled collapsed state.",
+      "event": false
+    },
+    {
+      "name": "defaultCollapsed",
+      "type": "boolean",
+      "doc": "Starts collapsed when uncontrolled.",
+      "event": false
+    },
+    {
+      "name": "maxVisible",
+      "type": "number",
+      "doc": "Rows kept visible while collapsed.",
+      "event": false
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "doc": "Blocks edit, take-back, delete, reorder and expand controls.",
+      "event": false
+    },
+    {
+      "name": "emptyLabel",
+      "type": "string | null",
+      "doc": "Empty-state copy.",
+      "event": false
+    },
+    {
+      "name": "takeBackLabel",
+      "type": "string | null",
+      "doc": "Take-back action copy.",
+      "event": false
+    },
+    {
+      "name": "deleteLabel",
+      "type": "string | null",
+      "doc": "Delete action copy.",
+      "event": false
+    },
+    {
+      "name": "footerLabel",
+      "type": "string | null",
+      "doc": "Footer status copy.",
+      "event": false
+    },
+    {
+      "name": "insertedLabel",
+      "type": "string | null",
+      "doc": "Confirmation shown briefly after a correction is inserted.",
+      "event": false
+    },
+    {
+      "name": "accessibilityLabel",
+      "type": "string | null",
+      "doc": "Spoken name for the queue.",
+      "event": false
+    },
+    {
+      "name": "onTakeBack",
+      "type": "(event: { id: string; text: string }) => void",
+      "doc": "A row was taken back into the composer.",
+      "event": true
+    },
+    {
+      "name": "onRemove",
+      "type": "(event: { id: string }) => void",
+      "doc": "A row was deleted without a confirmation step.",
+      "event": true
+    },
+    {
+      "name": "onReorder",
+      "type": "(event: { order: (string)[] }) => void",
+      "doc": "The rows now have this order, from drag or keyboard reordering.",
+      "event": true
+    },
+    {
+      "name": "onEdit",
+      "type": "(event: { id: string }) => void",
+      "doc": "The user asked to edit a row.",
+      "event": true
+    },
+    {
+      "name": "onCollapseChange",
+      "type": "(event: { collapsed: boolean }) => void",
+      "doc": "Collapsed state changed.",
+      "event": true
+    }
+  ],
+  "Checklist": [
+    {
+      "name": "title",
+      "type": "string | null",
+      "doc": "Visible list heading.",
+      "event": false
+    },
+    {
+      "name": "items",
+      "type": "(ChecklistItem)[]",
+      "doc": "Tasks supplied by the caller.",
+      "event": false
+    },
+    {
+      "name": "collapsed",
+      "type": "boolean | null",
+      "doc": "Controlled collapsed state.",
+      "event": false
+    },
+    {
+      "name": "defaultCollapsed",
+      "type": "boolean",
+      "doc": "Starts collapsed when uncontrolled.",
+      "event": false
+    },
+    {
+      "name": "maxVisible",
+      "type": "number",
+      "doc": "Rows visible before a show-all affordance appears.",
+      "event": false
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "doc": "Blocks interaction.",
+      "event": false
+    },
+    {
+      "name": "accessibilityLabel",
+      "type": "string | null",
+      "doc": "Spoken list label.",
+      "event": false
+    },
+    {
+      "name": "onCheckedChange",
+      "type": "(event: { id: string; completed: boolean }) => void",
+      "doc": "A task was checked or unchecked.",
+      "event": true
+    },
+    {
+      "name": "onCollapseChange",
+      "type": "(event: { collapsed: boolean }) => void",
+      "doc": "The list collapsed or expanded.",
+      "event": true
+    }
+  ],
+  "DecisionCard": [
+    {
+      "name": "tone",
+      "type": "DecisionTone",
+      "doc": "Risk tone of the whole card.",
+      "event": false
+    },
+    {
+      "name": "title",
+      "type": "string | null",
+      "doc": "Header title.",
+      "event": false
+    },
+    {
+      "name": "toneLabel",
+      "type": "string | null",
+      "doc": "Overrides the tone's badge copy.",
+      "event": false
+    },
+    {
+      "name": "status",
+      "type": "DecisionStatus",
+      "doc": "Lifecycle state.",
+      "event": false
+    },
+    {
+      "name": "body",
+      "type": "string | null",
+      "doc": "A human-readable consequence or detail line.",
+      "event": false
+    },
+    {
+      "name": "preview",
+      "type": "string | null",
+      "doc": "Monospace preview such as the exact command or file.",
+      "event": false
+    },
+    {
+      "name": "options",
+      "type": "(DecisionOption)[]",
+      "doc": "Two to four choices.",
+      "event": false
+    },
+    {
+      "name": "selected",
+      "type": "string | null",
+      "doc": "Controlled highlighted option.",
+      "event": false
+    },
+    {
+      "name": "defaultSelected",
+      "type": "string | null",
+      "doc": "Initial highlighted option; the safe option wins when unset.",
+      "event": false
+    },
+    {
+      "name": "decided",
+      "type": "string | null",
+      "doc": "The option chosen when status is `Decided`.",
+      "event": false
+    },
+    {
+      "name": "note",
+      "type": "string | null",
+      "doc": "Controlled note text.",
+      "event": false
+    },
+    {
+      "name": "defaultNote",
+      "type": "string | null",
+      "doc": "Initial note text.",
+      "event": false
+    },
+    {
+      "name": "showNote",
+      "type": "boolean",
+      "doc": "Shows the optional note field.",
+      "event": false
+    },
+    {
+      "name": "notePlaceholder",
+      "type": "string | null",
+      "doc": "Placeholder for the note field.",
+      "event": false
+    },
+    {
+      "name": "noteLabel",
+      "type": "string | null",
+      "doc": "Label above the note field.",
+      "event": false
+    },
+    {
+      "name": "expiredLabel",
+      "type": "string | null",
+      "doc": "Shown when expired.",
+      "event": false
+    },
+    {
+      "name": "accessibilityLabel",
+      "type": "string | null",
+      "doc": "Spoken title for the card.",
+      "event": false
+    },
+    {
+      "name": "onSelect",
+      "type": "(event: { option: string | null }) => void",
+      "doc": "The highlighted option changed.",
+      "event": true
+    },
+    {
+      "name": "onDecide",
+      "type": "(event: { option: string; note: string | null }) => void",
+      "doc": "A choice was submitted by click, Enter or number+Enter.",
+      "event": true
+    },
+    {
+      "name": "onNoteChange",
+      "type": "(event: { note: string }) => void",
+      "doc": "The note text changed.",
+      "event": true
+    },
+    {
+      "name": "onCancel",
+      "type": "() => void",
+      "doc": "Escape was pressed or the decision was dismissed.",
+      "event": true
+    }
+  ],
+  "QuestionForm": [
+    {
+      "name": "questions",
+      "type": "(QuestionItem)[]",
+      "doc": "Questions in presentation order.",
+      "event": false
+    },
+    {
+      "name": "value",
+      "type": "(QuestionAnswer)[] | null",
+      "doc": "Controlled answers.",
+      "event": false
+    },
+    {
+      "name": "defaultValue",
+      "type": "(QuestionAnswer)[]",
+      "doc": "Initial answers.",
+      "event": false
+    },
+    {
+      "name": "step",
+      "type": "number | null",
+      "doc": "Controlled current question index.",
+      "event": false
+    },
+    {
+      "name": "defaultStep",
+      "type": "number",
+      "doc": "Initial question index.",
+      "event": false
+    },
+    {
+      "name": "submitting",
+      "type": "boolean",
+      "doc": "A submission is in flight.",
+      "event": false
+    },
+    {
+      "name": "answered",
+      "type": "boolean",
+      "doc": "Answers have been submitted and are shown read-only.",
+      "event": false
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "doc": "Blocks all editing.",
+      "event": false
+    },
+    {
+      "name": "invalidReason",
+      "type": "string | null",
+      "doc": "App-supplied validation message.",
+      "event": false
+    },
+    {
+      "name": "showProgress",
+      "type": "boolean",
+      "doc": "Shows the `n/m` progress header.",
+      "event": false
+    },
+    {
+      "name": "allowSkip",
+      "type": "boolean",
+      "doc": "Offers the skip action.",
+      "event": false
+    },
+    {
+      "name": "allowCancel",
+      "type": "boolean",
+      "doc": "Offers the cancel action.",
+      "event": false
+    },
+    {
+      "name": "nextLabel",
+      "type": "string | null",
+      "doc": "Next action copy.",
+      "event": false
+    },
+    {
+      "name": "previousLabel",
+      "type": "string | null",
+      "doc": "Previous action copy.",
+      "event": false
+    },
+    {
+      "name": "submitLabel",
+      "type": "string | null",
+      "doc": "Final submit action copy.",
+      "event": false
+    },
+    {
+      "name": "skipLabel",
+      "type": "string | null",
+      "doc": "Skip action copy.",
+      "event": false
+    },
+    {
+      "name": "cancelLabel",
+      "type": "string | null",
+      "doc": "Cancel action copy.",
+      "event": false
+    },
+    {
+      "name": "accessibilityLabel",
+      "type": "string | null",
+      "doc": "Spoken name for the form.",
+      "event": false
+    },
+    {
+      "name": "onChange",
+      "type": "(event: { answers: (QuestionAnswer)[] }) => void",
+      "doc": "Answers changed, including selection and free text.",
+      "event": true
+    },
+    {
+      "name": "onStepChange",
+      "type": "(event: { step: number }) => void",
+      "doc": "The current question changed.",
+      "event": true
+    },
+    {
+      "name": "onSubmit",
+      "type": "(event: { answers: (QuestionAnswer)[] }) => void",
+      "doc": "The completed answer array was submitted.",
+      "event": true
+    },
+    {
+      "name": "onSkip",
+      "type": "(event: { answers: (QuestionAnswer)[] }) => void",
+      "doc": "The current question was skipped.",
+      "event": true
+    },
+    {
+      "name": "onCancel",
+      "type": "() => void",
+      "doc": "The form was cancelled.",
+      "event": true
+    }
+  ],
+  "ElapsedTimer": [
+    {
+      "name": "startedAtMs",
+      "type": "number | null",
+      "doc": "Start time in milliseconds from the host clock.",
+      "event": false
+    },
+    {
+      "name": "nowMs",
+      "type": "number | null",
+      "doc": "Explicit current time in milliseconds; freezes the display when set.",
+      "event": false
+    },
+    {
+      "name": "elapsedMs",
+      "type": "number | null",
+      "doc": "Explicit elapsed milliseconds, overriding timestamp arithmetic.",
+      "event": false
+    },
+    {
+      "name": "running",
+      "type": "boolean",
+      "doc": "Whether the readout advances.",
+      "event": false
+    },
+    {
+      "name": "paused",
+      "type": "boolean",
+      "doc": "Temporarily freezes the readout while the host is unfocused.",
+      "event": false
+    },
+    {
+      "name": "timeoutMs",
+      "type": "number | null",
+      "doc": "Milliseconds after which the readout marks itself timed out.",
+      "event": false
+    },
+    {
+      "name": "label",
+      "type": "string | null",
+      "doc": "Optional label before the time (`Worked for`).",
+      "event": false
+    },
+    {
+      "name": "accessibilityLabel",
+      "type": "string | null",
+      "doc": "Spoken label; defaults to a spoken form of the visible readout.",
+      "event": false
+    },
+    {
+      "name": "animated",
+      "type": "boolean",
+      "doc": "Advances the Braille activity frame while running.",
+      "event": false
+    },
+    {
+      "name": "compact",
+      "type": "boolean",
+      "doc": "Uses a small inline readout for headers and status rows.",
+      "event": false
+    }
+  ],
+  "ShimmerLabel": [
+    {
+      "name": "label",
+      "type": "string",
+      "doc": "Visible activity text.",
+      "event": false
+    },
+    {
+      "name": "state",
+      "type": "ShimmerState",
+      "doc": "Running, success, failure or cancellation.",
+      "event": false
+    },
+    {
+      "name": "count",
+      "type": "string | null",
+      "doc": "Optional trailing counter (`3/7`).",
+      "event": false
+    },
+    {
+      "name": "slowed",
+      "type": "boolean",
+      "doc": "Slows the stepped frames for long-running work.",
+      "event": false
+    },
+    {
+      "name": "animated",
+      "type": "boolean",
+      "doc": "Enables the stepped frames; reduced motion freezes them.",
+      "event": false
+    },
+    {
+      "name": "accessibilityLabel",
+      "type": "string | null",
+      "doc": "Spoken label.",
+      "event": false
+    }
+  ],
+  "NoticeBanner": [
+    {
+      "name": "tone",
+      "type": "NoticeTone",
+      "doc": "Tone and symbol.",
+      "event": false
+    },
+    {
+      "name": "title",
+      "type": "string | null",
+      "doc": "Title line.",
+      "event": false
+    },
+    {
+      "name": "body",
+      "type": "string | null",
+      "doc": "One or two lines of supporting text.",
+      "event": false
+    },
+    {
+      "name": "details",
+      "type": "string | null",
+      "doc": "Optional collapsible detail text.",
+      "event": false
+    },
+    {
+      "name": "detailsLabel",
+      "type": "string | null",
+      "doc": "Label of the details toggle.",
+      "event": false
+    },
+    {
+      "name": "actions",
+      "type": "(NoticeAction)[]",
+      "doc": "Actions rendered on the right; wrap under the body on narrow surfaces.",
+      "event": false
+    },
+    {
+      "name": "dismissible",
+      "type": "boolean",
+      "doc": "Shows the close control.",
+      "event": false
+    },
+    {
+      "name": "defaultDetailsOpen",
+      "type": "boolean",
+      "doc": "Opens the details section initially.",
+      "event": false
+    },
+    {
+      "name": "accessibilityLabel",
+      "type": "string | null",
+      "doc": "Spoken label when the title is not enough.",
+      "event": false
+    },
+    {
+      "name": "onAction",
+      "type": "(event: { id: string }) => void",
+      "doc": "An action was pressed; the event does not bubble past the banner.",
+      "event": true
+    },
+    {
+      "name": "onDismiss",
+      "type": "() => void",
+      "doc": "The close control was pressed.",
+      "event": true
+    },
+    {
+      "name": "onDetailsChange",
+      "type": "(event: { open: boolean }) => void",
+      "doc": "The details section opened or closed.",
+      "event": true
+    }
+  ],
+  "ErrorState": [
+    {
+      "name": "code",
+      "type": "string",
+      "doc": "Stable error code shown in monospace.",
+      "event": false
+    },
+    {
+      "name": "tone",
+      "type": "ErrorTone",
+      "doc": "Error category.",
+      "event": false
+    },
+    {
+      "name": "message",
+      "type": "string",
+      "doc": "One plain-language sentence explaining what happened.",
+      "event": false
+    },
+    {
+      "name": "details",
+      "type": "string | null",
+      "doc": "Raw response, stack or diagnostic output.",
+      "event": false
+    },
+    {
+      "name": "detailsOpen",
+      "type": "boolean | null",
+      "doc": "Controlled details expansion.",
+      "event": false
+    },
+    {
+      "name": "defaultDetailsOpen",
+      "type": "boolean",
+      "doc": "Starts with details expanded when uncontrolled.",
+      "event": false
+    },
+    {
+      "name": "retrying",
+      "type": "boolean",
+      "doc": "A retry is already in flight.",
+      "event": false
+    },
+    {
+      "name": "retryAfterMs",
+      "type": "number | null",
+      "doc": "Countdown before retry is allowed.",
+      "event": false
+    },
+    {
+      "name": "countdownLabel",
+      "type": "string | null",
+      "doc": "A retry cooldown label; `Retry in {seconds}s` by default.",
+      "event": false
+    },
+    {
+      "name": "recovered",
+      "type": "string | null",
+      "doc": "When set, the error collapsed to a recovered confirmation line.",
+      "event": false
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "doc": "Blocks all actions.",
+      "event": false
+    },
+    {
+      "name": "retryLabel",
+      "type": "string | null",
+      "doc": "Retry action copy; set to `null` to hide.",
+      "event": false
+    },
+    {
+      "name": "switchLabel",
+      "type": "string | null",
+      "doc": "Switch-model action copy; shown when set.",
+      "event": false
+    },
+    {
+      "name": "copyLabel",
+      "type": "string | null",
+      "doc": "Copy-details action copy; set to `null` to hide.",
+      "event": false
+    },
+    {
+      "name": "copiedLabel",
+      "type": "string | null",
+      "doc": "Copy receipt copy.",
+      "event": false
+    },
+    {
+      "name": "editLabel",
+      "type": "string | null",
+      "doc": "Edit-last-prompt action copy; shown when set.",
+      "event": false
+    },
+    {
+      "name": "accessibilityLabel",
+      "type": "string | null",
+      "doc": "Spoken name for the error.",
+      "event": false
+    },
+    {
+      "name": "onRetry",
+      "type": "() => void",
+      "doc": "Retry was requested once.",
+      "event": true
+    },
+    {
+      "name": "onSwitchModel",
+      "type": "() => void",
+      "doc": "Switching models was requested.",
+      "event": true
+    },
+    {
+      "name": "onCopy",
+      "type": "() => void",
+      "doc": "Sanitized details were copied and placed on the clipboard.",
+      "event": true
+    },
+    {
+      "name": "onEdit",
+      "type": "() => void",
+      "doc": "Editing the last prompt was requested.",
+      "event": true
+    },
+    {
+      "name": "onDetailsChange",
+      "type": "(event: { open: boolean }) => void",
+      "doc": "Details expanded or collapsed.",
+      "event": true
+    }
+  ],
+  "ReconnectBar": [
+    {
+      "name": "state",
+      "type": "ReconnectState",
+      "doc": "Current connection state.",
+      "event": false
+    },
+    {
+      "name": "attempt",
+      "type": "number",
+      "doc": "Current attempt number, starting at 1.",
+      "event": false
+    },
+    {
+      "name": "maxAttempts",
+      "type": "number | null",
+      "doc": "Maximum attempts before giving up.",
+      "event": false
+    },
+    {
+      "name": "message",
+      "type": "string | null",
+      "doc": "What the user should expect while the session continues or stops.",
+      "event": false
+    },
+    {
+      "name": "collapsed",
+      "type": "boolean | null",
+      "doc": "Controlled collapsed state.",
+      "event": false
+    },
+    {
+      "name": "animated",
+      "type": "boolean",
+      "doc": "Enables the stepped reconnect frame and the recovered auto-collapse.",
+      "event": false
+    },
+    {
+      "name": "dismissible",
+      "type": "boolean",
+      "doc": "Shows the dismiss control.",
+      "event": false
+    },
+    {
+      "name": "accessibilityLabel",
+      "type": "string | null",
+      "doc": "Spoken label when the visible text is not enough.",
+      "event": false
+    },
+    {
+      "name": "onRetry",
+      "type": "() => void",
+      "doc": "The user asked to retry the connection.",
+      "event": true
+    },
+    {
+      "name": "onCancel",
+      "type": "() => void",
+      "doc": "The user stopped automatic reconnection.",
+      "event": true
+    },
+    {
+      "name": "onCollapseChange",
+      "type": "(event: { collapsed: boolean }) => void",
+      "doc": "The bar collapsed or expanded.",
+      "event": true
+    },
+    {
+      "name": "onDismiss",
+      "type": "() => void",
+      "doc": "The user dismissed the bar.",
+      "event": true
+    }
+  ],
+  "ReviewFileList": [
+    {
+      "name": "files",
+      "type": "(ReviewFile)[]",
+      "doc": "Changed files supplied by the host. The component never reads git.",
+      "event": false
+    },
+    {
+      "name": "reviewed",
+      "type": "(string)[] | null",
+      "doc": "Controlled reviewed ids.",
+      "event": false
+    },
+    {
+      "name": "defaultReviewed",
+      "type": "(string)[]",
+      "doc": "Initially reviewed ids when uncontrolled.",
+      "event": false
+    },
+    {
+      "name": "selected",
+      "type": "string | null",
+      "doc": "Controlled selected id.",
+      "event": false
+    },
+    {
+      "name": "defaultSelected",
+      "type": "string | null",
+      "doc": "Initial selected id.",
+      "event": false
+    },
+    {
+      "name": "loading",
+      "type": "boolean",
+      "doc": "A change scan is in progress.",
+      "event": false
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "doc": "Blocks selection, review and filter changes.",
+      "event": false
+    },
+    {
+      "name": "title",
+      "type": "string | null",
+      "doc": "Header title.",
+      "event": false
+    },
+    {
+      "name": "emptyLabel",
+      "type": "string | null",
+      "doc": "Empty-state copy.",
+      "event": false
+    },
+    {
+      "name": "accessibilityLabel",
+      "type": "string | null",
+      "doc": "Spoken name for the file list.",
+      "event": false
+    },
+    {
+      "name": "onSelect",
+      "type": "(event: { id: string }) => void",
+      "doc": "A row was selected.",
+      "event": true
+    },
+    {
+      "name": "onOpen",
+      "type": "(event: { id: string }) => void",
+      "doc": "A row was opened (double press or Enter).",
+      "event": true
+    },
+    {
+      "name": "onReviewedChange",
+      "type": "(event: { id: string; reviewed: boolean }) => void",
+      "doc": "A file was marked reviewed or unreviewed.",
+      "event": true
+    },
+    {
+      "name": "onContextMenu",
+      "type": "(event: { id: string }) => void",
+      "doc": "The secondary click or long press asked for a context menu.",
+      "event": true
+    },
+    {
+      "name": "onFilterChange",
+      "type": "(event: { filter: ReviewFileFilter }) => void",
+      "doc": "The local filter changed.",
+      "event": true
+    },
+    {
+      "name": "onSortChange",
+      "type": "(event: { recentFirst: boolean }) => void",
+      "doc": "Recent-first sorting changed.",
+      "event": true
     }
   ],
   "PixelMotion": [

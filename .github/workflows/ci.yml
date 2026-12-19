@@ -62,7 +62,7 @@ jobs:
         run: nsh test examples/gallery --target tui --filter "terminal"
 
   snapshots:
-    name: L0 snapshots
+    name: L0 and L1 snapshots
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
@@ -75,7 +75,7 @@ jobs:
       - name: Install GTK 4 and Xvfb
         run: |
           command -v Xvfb || (sudo apt-get update && sudo apt-get install -y xvfb libgtk-4-dev libpango1.0-dev)
-      - name: Check L0 TUI and GUI snapshots
+      - name: Check L0 and L1 TUI and GUI snapshots
         run: python3 examples/snapshots/tools/snapshot.py check
 
   pages:

@@ -149,6 +149,13 @@ const sourceCatalog: (Omit<CatalogEntry, "family"> & { family: string })[] = [
   entry("DatePicker", "Forms", "A calendar picker for dates, ranges and optional time.", "forms", ["08"]),
   entry("TimeField", "Forms", "Segment-based time editing with 12/24-hour cycles.", "forms", ["07"]),
   entry("ColorPicker", "Forms", "A color editor with explicit ASCII labels and values.", "forms", ["07"]),
+  entry(
+    "SecretField",
+    "Forms",
+    "Masked secret field with reveal, validation, env-var source and copy-safe states.",
+    "forms",
+    ["06"],
+  ),
 
   entry("Accordion", "Navigation", "Stacked disclosure headings with native expanded state.", "navigation", ["03"]),
   entry("Calendar", "Navigation", "Month and date selection with dense day cells.", "forms", ["08"]),
@@ -300,6 +307,13 @@ const sourceCatalog: (Omit<CatalogEntry, "family"> & { family: string })[] = [
   entry("EmojiPicker", "Menus", "A searchable emoji panel with groups, recents, skin tones and custom cells.", "navigation", ["07"]),
   entry("MenuButton", "Menus", "A data-driven button for the platform's native menu.", "navigation", ["07"]),
   entry("Submenu", "Menus", "A nested menu row with back-aware sheet presentation.", "navigation", ["07"]),
+  entry(
+    "ListPicker",
+    "Menus",
+    "Searchable, keyboard-driven list with groups, favorites, disabled reasons and empty states.",
+    "navigation",
+    ["07"],
+  ),
 
   entry(
     "Plot",
@@ -400,6 +414,90 @@ const sourceCatalog: (Omit<CatalogEntry, "family"> & { family: string })[] = [
   entry("ToolCallFile", "Chat", "One changed-file row with a status glyph, truncating path and counts.", "terminal", ["05"]),
   entry("ToolCallOutput", "Chat", "A bounded output preview with expansion, lazy-load progress and open-file action.", "terminal", ["05"]),
   entry("Direction", "Chat", "Incoming, outgoing and system conversation direction.", "terminal", ["05"]),
+  entry(
+    "RefChip",
+    "Chat",
+    "A removable @ reference with path, range, preview loading and failed states.",
+    "terminal",
+    ["05"],
+  ),
+  entry(
+    "AttachmentStrip",
+    "Chat",
+    "Staged attachments with size budget, optimization, reasons and removal.",
+    "terminal",
+    ["05"],
+  ),
+  entry(
+    "QueueList",
+    "Chat",
+    "Queued follow-ups with take-back, delete, reorder and insert confirmation.",
+    "terminal",
+    ["05"],
+  ),
+  entry(
+    "Checklist",
+    "Chat",
+    "Task list with ASCII state boxes, progress meter, notes and folding.",
+    "terminal",
+    ["05"],
+  ),
+  entry(
+    "DecisionCard",
+    "Chat",
+    "Approval card with risk tone, preview, default-safe options, note and paused states.",
+    "terminal",
+    ["05"],
+  ),
+  entry(
+    "QuestionForm",
+    "Chat",
+    "Keyboard-driven single, multiple, yes/no and text questions with progress and validation.",
+    "terminal",
+    ["05"],
+  ),
+  entry(
+    "ElapsedTimer",
+    "Chat",
+    "Stepped duration readout for running, paused, timed-out and compact header states.",
+    "terminal",
+    ["05"],
+  ),
+  entry(
+    "ShimmerLabel",
+    "Chat",
+    "Stepped activity label with slowed, success, failed and cancelled states.",
+    "terminal",
+    ["05"],
+  ),
+  entry(
+    "NoticeBanner",
+    "Chat",
+    "Compact notice with double-encoded tones, actions, details and dismissal.",
+    "terminal",
+    ["05"],
+  ),
+  entry(
+    "ErrorState",
+    "Chat",
+    "Error line with code, tone, guarded retry, copy receipt, details and recovered state.",
+    "terminal",
+    ["05"],
+  ),
+  entry(
+    "ReconnectBar",
+    "Chat",
+    "Connection status bar for disconnected, reconnecting, recovered and abandoned states.",
+    "terminal",
+    ["05"],
+  ),
+  entry(
+    "ReviewFileList",
+    "Chat",
+    "Changed-file list with M/A/D status, line counts, reviewed marks, filter and recent sort.",
+    "terminal",
+    ["05"],
+  ),
 
 
   entry(
@@ -584,6 +682,20 @@ const referenceFamily: Record<string, Family> = {
   DatePicker: "Forms",
   TimeField: "Forms",
   ColorPicker: "Forms",
+  SecretField: "Forms",
+  ListPicker: "Menus",
+  RefChip: "Chat",
+  AttachmentStrip: "Chat",
+  QueueList: "Chat",
+  Checklist: "Chat",
+  DecisionCard: "Chat",
+  QuestionForm: "Chat",
+  ElapsedTimer: "Chat",
+  ShimmerLabel: "Chat",
+  NoticeBanner: "Chat",
+  ErrorState: "Chat",
+  ReconnectBar: "Chat",
+  ReviewFileList: "Chat",
 };
 
 export const catalog: CatalogEntry[] = sourceCatalog.map((item) => ({
@@ -1017,6 +1129,40 @@ $ nsh build
   Direction: `SYSTEM
 INCOMING ->
 OUTGOING <-`,
+  RefChip: `@src/auth.ts#20-45 ×`,
+  AttachmentStrip: `[IMG] shot.png 1.2M ×  [FILE] notes.txt 4K ×
+2/8  [+ Add]`,
+  QueueList: `> fix the failing tests        ↑ Take back × Delete
+> add a regression case        ↑ Take back × Delete
+:: Sends after this turn`,
+  Checklist: `Tasks 3/7  [###...........]
+[x] Read composer
+[~] Patch ToolCall
+[ ] Run gallery tests`,
+  DecisionCard: `! Irreversible
+Run cargo clean in ~/work?
+$ cargo clean
+[1 Allow] [2 Allow session] [3 Deny]`,
+  QuestionForm: `Question 2/3  ■ ■ □
+Which database?
+(x) SQLite
+( ) Postgres
+[Next (1)] [Skip]`,
+  ElapsedTimer: `⠋ 7.4s   1m 04s   1h 02m`,
+  ShimmerLabel: `⠋ Compacting... ░▒▓  3/7`,
+  NoticeBanner: `[!] Rate limited · retry in 12s
+Response cut off at the token limit. [Retry] [Dismiss]`,
+  ErrorState: `[ERR] 429 · rateLimit
+Too many requests. [Retry] [Copy]`,
+  ReconnectBar: `⠋ Reconnecting 2/5 · current turn continues [Cancel]`,
+  SecretField: `API KEY  ••••••••••••••••••••  [Show]
+[OK] Saved`,
+  ListPicker: `:: Search models
+> ▸ gpt-6.2-sol       256k  ★
+  claude-opus-5-5    200k
+  local-mini  [offline]  (unavailable)`,
+  ReviewFileList: `Changes 3 files · 1/3 viewed
+▸ M src/composer.rs   +18 -3  [ ]  [✓]`,
 };
 
 export function previewArt(item: CatalogEntry): string {

@@ -1,0 +1,40 @@
+
+  :: L1 SNAPSHOT RESIZABLE / DEFAULT
+
+   Files             ▾ Collapse │ DETAIL
+   FILES                        │ > double-click divider resets sizes
+  │> drag / Ctrl+Arrow step 20  │
+  Step 20 / reset on double-click / narrow windows stack below 620px.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

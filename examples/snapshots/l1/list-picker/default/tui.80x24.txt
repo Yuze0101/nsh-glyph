@@ -1,0 +1,24 @@
+
+  :: L1 SNAPSHOT LIST-PICKER / DEFAULT
+
+  ┌────────────────────────────────────────────────────────────────────┐
+  │ :: SEARCH Search models...                                         │
+  │  :: OpenAI                                                         │
+  │ ▸ gpt-6.2-sol reasoning · tools · vision       256k [default]   ★  │
+  │   gpt-6.1-mini fast · cheap                               128k  ☆  │
+  │  :: Anthropic                                                      │
+  │   claude-opus-5-5 long context · coding                   200k  ☆  │
+  │  :: Local · unavailable                                            │
+  │   local-mini offline runtime                 32k not connected  ☆  │
+  │ ↑↓ Move Enter Select Esc Close                                     │
+  └────────────────────────────────────────────────────────────────────┘
+
+
+
+
+
+
+
+
+
+

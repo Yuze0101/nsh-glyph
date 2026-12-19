@@ -1,0 +1,3668 @@
+{
+  "schema": 1,
+  "matrix": "matrix.json",
+  "coordinate": {
+    "tui": {
+      "width": 120,
+      "height": 40,
+      "narrow": {
+        "width": 80,
+        "height": 24
+      },
+      "formats": [
+        "txt",
+        "cells.json"
+      ]
+    },
+    "gui": {
+      "width": 1200,
+      "height": 800,
+      "formats": [
+        "png"
+      ]
+    }
+  },
+  "themes": {
+    "light": {
+      "id": "ascii",
+      "scheme": "light",
+      "files": {
+        "tui": "tui.txt",
+        "cells": "tui.cells.json",
+        "tui.80x24": "tui.80x24.txt",
+        "cells.80x24": "tui.80x24.cells.json",
+        "gui": "gui.png"
+      }
+    },
+    "dark": {
+      "id": "ascii",
+      "scheme": "dark",
+      "files": {
+        "tui": "dark.tui.txt",
+        "cells": "dark.tui.cells.json",
+        "tui.80x24": "dark.tui.80x24.txt",
+        "cells.80x24": "dark.tui.80x24.cells.json",
+        "gui": "dark.gui.png"
+      }
+    },
+    "mono": {
+      "id": "monochrome",
+      "scheme": "light",
+      "files": {
+        "tui": "mono.tui.txt",
+        "cells": "mono.tui.cells.json",
+        "tui.80x24": "mono.tui.80x24.txt",
+        "cells.80x24": "mono.tui.80x24.cells.json",
+        "gui": "mono.gui.png"
+      }
+    }
+  },
+  "applicability": {
+    "themes": [
+      "light",
+      "dark",
+      "mono"
+    ],
+    "dialects": [
+      "tui",
+      "gui"
+    ],
+    "components": {
+      "ref-chip": {
+        "default": {
+          "tui": {
+            "status": "applicable"
+          },
+          "gui": {
+            "status": "applicable"
+          }
+        },
+        "failed": {
+          "tui": {
+            "status": "applicable"
+          },
+          "gui": {
+            "status": "applicable"
+          }
+        },
+        "removed": {
+          "tui": {
+            "status": "applicable"
+          },
+          "gui": {
+            "status": "applicable"
+          }
+        }
+      },
+      "attachment-strip": {
+        "optimized": {
+          "tui": {
+            "status": "applicable"
+          },
+          "gui": {
+            "status": "applicable"
+          }
+        },
+        "rejected": {
+          "tui": {
+            "status": "applicable"
+          },
+          "gui": {
+            "status": "applicable"
+          }
+        }
+      },
+      "queue-list": {
+        "editing": {
+          "tui": {
+            "status": "applicable"
+          },
+          "gui": {
+            "status": "applicable"
+          }
+        },
+        "collapsed": {
+          "tui": {
+            "status": "applicable"
+          },
+          "gui": {
+            "status": "applicable"
+          }
+        }
+      },
+      "checklist": {
+        "mixed": {
+          "tui": {
+            "status": "applicable"
+          },
+          "gui": {
+            "status": "applicable"
+          }
+        },
+        "completed": {
+          "tui": {
+            "status": "applicable"
+          },
+          "gui": {
+            "status": "applicable"
+          }
+        }
+      },
+      "decision-card": {
+        "pending": {
+          "tui": {
+            "status": "applicable"
+          },
+          "gui": {
+            "status": "applicable"
+          }
+        },
+        "expired": {
+          "tui": {
+            "status": "applicable"
+          },
+          "gui": {
+            "status": "applicable"
+          }
+        }
+      },
+      "question-form": {
+        "single": {
+          "tui": {
+            "status": "applicable"
+          },
+          "gui": {
+            "status": "applicable"
+          }
+        },
+        "answered": {
+          "tui": {
+            "status": "applicable"
+          },
+          "gui": {
+            "status": "applicable"
+          }
+        }
+      },
+      "elapsed-timer": {
+        "running": {
+          "tui": {
+            "status": "applicable"
+          },
+          "gui": {
+            "status": "applicable"
+          }
+        },
+        "timeout": {
+          "tui": {
+            "status": "applicable"
+          },
+          "gui": {
+            "status": "applicable"
+          }
+        }
+      },
+      "shimmer-label": {
+        "running": {
+          "tui": {
+            "status": "applicable"
+          },
+          "gui": {
+            "status": "applicable"
+          }
+        },
+        "failed": {
+          "tui": {
+            "status": "applicable"
+          },
+          "gui": {
+            "status": "applicable"
+          }
+        }
+      },
+      "notice-banner": {
+        "info": {
+          "tui": {
+            "status": "applicable"
+          },
+          "gui": {
+            "status": "applicable"
+          }
+        },
+        "warning": {
+          "tui": {
+            "status": "applicable"
+          },
+          "gui": {
+            "status": "applicable"
+          }
+        },
+        "danger": {
+          "tui": {
+            "status": "applicable"
+          },
+          "gui": {
+            "status": "applicable"
+          }
+        }
+      },
+      "error-state": {
+        "rate-limit": {
+          "tui": {
+            "status": "applicable"
+          },
+          "gui": {
+            "status": "applicable"
+          }
+        },
+        "details": {
+          "tui": {
+            "status": "applicable"
+          },
+          "gui": {
+            "status": "applicable"
+          }
+        }
+      },
+      "reconnect-bar": {
+        "reconnecting": {
+          "tui": {
+            "status": "applicable"
+          },
+          "gui": {
+            "status": "applicable"
+          }
+        },
+        "recovered": {
+          "tui": {
+            "status": "applicable"
+          },
+          "gui": {
+            "status": "applicable"
+          }
+        }
+      },
+      "secret-field": {
+        "masked": {
+          "tui": {
+            "status": "applicable"
+          },
+          "gui": {
+            "status": "applicable"
+          }
+        },
+        "invalid": {
+          "tui": {
+            "status": "applicable"
+          },
+          "gui": {
+            "status": "applicable"
+          }
+        }
+      },
+      "list-picker": {
+        "default": {
+          "tui": {
+            "status": "applicable"
+          },
+          "gui": {
+            "status": "applicable"
+          }
+        },
+        "unavailable": {
+          "tui": {
+            "status": "applicable"
+          },
+          "gui": {
+            "status": "applicable"
+          }
+        }
+      },
+      "review-file-list": {
+        "default": {
+          "tui": {
+            "status": "applicable"
+          },
+          "gui": {
+            "status": "applicable"
+          }
+        },
+        "empty": {
+          "tui": {
+            "status": "applicable"
+          },
+          "gui": {
+            "status": "applicable"
+          }
+        }
+      },
+      "resizable": {
+        "default": {
+          "tui": {
+            "status": "applicable"
+          },
+          "gui": {
+            "status": "applicable"
+          }
+        },
+        "collapsed": {
+          "tui": {
+            "status": "applicable"
+          },
+          "gui": {
+            "status": "applicable"
+          }
+        }
+      },
+      "diff-view": {
+        "review": {
+          "tui": {
+            "status": "applicable"
+          },
+          "gui": {
+            "status": "applicable"
+          }
+        },
+        "invalid": {
+          "tui": {
+            "status": "applicable"
+          },
+          "gui": {
+            "status": "applicable"
+          }
+        }
+      },
+      "composer": {
+        "slots": {
+          "tui": {
+            "status": "applicable"
+          },
+          "gui": {
+            "status": "applicable"
+          }
+        },
+        "shell": {
+          "tui": {
+            "status": "applicable"
+          },
+          "gui": {
+            "status": "applicable"
+          }
+        },
+        "invalid": {
+          "tui": {
+            "status": "applicable"
+          },
+          "gui": {
+            "status": "applicable"
+          }
+        }
+      },
+      "command": {
+        "default": {
+          "tui": {
+            "status": "applicable"
+          },
+          "gui": {
+            "status": "applicable"
+          }
+        },
+        "empty": {
+          "tui": {
+            "status": "applicable"
+          },
+          "gui": {
+            "status": "applicable"
+          }
+        }
+      },
+      "tool-call": {
+        "running": {
+          "tui": {
+            "status": "applicable"
+          },
+          "gui": {
+            "status": "applicable"
+          }
+        },
+        "error": {
+          "tui": {
+            "status": "applicable"
+          },
+          "gui": {
+            "status": "applicable"
+          }
+        }
+      },
+      "tree": {
+        "files": {
+          "tui": {
+            "status": "applicable"
+          },
+          "gui": {
+            "status": "applicable"
+          }
+        },
+        "error": {
+          "tui": {
+            "status": "applicable"
+          },
+          "gui": {
+            "status": "applicable"
+          }
+        }
+      },
+      "toggle-group": {
+        "single": {
+          "tui": {
+            "status": "applicable"
+          },
+          "gui": {
+            "status": "applicable"
+          }
+        },
+        "disabled": {
+          "tui": {
+            "status": "applicable"
+          },
+          "gui": {
+            "status": "applicable"
+          }
+        }
+      },
+      "kbd": {
+        "labels": {
+          "tui": {
+            "status": "applicable"
+          },
+          "gui": {
+            "status": "applicable"
+          }
+        },
+        "symbols": {
+          "tui": {
+            "status": "applicable"
+          },
+          "gui": {
+            "status": "applicable"
+          }
+        }
+      },
+      "switch": {
+        "off": {
+          "tui": {
+            "status": "applicable"
+          },
+          "gui": {
+            "status": "applicable"
+          }
+        },
+        "on": {
+          "tui": {
+            "status": "applicable"
+          },
+          "gui": {
+            "status": "applicable"
+          }
+        },
+        "disabled": {
+          "tui": {
+            "status": "applicable"
+          },
+          "gui": {
+            "status": "applicable"
+          }
+        }
+      },
+      "input": {
+        "invalid": {
+          "tui": {
+            "status": "applicable"
+          },
+          "gui": {
+            "status": "applicable"
+          }
+        },
+        "disabled": {
+          "tui": {
+            "status": "applicable"
+          },
+          "gui": {
+            "status": "applicable"
+          }
+        }
+      }
+    }
+  },
+  "summary": {
+    "components": 24,
+    "states": 36,
+    "applicable": {
+      "tui": 52,
+      "gui": 52
+    },
+    "files": 780
+  },
+  "files": {
+    "attachment-strip/optimized/dark.gui.png": {
+      "sha256": "cd2371169644fc9d257ce82e5f3ce89d0d910487e3183e164babd51d10eca80c",
+      "bytes": 16575
+    },
+    "attachment-strip/optimized/dark.tui.80x24.cells.json": {
+      "sha256": "d8ed5561ff0637133f1a60bdfd11c1f536412a0911734902da8c24957cadcdbf",
+      "bytes": 18204
+    },
+    "attachment-strip/optimized/dark.tui.80x24.txt": {
+      "sha256": "321ea966b599667b6911b7955a8eb1b591a5aa9897101da884b0d55c80735842",
+      "bytes": 406
+    },
+    "attachment-strip/optimized/dark.tui.cells.json": {
+      "sha256": "746e1e1ccf0cdc978c41a41cb0c1863cf22b0833a66df72caede321f00e55267",
+      "bytes": 22782
+    },
+    "attachment-strip/optimized/dark.tui.txt": {
+      "sha256": "0e3e91918b0cb6b49dc826a8d931b25cab9144b11425770240febcb334a8bcbe",
+      "bytes": 449
+    },
+    "attachment-strip/optimized/gui.png": {
+      "sha256": "7cdabaa2c1efd547db14c59db6423a40adba8654d44600d194b22cd865d55d91",
+      "bytes": 16628
+    },
+    "attachment-strip/optimized/mono.gui.png": {
+      "sha256": "c4411a174b8972a4476298d4b2bc68786a54abd39376f51375cb697ba96cd086",
+      "bytes": 16233
+    },
+    "attachment-strip/optimized/mono.tui.80x24.cells.json": {
+      "sha256": "2de88cc51e2b329de1ecb2792deb5b333086827b403a31ba533b338160a8e1c8",
+      "bytes": 17290
+    },
+    "attachment-strip/optimized/mono.tui.80x24.txt": {
+      "sha256": "2f2ea0b4a3d9eef91937561b1c723dd3401b1ad14ebd442c92435383cd2c5d71",
+      "bytes": 404
+    },
+    "attachment-strip/optimized/mono.tui.cells.json": {
+      "sha256": "e519cebffabd9dbdb1f6ad21deed0cd5af0f06730b0b4ccb0acfa14815ff187e",
+      "bytes": 21863
+    },
+    "attachment-strip/optimized/mono.tui.txt": {
+      "sha256": "affa4fdee1370bc6b229c4d2dbdc7766a1cf758559a07f30d32f60f379c3bb01",
+      "bytes": 441
+    },
+    "attachment-strip/optimized/tui.80x24.cells.json": {
+      "sha256": "c2b4bf234277681f49348ac748bcd132d2a35b865adbe42aad6aae5063961ada",
+      "bytes": 18205
+    },
+    "attachment-strip/optimized/tui.80x24.txt": {
+      "sha256": "321ea966b599667b6911b7955a8eb1b591a5aa9897101da884b0d55c80735842",
+      "bytes": 406
+    },
+    "attachment-strip/optimized/tui.cells.json": {
+      "sha256": "a886f0147994ac026dd48b69cd75758b15eafa3700c30b68d5c9e85608398bc9",
+      "bytes": 22783
+    },
+    "attachment-strip/optimized/tui.txt": {
+      "sha256": "0e3e91918b0cb6b49dc826a8d931b25cab9144b11425770240febcb334a8bcbe",
+      "bytes": 449
+    },
+    "attachment-strip/rejected/dark.gui.png": {
+      "sha256": "c79e440e63145a902c2ca03bfcec0eef03af664a26e1fb424f2d7b79d49c1571",
+      "bytes": 19996
+    },
+    "attachment-strip/rejected/dark.tui.80x24.cells.json": {
+      "sha256": "87d47f81233ed52bed970951b6b911e9cead7401e2d0979df6e404ac137a7c6c",
+      "bytes": 15469
+    },
+    "attachment-strip/rejected/dark.tui.80x24.txt": {
+      "sha256": "1a1907a0fb5ee30615bde209ebdccaf3517292f900c767705fb485a3c5a5091b",
+      "bytes": 376
+    },
+    "attachment-strip/rejected/dark.tui.cells.json": {
+      "sha256": "008638969d70162140646ac5a5f90c330e16c9fdcc2aa8b90af4797cc5431348",
+      "bytes": 20036
+    },
+    "attachment-strip/rejected/dark.tui.txt": {
+      "sha256": "274b5269d6b27683b910f49bcc5b19dfd0b1b5d1072a2353307e48312bdbc758",
+      "bytes": 410
+    },
+    "attachment-strip/rejected/gui.png": {
+      "sha256": "7c41fb822fd538414e249fc9c80fb700cbc77897d07c8c433ca1629deb1591c0",
+      "bytes": 20115
+    },
+    "attachment-strip/rejected/mono.gui.png": {
+      "sha256": "cc377891f6ecfb1d226ec3f3b63eff5da498e86af1c4d85c23d5a8184762ca33",
+      "bytes": 19745
+    },
+    "attachment-strip/rejected/mono.tui.80x24.cells.json": {
+      "sha256": "9dcebd064de8aefe4c278ec05f4b8f8f46f2891aa6d37a4cb1d2c5a351f1f189",
+      "bytes": 14553
+    },
+    "attachment-strip/rejected/mono.tui.80x24.txt": {
+      "sha256": "859dbab83a2731a6bd3cc37364178933e36cbaa24ac1df5a12e602cad2e06c9d",
+      "bytes": 373
+    },
+    "attachment-strip/rejected/mono.tui.cells.json": {
+      "sha256": "aa5aefe06309ecd9bb8c695aa88fffd62dc58d3a893867c51962a5f1256d7b54",
+      "bytes": 19116
+    },
+    "attachment-strip/rejected/mono.tui.txt": {
+      "sha256": "794f1a8dabf907780ffef58423d831d010f917562e5c8c231bcfecbcec0144a6",
+      "bytes": 403
+    },
+    "attachment-strip/rejected/tui.80x24.cells.json": {
+      "sha256": "a1f361a8dbf8f7dbc65af3e7689084d8d4eaac9aba5b37eca91d5bda0d571350",
+      "bytes": 15470
+    },
+    "attachment-strip/rejected/tui.80x24.txt": {
+      "sha256": "1a1907a0fb5ee30615bde209ebdccaf3517292f900c767705fb485a3c5a5091b",
+      "bytes": 376
+    },
+    "attachment-strip/rejected/tui.cells.json": {
+      "sha256": "a75a677e023dabcf5c01075f8115848723d52d4110b22e2aeeb6005e291a4cd4",
+      "bytes": 20037
+    },
+    "attachment-strip/rejected/tui.txt": {
+      "sha256": "274b5269d6b27683b910f49bcc5b19dfd0b1b5d1072a2353307e48312bdbc758",
+      "bytes": 410
+    },
+    "checklist/completed/dark.gui.png": {
+      "sha256": "b2b89c329a198c5ad5a9201fad6af770329117fa8b4b147e29b9cceb94ec89de",
+      "bytes": 10335
+    },
+    "checklist/completed/dark.tui.80x24.cells.json": {
+      "sha256": "07490b9417ce272bb59159140ffdf5ae81135d69b2714d86ab4fd1e5f4906ef9",
+      "bytes": 10252
+    },
+    "checklist/completed/dark.tui.80x24.txt": {
+      "sha256": "69285dd9b9d7d90e390f2cf9774f6790b226c382da8336c4cafa43bba28fc142",
+      "bytes": 159
+    },
+    "checklist/completed/dark.tui.cells.json": {
+      "sha256": "1b76ceb342c0ba4315af8ce1f77f57958952cfe0dbe17293d92dbb67d869dced",
+      "bytes": 14804
+    },
+    "checklist/completed/dark.tui.txt": {
+      "sha256": "c82da90d6e5031e9da161392c8b4e000c9ad0e9d8d74498ab9ce0a33e00b639a",
+      "bytes": 175
+    },
+    "checklist/completed/gui.png": {
+      "sha256": "067aac4edc481b3637167e6c871cc9cb69b11ae9a9ff334f6a54785e7349637f",
+      "bytes": 10369
+    },
+    "checklist/completed/mono.gui.png": {
+      "sha256": "0d2e05a7f585886cc8547cf9ced4341309ca6505a42eefa9bbcdcbb43ccbdb5a",
+      "bytes": 10108
+    },
+    "checklist/completed/mono.tui.80x24.cells.json": {
+      "sha256": "cd6b7b2d3e67c80402ebc6173ad25d3881e5092fef472a2623e51afda9554553",
+      "bytes": 9340
+    },
+    "checklist/completed/mono.tui.80x24.txt": {
+      "sha256": "62b9d8b36353075883a5c070da7d411ef3d86e990c6273dcda759f8b339b13d4",
+      "bytes": 157
+    },
+    "checklist/completed/mono.tui.cells.json": {
+      "sha256": "7b3205bfae31a2a21bb63fec7f7ecd24c5fdc3215cc3dcdfa1d65e9ed24bd3d4",
+      "bytes": 13891
+    },
+    "checklist/completed/mono.tui.txt": {
+      "sha256": "49dc960cf9d694b0ce4b6f45980f12760269b589ff331a0ee4274e1626d57943",
+      "bytes": 173
+    },
+    "checklist/completed/tui.80x24.cells.json": {
+      "sha256": "2acac9ab8ea859bad6835ee1d14ed44b7c44074a323062049e089d63880678e7",
+      "bytes": 10253
+    },
+    "checklist/completed/tui.80x24.txt": {
+      "sha256": "69285dd9b9d7d90e390f2cf9774f6790b226c382da8336c4cafa43bba28fc142",
+      "bytes": 159
+    },
+    "checklist/completed/tui.cells.json": {
+      "sha256": "77df527116e312af90191a8235f94ed4fde7347460ccdd88771afc6fb9d7f672",
+      "bytes": 14805
+    },
+    "checklist/completed/tui.txt": {
+      "sha256": "c82da90d6e5031e9da161392c8b4e000c9ad0e9d8d74498ab9ce0a33e00b639a",
+      "bytes": 175
+    },
+    "checklist/mixed/dark.gui.png": {
+      "sha256": "13e49cd50e44bc5c8dfb0efca011a3d69206282fc8e419af864f412ae3654584",
+      "bytes": 22404
+    },
+    "checklist/mixed/dark.tui.80x24.cells.json": {
+      "sha256": "260d04693951b5dbb7947b39da25475cacda4463da0b8fd93af9bb8f710d14e8",
+      "bytes": 17354
+    },
+    "checklist/mixed/dark.tui.80x24.txt": {
+      "sha256": "2c9faede96f85d0d7e9fb105039de00a78ce30ba08d2a20cc39fe47378e2595e",
+      "bytes": 403
+    },
+    "checklist/mixed/dark.tui.cells.json": {
+      "sha256": "967679644a77faf47953a8ced6fadf1da9228a0d961152689aa110c70f2ed1ec",
+      "bytes": 21905
+    },
+    "checklist/mixed/dark.tui.txt": {
+      "sha256": "1a8ae690da1997ae8ec67266580b26d2e53157f1b01c6fcd9fde49ae16a1d888",
+      "bytes": 419
+    },
+    "checklist/mixed/gui.png": {
+      "sha256": "631e1fd6babe5893cae5dfefd152dd7281ba9ca5948db2bc6c66866a34f872d3",
+      "bytes": 22794
+    },
+    "checklist/mixed/mono.gui.png": {
+      "sha256": "cd5b0e7a4b9ab274176fa0cbbb3b2b4994fe0dc48348aadd727319de20f4f425",
+      "bytes": 22345
+    },
+    "checklist/mixed/mono.tui.80x24.cells.json": {
+      "sha256": "6e5e3b02b5bdc37d259461285f8adbb76f28cc917bdbe4a0662a2f27d87b9736",
+      "bytes": 16853
+    },
+    "checklist/mixed/mono.tui.80x24.txt": {
+      "sha256": "6da2f4022643c0549a6f4cc769cc4d2542773f2394a93afdfca0c040f3958f35",
+      "bytes": 396
+    },
+    "checklist/mixed/mono.tui.cells.json": {
+      "sha256": "92baa4385f7c7847d95b886245f3c910bff00e9182d3f659dffd4aa6c24ff9a2",
+      "bytes": 21401
+    },
+    "checklist/mixed/mono.tui.txt": {
+      "sha256": "e5f44b7562c840a2ab67fab787d72245c268244aa1e6f00d7e5e25eba13daf4a",
+      "bytes": 412
+    },
+    "checklist/mixed/tui.80x24.cells.json": {
+      "sha256": "bdf9890bc3bc818e2ca4971c4cda1f7e7a52e46e7a60601745b9a408e75cb389",
+      "bytes": 17355
+    },
+    "checklist/mixed/tui.80x24.txt": {
+      "sha256": "2c9faede96f85d0d7e9fb105039de00a78ce30ba08d2a20cc39fe47378e2595e",
+      "bytes": 403
+    },
+    "checklist/mixed/tui.cells.json": {
+      "sha256": "b55318e41a8d0e57dd362ca16bebe94f91fca44747a2557802b064d13a782c5c",
+      "bytes": 21906
+    },
+    "checklist/mixed/tui.txt": {
+      "sha256": "1a8ae690da1997ae8ec67266580b26d2e53157f1b01c6fcd9fde49ae16a1d888",
+      "bytes": 419
+    },
+    "command/default/dark.gui.png": {
+      "sha256": "d242f3f69af909b63efb9385604749a44e72a372e4e8dbd808415dad44e09664",
+      "bytes": 28321
+    },
+    "command/default/dark.tui.80x24.cells.json": {
+      "sha256": "3e1a77c88f89be834105e27d8aed590be3eab67a45ea4671430bb14436cc4544",
+      "bytes": 27946
+    },
+    "command/default/dark.tui.80x24.txt": {
+      "sha256": "5dff0e6b8d5fbe8fbdcef5e15bf455a8cd0a6536f27d76e1ff4075d5adb81fe2",
+      "bytes": 1555
+    },
+    "command/default/dark.tui.cells.json": {
+      "sha256": "716eedf28f346759b068348070a26a340a0b86772ad9bcabf03f57bb5544d106",
+      "bytes": 32498
+    },
+    "command/default/dark.tui.txt": {
+      "sha256": "e144ec939d5d75e24f2e5b426a24e4f7c1a5b37350880f4b2f875fe2626cfaf1",
+      "bytes": 1571
+    },
+    "command/default/gui.png": {
+      "sha256": "b3c9d33c7f1cc316e14bb4d2a29260e331c2521d47088060aecb469af39731b7",
+      "bytes": 28376
+    },
+    "command/default/mono.gui.png": {
+      "sha256": "112ce8e66d0bb286f3b5ce24d1f8871e2ee866a94379a6b0a3c63f4094e4b2e1",
+      "bytes": 27472
+    },
+    "command/default/mono.tui.80x24.cells.json": {
+      "sha256": "b405bd50932da4c40c6857165b13dafe2e9ba470b4bda34c71dcf79fb456580a",
+      "bytes": 27495
+    },
+    "command/default/mono.tui.80x24.txt": {
+      "sha256": "da122164df56417b5eb494051ddf76bb50877015e0af1327588c3ef2e0d2cd52",
+      "bytes": 1541
+    },
+    "command/default/mono.tui.cells.json": {
+      "sha256": "80c4c6d614f25ac27e57fffe18a457c187a5b2fa28fb721bdda23c6f469074e9",
+      "bytes": 32047
+    },
+    "command/default/mono.tui.txt": {
+      "sha256": "b023a7ac4ecd4cee6a2f8bb44cd98c1a53880ad62a43467ae5cbfbae24965cb6",
+      "bytes": 1557
+    },
+    "command/default/tui.80x24.cells.json": {
+      "sha256": "8904b39fed774d1bc1e21d4c1229d383baa6e43d69aa45b2302577a26f43751f",
+      "bytes": 27947
+    },
+    "command/default/tui.80x24.txt": {
+      "sha256": "5dff0e6b8d5fbe8fbdcef5e15bf455a8cd0a6536f27d76e1ff4075d5adb81fe2",
+      "bytes": 1555
+    },
+    "command/default/tui.cells.json": {
+      "sha256": "7b8dd87a30a94d89562aaaa7c5dc805cf0cbe603bdda1e472d9fa69ff72e089f",
+      "bytes": 32499
+    },
+    "command/default/tui.txt": {
+      "sha256": "e144ec939d5d75e24f2e5b426a24e4f7c1a5b37350880f4b2f875fe2626cfaf1",
+      "bytes": 1571
+    },
+    "command/empty/dark.gui.png": {
+      "sha256": "77392b5a8419d21cf9e9b8390c1642345e6a0d6d8b595b04bdad8245f80e8a12",
+      "bytes": 15922
+    },
+    "command/empty/dark.tui.80x24.cells.json": {
+      "sha256": "1fe5f321f2a85f611ea707c6189de3c3d91e6e6d804a87c28cc296b68b4acda4",
+      "bytes": 18040
+    },
+    "command/empty/dark.tui.80x24.txt": {
+      "sha256": "3a5fab186f9bec309a7a68ed33eba4696cb88a4bddbabef304408eb3f2419808",
+      "bytes": 1146
+    },
+    "command/empty/dark.tui.cells.json": {
+      "sha256": "cc6f937ad52e82873d956564a7f5ace6d275e6800e7adfd04423579cdc60d771",
+      "bytes": 22592
+    },
+    "command/empty/dark.tui.txt": {
+      "sha256": "2271361cfcd4b200e2ce8c185ed856fb742e3680b53c317221027589b6ce6d1c",
+      "bytes": 1162
+    },
+    "command/empty/gui.png": {
+      "sha256": "8586a58cf3d1f88917ad582a618e312a9f6b6daa8e19ff1fb1cf588dd984dab6",
+      "bytes": 16030
+    },
+    "command/empty/mono.gui.png": {
+      "sha256": "3c28b67855a79995bd4ae9f6f18d2e21d6a6343400d6202c5746a28714221278",
+      "bytes": 15787
+    },
+    "command/empty/mono.tui.80x24.cells.json": {
+      "sha256": "2f1e610dd90d0ee36522e6711e150c91a797b1acfa4c1b7eaea7ca3d73b2054d",
+      "bytes": 18496
+    },
+    "command/empty/mono.tui.80x24.txt": {
+      "sha256": "fc982f7e27bc193ca49fa1944b9d56f471e8bfb20e1991f6b7ba12b8eb2d269c",
+      "bytes": 1137
+    },
+    "command/empty/mono.tui.cells.json": {
+      "sha256": "a2e5450e6c6dbb40432bf4134280a9062436e57d5b506878c6cbc6d67a666cf2",
+      "bytes": 23048
+    },
+    "command/empty/mono.tui.txt": {
+      "sha256": "819e1ab2ca984d33aed19779f068c78722743b0f7b379d021da2319a84ebb70a",
+      "bytes": 1153
+    },
+    "command/empty/tui.80x24.cells.json": {
+      "sha256": "a113c5f5dd475ae03892aacb4404f01337a3f2d60f5d6413376fa523f24e1404",
+      "bytes": 18041
+    },
+    "command/empty/tui.80x24.txt": {
+      "sha256": "3a5fab186f9bec309a7a68ed33eba4696cb88a4bddbabef304408eb3f2419808",
+      "bytes": 1146
+    },
+    "command/empty/tui.cells.json": {
+      "sha256": "88e68dc471b1c81dc22b02147be2d86238adbe580e77041a0a574bc698965550",
+      "bytes": 22593
+    },
+    "command/empty/tui.txt": {
+      "sha256": "2271361cfcd4b200e2ce8c185ed856fb742e3680b53c317221027589b6ce6d1c",
+      "bytes": 1162
+    },
+    "composer/invalid/dark.gui.png": {
+      "sha256": "53a1c058281502573252ad3ac7a540be0fa9f0cf4084302006e59e0af14d51bb",
+      "bytes": 15835
+    },
+    "composer/invalid/dark.tui.80x24.cells.json": {
+      "sha256": "abfdbcaad90bc79b38a287b9f69388f5ad0ee847d75621016ec398e70ccd2e38",
+      "bytes": 14037
+    },
+    "composer/invalid/dark.tui.80x24.txt": {
+      "sha256": "831ce07bb89d79c10de0a387776d53a48c075b849d95e962a99f312a3d949695",
+      "bytes": 765
+    },
+    "composer/invalid/dark.tui.cells.json": {
+      "sha256": "29a1c0eba7e4bb56a341d8ca04c5787a62b22dcbae115385caa9d746570bb629",
+      "bytes": 18670
+    },
+    "composer/invalid/dark.tui.txt": {
+      "sha256": "1104fe9efa106f24144dfc05ade0e09f1c3d2952658b6eb85540925a638ac294",
+      "bytes": 862
+    },
+    "composer/invalid/gui.png": {
+      "sha256": "d67b7a7a3afa6bca4f88ae699d0bcb254cad30831439b3b49485d1ecdb7c426a",
+      "bytes": 15896
+    },
+    "composer/invalid/mono.gui.png": {
+      "sha256": "4870b79c7f14905f231e195dfb8b522d43496182e8b5f7e7ca6f6db1e5c57738",
+      "bytes": 15693
+    },
+    "composer/invalid/mono.tui.80x24.cells.json": {
+      "sha256": "e8a9183ab08cd6baac1051a10a65fb870f62c336baccab8b18268a7f9d6dbbff",
+      "bytes": 14498
+    },
+    "composer/invalid/mono.tui.80x24.txt": {
+      "sha256": "4d69f32bae9242c0ea706e44a5f53cd2f73ffbc17ddf9f0b3c36d46b253dce52",
+      "bytes": 777
+    },
+    "composer/invalid/mono.tui.cells.json": {
+      "sha256": "bf803d2ccb8be4a5da218ef91f961bf565ed04c0baa6884f50471ce9a262943b",
+      "bytes": 19113
+    },
+    "composer/invalid/mono.tui.txt": {
+      "sha256": "4f84cb53167a6ad446a9106a62d7fbf4b3b9ea5149ab3e88ac459f2fac11be71",
+      "bytes": 856
+    },
+    "composer/invalid/tui.80x24.cells.json": {
+      "sha256": "6c7a5b15f67b3b848968a3f77287912d4dba8722ac963e8a220b2b82da642d30",
+      "bytes": 14038
+    },
+    "composer/invalid/tui.80x24.txt": {
+      "sha256": "831ce07bb89d79c10de0a387776d53a48c075b849d95e962a99f312a3d949695",
+      "bytes": 765
+    },
+    "composer/invalid/tui.cells.json": {
+      "sha256": "962b9772d2c604e261b433afd992db51a092321bb76803e005d4df833733f9ee",
+      "bytes": 18671
+    },
+    "composer/invalid/tui.txt": {
+      "sha256": "1104fe9efa106f24144dfc05ade0e09f1c3d2952658b6eb85540925a638ac294",
+      "bytes": 862
+    },
+    "composer/shell/dark.gui.png": {
+      "sha256": "da20135db6f83b4efb1f4cf35be0b8cc60b0f1606b2468f7f5e8388481ce9324",
+      "bytes": 12786
+    },
+    "composer/shell/dark.tui.80x24.cells.json": {
+      "sha256": "5ffe27d88f08fd9011d4a0bfaebd4bd6ef7cd2041232ffa5556b7b294c0794ec",
+      "bytes": 13562
+    },
+    "composer/shell/dark.tui.80x24.txt": {
+      "sha256": "90d5afcaecefc97afa18f60ea4ee8d3921686ae20eb8e9f0f2a93a6c02635234",
+      "bytes": 763
+    },
+    "composer/shell/dark.tui.cells.json": {
+      "sha256": "8f7b3eada334bec2ba3f0096cd9713e6ed55ac93ffad59faeb90db1dfe24e62e",
+      "bytes": 18195
+    },
+    "composer/shell/dark.tui.txt": {
+      "sha256": "40bd1764ccb0bc2eb5036b25ecb5405610baef6e2507bbafd5db1f5dbd0dceac",
+      "bytes": 860
+    },
+    "composer/shell/gui.png": {
+      "sha256": "71c1a15844fe7b2e30d2c6f77316e8bec67674110236b6fad29151a68f5f9308",
+      "bytes": 12807
+    },
+    "composer/shell/mono.gui.png": {
+      "sha256": "a1f0fa566facc23a42d2465bf7bf17f676419e36a1b6f467d1f0cbc1347e89d7",
+      "bytes": 12530
+    },
+    "composer/shell/mono.tui.80x24.cells.json": {
+      "sha256": "7288272d463bc1c10180ea65f0810b19592f17eba08da0581f96833b3d41c1fb",
+      "bytes": 14491
+    },
+    "composer/shell/mono.tui.80x24.txt": {
+      "sha256": "44ec30795c9e59c68684fd6e5aad55b27c9a10061ca11b712d4081fe18faeb42",
+      "bytes": 775
+    },
+    "composer/shell/mono.tui.cells.json": {
+      "sha256": "09d88b834560bd6b4b330857089c14bd189f564fb67c52052a38aff1e8762d51",
+      "bytes": 19106
+    },
+    "composer/shell/mono.tui.txt": {
+      "sha256": "3f5118db1458dcaf3338649aa913e8c048c23aa41539431afdb81fa015acb2c4",
+      "bytes": 854
+    },
+    "composer/shell/tui.80x24.cells.json": {
+      "sha256": "412b264c27de7a6c260e3ccf8411a7e7bd8fb08238cdc8df2780d21efabf5a10",
+      "bytes": 13563
+    },
+    "composer/shell/tui.80x24.txt": {
+      "sha256": "90d5afcaecefc97afa18f60ea4ee8d3921686ae20eb8e9f0f2a93a6c02635234",
+      "bytes": 763
+    },
+    "composer/shell/tui.cells.json": {
+      "sha256": "e9c9f28e76d7edc6db136d78dcd5d466230b066158a8b2c3c161f5f38b617c10",
+      "bytes": 18196
+    },
+    "composer/shell/tui.txt": {
+      "sha256": "40bd1764ccb0bc2eb5036b25ecb5405610baef6e2507bbafd5db1f5dbd0dceac",
+      "bytes": 860
+    },
+    "composer/slots/dark.gui.png": {
+      "sha256": "6a07f384e3f8cb835a70f6280394d669d050de104d47849e173ff6466167ccec",
+      "bytes": 17018
+    },
+    "composer/slots/dark.tui.80x24.cells.json": {
+      "sha256": "de03acc03554aedceea90b7d580d440594fc1ca959fd96886618719497949adc",
+      "bytes": 19256
+    },
+    "composer/slots/dark.tui.80x24.txt": {
+      "sha256": "e645828e3e2b195d79e03261e45fe7602aabee49b5907a41f3516884b243654c",
+      "bytes": 1016
+    },
+    "composer/slots/dark.tui.cells.json": {
+      "sha256": "9b1c98d4ebee625b6fd7b2c508defda5088fb81c10bd1ac53d12d77a08e6146d",
+      "bytes": 23916
+    },
+    "composer/slots/dark.tui.txt": {
+      "sha256": "1e18e802f12442270d293cf20923eb08cffc31479e3fcfd2e03a17e7d74f0b57",
+      "bytes": 1140
+    },
+    "composer/slots/gui.png": {
+      "sha256": "89ef12c9a1e547b90dd3f17e0a4ee3213db0f52d0af92908c079cb15e7a9eb49",
+      "bytes": 17157
+    },
+    "composer/slots/mono.gui.png": {
+      "sha256": "8e90d08d6a9a602565b7aedd4daab7b251c32ade51bfbfb37ed1a50b76bfa55a",
+      "bytes": 16924
+    },
+    "composer/slots/mono.tui.80x24.cells.json": {
+      "sha256": "54f9e01a81b3c3a9d105e4df51c225656425b15b398e235b8312642a82c0df51",
+      "bytes": 19747
+    },
+    "composer/slots/mono.tui.80x24.txt": {
+      "sha256": "d140e865a7f99ccc3f6b60fa2611a2e0bf86ae4f757e6abf9254a1a8ca4a24c4",
+      "bytes": 1031
+    },
+    "composer/slots/mono.tui.cells.json": {
+      "sha256": "d6b8f01e37b08655cb9cc38516c4ea667ae20684ff7009fb476917ad81792f5c",
+      "bytes": 24383
+    },
+    "composer/slots/mono.tui.txt": {
+      "sha256": "8bee49c4e80f8914df7820c620e8f8d192ef4727de17e44c811a9db305808428",
+      "bytes": 1131
+    },
+    "composer/slots/tui.80x24.cells.json": {
+      "sha256": "eb28e18d6ac523c79a639585f30948e59d72e41f5984c7e7fed65b23bc980dbc",
+      "bytes": 19257
+    },
+    "composer/slots/tui.80x24.txt": {
+      "sha256": "e645828e3e2b195d79e03261e45fe7602aabee49b5907a41f3516884b243654c",
+      "bytes": 1016
+    },
+    "composer/slots/tui.cells.json": {
+      "sha256": "66154d3c52f3cfba2c9af6c3a9753ca9a266822565a96694fd4c6cc303e06739",
+      "bytes": 23917
+    },
+    "composer/slots/tui.txt": {
+      "sha256": "1e18e802f12442270d293cf20923eb08cffc31479e3fcfd2e03a17e7d74f0b57",
+      "bytes": 1140
+    },
+    "decision-card/expired/dark.gui.png": {
+      "sha256": "fac1d2b456651d977b3b223f45282753bf3bbba312f8c501255a2947696857de",
+      "bytes": 22880
+    },
+    "decision-card/expired/dark.tui.80x24.cells.json": {
+      "sha256": "620b7725dee018cd93984811b733ac57dc834293f4d531f08d192f78d4530a92",
+      "bytes": 13637
+    },
+    "decision-card/expired/dark.tui.80x24.txt": {
+      "sha256": "b00170bffc9316e6eb475841cc62e3105a884accff4b4c43803e92da3a72e224",
+      "bytes": 364
+    },
+    "decision-card/expired/dark.tui.cells.json": {
+      "sha256": "a22988109781846f10e0f49d3db4f698c622187e5dab81e2c14c30ddea119070",
+      "bytes": 18213
+    },
+    "decision-card/expired/dark.tui.txt": {
+      "sha256": "97a41be1d22e5faa861a6dfa9f11f6df918340a30a54d5711cdc42a85a84eb39",
+      "bytes": 404
+    },
+    "decision-card/expired/gui.png": {
+      "sha256": "ef4f44b95b47f92ce7068b3f08775ff781e10b9347f43656afce334e7a44582d",
+      "bytes": 23182
+    },
+    "decision-card/expired/mono.gui.png": {
+      "sha256": "622db8064970eb83cd4673ec2157a41692999609a0aada84ebe9208f94825ce0",
+      "bytes": 22331
+    },
+    "decision-card/expired/mono.tui.80x24.cells.json": {
+      "sha256": "346e6ce7f3e6e8562749a2bd698756bc5cd09326e71d1631e81dcefdda4bed39",
+      "bytes": 15922
+    },
+    "decision-card/expired/mono.tui.80x24.txt": {
+      "sha256": "85fce759d465d2501ea3f4876c29b08c6753c30205b2b353389e3230a37359cf",
+      "bytes": 383
+    },
+    "decision-card/expired/mono.tui.cells.json": {
+      "sha256": "dc3997b536f5b013e68efcb003039330c493d8e28af942c510807a11c0ca6039",
+      "bytes": 20494
+    },
+    "decision-card/expired/mono.tui.txt": {
+      "sha256": "89f9e03e8fd9c5ad2571e0ebcf9a90128d41a9256a771e6c57342ebc728fcfa4",
+      "bytes": 419
+    },
+    "decision-card/expired/tui.80x24.cells.json": {
+      "sha256": "bb09ebac6a1efb965799c889d3dabb1fc343f8387da82d928ed698b536a8528b",
+      "bytes": 13638
+    },
+    "decision-card/expired/tui.80x24.txt": {
+      "sha256": "b00170bffc9316e6eb475841cc62e3105a884accff4b4c43803e92da3a72e224",
+      "bytes": 364
+    },
+    "decision-card/expired/tui.cells.json": {
+      "sha256": "25dd38a1c8a17cfcc2f776c8138fa403d5f18c22dd5dcd8d34db4786e0c3b434",
+      "bytes": 18214
+    },
+    "decision-card/expired/tui.txt": {
+      "sha256": "97a41be1d22e5faa861a6dfa9f11f6df918340a30a54d5711cdc42a85a84eb39",
+      "bytes": 404
+    },
+    "decision-card/pending/dark.gui.png": {
+      "sha256": "4417d0540585444d7a7f853a88e4df38443d3f102a500c017c737c23b6989912",
+      "bytes": 29656
+    },
+    "decision-card/pending/dark.tui.80x24.cells.json": {
+      "sha256": "0b98fed7bcac2a215a6223b4bd6dfaf0190cd5fd112471b4d5d3bc83a8c80842",
+      "bytes": 17823
+    },
+    "decision-card/pending/dark.tui.80x24.txt": {
+      "sha256": "06bcae0c1e3c878f33729440a9a252d05b953af08586f96396fdf01e39eeceb6",
+      "bytes": 477
+    },
+    "decision-card/pending/dark.tui.cells.json": {
+      "sha256": "d49ab3d6eb7f1b4a407614fe589413c51d399304303ce3b38623c6f440798e4a",
+      "bytes": 22405
+    },
+    "decision-card/pending/dark.tui.txt": {
+      "sha256": "fa8f2b395b14d6f31ce8fa90bb5c35934f9014b74d63ad1ef4d9f8eb59f54d7a",
+      "bytes": 518
+    },
+    "decision-card/pending/gui.png": {
+      "sha256": "e15aa861c31c4b1a7c1d5610ce9ef96876f314b6caa3a6bc902b9eed56e203ff",
+      "bytes": 29956
+    },
+    "decision-card/pending/mono.gui.png": {
+      "sha256": "9abb4b5b2eaa593ae82874ed08e56783673f17d5e72a609c28f650d5598a0451",
+      "bytes": 28956
+    },
+    "decision-card/pending/mono.tui.80x24.cells.json": {
+      "sha256": "825cc8a95b3637555c645cad6e3b7afde102ca02145d0759660e7789f6bdf41f",
+      "bytes": 19206
+    },
+    "decision-card/pending/mono.tui.80x24.txt": {
+      "sha256": "0a084f4c2e37aeefc0b40cf8e0cddf6d2e8e08bbdf345ab510ca65749dc9e921",
+      "bytes": 501
+    },
+    "decision-card/pending/mono.tui.cells.json": {
+      "sha256": "b766c23c696e2dd1258c04e02ae4e4f40f1d4c11ef8186b035287adea42e2342",
+      "bytes": 23780
+    },
+    "decision-card/pending/mono.tui.txt": {
+      "sha256": "dc4f22f7eed2c0f6a6a58d059847c4eedc89e53d981ba4620e41ea60ecb83cb2",
+      "bytes": 537
+    },
+    "decision-card/pending/tui.80x24.cells.json": {
+      "sha256": "c86b5bb291d7f08dc8157ffdd13a014bc0ec5db6aa43dfeb0e6215204f9fbeb9",
+      "bytes": 17824
+    },
+    "decision-card/pending/tui.80x24.txt": {
+      "sha256": "06bcae0c1e3c878f33729440a9a252d05b953af08586f96396fdf01e39eeceb6",
+      "bytes": 477
+    },
+    "decision-card/pending/tui.cells.json": {
+      "sha256": "31597a7f3651058cb9b06b9e29b3871d1ff51009808137eada2ed0586a19e108",
+      "bytes": 22406
+    },
+    "decision-card/pending/tui.txt": {
+      "sha256": "fa8f2b395b14d6f31ce8fa90bb5c35934f9014b74d63ad1ef4d9f8eb59f54d7a",
+      "bytes": 518
+    },
+    "diff-view/invalid/dark.gui.png": {
+      "sha256": "e5a282d9c3c439601d6f5cb2de7bf697771274d28880fb5ec1f127dcb4096469",
+      "bytes": 14225
+    },
+    "diff-view/invalid/dark.tui.80x24.cells.json": {
+      "sha256": "05748ce0db09a60e1f85f22bfb1a161e706a6daf6dec220654e41ffe3c02e5fd",
+      "bytes": 8441
+    },
+    "diff-view/invalid/dark.tui.80x24.txt": {
+      "sha256": "ec804b8674b58730be89f6f0351848ed36d7a20b522f81a5afd6e796b68117c4",
+      "bytes": 170
+    },
+    "diff-view/invalid/dark.tui.cells.json": {
+      "sha256": "0dab0f9652c69e9315a32387c01967645dd6e082ffca9c3d74931567e7ff697c",
+      "bytes": 13897
+    },
+    "diff-view/invalid/dark.tui.txt": {
+      "sha256": "abc7e4822a811349d8c9de4245537adf612881744736404758b9e05f89a35a94",
+      "bytes": 184
+    },
+    "diff-view/invalid/gui.png": {
+      "sha256": "62fce04f56b3325ba3164c4acbc9095d925b2baf8032553e71089ddb6caf717a",
+      "bytes": 14239
+    },
+    "diff-view/invalid/mono.gui.png": {
+      "sha256": "93c42abc8947d2b9eee81a70a3e251f168e26f5628770f009b2f135f78add71e",
+      "bytes": 14052
+    },
+    "diff-view/invalid/mono.tui.80x24.cells.json": {
+      "sha256": "b84535c689a30d90a72fd1aa00f1668efee9e7ac686b69c6c8d6ee870f0d1160",
+      "bytes": 8442
+    },
+    "diff-view/invalid/mono.tui.80x24.txt": {
+      "sha256": "aedf739ea96fb23fb2ada25cf56537921c3620614f424211b8d904aa7ee881ba",
+      "bytes": 166
+    },
+    "diff-view/invalid/mono.tui.cells.json": {
+      "sha256": "cb11f8c0182c63ce0733ec24fb509724b8ca4675e40c7f296fefada7135c21cc",
+      "bytes": 12992
+    },
+    "diff-view/invalid/mono.tui.txt": {
+      "sha256": "78624a8d9b3a8f7bdf90e6741ff796fd61b925c5454b8b29627d4fcdff9983d3",
+      "bytes": 181
+    },
+    "diff-view/invalid/tui.80x24.cells.json": {
+      "sha256": "0cc05dd08dcc848d023f0f9d502a41b1d967f63a64b85452ec9780ee8a3ea4db",
+      "bytes": 8442
+    },
+    "diff-view/invalid/tui.80x24.txt": {
+      "sha256": "ec804b8674b58730be89f6f0351848ed36d7a20b522f81a5afd6e796b68117c4",
+      "bytes": 170
+    },
+    "diff-view/invalid/tui.cells.json": {
+      "sha256": "3a2d928a3e0a0107ce5a8f8c56939b4d71eb133f99b52e84c22e0319b2ddf2ad",
+      "bytes": 13898
+    },
+    "diff-view/invalid/tui.txt": {
+      "sha256": "abc7e4822a811349d8c9de4245537adf612881744736404758b9e05f89a35a94",
+      "bytes": 184
+    },
+    "diff-view/review/dark.gui.png": {
+      "sha256": "2f919ac632523d9ebc509c4b07b49ebed06ff92116d5828ee468a2954ebbf6eb",
+      "bytes": 35671
+    },
+    "diff-view/review/dark.tui.80x24.cells.json": {
+      "sha256": "c93c2e18dbe8be0284af85b9824a8ba76d5790748583275506b9831a40facd3e",
+      "bytes": 42949
+    },
+    "diff-view/review/dark.tui.80x24.txt": {
+      "sha256": "4f08350bd4fa818ec4370c2d09727cc30e31870a362af3e54248a651d6afc057",
+      "bytes": 1325
+    },
+    "diff-view/review/dark.tui.cells.json": {
+      "sha256": "1a94cf7162763e7e9a96f70bec2cd9cee67759249c71bbe4885055fcdda61bc0",
+      "bytes": 47710
+    },
+    "diff-view/review/dark.tui.txt": {
+      "sha256": "b0937fc66524d7ef7719cdc43e56a8a269d79e9aba35a763f0d0c8157d20f056",
+      "bytes": 1551
+    },
+    "diff-view/review/gui.png": {
+      "sha256": "e9a92fe05a88ed27ba8c2b78740c88896e06d116ef0d55b5aeafa9cd944ece72",
+      "bytes": 35476
+    },
+    "diff-view/review/mono.gui.png": {
+      "sha256": "f2de342b9efb45a3347d9770fd4871548f8cb59c1447003c653dd840ea2485a6",
+      "bytes": 34738
+    },
+    "diff-view/review/mono.tui.80x24.cells.json": {
+      "sha256": "57cdadabf3a7930cc898d832aabfd14f2e9eb4dc08b73d42b0ffe68fb7b64008",
+      "bytes": 42475
+    },
+    "diff-view/review/mono.tui.80x24.txt": {
+      "sha256": "3e381c1e2d60055d77793b0acd74fa8b486fdb159e481f9db551597f0f2ca0ec",
+      "bytes": 1338
+    },
+    "diff-view/review/mono.tui.cells.json": {
+      "sha256": "2ef669db13b59f0192affa72f06770650334eb4556b9e00aedf5bca9e15ecc0f",
+      "bytes": 47205
+    },
+    "diff-view/review/mono.tui.txt": {
+      "sha256": "80bf58a506c7f86eea067a985300a38ef05dd3b08b7c55cda6db525a4d224924",
+      "bytes": 1534
+    },
+    "diff-view/review/tui.80x24.cells.json": {
+      "sha256": "c98f818d52c2641a339525c88c35a99ca1576c025e049ea0d770be4a4ca380c4",
+      "bytes": 43853
+    },
+    "diff-view/review/tui.80x24.txt": {
+      "sha256": "4f08350bd4fa818ec4370c2d09727cc30e31870a362af3e54248a651d6afc057",
+      "bytes": 1325
+    },
+    "diff-view/review/tui.cells.json": {
+      "sha256": "4975e9ca04bc5455f23dd8266f30f01ccaf296b8cf953fa63e2c02e8b8ff0b8e",
+      "bytes": 48614
+    },
+    "diff-view/review/tui.txt": {
+      "sha256": "b0937fc66524d7ef7719cdc43e56a8a269d79e9aba35a763f0d0c8157d20f056",
+      "bytes": 1551
+    },
+    "elapsed-timer/running/dark.gui.png": {
+      "sha256": "5ead299f0b398e9f3db2322fdb0c0c45483f4685d2b0fdda2d79e0238aa84f4e",
+      "bytes": 10543
+    },
+    "elapsed-timer/running/dark.tui.80x24.cells.json": {
+      "sha256": "ba23f7d1b034e76e88fa7967802bc2c2272abd3292eb12de8e8df8a01c2bbb0a",
+      "bytes": 9261
+    },
+    "elapsed-timer/running/dark.tui.80x24.txt": {
+      "sha256": "42ab6cb022dec63087a601815e69f0b29936edee2a1c4e0c0b7b647aa48aa2c0",
+      "bytes": 85
+    },
+    "elapsed-timer/running/dark.tui.cells.json": {
+      "sha256": "f154a2111a3116bfdfa55833e1e840fbe4ade70aa57bec5c8fbdcc9aa2c475ae",
+      "bytes": 13813
+    },
+    "elapsed-timer/running/dark.tui.txt": {
+      "sha256": "dcb5a8c1d3a91785c033e5a4d7cf2b40d87e54c5d9fff559f7b46dd7fced6d44",
+      "bytes": 101
+    },
+    "elapsed-timer/running/gui.png": {
+      "sha256": "de44b0ce231d3a1e8f4b221aae3824ff6c291f74da91af6cefd0006f747f01d6",
+      "bytes": 10572
+    },
+    "elapsed-timer/running/mono.gui.png": {
+      "sha256": "4e4a87afb61edfd9cb921a6e883aad2ce09cbb845f0916e15404c80d796179e7",
+      "bytes": 10433
+    },
+    "elapsed-timer/running/mono.tui.80x24.cells.json": {
+      "sha256": "70f3faa3d3b09d00968b9ef7ebc33ea0263fc088fca220829305a48998fcce0b",
+      "bytes": 9265
+    },
+    "elapsed-timer/running/mono.tui.80x24.txt": {
+      "sha256": "dc20027b045b732e92dc2f45eb1188cb36602a3b989b49240595b178769427bc",
+      "bytes": 83
+    },
+    "elapsed-timer/running/mono.tui.cells.json": {
+      "sha256": "7f7631f542bcd67c30aabacbf865f57ce3ec1aa7112c1ce9307e916744063d3b",
+      "bytes": 13817
+    },
+    "elapsed-timer/running/mono.tui.txt": {
+      "sha256": "3041b42d6e71ba1cec836ed55bd270080b4fb912a90b6e59a426b09209820835",
+      "bytes": 99
+    },
+    "elapsed-timer/running/tui.80x24.cells.json": {
+      "sha256": "e12f8d83442e7468a0e2623cd28ac4a181c658d4d86e8b8bcf319aa8e98e1ed3",
+      "bytes": 9262
+    },
+    "elapsed-timer/running/tui.80x24.txt": {
+      "sha256": "42ab6cb022dec63087a601815e69f0b29936edee2a1c4e0c0b7b647aa48aa2c0",
+      "bytes": 85
+    },
+    "elapsed-timer/running/tui.cells.json": {
+      "sha256": "2c7faf248d76a14334bcab5e616045ade86d0b5cdc2e605b6db7ac3c773f77dc",
+      "bytes": 13814
+    },
+    "elapsed-timer/running/tui.txt": {
+      "sha256": "dcb5a8c1d3a91785c033e5a4d7cf2b40d87e54c5d9fff559f7b46dd7fced6d44",
+      "bytes": 101
+    },
+    "elapsed-timer/timeout/dark.gui.png": {
+      "sha256": "e29bcf0be9bfa3a86e1a480581da01ab97fb9f2cba7022f39dabbcbf72bb2f4a",
+      "bytes": 11037
+    },
+    "elapsed-timer/timeout/dark.tui.80x24.cells.json": {
+      "sha256": "461817be44df0b1702b7ab6809475f0142c6222a69adf450972782134a3d3946",
+      "bytes": 9271
+    },
+    "elapsed-timer/timeout/dark.tui.80x24.txt": {
+      "sha256": "71a7666a7d4c85bb9a815ae1e7db162bb3c7aad253c4252c8ab5fd8a2c28811c",
+      "bytes": 89
+    },
+    "elapsed-timer/timeout/dark.tui.cells.json": {
+      "sha256": "932816226986e6b6bf5f18ce6b9f9ecbc7d0fc5271d488af710f47999ceaea09",
+      "bytes": 13822
+    },
+    "elapsed-timer/timeout/dark.tui.txt": {
+      "sha256": "c857286876079ac9ea462c3800576c7ad2fda74ab560fabf1ea4c9b905f8f4e4",
+      "bytes": 105
+    },
+    "elapsed-timer/timeout/gui.png": {
+      "sha256": "84caf97582e81e205891b691c2325b4e8a8243dc3e7234e97fdfe168e485afdc",
+      "bytes": 11077
+    },
+    "elapsed-timer/timeout/mono.gui.png": {
+      "sha256": "47664a6729247d07d13c8c90bf4838e094297ffbc87e81739e737336e7a5a091",
+      "bytes": 10911
+    },
+    "elapsed-timer/timeout/mono.tui.80x24.cells.json": {
+      "sha256": "8557561055ffd685213c840862e38ff798b5cfa46ff6c2dee06167423ae57b2c",
+      "bytes": 9268
+    },
+    "elapsed-timer/timeout/mono.tui.80x24.txt": {
+      "sha256": "9480cfa5b0dbf14a25cefe21e64a48cb70c14ff13474ef1f63dde5a78eb6adb1",
+      "bytes": 87
+    },
+    "elapsed-timer/timeout/mono.tui.cells.json": {
+      "sha256": "fa4ba4c87ce23f90488e7484cbe4640eed909c12be469a2050d5852375dd52fa",
+      "bytes": 13819
+    },
+    "elapsed-timer/timeout/mono.tui.txt": {
+      "sha256": "4cd7e03a1855950577b30679971e9b2f368d37535bdb9cc3c1ec35546300c8d8",
+      "bytes": 103
+    },
+    "elapsed-timer/timeout/tui.80x24.cells.json": {
+      "sha256": "a637ee5c682cb96e61a35488ec9939df5805b8c661965517a8e371e40c58e892",
+      "bytes": 9272
+    },
+    "elapsed-timer/timeout/tui.80x24.txt": {
+      "sha256": "71a7666a7d4c85bb9a815ae1e7db162bb3c7aad253c4252c8ab5fd8a2c28811c",
+      "bytes": 89
+    },
+    "elapsed-timer/timeout/tui.cells.json": {
+      "sha256": "27a9dcea8b999d6c83c34eb636d8bd8bdcd084fb9dfa8c1b5cd6022b4e9ee84f",
+      "bytes": 13823
+    },
+    "elapsed-timer/timeout/tui.txt": {
+      "sha256": "c857286876079ac9ea462c3800576c7ad2fda74ab560fabf1ea4c9b905f8f4e4",
+      "bytes": 105
+    },
+    "error-state/details/dark.gui.png": {
+      "sha256": "6ef6d2533734b86bc51f41109d9372fb06c39306b02e6ae3654f5e0f44797115",
+      "bytes": 20911
+    },
+    "error-state/details/dark.tui.80x24.cells.json": {
+      "sha256": "dd1c33783c2e53b9733cf7aa5308b3fa6b326640c8ef5a9361854cc26b8e2871",
+      "bytes": 11266
+    },
+    "error-state/details/dark.tui.80x24.txt": {
+      "sha256": "0abc17acd533b0dcd491510935905b68fe8f6df0e78f9cd1970d4f883b77519d",
+      "bytes": 266
+    },
+    "error-state/details/dark.tui.cells.json": {
+      "sha256": "c4aa437b500bdd626fd4ef6d9a86c7fc6805d040f4ff0b50a73a36e11e37cd79",
+      "bytes": 15816
+    },
+    "error-state/details/dark.tui.txt": {
+      "sha256": "b1afe086604e9ca12e8b94b0a391a5cc38f56abdd3f75779c185494efdfe0adc",
+      "bytes": 282
+    },
+    "error-state/details/gui.png": {
+      "sha256": "a3b91d5e1ac76887215804cdd5aceeb174fe0c4e352573c8c5f52889269ba0d4",
+      "bytes": 21039
+    },
+    "error-state/details/mono.gui.png": {
+      "sha256": "4f0b4e4d4068b5cf38135a1cef7130c616ee59539b450df1b97e34eb6f730e2b",
+      "bytes": 20138
+    },
+    "error-state/details/mono.tui.80x24.cells.json": {
+      "sha256": "eb0c5bc07be071defd3246a673e9bdf841f4bfd4ad5fa3051e9b9e900a3ca8d5",
+      "bytes": 17720
+    },
+    "error-state/details/mono.tui.80x24.txt": {
+      "sha256": "55716ffc795be0ed0e19e329171c42500b912a4498ca74553c4044c5f2112cbb",
+      "bytes": 828
+    },
+    "error-state/details/mono.tui.cells.json": {
+      "sha256": "81a5e6c6b1c6d62f4a36c130eb01cd1cce9ab604a1e470f919c315a4b5331af7",
+      "bytes": 22326
+    },
+    "error-state/details/mono.tui.txt": {
+      "sha256": "e67b9f8b2c81e0a11aacf80af7dfc64bbe7a7fe232dc838ed12cdd28269461aa",
+      "bytes": 900
+    },
+    "error-state/details/tui.80x24.cells.json": {
+      "sha256": "5038bc11a885dfb0202b460a155b92c4d0b40b5a0dd3534b7a53510914bc43ed",
+      "bytes": 11267
+    },
+    "error-state/details/tui.80x24.txt": {
+      "sha256": "0abc17acd533b0dcd491510935905b68fe8f6df0e78f9cd1970d4f883b77519d",
+      "bytes": 266
+    },
+    "error-state/details/tui.cells.json": {
+      "sha256": "6ee96be74a8411684afb996919b251c263ab1ffb7459fb70b9ac072fd0459f08",
+      "bytes": 15817
+    },
+    "error-state/details/tui.txt": {
+      "sha256": "b1afe086604e9ca12e8b94b0a391a5cc38f56abdd3f75779c185494efdfe0adc",
+      "bytes": 282
+    },
+    "error-state/rate-limit/dark.gui.png": {
+      "sha256": "88c50f1ad2dd2d822eec95d5d84c1500b0585e3ac6b4e57d59f833117d402e5a",
+      "bytes": 18787
+    },
+    "error-state/rate-limit/dark.tui.80x24.cells.json": {
+      "sha256": "7178d44a452ec53fab7fb9e6196c5471223f383f12fd7be53a2d5ecd82209d27",
+      "bytes": 11234
+    },
+    "error-state/rate-limit/dark.tui.80x24.txt": {
+      "sha256": "0355de65d8387618fd17cc6c93c146335322d27fc41df22229d16f288c5304f6",
+      "bytes": 230
+    },
+    "error-state/rate-limit/dark.tui.cells.json": {
+      "sha256": "c76c4512cdc5f385a78e655041365a8257ebcc34558859ff09343d1fea20717c",
+      "bytes": 15782
+    },
+    "error-state/rate-limit/dark.tui.txt": {
+      "sha256": "5e0829b002facd77dd0a203719fc659b1c9b0ecc89c1947c60963c5b3b5d37f1",
+      "bytes": 244
+    },
+    "error-state/rate-limit/gui.png": {
+      "sha256": "2ced94adc54700734776e01e7ba0156a78a2403d58868f0049ea8cf98df3ab75",
+      "bytes": 18862
+    },
+    "error-state/rate-limit/mono.gui.png": {
+      "sha256": "f387254d27fa7c388b83a9a6982aaea122a65f820cbdf7559f3bde315fd3850b",
+      "bytes": 18496
+    },
+    "error-state/rate-limit/mono.tui.80x24.cells.json": {
+      "sha256": "6318409b5406c04f497f942feeec363cd25da2e010d046b15bcf7148b3b78c54",
+      "bytes": 13052
+    },
+    "error-state/rate-limit/mono.tui.80x24.txt": {
+      "sha256": "d113923a85fbae7bacf2fbeccd5fc60741109f9d246ffe50d63d42506384fec0",
+      "bytes": 237
+    },
+    "error-state/rate-limit/mono.tui.cells.json": {
+      "sha256": "e8b1d89b8384d098affb14855af62df5448c228caac09e0d1a3b270639c90540",
+      "bytes": 17145
+    },
+    "error-state/rate-limit/mono.tui.txt": {
+      "sha256": "0938dd4e11e72461980d15e3e33c7874f02270386f7a75fa63995896a60a2d80",
+      "bytes": 249
+    },
+    "error-state/rate-limit/tui.80x24.cells.json": {
+      "sha256": "2d331373b3308753a6e83391025e6d9e4d2dd1539e51dbd8ab0c32647c942d34",
+      "bytes": 11235
+    },
+    "error-state/rate-limit/tui.80x24.txt": {
+      "sha256": "0355de65d8387618fd17cc6c93c146335322d27fc41df22229d16f288c5304f6",
+      "bytes": 230
+    },
+    "error-state/rate-limit/tui.cells.json": {
+      "sha256": "def7f4a6c271656e8d5e101b2464ff6f5f9d1bcd27ffbec1718d2c29b72accb9",
+      "bytes": 15783
+    },
+    "error-state/rate-limit/tui.txt": {
+      "sha256": "5e0829b002facd77dd0a203719fc659b1c9b0ecc89c1947c60963c5b3b5d37f1",
+      "bytes": 244
+    },
+    "input/disabled/dark.gui.png": {
+      "sha256": "f35078fcabe55d846b845bfc0f4625819134784b29471ba2e4a159e42217eacb",
+      "bytes": 14439
+    },
+    "input/disabled/dark.tui.80x24.cells.json": {
+      "sha256": "bcba7daf6ff74bf235fcaa659d8d7edd1ace310493149ffb3a5a147af0c3778a",
+      "bytes": 9320
+    },
+    "input/disabled/dark.tui.80x24.txt": {
+      "sha256": "f17ede4133ef81330c82639201a6050df43bbb5ac8c42787be1a40dabcba9dcd",
+      "bytes": 142
+    },
+    "input/disabled/dark.tui.cells.json": {
+      "sha256": "3215d97e26d85c3270666085219a16695f865934de255493f03674d459141ed9",
+      "bytes": 13871
+    },
+    "input/disabled/dark.tui.txt": {
+      "sha256": "a09709e092cafdf5c83889079e8b1035d8b37a69ca43060015a0038bba2ecdba",
+      "bytes": 158
+    },
+    "input/disabled/gui.png": {
+      "sha256": "9bb4d1c1db4aab0adeb68d19b0f505a51311f8255154ea8b151394a67f2b3083",
+      "bytes": 14614
+    },
+    "input/disabled/mono.gui.png": {
+      "sha256": "eda89c453bfc12e08ab2b0c2d044716c212f7e0f12764cd2e8dfcb6fd472e258",
+      "bytes": 14375
+    },
+    "input/disabled/mono.tui.80x24.cells.json": {
+      "sha256": "cbfe455f2f7aa0695cf23aa82db25ddecbd826e8b410f64bde824e5a3a499645",
+      "bytes": 9322
+    },
+    "input/disabled/mono.tui.80x24.txt": {
+      "sha256": "fa9fc79b4e5a9336e4069dbba307684943e36c45125e078f30e7bab87a6c4b9d",
+      "bytes": 138
+    },
+    "input/disabled/mono.tui.cells.json": {
+      "sha256": "3b7529b074ef33745c8d584d799df2c1562dcdedd566883331a7427fc0fe2a5a",
+      "bytes": 13873
+    },
+    "input/disabled/mono.tui.txt": {
+      "sha256": "6b9f42faf129247b5cefba513f544a0b563a3ae7ee64adb787cff0da2ebe5063",
+      "bytes": 154
+    },
+    "input/disabled/tui.80x24.cells.json": {
+      "sha256": "71ba0468e9dae02a991f8aec05e90fcf8b84f711965629c174759617789d19c7",
+      "bytes": 9321
+    },
+    "input/disabled/tui.80x24.txt": {
+      "sha256": "f17ede4133ef81330c82639201a6050df43bbb5ac8c42787be1a40dabcba9dcd",
+      "bytes": 142
+    },
+    "input/disabled/tui.cells.json": {
+      "sha256": "8f8f42b8e9c86dae6c43c28e6d74ba10ce641017965a91ab927f5c7811c2dfee",
+      "bytes": 13872
+    },
+    "input/disabled/tui.txt": {
+      "sha256": "a09709e092cafdf5c83889079e8b1035d8b37a69ca43060015a0038bba2ecdba",
+      "bytes": 158
+    },
+    "input/invalid/dark.gui.png": {
+      "sha256": "73423f1672a29b80f166f0c1cc494b073588d7e4a3d161363eb40e371a6fff2a",
+      "bytes": 14260
+    },
+    "input/invalid/dark.tui.80x24.cells.json": {
+      "sha256": "5f741e1ad0f1088b4a553bdb3be1beeca3a6c70951ee0931b70e40dbdfc7cd9d",
+      "bytes": 9312
+    },
+    "input/invalid/dark.tui.80x24.txt": {
+      "sha256": "c9bddfc71a13d90138cb780ec8d6ab23dbb57d86a3745e9affceedcc5e2eb25d",
+      "bytes": 133
+    },
+    "input/invalid/dark.tui.cells.json": {
+      "sha256": "6ee9c2f11fd8152e0d2718e1da0999458e4ec579deda83b5debc562fdfaf419a",
+      "bytes": 13862
+    },
+    "input/invalid/dark.tui.txt": {
+      "sha256": "85bf8f73aa8a83b44ffc525fce868a82913c32a14230e0fd1af7f33867db0c75",
+      "bytes": 149
+    },
+    "input/invalid/gui.png": {
+      "sha256": "15de4c222b8359ebeaf1f4fbc747dcc72ecc8d08319a8241e580ec290c9b865d",
+      "bytes": 14330
+    },
+    "input/invalid/mono.gui.png": {
+      "sha256": "a42550b27ac74829ae4a07d6febea1da71737bbbdf6ef6072bc9c1b5e274d94a",
+      "bytes": 14244
+    },
+    "input/invalid/mono.tui.80x24.cells.json": {
+      "sha256": "33704f86540b752f5e9032574ec222903c00bb1a73b3c26c813a7557d4e8d6f9",
+      "bytes": 9313
+    },
+    "input/invalid/mono.tui.80x24.txt": {
+      "sha256": "7039092f22a8f1f71a2aab885f3ac25f5ba1b4aaac5ba7e4f6fdc9452fb7cc55",
+      "bytes": 129
+    },
+    "input/invalid/mono.tui.cells.json": {
+      "sha256": "b0a200da6779891ad3147de6524096ea6ee5a7df50b7e9cf0bcb81e7e5302db3",
+      "bytes": 13863
+    },
+    "input/invalid/mono.tui.txt": {
+      "sha256": "330f94d127e366bd7f5e1b6ce0bbd957b456924cca1ca30ccd53d71e83bf9a0d",
+      "bytes": 145
+    },
+    "input/invalid/tui.80x24.cells.json": {
+      "sha256": "71969577bda5df0c8248b6271b17d43eff66b30f3afdf931372092c5db8879ed",
+      "bytes": 9313
+    },
+    "input/invalid/tui.80x24.txt": {
+      "sha256": "c9bddfc71a13d90138cb780ec8d6ab23dbb57d86a3745e9affceedcc5e2eb25d",
+      "bytes": 133
+    },
+    "input/invalid/tui.cells.json": {
+      "sha256": "3c2af1b5cc5726ec48b85ef174fc098e5602707a5cca5c7db4fd140ec630ecc0",
+      "bytes": 13863
+    },
+    "input/invalid/tui.txt": {
+      "sha256": "85bf8f73aa8a83b44ffc525fce868a82913c32a14230e0fd1af7f33867db0c75",
+      "bytes": 149
+    },
+    "kbd/labels/dark.gui.png": {
+      "sha256": "ef6b3144d73977c0c0a30ffb1c9cd93ab53626ce1ba489a26bd1af5408329c1e",
+      "bytes": 9292
+    },
+    "kbd/labels/dark.tui.80x24.cells.json": {
+      "sha256": "cfe70a51e011fe3efd06895d2cd9d78144d019af713fc614cd6b0c71a30d7406",
+      "bytes": 7887
+    },
+    "kbd/labels/dark.tui.80x24.txt": {
+      "sha256": "da14b09324dd092afa82ecc4afda0339911494fcd09ee930506a52f149709010",
+      "bytes": 74
+    },
+    "kbd/labels/dark.tui.cells.json": {
+      "sha256": "ce9c5c4a77ab9e5a145d81bc75cb6fd68723ee4e562bf3117477512fa0dd1ab3",
+      "bytes": 12439
+    },
+    "kbd/labels/dark.tui.txt": {
+      "sha256": "e3349aeee4a06a7968b6350a3d386d708188153b1327a876ae2895d587367f2a",
+      "bytes": 90
+    },
+    "kbd/labels/gui.png": {
+      "sha256": "fad6b1830fb348eb1065ffa6242fe09f83a2546faaed031dac0dd20f50456f14",
+      "bytes": 9343
+    },
+    "kbd/labels/mono.gui.png": {
+      "sha256": "d6c83bafd77d0936f52d66a95713ec8f9b2b7d474c764316b65e4be8cbfe67a4",
+      "bytes": 9195
+    },
+    "kbd/labels/mono.tui.80x24.cells.json": {
+      "sha256": "b8dedd81c5016728595955d26bcd1b387cb38180cd6aa9a2f35c256327ad2527",
+      "bytes": 7891
+    },
+    "kbd/labels/mono.tui.80x24.txt": {
+      "sha256": "8ea4b3b6e5a5cd1a635cec288e1fff0073715f255c65ad68d797bcae070fd6ab",
+      "bytes": 72
+    },
+    "kbd/labels/mono.tui.cells.json": {
+      "sha256": "a7652c7b1ef913dcb2d4235e620134454c097d679994940b9bb94d117d29c8eb",
+      "bytes": 12443
+    },
+    "kbd/labels/mono.tui.txt": {
+      "sha256": "c6c7c31fbffdbb4246baf030da26c07bf209492e28991ec9d776d9399ef80886",
+      "bytes": 88
+    },
+    "kbd/labels/tui.80x24.cells.json": {
+      "sha256": "646dab80b6522509d8791cd7d0204e1924b0738d12e4f2e9e29768c38cda20a4",
+      "bytes": 7888
+    },
+    "kbd/labels/tui.80x24.txt": {
+      "sha256": "da14b09324dd092afa82ecc4afda0339911494fcd09ee930506a52f149709010",
+      "bytes": 74
+    },
+    "kbd/labels/tui.cells.json": {
+      "sha256": "20351cc8901e1bdf85c1c2e30c67e249fd8a9cf3681bed80a886565d11a09747",
+      "bytes": 12440
+    },
+    "kbd/labels/tui.txt": {
+      "sha256": "e3349aeee4a06a7968b6350a3d386d708188153b1327a876ae2895d587367f2a",
+      "bytes": 90
+    },
+    "kbd/symbols/dark.gui.png": {
+      "sha256": "c836c34d6efcdf2fec82399da858710ba8b71ce93361c22bf71082c485a34d41",
+      "bytes": 9212
+    },
+    "kbd/symbols/dark.tui.80x24.cells.json": {
+      "sha256": "3831334ab7bd1a97300ea68d3a7c1eb0f6db813b6d2aa0221f3fa6e4e77b0e9e",
+      "bytes": 7887
+    },
+    "kbd/symbols/dark.tui.80x24.txt": {
+      "sha256": "6455f5fed2c7825607d1451961564374526887e3c5f485bbc6865db1d7d4c010",
+      "bytes": 74
+    },
+    "kbd/symbols/dark.tui.cells.json": {
+      "sha256": "fb6720517377d24617d95492d814a6167b98c545c9a1e5fda4f2e34776ec9777",
+      "bytes": 12439
+    },
+    "kbd/symbols/dark.tui.txt": {
+      "sha256": "0d986633371f5aec905d7e99a84f9b268a9834673a72b8c1914989436903224b",
+      "bytes": 90
+    },
+    "kbd/symbols/gui.png": {
+      "sha256": "34c149939c02662e3a19f9be3808279eb4e4ebffc92576df538a7156f60440f6",
+      "bytes": 9286
+    },
+    "kbd/symbols/mono.gui.png": {
+      "sha256": "8714973d261f5d76099b87b644ac93b21446a27f915ed67a0e4751d2abc2c0bb",
+      "bytes": 9102
+    },
+    "kbd/symbols/mono.tui.80x24.cells.json": {
+      "sha256": "b96ea4bf168715652c0140b7387239cfc74d0492797cbcfa09b252a4d53e001e",
+      "bytes": 7891
+    },
+    "kbd/symbols/mono.tui.80x24.txt": {
+      "sha256": "cc69e8b36cc52696397f5354653895adcbb5ed5ced1c0080d32f17acc59b9270",
+      "bytes": 72
+    },
+    "kbd/symbols/mono.tui.cells.json": {
+      "sha256": "c9fbb32857f9c8e286eb31bdaff32c6bd2df366eb5253b6d775ade61e751c2bb",
+      "bytes": 12443
+    },
+    "kbd/symbols/mono.tui.txt": {
+      "sha256": "df7f796dda4543bc83b9b3373eb0b1b01562a6825fc5531824a4ce6e289d50b9",
+      "bytes": 88
+    },
+    "kbd/symbols/tui.80x24.cells.json": {
+      "sha256": "c8814bc92697c3951fd907d603b2e6522f7adc5df51ad5ab17f4065a41fb67f2",
+      "bytes": 7888
+    },
+    "kbd/symbols/tui.80x24.txt": {
+      "sha256": "6455f5fed2c7825607d1451961564374526887e3c5f485bbc6865db1d7d4c010",
+      "bytes": 74
+    },
+    "kbd/symbols/tui.cells.json": {
+      "sha256": "65790ccc7d12a71f473648109d8de95c505f200071d43be518bb1cc8a60fff1e",
+      "bytes": 12440
+    },
+    "kbd/symbols/tui.txt": {
+      "sha256": "0d986633371f5aec905d7e99a84f9b268a9834673a72b8c1914989436903224b",
+      "bytes": 90
+    },
+    "list-picker/default/dark.gui.png": {
+      "sha256": "538759d2cddf087afa4a4ac3d22567ed9532ce2268c1dd602de6116c6eca408b",
+      "bytes": 31743
+    },
+    "list-picker/default/dark.tui.80x24.cells.json": {
+      "sha256": "a68f132f9936c6da93fa78c85ac5e5ab79daa96de263f5342c313cdc28f094b9",
+      "bytes": 35318
+    },
+    "list-picker/default/dark.tui.80x24.txt": {
+      "sha256": "08ac0c5a3e7271efb180e7e12c74f9e6a05002e3ad2372a320667e4676a11beb",
+      "bytes": 1189
+    },
+    "list-picker/default/dark.tui.cells.json": {
+      "sha256": "aef5a2fff7018e9d2df1797e1f63fc050dea074ffd097ca95137a48ec7c4e3da",
+      "bytes": 39870
+    },
+    "list-picker/default/dark.tui.txt": {
+      "sha256": "07e0aea8772ab1294c8108ff1eee0f067c6aefed2dc3a8c7616ddd5fa5ecf1ca",
+      "bytes": 1205
+    },
+    "list-picker/default/gui.png": {
+      "sha256": "ae264cd8a44f7800abdac2be9a07e756ef2ffaba7de6d188ea604c3c0632dce2",
+      "bytes": 31908
+    },
+    "list-picker/default/mono.gui.png": {
+      "sha256": "9830e882a10e4171d3d1b2b957b09377eb6fb0454cf70dfd20f765a3d77c7b3c",
+      "bytes": 31042
+    },
+    "list-picker/default/mono.tui.80x24.cells.json": {
+      "sha256": "4144cf44897ff00f8d24c5241a71e078c16b783b4f1bbe0c39e2b3e2e96291ff",
+      "bytes": 33505
+    },
+    "list-picker/default/mono.tui.80x24.txt": {
+      "sha256": "335e5097264bc0ea42fffb8203772cb5aa42d5994e4024ecaa4de4551e8ec75c",
+      "bytes": 1177
+    },
+    "list-picker/default/mono.tui.cells.json": {
+      "sha256": "4e4fd506b4f06d3c1bb3a4a126f052f8eb5824b03ce6698334bc7abdc7b7dad5",
+      "bytes": 38057
+    },
+    "list-picker/default/mono.tui.txt": {
+      "sha256": "a0cb0139335068a70816ad1ba52d4751a45c008ec2a33074720a75e1b6d15c33",
+      "bytes": 1193
+    },
+    "list-picker/default/tui.80x24.cells.json": {
+      "sha256": "160b263e8b8cccb782051e5624f5febf92f5c68194350d292024fcc9331a837d",
+      "bytes": 35319
+    },
+    "list-picker/default/tui.80x24.txt": {
+      "sha256": "08ac0c5a3e7271efb180e7e12c74f9e6a05002e3ad2372a320667e4676a11beb",
+      "bytes": 1189
+    },
+    "list-picker/default/tui.cells.json": {
+      "sha256": "34bbfc0d81733f15a8ffc9e54e2e55c00cb8bdd8ec8bfa7c06c9cb375ef4aa0c",
+      "bytes": 39871
+    },
+    "list-picker/default/tui.txt": {
+      "sha256": "07e0aea8772ab1294c8108ff1eee0f067c6aefed2dc3a8c7616ddd5fa5ecf1ca",
+      "bytes": 1205
+    },
+    "list-picker/unavailable/dark.gui.png": {
+      "sha256": "600bd4e93810738367aa6f2d9d81a2c4a6179d26b7255a0b8dd56f7bc806b02b",
+      "bytes": 25876
+    },
+    "list-picker/unavailable/dark.tui.80x24.cells.json": {
+      "sha256": "b060ba6b118af9adfc94c0b32c9881485732ebd6857cbd98c2439787c20fe8d6",
+      "bytes": 26923
+    },
+    "list-picker/unavailable/dark.tui.80x24.txt": {
+      "sha256": "abbf72cad8a3c0027954e760f7cc6eb3ab03708cd833673fa19a8687cea8c412",
+      "bytes": 958
+    },
+    "list-picker/unavailable/dark.tui.cells.json": {
+      "sha256": "51639a87e8226b06e880b0414a9bd7191d749119804bbef7cbae72ce1db75bf2",
+      "bytes": 31475
+    },
+    "list-picker/unavailable/dark.tui.txt": {
+      "sha256": "aff788d7a9790cd1a7a326b1f07d54ad38c5748c6653842f58b3263d1315a835",
+      "bytes": 974
+    },
+    "list-picker/unavailable/gui.png": {
+      "sha256": "f76a2d2511c2757bc99904a550b96cb4c2df045c6b92a9635633795441967716",
+      "bytes": 26290
+    },
+    "list-picker/unavailable/mono.gui.png": {
+      "sha256": "012517e565c62bef60f7f022a773cc9887d84cc2eb26e0a3c9a01fffcd57aa88",
+      "bytes": 25664
+    },
+    "list-picker/unavailable/mono.tui.80x24.cells.json": {
+      "sha256": "a3582f8db12f039c5714f2009dc0ffe2b537538628bf2fe4a1fb86dce4a51056",
+      "bytes": 26028
+    },
+    "list-picker/unavailable/mono.tui.80x24.txt": {
+      "sha256": "073ff1ba218d0ec648540225a49d2b4983e95934bed9a88e9d32df6ce85cef63",
+      "bytes": 949
+    },
+    "list-picker/unavailable/mono.tui.cells.json": {
+      "sha256": "6887d79c8f074f6e56948c8bbfd1f96bae984babcf43aa40949f7c70c6685f6c",
+      "bytes": 30580
+    },
+    "list-picker/unavailable/mono.tui.txt": {
+      "sha256": "d61ac5c2da5cb5f9456fdb77668da98dd38950fce6d9db69cd6098f1913ee054",
+      "bytes": 965
+    },
+    "list-picker/unavailable/tui.80x24.cells.json": {
+      "sha256": "d1107867b1b8b30b7b2cad4964cd527f9ff7781058104e2f0bdf55140c0457f2",
+      "bytes": 26924
+    },
+    "list-picker/unavailable/tui.80x24.txt": {
+      "sha256": "abbf72cad8a3c0027954e760f7cc6eb3ab03708cd833673fa19a8687cea8c412",
+      "bytes": 958
+    },
+    "list-picker/unavailable/tui.cells.json": {
+      "sha256": "e18b40d4aa07d5eb58469888b65a6b2574a008864c80bb55f347080d58d6bde8",
+      "bytes": 31476
+    },
+    "list-picker/unavailable/tui.txt": {
+      "sha256": "aff788d7a9790cd1a7a326b1f07d54ad38c5748c6653842f58b3263d1315a835",
+      "bytes": 974
+    },
+    "notice-banner/danger/dark.gui.png": {
+      "sha256": "b82593027a3c1437b434b952aaddfac9c1e44b2ff7f04ebc6c27f4eb508c890f",
+      "bytes": 18370
+    },
+    "notice-banner/danger/dark.tui.80x24.cells.json": {
+      "sha256": "7c67ef1958e523cec1a1d03c64de5a34de71d20a19ade2e6e1b797b2847bbb19",
+      "bytes": 11736
+    },
+    "notice-banner/danger/dark.tui.80x24.txt": {
+      "sha256": "d84b341ec2ff7b20240fbc34703bdc5a90774331aa68a810589c91acc8241261",
+      "bytes": 289
+    },
+    "notice-banner/danger/dark.tui.cells.json": {
+      "sha256": "8c23463f2afca78b5a6f5f5a6c4b0c2dc2a7983ddb6dec30315e9db83f9600f6",
+      "bytes": 16295
+    },
+    "notice-banner/danger/dark.tui.txt": {
+      "sha256": "49d5877bfbb4641cd5e22be2d19fa770c5abc5d5157ea14bf9e896c5706c8fd8",
+      "bytes": 314
+    },
+    "notice-banner/danger/gui.png": {
+      "sha256": "3201f4edde82a822404138697c6e654c0dd04615988fdbdb4ad36366bf032668",
+      "bytes": 18369
+    },
+    "notice-banner/danger/mono.gui.png": {
+      "sha256": "2362cb7000d275445aeb0e298147cdef7f355cb37e5d006dd56944468f1adba7",
+      "bytes": 17859
+    },
+    "notice-banner/danger/mono.tui.80x24.cells.json": {
+      "sha256": "70b4890a4552781b0906467c13413e04e2c872454e44e0e9fe151dfb696ae9e4",
+      "bytes": 14013
+    },
+    "notice-banner/danger/mono.tui.80x24.txt": {
+      "sha256": "a9f67c27b8b6e211f8cc3c2756b4384007c66146f36b502559bacfe3267f9439",
+      "bytes": 296
+    },
+    "notice-banner/danger/mono.tui.cells.json": {
+      "sha256": "f2501e26f513e10fddf644f366d989a57f5adc2270ac9a805ca84dc5c87e22da",
+      "bytes": 17655
+    },
+    "notice-banner/danger/mono.tui.txt": {
+      "sha256": "ad14d9ac8b7d84382eec4d9c0c3231a217fea4a476a79f9527bc2cacdeac29cd",
+      "bytes": 311
+    },
+    "notice-banner/danger/tui.80x24.cells.json": {
+      "sha256": "2176cd6f4e209010a11234a070d948293ec24d3453ac9fbe12c6f294257ef79f",
+      "bytes": 11737
+    },
+    "notice-banner/danger/tui.80x24.txt": {
+      "sha256": "d84b341ec2ff7b20240fbc34703bdc5a90774331aa68a810589c91acc8241261",
+      "bytes": 289
+    },
+    "notice-banner/danger/tui.cells.json": {
+      "sha256": "48c526bc52fe55b4090a9c54f9defd3cd068f04395c02a7b444d87cd349308da",
+      "bytes": 16296
+    },
+    "notice-banner/danger/tui.txt": {
+      "sha256": "49d5877bfbb4641cd5e22be2d19fa770c5abc5d5157ea14bf9e896c5706c8fd8",
+      "bytes": 314
+    },
+    "notice-banner/info/dark.gui.png": {
+      "sha256": "ad7f5e154410ba576b4130b98ce900a516412793ee8ea7f2c4a4e23913476e58",
+      "bytes": 18249
+    },
+    "notice-banner/info/dark.tui.80x24.cells.json": {
+      "sha256": "6996a86be50048cee282a34a7b105d826f7db8bdc70268f3dd9acf3fb1aff900",
+      "bytes": 11754
+    },
+    "notice-banner/info/dark.tui.80x24.txt": {
+      "sha256": "1c13e05be215be01f4a21b972466088c0defebc7412b1883ff58b53d777e1b31",
+      "bytes": 305
+    },
+    "notice-banner/info/dark.tui.cells.json": {
+      "sha256": "2efbae835b39a704d0077e41f147d5913f920541ce633ec673ec326ac77b3b8d",
+      "bytes": 15386
+    },
+    "notice-banner/info/dark.tui.txt": {
+      "sha256": "e2fed2e93786e23dbcf9d2474cd67a3a2508e45198c015fa31c60186aa567e92",
+      "bytes": 312
+    },
+    "notice-banner/info/gui.png": {
+      "sha256": "7332ba5c6cdd19d6169458f4c41bf309ece68994832b8d77a0d8ed5a64bd4c3f",
+      "bytes": 18400
+    },
+    "notice-banner/info/mono.gui.png": {
+      "sha256": "dc5b784ca8216e7416425b2587f0f9ab4148d4de2002a83be6f968cd53b2d5e4",
+      "bytes": 18023
+    },
+    "notice-banner/info/mono.tui.80x24.cells.json": {
+      "sha256": "f282cdf1eddd094e6d1738511de74484c9ce4dcd3906d51ffd9d878fea819c5f",
+      "bytes": 13571
+    },
+    "notice-banner/info/mono.tui.80x24.txt": {
+      "sha256": "236232553e4dd80c9fe3c24b8904222d90b70822813d8b3abf97b1cc1f1992e0",
+      "bytes": 305
+    },
+    "notice-banner/info/mono.tui.cells.json": {
+      "sha256": "969db921ac5a2675c2cc5a7c0024b5fbae358c46e41fb3f46ade107ead95083e",
+      "bytes": 17207
+    },
+    "notice-banner/info/mono.tui.txt": {
+      "sha256": "2d3e21107aa8c1a87ee7ae8e32b645008d44a3bc0abbeaca63179ccf07df070a",
+      "bytes": 315
+    },
+    "notice-banner/info/tui.80x24.cells.json": {
+      "sha256": "73daf35d1b55c9732f8b90197dda2c1e430dccb98e78dff1f12b897c407b3eec",
+      "bytes": 11755
+    },
+    "notice-banner/info/tui.80x24.txt": {
+      "sha256": "1c13e05be215be01f4a21b972466088c0defebc7412b1883ff58b53d777e1b31",
+      "bytes": 305
+    },
+    "notice-banner/info/tui.cells.json": {
+      "sha256": "b969a0c302c3ce96ce696785a23b1b987e953daccfd41f469fec1635925d13a6",
+      "bytes": 15387
+    },
+    "notice-banner/info/tui.txt": {
+      "sha256": "e2fed2e93786e23dbcf9d2474cd67a3a2508e45198c015fa31c60186aa567e92",
+      "bytes": 312
+    },
+    "notice-banner/warning/dark.gui.png": {
+      "sha256": "4db9f70a7e6d13493c89e5887decac14221a02b66a5b75a517137b87e045bf53",
+      "bytes": 14833
+    },
+    "notice-banner/warning/dark.tui.80x24.cells.json": {
+      "sha256": "8e009a1b68e77fc5c3ae704f44edfe46cc5f0fd5f5471788db66749e6e1eb89e",
+      "bytes": 11172
+    },
+    "notice-banner/warning/dark.tui.80x24.txt": {
+      "sha256": "6582009d359085a6506c1beb86ca63ba1196682f4e55d048841990d2e29b5866",
+      "bytes": 188
+    },
+    "notice-banner/warning/dark.tui.cells.json": {
+      "sha256": "4a01322f6bec95744e7f8131c98dcafa1d7bdedf0595e1fe7c850aeef9aca1bb",
+      "bytes": 15725
+    },
+    "notice-banner/warning/dark.tui.txt": {
+      "sha256": "b7e19babc8644aae51ef5ecf6c8d88229d6801184c6d035825940a1c72ded8db",
+      "bytes": 204
+    },
+    "notice-banner/warning/gui.png": {
+      "sha256": "d4f36baa40f986257f08ef77f53a77e2f396b714fe30e2e4d778783899dda58a",
+      "bytes": 14940
+    },
+    "notice-banner/warning/mono.gui.png": {
+      "sha256": "2bede0c29cf4ff8bc4cb4fc612c8102792c099a53b0cf1762a43244805216e90",
+      "bytes": 14668
+    },
+    "notice-banner/warning/mono.tui.80x24.cells.json": {
+      "sha256": "a41a58a8837b10eed9470944ddb69b50ddfcc4760b0c553b8fe26acf8e970e38",
+      "bytes": 11641
+    },
+    "notice-banner/warning/mono.tui.80x24.txt": {
+      "sha256": "bd339f7d0077602f6092948fc77e6ec2ef74e7319b21249ed9744c9f3b89213a",
+      "bytes": 189
+    },
+    "notice-banner/warning/mono.tui.cells.json": {
+      "sha256": "e0ce506526197213945be9ea92591fdaa9de11f5256b2964450925581153fb22",
+      "bytes": 16191
+    },
+    "notice-banner/warning/mono.tui.txt": {
+      "sha256": "82bed76bc58cfc860eb4266a2d2ea840693c76b07fc887e3ae73c4cb43d0b520",
+      "bytes": 205
+    },
+    "notice-banner/warning/tui.80x24.cells.json": {
+      "sha256": "9b11e8cac3beec48defd02b54b468e067c537851f2d37ce6b89a1f1acad8156c",
+      "bytes": 11173
+    },
+    "notice-banner/warning/tui.80x24.txt": {
+      "sha256": "6582009d359085a6506c1beb86ca63ba1196682f4e55d048841990d2e29b5866",
+      "bytes": 188
+    },
+    "notice-banner/warning/tui.cells.json": {
+      "sha256": "1765cdd8a537b5d9e81ee9be2b05bb153c8e6b00cbf564b440cc7e45461cfe7a",
+      "bytes": 15726
+    },
+    "notice-banner/warning/tui.txt": {
+      "sha256": "b7e19babc8644aae51ef5ecf6c8d88229d6801184c6d035825940a1c72ded8db",
+      "bytes": 204
+    },
+    "question-form/answered/dark.gui.png": {
+      "sha256": "b92cacc8f280896cbf069f6e8d2ff41a43b400417c7e04a1bf9f4e82cc9f4629",
+      "bytes": 17182
+    },
+    "question-form/answered/dark.tui.80x24.cells.json": {
+      "sha256": "b14badf35ee9c889c129ebd3a5f3d0427199a5227b6fa480cb8940a2e0e7d831",
+      "bytes": 10763
+    },
+    "question-form/answered/dark.tui.80x24.txt": {
+      "sha256": "bb1ffac2c568ec869e434d0e33eed3331f5e66f9cad9cc242b58f6c5a37601be",
+      "bytes": 219
+    },
+    "question-form/answered/dark.tui.cells.json": {
+      "sha256": "661de2856883d9b355db771d045ea780a7501e9b4f50ec8b350da676363ef7b2",
+      "bytes": 15333
+    },
+    "question-form/answered/dark.tui.txt": {
+      "sha256": "1aa2cb4ae5d778e1d7c20b28fb00f02a866286a25d911b524ee9c8d241ac143f",
+      "bytes": 253
+    },
+    "question-form/answered/gui.png": {
+      "sha256": "5c3699ed16ca71cb40b66101c85806237a9af37d6591fea8e10ee4fbd7ede0c6",
+      "bytes": 17208
+    },
+    "question-form/answered/mono.gui.png": {
+      "sha256": "d8680b588da81773afd5d246c5d55fa134e016fcba7c85f4c0b7f0b1006418aa",
+      "bytes": 17006
+    },
+    "question-form/answered/mono.tui.80x24.cells.json": {
+      "sha256": "234f3483bccd94a9cfed2d60259d0eac97181464909e66672875ea1b0f05d098",
+      "bytes": 10766
+    },
+    "question-form/answered/mono.tui.80x24.txt": {
+      "sha256": "e4a982f7bdc56051abf701fcb1f35effcc276531bc6a286f1525ab7763f3e62b",
+      "bytes": 224
+    },
+    "question-form/answered/mono.tui.cells.json": {
+      "sha256": "07f88bbc0e8e096c8f01ab5348d4a7c424c82fe3077a293f24f1e9a2368ef414",
+      "bytes": 15332
+    },
+    "question-form/answered/mono.tui.txt": {
+      "sha256": "1122dbd2237f6f9aae58f2e0e022dfebeacbefa868997f1812a01449d30aa45c",
+      "bytes": 254
+    },
+    "question-form/answered/tui.80x24.cells.json": {
+      "sha256": "93cc0b60752ddc69d79573cd6e37f15ec05a81d53815dd1301fed847d7486d24",
+      "bytes": 10764
+    },
+    "question-form/answered/tui.80x24.txt": {
+      "sha256": "bb1ffac2c568ec869e434d0e33eed3331f5e66f9cad9cc242b58f6c5a37601be",
+      "bytes": 219
+    },
+    "question-form/answered/tui.cells.json": {
+      "sha256": "316681daf2ed9fec7bd990c584fff0ad6c6240878ff66d9ba46f7fc186265035",
+      "bytes": 15334
+    },
+    "question-form/answered/tui.txt": {
+      "sha256": "1aa2cb4ae5d778e1d7c20b28fb00f02a866286a25d911b524ee9c8d241ac143f",
+      "bytes": 253
+    },
+    "question-form/single/dark.gui.png": {
+      "sha256": "55025ccdd806f14171c2f08ae359bdf259d09c3ac3720a0dd4fa8e78e2092ad2",
+      "bytes": 26293
+    },
+    "question-form/single/dark.tui.80x24.cells.json": {
+      "sha256": "2ac1b2955116b897c116820dddbe2605ba493de2da7685b0781b54581252fd03",
+      "bytes": 14524
+    },
+    "question-form/single/dark.tui.80x24.txt": {
+      "sha256": "49290266ca9a6e488e827b8c8628d6fb2003e19303d4bf01f3a4769573ec64cd",
+      "bytes": 342
+    },
+    "question-form/single/dark.tui.cells.json": {
+      "sha256": "55258b3e4c4d70bdd32adefffa255bc9440dd9f80ea4f31b1f2b9bb7e1247022",
+      "bytes": 19081
+    },
+    "question-form/single/dark.tui.txt": {
+      "sha256": "e9d0bac3d67686ff5f365c2c55842638330f1efc02ae049a839b53bba8fe453b",
+      "bytes": 367
+    },
+    "question-form/single/gui.png": {
+      "sha256": "55205eac5bae3f77eefb54aff44c21f295dab4132f930dc3207b462613112f47",
+      "bytes": 26553
+    },
+    "question-form/single/mono.gui.png": {
+      "sha256": "0d0aa0bba3b349d232e2bd90dbca94b4662b173856c1b23dc30fdd557f08b7be",
+      "bytes": 25563
+    },
+    "question-form/single/mono.tui.80x24.cells.json": {
+      "sha256": "e677316a737e3ddd62ed6b83f540130b53a83cb126cac43edc526edbbe9a8eea",
+      "bytes": 18622
+    },
+    "question-form/single/mono.tui.80x24.txt": {
+      "sha256": "f4e6631a7f297a5cd63b0d40afd3506893f32d732d6e47fc80682b8ec82bab78",
+      "bytes": 364
+    },
+    "question-form/single/mono.tui.cells.json": {
+      "sha256": "29e216ab2e4121b857309dd60bb8041c0e8525f255d13af8f5aeb49471e3f315",
+      "bytes": 23177
+    },
+    "question-form/single/mono.tui.txt": {
+      "sha256": "1944488add4ec2e5e96c42bbfaf784b6e45930e6171083a509f0e1323d199c11",
+      "bytes": 387
+    },
+    "question-form/single/tui.80x24.cells.json": {
+      "sha256": "0edabc00552ff1ea99669189a20582c440d432947c8043c480cccbdbbe095b9c",
+      "bytes": 14525
+    },
+    "question-form/single/tui.80x24.txt": {
+      "sha256": "49290266ca9a6e488e827b8c8628d6fb2003e19303d4bf01f3a4769573ec64cd",
+      "bytes": 342
+    },
+    "question-form/single/tui.cells.json": {
+      "sha256": "2537efdd34c960d4f6f368855341113949d29ab0e2d754b0bc62003272cd1477",
+      "bytes": 19082
+    },
+    "question-form/single/tui.txt": {
+      "sha256": "e9d0bac3d67686ff5f365c2c55842638330f1efc02ae049a839b53bba8fe453b",
+      "bytes": 367
+    },
+    "queue-list/collapsed/dark.gui.png": {
+      "sha256": "854210759b134364102e9c1b8d2b63ca2accdf509f781d8197bda971f51a2120",
+      "bytes": 18029
+    },
+    "queue-list/collapsed/dark.tui.80x24.cells.json": {
+      "sha256": "e158b14c7b8a3a84bbf71e68f11cd0f7231550509408b39823093475781e156d",
+      "bytes": 13118
+    },
+    "queue-list/collapsed/dark.tui.80x24.txt": {
+      "sha256": "ac261084a023deced62720e3f2ad6b84aeb884b02c3a8c43486c1b279d793989",
+      "bytes": 307
+    },
+    "queue-list/collapsed/dark.tui.cells.json": {
+      "sha256": "71370efa4855955510de550ef9c886ace9d9a520a30f8a83ca001a14514b7615",
+      "bytes": 17673
+    },
+    "queue-list/collapsed/dark.tui.txt": {
+      "sha256": "1343c746e27b31bdaf60bf276a078a7ce54c6060096657dd13c059f703550df9",
+      "bytes": 326
+    },
+    "queue-list/collapsed/gui.png": {
+      "sha256": "772e9c2b5d26f2f2dc2fb3392b56a1a2051b11a408e65a5ed0e078571fa87958",
+      "bytes": 18045
+    },
+    "queue-list/collapsed/mono.gui.png": {
+      "sha256": "7ef9fc13b4083d64345da13c5aea58897c1068fc3003f91881d304b31cf7634d",
+      "bytes": 17713
+    },
+    "queue-list/collapsed/mono.tui.80x24.cells.json": {
+      "sha256": "818b59961655f112752bad228a578cd5423c8cfc49c3273bf199b61c5e128734",
+      "bytes": 13123
+    },
+    "queue-list/collapsed/mono.tui.80x24.txt": {
+      "sha256": "0ee2f04d092536f33c655399f3ebf6b75737df09079cbb28bfe2b14750bbe017",
+      "bytes": 306
+    },
+    "queue-list/collapsed/mono.tui.cells.json": {
+      "sha256": "c082d30aae02038212407b42cd11836a3318667d22f09f6dddf7e11db4674461",
+      "bytes": 17675
+    },
+    "queue-list/collapsed/mono.tui.txt": {
+      "sha256": "0bae082f80d2ba497da1f9d80272d0e785519d5fff4ef33bef601b129ce1dee3",
+      "bytes": 322
+    },
+    "queue-list/collapsed/tui.80x24.cells.json": {
+      "sha256": "4f4aec643b3c46048a4ee6150046a579dc03a674f09de30e5e536de1b95b16ef",
+      "bytes": 13119
+    },
+    "queue-list/collapsed/tui.80x24.txt": {
+      "sha256": "ac261084a023deced62720e3f2ad6b84aeb884b02c3a8c43486c1b279d793989",
+      "bytes": 307
+    },
+    "queue-list/collapsed/tui.cells.json": {
+      "sha256": "0d947621b24d2da85221da2221fd2c5b1ba7f763f7bc92e2dba161523bf0ad04",
+      "bytes": 17674
+    },
+    "queue-list/collapsed/tui.txt": {
+      "sha256": "1343c746e27b31bdaf60bf276a078a7ce54c6060096657dd13c059f703550df9",
+      "bytes": 326
+    },
+    "queue-list/editing/dark.gui.png": {
+      "sha256": "a400149c7341643c2d90ad471c920069b16653bbc115d4ee0400f1326cf1c24f",
+      "bytes": 21420
+    },
+    "queue-list/editing/dark.tui.80x24.cells.json": {
+      "sha256": "b73d8cb07782a84bde7822b32ce11b0ba6d7fe592bcd47eaf104ff6bf31e5011",
+      "bytes": 15920
+    },
+    "queue-list/editing/dark.tui.80x24.txt": {
+      "sha256": "c14260116e8acc4394d7b4da182e1f465becb21c072a4a488fe7d38ef377865e",
+      "bytes": 387
+    },
+    "queue-list/editing/dark.tui.cells.json": {
+      "sha256": "031c1d5e4228e575f8616f0745e1d53e9a1d19f8bbd2b4fcd77b5413e6e341f3",
+      "bytes": 20476
+    },
+    "queue-list/editing/dark.tui.txt": {
+      "sha256": "90d38304f81f6616c578c30574916472084cc987a0826f992f1c731a1c51d537",
+      "bytes": 407
+    },
+    "queue-list/editing/gui.png": {
+      "sha256": "8771fe3e2b5ec91ffd6f6d22bbb795863102e0175a2757a09d9b6994314cd027",
+      "bytes": 21456
+    },
+    "queue-list/editing/mono.gui.png": {
+      "sha256": "e32d41f56f0794904921d2aade09e093b27c940d00b258bbf9b0f8b523ece598",
+      "bytes": 20788
+    },
+    "queue-list/editing/mono.tui.80x24.cells.json": {
+      "sha256": "16fdaf75b0fff95f1b53b94bbec19511f4efbc088423e98ca452c841fad82ad0",
+      "bytes": 15918
+    },
+    "queue-list/editing/mono.tui.80x24.txt": {
+      "sha256": "6edeae35915accceb88483a628e5e4fbd20edbf4a151abd9012b15c8b08e7b8f",
+      "bytes": 386
+    },
+    "queue-list/editing/mono.tui.cells.json": {
+      "sha256": "441c4c691d795814955aa859cac78129cb1dfc5518f67e0e6f51cdc4b26423ce",
+      "bytes": 20470
+    },
+    "queue-list/editing/mono.tui.txt": {
+      "sha256": "7dfd61d36637c4c306b99285bb9a91a2df347682935f142473399f45adf06147",
+      "bytes": 402
+    },
+    "queue-list/editing/tui.80x24.cells.json": {
+      "sha256": "dd4c49d8cbf38131724058e1f5c587ec3dedbab9b282e390e3abd165d31f07b9",
+      "bytes": 15921
+    },
+    "queue-list/editing/tui.80x24.txt": {
+      "sha256": "c14260116e8acc4394d7b4da182e1f465becb21c072a4a488fe7d38ef377865e",
+      "bytes": 387
+    },
+    "queue-list/editing/tui.cells.json": {
+      "sha256": "05db4c59f00cee615c58785892f9b27da4fab626378874550adbd6fb71dbe660",
+      "bytes": 20477
+    },
+    "queue-list/editing/tui.txt": {
+      "sha256": "90d38304f81f6616c578c30574916472084cc987a0826f992f1c731a1c51d537",
+      "bytes": 407
+    },
+    "reconnect-bar/reconnecting/dark.gui.png": {
+      "sha256": "e7bef87766428fd8a6780fae3efe7a7006aaf202eab5bc95e8892e5e94f0b5d5",
+      "bytes": 16024
+    },
+    "reconnect-bar/reconnecting/dark.tui.80x24.cells.json": {
+      "sha256": "c8a81947e9b8387b0d4d5fb4acb94d7083f941f1a73465c35ca4c29650c66471",
+      "bytes": 11653
+    },
+    "reconnect-bar/reconnecting/dark.tui.80x24.txt": {
+      "sha256": "26d152bc87b37b794e527d62e2ba3760807c2d00677bf3855e11e552eb0d8e31",
+      "bytes": 217
+    },
+    "reconnect-bar/reconnecting/dark.tui.cells.json": {
+      "sha256": "901bf9276007a7b0736fa81493c359420ea7a9ceaa3d0d11053cbf93501b2695",
+      "bytes": 16207
+    },
+    "reconnect-bar/reconnecting/dark.tui.txt": {
+      "sha256": "c021e14fbb27eb0eb06cb5042d05aac5c17938443eb5584c53d6acfb28558ada",
+      "bytes": 233
+    },
+    "reconnect-bar/reconnecting/gui.png": {
+      "sha256": "cbc36837e63841701f9f54fed38d9c12ae14a1edd6402c21fa62021bafb57778",
+      "bytes": 16158
+    },
+    "reconnect-bar/reconnecting/mono.gui.png": {
+      "sha256": "598ed29affe0cd22e63f53f3977217c0e483d58d9ba0770bc539c8d1c72e4392",
+      "bytes": 15402
+    },
+    "reconnect-bar/reconnecting/mono.tui.80x24.cells.json": {
+      "sha256": "2758b2dafc7152129bc933ed7a670d144d32509d94a73e0af4bd75f6bda648ab",
+      "bytes": 11670
+    },
+    "reconnect-bar/reconnecting/mono.tui.80x24.txt": {
+      "sha256": "cb73d0de936dd8c331d6fe8c99d54473809a858a316d11770fe74fcb703f2c52",
+      "bytes": 218
+    },
+    "reconnect-bar/reconnecting/mono.tui.cells.json": {
+      "sha256": "79fb0a146be08228bc9a0350c4f1e5786d1a528caef63d0573896422216c59c5",
+      "bytes": 16222
+    },
+    "reconnect-bar/reconnecting/mono.tui.txt": {
+      "sha256": "7b183086ad248cff99f20b1db26ea70f9b479d0e9a8eae78dd7c52ceba8614aa",
+      "bytes": 234
+    },
+    "reconnect-bar/reconnecting/tui.80x24.cells.json": {
+      "sha256": "fb207a7ec698f9196aed2c7a11d956e220c425d89d1c528e1f3ad9d2987fbfde",
+      "bytes": 11654
+    },
+    "reconnect-bar/reconnecting/tui.80x24.txt": {
+      "sha256": "26d152bc87b37b794e527d62e2ba3760807c2d00677bf3855e11e552eb0d8e31",
+      "bytes": 217
+    },
+    "reconnect-bar/reconnecting/tui.cells.json": {
+      "sha256": "39187ea9d6c42cec423433d5fd6381f40a71f52efcd87f66433690ef07e7b7ef",
+      "bytes": 16208
+    },
+    "reconnect-bar/reconnecting/tui.txt": {
+      "sha256": "c021e14fbb27eb0eb06cb5042d05aac5c17938443eb5584c53d6acfb28558ada",
+      "bytes": 233
+    },
+    "reconnect-bar/recovered/dark.gui.png": {
+      "sha256": "bafcb58e577bbce785b3bbc98bac650c46e681bf3a7143754d18a95b90d3f5a0",
+      "bytes": 14830
+    },
+    "reconnect-bar/recovered/dark.tui.80x24.cells.json": {
+      "sha256": "622c30c693eeecfb0704ca44642205deb2d7b7836c89a105b8e7b919e8ecf7fe",
+      "bytes": 11190
+    },
+    "reconnect-bar/recovered/dark.tui.80x24.txt": {
+      "sha256": "ef9e75d4d6202394b8db21003500066ad6de9c22cabc7c2b8d8c7ea9539bb1ad",
+      "bytes": 196
+    },
+    "reconnect-bar/recovered/dark.tui.cells.json": {
+      "sha256": "e431fc2488626e23049a016e54c50fafb091e1f8534a7a966960b22d12fde54b",
+      "bytes": 15243
+    },
+    "reconnect-bar/recovered/dark.tui.txt": {
+      "sha256": "c969757df83d15a79aceb71ca315a676ce95d25880bdf988bf8decb6dedccf14",
+      "bytes": 169
+    },
+    "reconnect-bar/recovered/gui.png": {
+      "sha256": "2ef1ad75b45764590ac11346c5437a7bb06b235cc0fe91a47afa40bf9588964d",
+      "bytes": 15122
+    },
+    "reconnect-bar/recovered/mono.gui.png": {
+      "sha256": "ba3fbadb9264e0fd208e753c06650afe3e5d6fb4624adad5e850d35f78828ecf",
+      "bytes": 14636
+    },
+    "reconnect-bar/recovered/mono.tui.80x24.cells.json": {
+      "sha256": "579253fd3d9682b80b60be3f13b6f8392e3813acde5af81f5fca7d96f1e4d4ae",
+      "bytes": 11198
+    },
+    "reconnect-bar/recovered/mono.tui.80x24.txt": {
+      "sha256": "41be1f7f531e693bb778d08d8e5d695519f9a3bab0d4119f6758aee0512dce6b",
+      "bytes": 197
+    },
+    "reconnect-bar/recovered/mono.tui.cells.json": {
+      "sha256": "7c048a8f859994a964ffceb9846e2fb388cb5f94e6548beba779e9d1612a6a66",
+      "bytes": 15251
+    },
+    "reconnect-bar/recovered/mono.tui.txt": {
+      "sha256": "fe79fc046027afd0a823a814301d9a6ddd4c82e2291d3a70213e44fe8645dde1",
+      "bytes": 169
+    },
+    "reconnect-bar/recovered/tui.80x24.cells.json": {
+      "sha256": "aa747c6b2bcfca7d2718fb333842c8218db213dec8114acc76594303c56fb7be",
+      "bytes": 11191
+    },
+    "reconnect-bar/recovered/tui.80x24.txt": {
+      "sha256": "ef9e75d4d6202394b8db21003500066ad6de9c22cabc7c2b8d8c7ea9539bb1ad",
+      "bytes": 196
+    },
+    "reconnect-bar/recovered/tui.cells.json": {
+      "sha256": "b1e176fdafee44d28f8fd4c8c8a58ed5c2b06c19a53a5601db30a19e7dc2407c",
+      "bytes": 15244
+    },
+    "reconnect-bar/recovered/tui.txt": {
+      "sha256": "c969757df83d15a79aceb71ca315a676ce95d25880bdf988bf8decb6dedccf14",
+      "bytes": 169
+    },
+    "ref-chip/default/dark.gui.png": {
+      "sha256": "fdc83474f58e29d081688094dd34242c08588a6ae0a00a4909143db0850e3c6f",
+      "bytes": 13245
+    },
+    "ref-chip/default/dark.tui.80x24.cells.json": {
+      "sha256": "0ec4f6951fd6e1d0f48d7d8718118f014a401e0e6138d99a3251ff895a0fd489",
+      "bytes": 10235
+    },
+    "ref-chip/default/dark.tui.80x24.txt": {
+      "sha256": "979729c06d626e26a193b4b8105c2a4b3abe368ddda4373da8910bc5a1025489",
+      "bytes": 140
+    },
+    "ref-chip/default/dark.tui.cells.json": {
+      "sha256": "dfb19361c21187189e84b72792827dfb43477e38d5b95dfcb3f58620894f06fc",
+      "bytes": 14785
+    },
+    "ref-chip/default/dark.tui.txt": {
+      "sha256": "57eed4bbd0c9beec87ee5c595093e30eb249c3ba1ee51e256fc4b9f6c26c0de7",
+      "bytes": 156
+    },
+    "ref-chip/default/gui.png": {
+      "sha256": "e374bfe639debff842b63f67aa352a7a2c5bf324bcfbb18ceaa955cd27878dd7",
+      "bytes": 13314
+    },
+    "ref-chip/default/mono.gui.png": {
+      "sha256": "dc323850a517701496e12078e6454798fd1616e8b801f8957a4fc453e5a7ca10",
+      "bytes": 13143
+    },
+    "ref-chip/default/mono.tui.80x24.cells.json": {
+      "sha256": "92c5c1333a45bfa4e941b5adadc4bd7100be3e92ade10e2851d8bebe7153dcce",
+      "bytes": 9770
+    },
+    "ref-chip/default/mono.tui.80x24.txt": {
+      "sha256": "d4c9f0e9d794e2d80282df131e43117258d9272e00fe412886ca4d1b621af5fe",
+      "bytes": 137
+    },
+    "ref-chip/default/mono.tui.cells.json": {
+      "sha256": "cb02f53f481f7d3ed6e68e0683ef745a324c554fcb31d839c72e2b328787d0d2",
+      "bytes": 14320
+    },
+    "ref-chip/default/mono.tui.txt": {
+      "sha256": "d09a452bd85020a15fc5a4da4d328b9eb55c31c192df1272a5923c029c95f674",
+      "bytes": 153
+    },
+    "ref-chip/default/tui.80x24.cells.json": {
+      "sha256": "0f93c4c01b421fdf92098b27c74bfa4e3b7a2d46f16041cf81d7a9d7c734c3b1",
+      "bytes": 10236
+    },
+    "ref-chip/default/tui.80x24.txt": {
+      "sha256": "979729c06d626e26a193b4b8105c2a4b3abe368ddda4373da8910bc5a1025489",
+      "bytes": 140
+    },
+    "ref-chip/default/tui.cells.json": {
+      "sha256": "ff2d8ad178911b5e719db51b15ed0a906eb5767c45b0c711bd2b30546814e9c8",
+      "bytes": 14786
+    },
+    "ref-chip/default/tui.txt": {
+      "sha256": "57eed4bbd0c9beec87ee5c595093e30eb249c3ba1ee51e256fc4b9f6c26c0de7",
+      "bytes": 156
+    },
+    "ref-chip/failed/dark.gui.png": {
+      "sha256": "8bc8495d3f7417476df8a3117a96a1175f5fa4b366694ac855214f33353ec376",
+      "bytes": 12727
+    },
+    "ref-chip/failed/dark.tui.80x24.cells.json": {
+      "sha256": "2e5b47e933b38e4c77302e5f87be3e5c4e35f5536f9084869809fb75a7e31e29",
+      "bytes": 10221
+    },
+    "ref-chip/failed/dark.tui.80x24.txt": {
+      "sha256": "ba30acec8195a9e26a0d5f44fd9556881a520526077a77e19dd5c3586e5fbfc2",
+      "bytes": 133
+    },
+    "ref-chip/failed/dark.tui.cells.json": {
+      "sha256": "ab9a659cd2b985cfd7ced9b705d63ab6963026b780b77fa02d24c87a9a0cbd7f",
+      "bytes": 14771
+    },
+    "ref-chip/failed/dark.tui.txt": {
+      "sha256": "88a4825530a9b0537b99fbfda840c5714342ac5f7f4dbc7ec3553df2be1edf46",
+      "bytes": 149
+    },
+    "ref-chip/failed/gui.png": {
+      "sha256": "29c713c303ff78a1aee53d7d4bfb8b6e78d0831f4ed2f2b35ced554b52d2eb43",
+      "bytes": 12727
+    },
+    "ref-chip/failed/mono.gui.png": {
+      "sha256": "779f66f45a83d89f14408c3970c2ab1c39804cf11f8ee1352512f97cdc9aad53",
+      "bytes": 12560
+    },
+    "ref-chip/failed/mono.tui.80x24.cells.json": {
+      "sha256": "ddc1abeddda092620bf52ef0b754790b1cae41fdff0424fdd80a4777d91c638d",
+      "bytes": 10216
+    },
+    "ref-chip/failed/mono.tui.80x24.txt": {
+      "sha256": "9ee1f4b9626ee5a6f12259f6816d1dfe45506c765c7e83220c4abe2b7dd4f708",
+      "bytes": 130
+    },
+    "ref-chip/failed/mono.tui.cells.json": {
+      "sha256": "88a00759ec9e21515b80a2e5d1fbe537c11fc794eb6b21983bfbd50bf23d180b",
+      "bytes": 14766
+    },
+    "ref-chip/failed/mono.tui.txt": {
+      "sha256": "5e7a5f2acfe52ab32c803952d838f1ce5ee5acf6115b2fa8ee5fc1b05819f9a6",
+      "bytes": 146
+    },
+    "ref-chip/failed/tui.80x24.cells.json": {
+      "sha256": "59b6897602be2a81331d84e5fe3d045eb496a5db94d9dfe0f679c95c30a42698",
+      "bytes": 10222
+    },
+    "ref-chip/failed/tui.80x24.txt": {
+      "sha256": "ba30acec8195a9e26a0d5f44fd9556881a520526077a77e19dd5c3586e5fbfc2",
+      "bytes": 133
+    },
+    "ref-chip/failed/tui.cells.json": {
+      "sha256": "670e560d36a0853c38118b6bf03e49b93f4edd9f9bdf998948cdcf0cb6ab4666",
+      "bytes": 14772
+    },
+    "ref-chip/failed/tui.txt": {
+      "sha256": "88a4825530a9b0537b99fbfda840c5714342ac5f7f4dbc7ec3553df2be1edf46",
+      "bytes": 149
+    },
+    "ref-chip/removed/dark.gui.png": {
+      "sha256": "08abc7df21c6784e7e8d03b59d25c5476d85124d1cea15c7cea5eba992d43b27",
+      "bytes": 13660
+    },
+    "ref-chip/removed/dark.tui.80x24.cells.json": {
+      "sha256": "b77e63f32aa79d455bbfd28c2c9949dffd6b7086d4394d968a5a2be5ac5fd9b3",
+      "bytes": 8849
+    },
+    "ref-chip/removed/dark.tui.80x24.txt": {
+      "sha256": "577558d75703673bf27a5e340b88be6336ba6e69e3f6f22137bf3fa4df87d7cd",
+      "bytes": 126
+    },
+    "ref-chip/removed/dark.tui.cells.json": {
+      "sha256": "eaf067b28b1e9df6c0619497f9c29431b115f7fc31d69afb140d9fe79424f25b",
+      "bytes": 13400
+    },
+    "ref-chip/removed/dark.tui.txt": {
+      "sha256": "7e0bf53f57a717077d5b9f9c1ee4ae459216e5b14bb6f4cdb719044b7a3709da",
+      "bytes": 142
+    },
+    "ref-chip/removed/gui.png": {
+      "sha256": "9895eb5ae925e222c30c206c037674e1861c23116518f6cef2a87e25b0757e09",
+      "bytes": 13741
+    },
+    "ref-chip/removed/mono.gui.png": {
+      "sha256": "b7dcd9bbae2219456dd5b06a93c44100dac55c3b290dfe657df8f9449ae0f0e5",
+      "bytes": 13614
+    },
+    "ref-chip/removed/mono.tui.80x24.cells.json": {
+      "sha256": "c5ab4397531d737ee2ad947168aa9ee4d2a61646f542e020ca6eeab957adb27f",
+      "bytes": 8852
+    },
+    "ref-chip/removed/mono.tui.80x24.txt": {
+      "sha256": "32cce24c251df026a49a3073230ed056edfe2b450ca4c68e4b5ddcecd976fd4b",
+      "bytes": 123
+    },
+    "ref-chip/removed/mono.tui.cells.json": {
+      "sha256": "4d1a2f3810089343867f17cc36cd163e95dab388c2808b4a6ffe9147d601d536",
+      "bytes": 13403
+    },
+    "ref-chip/removed/mono.tui.txt": {
+      "sha256": "466342e02f0e6e9084198f17579b4979203148452b2b1673423be91dbd7ae0fb",
+      "bytes": 139
+    },
+    "ref-chip/removed/tui.80x24.cells.json": {
+      "sha256": "f3570504af9676a18472fd39bc2025dd341dd9ba8591d28172a5593676629d74",
+      "bytes": 8850
+    },
+    "ref-chip/removed/tui.80x24.txt": {
+      "sha256": "577558d75703673bf27a5e340b88be6336ba6e69e3f6f22137bf3fa4df87d7cd",
+      "bytes": 126
+    },
+    "ref-chip/removed/tui.cells.json": {
+      "sha256": "3da694e58e5e8ed1a3dc4281e93cd5ddeedbf2bc9635a2feab7bd0f47f12026d",
+      "bytes": 13401
+    },
+    "ref-chip/removed/tui.txt": {
+      "sha256": "7e0bf53f57a717077d5b9f9c1ee4ae459216e5b14bb6f4cdb719044b7a3709da",
+      "bytes": 142
+    },
+    "resizable/collapsed/dark.gui.png": {
+      "sha256": "59e182bb617fff39bd83d51cb5ee90f06e0aab2e9a9875d5cdc75203714dc968",
+      "bytes": 13824
+    },
+    "resizable/collapsed/dark.tui.80x24.cells.json": {
+      "sha256": "2de363c4a9980e74ffc7e1765893fa10a99e16ece0a69ca2a5cc406c0939324b",
+      "bytes": 17152
+    },
+    "resizable/collapsed/dark.tui.80x24.txt": {
+      "sha256": "9284578fca7abb74fd8cfbf36a5c793e41a1d8c5e255f51eece5755d2d91db85",
+      "bytes": 501
+    },
+    "resizable/collapsed/dark.tui.cells.json": {
+      "sha256": "84182bffeabf44f39d54e297ddf847a2b656c023c927747921174c171a435078",
+      "bytes": 16412
+    },
+    "resizable/collapsed/dark.tui.txt": {
+      "sha256": "c24e79963bf947e50443b59cbf11732fcc70d03ffebda705d856911f21386bf5",
+      "bytes": 211
+    },
+    "resizable/collapsed/gui.png": {
+      "sha256": "bf9e67d1770af8b8851754323321a467ae46b76ea2e9f8514fee5af1b0ad31e1",
+      "bytes": 13851
+    },
+    "resizable/collapsed/mono.gui.png": {
+      "sha256": "b00d9a0969330e1ed53c29a789114291cf645bef61d258b9d5f77348b1e42594",
+      "bytes": 13601
+    },
+    "resizable/collapsed/mono.tui.80x24.cells.json": {
+      "sha256": "0e060d82e5ff424ab676b72474e8ef63371ff83a64b5a46f07718aa9711b5757",
+      "bytes": 27700
+    },
+    "resizable/collapsed/mono.tui.80x24.txt": {
+      "sha256": "ee6c619d5cbf7197be309394417eee4e0ec816994b9d16c9845b97a7d19a4f4c",
+      "bytes": 2173
+    },
+    "resizable/collapsed/mono.tui.cells.json": {
+      "sha256": "3f20f4b5b593b08e2c7fb28f1aeb189a44993ac0cbabb0b248f0dda7636b3d4c",
+      "bytes": 18630
+    },
+    "resizable/collapsed/mono.tui.txt": {
+      "sha256": "a8a3ee43e9cede22d96857758d54176f5bf1b12e7165d30aefd4c3c2182fd2ab",
+      "bytes": 828
+    },
+    "resizable/collapsed/tui.80x24.cells.json": {
+      "sha256": "9d403879cf3d055bcda077b69c88fa95f7b53ada3268f5c91d557a6a52bc7382",
+      "bytes": 17153
+    },
+    "resizable/collapsed/tui.80x24.txt": {
+      "sha256": "9284578fca7abb74fd8cfbf36a5c793e41a1d8c5e255f51eece5755d2d91db85",
+      "bytes": 501
+    },
+    "resizable/collapsed/tui.cells.json": {
+      "sha256": "b24a7e602ffb60d11c89b90c15f2f8baef797f483f8defecd1271ba070c757b0",
+      "bytes": 16413
+    },
+    "resizable/collapsed/tui.txt": {
+      "sha256": "c24e79963bf947e50443b59cbf11732fcc70d03ffebda705d856911f21386bf5",
+      "bytes": 211
+    },
+    "resizable/default/dark.gui.png": {
+      "sha256": "35d6811574d62a8df28e20187b1de476bb68d0924e9e8166c9b8ecfc0d822ab5",
+      "bytes": 18829
+    },
+    "resizable/default/dark.tui.80x24.cells.json": {
+      "sha256": "bb53307690a14f9866308a806d5d637ea53fe3b4f316a873ef39d27e339ede3b",
+      "bytes": 19051
+    },
+    "resizable/default/dark.tui.80x24.txt": {
+      "sha256": "1cdc896e54c4a3e8f206c42a173b7430e9a549c926255f06419edc105253ab74",
+      "bytes": 594
+    },
+    "resizable/default/dark.tui.cells.json": {
+      "sha256": "e3143defb76bab900abda7f614ee44c94a04941ef5e63c3dbbcdc99ea08190d9",
+      "bytes": 17632
+    },
+    "resizable/default/dark.tui.txt": {
+      "sha256": "742636660d820283de80bdad3bf7aea46bea52d008670b6c4a5d5b7363917dd3",
+      "bytes": 297
+    },
+    "resizable/default/gui.png": {
+      "sha256": "1db8ca5636bc5605927cd1f77b14c880a357a2ef6d6c9f497fc306cd744b201f",
+      "bytes": 19144
+    },
+    "resizable/default/mono.gui.png": {
+      "sha256": "f9fad90dd6d368321038513d07ef966df88c5c3e65474513b6fa3bb9fbc3d122",
+      "bytes": 18458
+    },
+    "resizable/default/mono.tui.80x24.cells.json": {
+      "sha256": "aa96ea0ca546ed686dd4658b354f6dc184ae9a63c89f0d4668ee3261acc0b821",
+      "bytes": 28167
+    },
+    "resizable/default/mono.tui.80x24.txt": {
+      "sha256": "d8752ce6e9aba5d3d25698905ec262b75a5aaff33ce32ebb63a6722f54a01085",
+      "bytes": 2190
+    },
+    "resizable/default/mono.tui.cells.json": {
+      "sha256": "f2361ebb8ae73d69febc7aedc3b3441ab57441a0e6d61764b753432d561a3e5b",
+      "bytes": 21014
+    },
+    "resizable/default/mono.tui.txt": {
+      "sha256": "79356b038f54e5812017d9635060df549c70701ed33c338119f66f354eee403e",
+      "bytes": 935
+    },
+    "resizable/default/tui.80x24.cells.json": {
+      "sha256": "17745cfba7f2937822f311ddade503a5942be7b44a5689c59902a5c1173ee8b0",
+      "bytes": 19052
+    },
+    "resizable/default/tui.80x24.txt": {
+      "sha256": "1cdc896e54c4a3e8f206c42a173b7430e9a549c926255f06419edc105253ab74",
+      "bytes": 594
+    },
+    "resizable/default/tui.cells.json": {
+      "sha256": "17553a92a16e6ac6aa378944a7b4403cba6e181f99458d93013b6e160fb2d9c2",
+      "bytes": 17633
+    },
+    "resizable/default/tui.txt": {
+      "sha256": "742636660d820283de80bdad3bf7aea46bea52d008670b6c4a5d5b7363917dd3",
+      "bytes": 297
+    },
+    "review-file-list/default/dark.gui.png": {
+      "sha256": "da7b1ce842c0739dfdf0733ae5195d4058c15336ce0c4f0dd86a1998022382ca",
+      "bytes": 20572
+    },
+    "review-file-list/default/dark.tui.80x24.cells.json": {
+      "sha256": "2838062631a9824176ab1845119fd0bb5052052f7f3ee0daa1d066c9dc2690d1",
+      "bytes": 17852
+    },
+    "review-file-list/default/dark.tui.80x24.txt": {
+      "sha256": "357fa067a1749f99a9ba3b686e4eac9c6d17d2ca4dba22a93943f97066a5bd84",
+      "bytes": 463
+    },
+    "review-file-list/default/dark.tui.cells.json": {
+      "sha256": "ad30e76bfc03ac31442574e4109d65d7c01ed5634bd6c15890a55943dae97cc7",
+      "bytes": 22409
+    },
+    "review-file-list/default/dark.tui.txt": {
+      "sha256": "17d7db6a998543785c57df84f9bbd007621aac67d08fc0c2ec3b2aaf167b745d",
+      "bytes": 484
+    },
+    "review-file-list/default/gui.png": {
+      "sha256": "9a04b7601f9334ca602a95bee647e0f3b84a2355bac1b9651096d6f32fcae332",
+      "bytes": 20710
+    },
+    "review-file-list/default/mono.gui.png": {
+      "sha256": "60c560748fd6e5cc6f6766cfdb0b4de300bff22c73116d08f92f74e2099ae557",
+      "bytes": 20122
+    },
+    "review-file-list/default/mono.tui.80x24.cells.json": {
+      "sha256": "4390b00504c4fecc06c672d14183940c60557b978d814f1cf76860e68006fb52",
+      "bytes": 16432
+    },
+    "review-file-list/default/mono.tui.80x24.txt": {
+      "sha256": "ab8580581db1381d33bdf8905a8751c69bfb3fbdbc12228d69ddf58bf3e57d9b",
+      "bytes": 462
+    },
+    "review-file-list/default/mono.tui.cells.json": {
+      "sha256": "554f05c16b97879df67aa58caad40c6f9b83964ea62a6eaea0d6fd76766e59da",
+      "bytes": 20984
+    },
+    "review-file-list/default/mono.tui.txt": {
+      "sha256": "bd049d7dcf6323f83bf3b41bbe18e908052c162f777279e9191fed078b0dc05b",
+      "bytes": 478
+    },
+    "review-file-list/default/tui.80x24.cells.json": {
+      "sha256": "5d8712d1d42ca0b802168d4fa776efecf5fccb69b2081cce26f36fbd38c7443a",
+      "bytes": 17853
+    },
+    "review-file-list/default/tui.80x24.txt": {
+      "sha256": "357fa067a1749f99a9ba3b686e4eac9c6d17d2ca4dba22a93943f97066a5bd84",
+      "bytes": 463
+    },
+    "review-file-list/default/tui.cells.json": {
+      "sha256": "d6ccd7a8e6dbd8fd1f74d252b0c9ad0d83156f11502849cb2c725c643dc4e8a7",
+      "bytes": 22410
+    },
+    "review-file-list/default/tui.txt": {
+      "sha256": "17d7db6a998543785c57df84f9bbd007621aac67d08fc0c2ec3b2aaf167b745d",
+      "bytes": 484
+    },
+    "review-file-list/empty/dark.gui.png": {
+      "sha256": "77e0be4dead81eed8a45c4e00b79b386b6fdd259501833f9eecc281b2a969a3c",
+      "bytes": 12484
+    },
+    "review-file-list/empty/dark.tui.80x24.cells.json": {
+      "sha256": "fee89261e6fcfeae74c57ac6a56a55740adfc57f33651e1625731a6cfac23bf1",
+      "bytes": 10252
+    },
+    "review-file-list/empty/dark.tui.80x24.txt": {
+      "sha256": "ad21f3d39a33325c1bef3c87b0c4581062ef5931b970349cfb98f27320b52701",
+      "bytes": 172
+    },
+    "review-file-list/empty/dark.tui.cells.json": {
+      "sha256": "50d8bc2a43de6771322292d26063765d19ece553d64c522a0df1a6a853dc2741",
+      "bytes": 14805
+    },
+    "review-file-list/empty/dark.tui.txt": {
+      "sha256": "31696e465a6d2b9bc5a47f79e5e212471c965a29173a642d082a7e1ff5f06fa1",
+      "bytes": 189
+    },
+    "review-file-list/empty/gui.png": {
+      "sha256": "12cea2d6f96a86ff467556532b697c69af517f73fc7e251cb7ae040521543f6e",
+      "bytes": 12531
+    },
+    "review-file-list/empty/mono.gui.png": {
+      "sha256": "8e26ba2227e698803a15e5158e6b71888cab4ee08742defabae24dd310996b09",
+      "bytes": 12279
+    },
+    "review-file-list/empty/mono.tui.80x24.cells.json": {
+      "sha256": "d14a84967b08af11a492228b9eabb6208e625348bf6ab039974752d7e3f32056",
+      "bytes": 9353
+    },
+    "review-file-list/empty/mono.tui.80x24.txt": {
+      "sha256": "9973ae5da4ebf1628c5cffb40c2d712c71fe51fa4c45df3abe0f0c0bf538bb57",
+      "bytes": 170
+    },
+    "review-file-list/empty/mono.tui.cells.json": {
+      "sha256": "3254127a363143942bdd3f9ba11422c758b9827af704abcdddb2e426cd56be03",
+      "bytes": 13904
+    },
+    "review-file-list/empty/mono.tui.txt": {
+      "sha256": "a4477f660894993980869d0ae6655390e073aa01e02472bf02046a6b6e67729e",
+      "bytes": 186
+    },
+    "review-file-list/empty/tui.80x24.cells.json": {
+      "sha256": "6e3691ac4fb5ea80cbadd54313ad1f52f2d7e348dcbbc083f7cea6dab8d4a34c",
+      "bytes": 10253
+    },
+    "review-file-list/empty/tui.80x24.txt": {
+      "sha256": "ad21f3d39a33325c1bef3c87b0c4581062ef5931b970349cfb98f27320b52701",
+      "bytes": 172
+    },
+    "review-file-list/empty/tui.cells.json": {
+      "sha256": "09e05909f8b8d7f7eb84e6b6fbd5c53598eea9d382fddd20fe59716cecd4b865",
+      "bytes": 14806
+    },
+    "review-file-list/empty/tui.txt": {
+      "sha256": "31696e465a6d2b9bc5a47f79e5e212471c965a29173a642d082a7e1ff5f06fa1",
+      "bytes": 189
+    },
+    "secret-field/invalid/dark.gui.png": {
+      "sha256": "6617206a6afb17a52c536c32854c5e914de3fd8fbdb63c25dd164cbe6bc06025",
+      "bytes": 13412
+    },
+    "secret-field/invalid/dark.tui.80x24.cells.json": {
+      "sha256": "2f83071306138a6fc4e10304342d52b5018b7124414f48a51800acafdab09fd0",
+      "bytes": 12280
+    },
+    "secret-field/invalid/dark.tui.80x24.txt": {
+      "sha256": "827f5a62584dd1d7dfe3fa8f1c3e6e40a9d188f7ba92e7a416903c54c771de51",
+      "bytes": 598
+    },
+    "secret-field/invalid/dark.tui.cells.json": {
+      "sha256": "a77b678a9ae15ff3a67eaa96795e7a3fc7b6c2d78699859a2eb5df33ad216de9",
+      "bytes": 16828
+    },
+    "secret-field/invalid/dark.tui.txt": {
+      "sha256": "b69ec3dc9dd79ebf19017707afaeff2d47909cfb0cab64ce50c8d1521c78c470",
+      "bytes": 614
+    },
+    "secret-field/invalid/gui.png": {
+      "sha256": "4491590824a37d5cf268deee058fdec1d6bd6ba9da1e30b2a26c60163af76d28",
+      "bytes": 13500
+    },
+    "secret-field/invalid/mono.gui.png": {
+      "sha256": "77bcf128d3ae426da8387bb46efecf02e5f8a34559fcf34625d33b8e9075b003",
+      "bytes": 13350
+    },
+    "secret-field/invalid/mono.tui.80x24.cells.json": {
+      "sha256": "8db5b9f6924c52047c4509ab152a98c736229235aac49fda07c8b5ce313af6f1",
+      "bytes": 12270
+    },
+    "secret-field/invalid/mono.tui.80x24.txt": {
+      "sha256": "4c0b1a0fd75abf71580240ea26d237e9955af060b4628e0043c63342d13ecf07",
+      "bytes": 592
+    },
+    "secret-field/invalid/mono.tui.cells.json": {
+      "sha256": "d9d3095b89a03d2397d010c1424332aaada09974c1bce5fe2dbb8f420ba11e7a",
+      "bytes": 16818
+    },
+    "secret-field/invalid/mono.tui.txt": {
+      "sha256": "de0c1dc0c77b3f8a46406af50136b2312c1134b71615f476184c7224c458ed90",
+      "bytes": 608
+    },
+    "secret-field/invalid/tui.80x24.cells.json": {
+      "sha256": "f61eaea318ac08753a2b452399579804a3ce4027c9b86e4662b5e89ce4f8ccd0",
+      "bytes": 12281
+    },
+    "secret-field/invalid/tui.80x24.txt": {
+      "sha256": "827f5a62584dd1d7dfe3fa8f1c3e6e40a9d188f7ba92e7a416903c54c771de51",
+      "bytes": 598
+    },
+    "secret-field/invalid/tui.cells.json": {
+      "sha256": "94eabec8e967720dea0c311ffd76c9c8845c5228fd7ab5c055712dfb8f3fb98a",
+      "bytes": 16829
+    },
+    "secret-field/invalid/tui.txt": {
+      "sha256": "b69ec3dc9dd79ebf19017707afaeff2d47909cfb0cab64ce50c8d1521c78c470",
+      "bytes": 614
+    },
+    "secret-field/masked/dark.gui.png": {
+      "sha256": "875517298d32e564a318b46f5a49f35c6e5ca0fe9de9ca8f2f15b7b91d0ba8c1",
+      "bytes": 22554
+    },
+    "secret-field/masked/dark.tui.80x24.cells.json": {
+      "sha256": "d7cbfb575e304ec8e9ed118a6172042d720adf962f1d6be10cf750543bcf65cf",
+      "bytes": 17171
+    },
+    "secret-field/masked/dark.tui.80x24.txt": {
+      "sha256": "8afa7d49c8ac9ab442b6620d7be8229fac2a0773cc538e426b34bb481f56bc5f",
+      "bytes": 1158
+    },
+    "secret-field/masked/dark.tui.cells.json": {
+      "sha256": "ac32a25c57791926e8645e4832e42696067718f41f2a1ee0a2f38a5e31c94405",
+      "bytes": 21714
+    },
+    "secret-field/masked/dark.tui.txt": {
+      "sha256": "4a33589d324e2473748b7d68593745cf1b2e0372f4e6cfa12e537660a8e481d9",
+      "bytes": 1174
+    },
+    "secret-field/masked/gui.png": {
+      "sha256": "eb90f216be5a63edcc58b03c9bfaf9c6e66b9c847729730c7d050e75af952eda",
+      "bytes": 22964
+    },
+    "secret-field/masked/mono.gui.png": {
+      "sha256": "42dc78aa3d1faa0586d9ad5b191c86f6be56b6e22b8c81d026721739febe31d8",
+      "bytes": 22237
+    },
+    "secret-field/masked/mono.tui.80x24.cells.json": {
+      "sha256": "67ef92f8fa34dd14cb69e2ae2b28b5e3bac325755a3257cc7727a0e00b41cbf2",
+      "bytes": 16920
+    },
+    "secret-field/masked/mono.tui.80x24.txt": {
+      "sha256": "41eeeb9229f15caefbcea7bbf0d8b311aa3f0ec101b414686be8fc094ca21e95",
+      "bytes": 1147
+    },
+    "secret-field/masked/mono.tui.cells.json": {
+      "sha256": "b959a1b278efc3fadca1e6e96a5099666206db600f08542c61038ef72129cd61",
+      "bytes": 21463
+    },
+    "secret-field/masked/mono.tui.txt": {
+      "sha256": "0c2a0b4d406f6d1538f3a350c03f3a244f4791482e4a53ec95e51dcda6c01482",
+      "bytes": 1163
+    },
+    "secret-field/masked/tui.80x24.cells.json": {
+      "sha256": "5c100d93a55a08f7bb01e3768ef5f0790e94fc52a136dacdc9b90b89d2b44edb",
+      "bytes": 17172
+    },
+    "secret-field/masked/tui.80x24.txt": {
+      "sha256": "8afa7d49c8ac9ab442b6620d7be8229fac2a0773cc538e426b34bb481f56bc5f",
+      "bytes": 1158
+    },
+    "secret-field/masked/tui.cells.json": {
+      "sha256": "85f96220f35195926cceb99404347307e5d8ddd30f6d1c1054d2e44640f12108",
+      "bytes": 21715
+    },
+    "secret-field/masked/tui.txt": {
+      "sha256": "4a33589d324e2473748b7d68593745cf1b2e0372f4e6cfa12e537660a8e481d9",
+      "bytes": 1174
+    },
+    "shimmer-label/failed/dark.gui.png": {
+      "sha256": "3acfc80cbbd1fed1df138f161720de9c2a10d3cbe3bd16981a45ac3a96cb74ec",
+      "bytes": 10465
+    },
+    "shimmer-label/failed/dark.tui.80x24.cells.json": {
+      "sha256": "ba0b791c5f7dd218686efa1438ee7e53fb28e258cb30b96cbd9ac6a2159bc729",
+      "bytes": 9265
+    },
+    "shimmer-label/failed/dark.tui.80x24.txt": {
+      "sha256": "d9c680e5dddd534c3d4a13a2f578c44bafb31c3dd7f77318729bc1a27d6e0b4a",
+      "bytes": 87
+    },
+    "shimmer-label/failed/dark.tui.cells.json": {
+      "sha256": "35fe9a75c17a576aada01f68f0cfb15f3c49f3ba89768a16985bdc74384b42d1",
+      "bytes": 13816
+    },
+    "shimmer-label/failed/dark.tui.txt": {
+      "sha256": "cad719bd96ddede7bf17a40071cf48958ac53903dda0bfb0115d9c8e3aafe836",
+      "bytes": 103
+    },
+    "shimmer-label/failed/gui.png": {
+      "sha256": "c842038978f1ca96a6ebd8752f142d0befe71db2662bf4d3e8fdf8a0dbacb934",
+      "bytes": 10537
+    },
+    "shimmer-label/failed/mono.gui.png": {
+      "sha256": "86405b97722ada878c63c0ea452d4da4fc93daebd3fd12da71542fcc6478f094",
+      "bytes": 10390
+    },
+    "shimmer-label/failed/mono.tui.80x24.cells.json": {
+      "sha256": "41b71d545f488f089c6f57a433c83687af929c1c773daf521451304dbf997289",
+      "bytes": 9267
+    },
+    "shimmer-label/failed/mono.tui.80x24.txt": {
+      "sha256": "f61b716f5cf11f1107ac89fc5da439cf62f067e00ca5783b269189ce9a061f15",
+      "bytes": 85
+    },
+    "shimmer-label/failed/mono.tui.cells.json": {
+      "sha256": "c85abb73695277ed1362558a71f510700e01b5ba0f30c988470aa3c8e7c4a96c",
+      "bytes": 13818
+    },
+    "shimmer-label/failed/mono.tui.txt": {
+      "sha256": "9bd3dc6581643210b914aa9547c6379bb7e38e46fa93fe8ff0dcb9e1dd0d55b1",
+      "bytes": 101
+    },
+    "shimmer-label/failed/tui.80x24.cells.json": {
+      "sha256": "3ff9a7ee9f983ae42d7f9021c50905f77cfaf5a0b1909397f2533c2cbe5959ef",
+      "bytes": 9266
+    },
+    "shimmer-label/failed/tui.80x24.txt": {
+      "sha256": "d9c680e5dddd534c3d4a13a2f578c44bafb31c3dd7f77318729bc1a27d6e0b4a",
+      "bytes": 87
+    },
+    "shimmer-label/failed/tui.cells.json": {
+      "sha256": "b7e3852b243dd3526bdc90a075f5130397ecf4797cb459514a0ffdd0ac127e72",
+      "bytes": 13817
+    },
+    "shimmer-label/failed/tui.txt": {
+      "sha256": "cad719bd96ddede7bf17a40071cf48958ac53903dda0bfb0115d9c8e3aafe836",
+      "bytes": 103
+    },
+    "shimmer-label/running/dark.gui.png": {
+      "sha256": "17ecd8356b765cc6857bef2842aedaa137e4a0d2658b8edaacfee385656fc576",
+      "bytes": 10575
+    },
+    "shimmer-label/running/dark.tui.80x24.cells.json": {
+      "sha256": "78d3a3a347b9deb2e3995b678b0b806e0e4ccfaee21fecca1f71016f434b16d1",
+      "bytes": 9260
+    },
+    "shimmer-label/running/dark.tui.80x24.txt": {
+      "sha256": "1ce56d75fbf36c47d1f7240d3a228a0593a682a9800e0b0bbf6cffb97f11c707",
+      "bytes": 84
+    },
+    "shimmer-label/running/dark.tui.cells.json": {
+      "sha256": "f8950ffde5d468ca6991dbc5af6f32ccb04dc6958af84840d13e76dac55a6a99",
+      "bytes": 13812
+    },
+    "shimmer-label/running/dark.tui.txt": {
+      "sha256": "8de2a4affd268cb9e7fad3c48ccb2a4d95145711df1919f00f7755d67d06f8fc",
+      "bytes": 100
+    },
+    "shimmer-label/running/gui.png": {
+      "sha256": "840f45e829255ef5a634a90897c8158d7b2361d28a4be9c8efaac6a9873b0922",
+      "bytes": 10625
+    },
+    "shimmer-label/running/mono.gui.png": {
+      "sha256": "30f5b50175280a924c4cdb97937cfa9b509d48abf960913fc0a0e22f36e9bc06",
+      "bytes": 10434
+    },
+    "shimmer-label/running/mono.tui.80x24.cells.json": {
+      "sha256": "99fcdd2063af70767f2cd135f2e7d1ba39fdf96a459eca976886442d4e7601c1",
+      "bytes": 9264
+    },
+    "shimmer-label/running/mono.tui.80x24.txt": {
+      "sha256": "bf7d59c1cf1f1d65bda690be6a2b18ae2862735a52d77d72fb7eb11bf3018083",
+      "bytes": 82
+    },
+    "shimmer-label/running/mono.tui.cells.json": {
+      "sha256": "870939585d8f3fd17589f33d96f02e63dc82e710b2bb22fd96215b0a645a1c35",
+      "bytes": 13816
+    },
+    "shimmer-label/running/mono.tui.txt": {
+      "sha256": "266c5a6e1e86b604ef9f16e981a1e9dd639f34b9944318f28af079aa89023917",
+      "bytes": 98
+    },
+    "shimmer-label/running/tui.80x24.cells.json": {
+      "sha256": "4a496554c2141fdec5a7353128e5a01102c9cc0fd6a80d4024c3ca5020388b43",
+      "bytes": 9261
+    },
+    "shimmer-label/running/tui.80x24.txt": {
+      "sha256": "1ce56d75fbf36c47d1f7240d3a228a0593a682a9800e0b0bbf6cffb97f11c707",
+      "bytes": 84
+    },
+    "shimmer-label/running/tui.cells.json": {
+      "sha256": "995784bdd2e05482196e8d0a053b921c8fa16bc3854f78ed7b93a94ce225904c",
+      "bytes": 13813
+    },
+    "shimmer-label/running/tui.txt": {
+      "sha256": "8de2a4affd268cb9e7fad3c48ccb2a4d95145711df1919f00f7755d67d06f8fc",
+      "bytes": 100
+    },
+    "switch/disabled/dark.gui.png": {
+      "sha256": "daafe4b798796860c4891580cd93ec9d1c963d3885c11780d4a4b07b66e43bbf",
+      "bytes": 10983
+    },
+    "switch/disabled/dark.tui.80x24.cells.json": {
+      "sha256": "d8c9f6664fafc8bd8531230f740d64a078b93c5a04c1bc897f8df12687552347",
+      "bytes": 10621
+    },
+    "switch/disabled/dark.tui.80x24.txt": {
+      "sha256": "247a18843d45187329b36b537a3e62d87f91515a11eb4a20a285981638ab1685",
+      "bytes": 92
+    },
+    "switch/disabled/dark.tui.cells.json": {
+      "sha256": "a1a2a338b4612fb12570181956c1f6d96427cc2aaaca81b527527760d4440c11",
+      "bytes": 15173
+    },
+    "switch/disabled/dark.tui.txt": {
+      "sha256": "4bc97156a3aee98a7681a7e18774773b2f0d50b5fbc1ffe6b6ac84308f1e01c0",
+      "bytes": 108
+    },
+    "switch/disabled/gui.png": {
+      "sha256": "78a88bf5ba0bcc17b88f28011c1cb98da99150d2102c2254fce36f625e3e233f",
+      "bytes": 10995
+    },
+    "switch/disabled/mono.gui.png": {
+      "sha256": "9aa43cceb96bc334e92376008b7f710b0eff42d6298ae78f341ad5e4e227606d",
+      "bytes": 10895
+    },
+    "switch/disabled/mono.tui.80x24.cells.json": {
+      "sha256": "c05324e798f6585fd34196271ddc1d52bdc372d25a1542f99dea81442ef3530c",
+      "bytes": 10624
+    },
+    "switch/disabled/mono.tui.80x24.txt": {
+      "sha256": "8dea149b48ceb4244157bb54c80b30698abeffb2d94f6b915422baa068623678",
+      "bytes": 89
+    },
+    "switch/disabled/mono.tui.cells.json": {
+      "sha256": "4fa07f41ec5cf37174c9c269e8f5242fb93d67076df3e50a680895d80dea7b79",
+      "bytes": 15176
+    },
+    "switch/disabled/mono.tui.txt": {
+      "sha256": "6f13723344824524ee74d8e31f9cfde5d5dfeacbafe56cc2461d45e88efd9a77",
+      "bytes": 105
+    },
+    "switch/disabled/tui.80x24.cells.json": {
+      "sha256": "3d491566b11fb1520f6b32649eb244b3be914998baaf74dfe1fe1909e71b8d36",
+      "bytes": 10622
+    },
+    "switch/disabled/tui.80x24.txt": {
+      "sha256": "247a18843d45187329b36b537a3e62d87f91515a11eb4a20a285981638ab1685",
+      "bytes": 92
+    },
+    "switch/disabled/tui.cells.json": {
+      "sha256": "2328a9781fb3c4e2d2f1e66af0942161d808776cc61cd1b9a148d216c02fb5ea",
+      "bytes": 15174
+    },
+    "switch/disabled/tui.txt": {
+      "sha256": "4bc97156a3aee98a7681a7e18774773b2f0d50b5fbc1ffe6b6ac84308f1e01c0",
+      "bytes": 108
+    },
+    "switch/off/dark.gui.png": {
+      "sha256": "026c204663a7804e0577b914b50520f65e36bca4e338c266a3ab381594ed4fc5",
+      "bytes": 10789
+    },
+    "switch/off/dark.tui.80x24.cells.json": {
+      "sha256": "5b7a30b0637ace1890f90c8cb066e23febc6bc8e73688b63753ef601f5e4a39e",
+      "bytes": 9260
+    },
+    "switch/off/dark.tui.80x24.txt": {
+      "sha256": "2665558aa93205784a2879f5609458415d1122d26d97046d10b9a82bbd6376c0",
+      "bytes": 87
+    },
+    "switch/off/dark.tui.cells.json": {
+      "sha256": "9605cb4a10b04e01bcdfe7008f752b8014eff504b3e6fc484a4bf9dfaa42701e",
+      "bytes": 13812
+    },
+    "switch/off/dark.tui.txt": {
+      "sha256": "67f04fdeafe80ecd844ac07154b479a751f79ab4a52254752666d3e14777d070",
+      "bytes": 103
+    },
+    "switch/off/gui.png": {
+      "sha256": "e11bb81c129e26eddf8f7a9034ddf61178ea0b31e688d202a6d738a7c1b83fb9",
+      "bytes": 10802
+    },
+    "switch/off/mono.gui.png": {
+      "sha256": "f1a98ad8ed250f1f6715465e8c190df04e479e634a4b4b6a523c857ac7c3b70e",
+      "bytes": 10651
+    },
+    "switch/off/mono.tui.80x24.cells.json": {
+      "sha256": "f5bde923c7f53272cc059820357c9aaa4b2e585c374fe5a7911415b3378e94df",
+      "bytes": 9263
+    },
+    "switch/off/mono.tui.80x24.txt": {
+      "sha256": "6b5829aa1bc9562c943c1ab681f6f164048b5fceb451f94b5bf2233553bdbfec",
+      "bytes": 84
+    },
+    "switch/off/mono.tui.cells.json": {
+      "sha256": "50b10782c6fd00a5b127ae79f8dcca4ab48957e1f7e2c2475acdef73edfd09c2",
+      "bytes": 13815
+    },
+    "switch/off/mono.tui.txt": {
+      "sha256": "418d2b4460c62ff4af4f88bc3239bd4659ba68fad4df93dfe11e4892065fc7d0",
+      "bytes": 100
+    },
+    "switch/off/tui.80x24.cells.json": {
+      "sha256": "1c223101eeb08385e0b278ea4f05cd8e7b4a14cb538bb4915e2c867c0e03f62a",
+      "bytes": 9261
+    },
+    "switch/off/tui.80x24.txt": {
+      "sha256": "2665558aa93205784a2879f5609458415d1122d26d97046d10b9a82bbd6376c0",
+      "bytes": 87
+    },
+    "switch/off/tui.cells.json": {
+      "sha256": "0cd43af9f6e2881f26131b9ac9af04d0618eeb4940c37b8671ea653e936c3fea",
+      "bytes": 13813
+    },
+    "switch/off/tui.txt": {
+      "sha256": "67f04fdeafe80ecd844ac07154b479a751f79ab4a52254752666d3e14777d070",
+      "bytes": 103
+    },
+    "switch/on/dark.gui.png": {
+      "sha256": "88ca4ff099a9a6a47ff9ac59f732942a4e1ada48b23f9d608fa5543e2bed410c",
+      "bytes": 10771
+    },
+    "switch/on/dark.tui.80x24.cells.json": {
+      "sha256": "a77ebbbe59b81ed26864767dd6b663885e7870a2656f664c21bcb1edfeabea16",
+      "bytes": 9711
+    },
+    "switch/on/dark.tui.80x24.txt": {
+      "sha256": "da739696cf98483213b573ce59a3913d635a9365d6efe9b2cf6cf69ae65c0170",
+      "bytes": 90
+    },
+    "switch/on/dark.tui.cells.json": {
+      "sha256": "3d0cded75b91a330d9339c12312a7a2352ea686b07899811354e426190de4b00",
+      "bytes": 14263
+    },
+    "switch/on/dark.tui.txt": {
+      "sha256": "1aed3ec8ff3724b09764f5fde9fb40936224a5f103de1d26ecf578c14fa768c3",
+      "bytes": 106
+    },
+    "switch/on/gui.png": {
+      "sha256": "e602f9149181d22e1a4bc87156fbf88293d9ad3ae670f5e5166aca9c6a0a2e70",
+      "bytes": 10709
+    },
+    "switch/on/mono.gui.png": {
+      "sha256": "935f092ba0f9059845e5eb3cd1acf3883e0442376b51daec671936b2f7e6f8c4",
+      "bytes": 10520
+    },
+    "switch/on/mono.tui.80x24.cells.json": {
+      "sha256": "e444e06095f793963e846389d54b554702dcd86eeb83488e889ada92ebec3640",
+      "bytes": 9714
+    },
+    "switch/on/mono.tui.80x24.txt": {
+      "sha256": "62214c6629606b9f5c92d5c6b13a3e3d6883e375f808cf5177e9354d69179c31",
+      "bytes": 87
+    },
+    "switch/on/mono.tui.cells.json": {
+      "sha256": "a5864264c3ec80942229c2d33a65a0005630d8200013dfd499d20e6d0f0b6598",
+      "bytes": 14266
+    },
+    "switch/on/mono.tui.txt": {
+      "sha256": "5c2a1c93bf0556de9a40b3ce86fb57c5ebda41d1f1e442a0bcf29378ce07334a",
+      "bytes": 103
+    },
+    "switch/on/tui.80x24.cells.json": {
+      "sha256": "a8a62d533222730f3e3711d0994eb94d56f4396c5a736f6007810e709e53dd0b",
+      "bytes": 9712
+    },
+    "switch/on/tui.80x24.txt": {
+      "sha256": "da739696cf98483213b573ce59a3913d635a9365d6efe9b2cf6cf69ae65c0170",
+      "bytes": 90
+    },
+    "switch/on/tui.cells.json": {
+      "sha256": "973527bae23c2e16da63fcf5abfad81510a642056e73833aa6df6e6ede1edc20",
+      "bytes": 14264
+    },
+    "switch/on/tui.txt": {
+      "sha256": "1aed3ec8ff3724b09764f5fde9fb40936224a5f103de1d26ecf578c14fa768c3",
+      "bytes": 106
+    },
+    "toggle-group/disabled/dark.gui.png": {
+      "sha256": "d8d9ecf1f4d9867e0a28d57df557abf5fd2c79ed80f526a540d43aeba7f0d603",
+      "bytes": 11985
+    },
+    "toggle-group/disabled/dark.tui.80x24.cells.json": {
+      "sha256": "644edd4e8de6f741cb432183f587305d543734e9b337b3ecfa2a943140a2c20a",
+      "bytes": 10215
+    },
+    "toggle-group/disabled/dark.tui.80x24.txt": {
+      "sha256": "6a9cf3ace1f027b3a674a748b9b787bb23eb9f17242527a6bd8a6ab7ffc4ec34",
+      "bytes": 121
+    },
+    "toggle-group/disabled/dark.tui.cells.json": {
+      "sha256": "b6e4d652bd65b0120f87ddf76d594425270531a5589315e074c4c8ccab0fc3f5",
+      "bytes": 14766
+    },
+    "toggle-group/disabled/dark.tui.txt": {
+      "sha256": "576ee0e4b7297e86eeed17f531660230d00aa9cee0c7804c3a15d33bd65931f4",
+      "bytes": 137
+    },
+    "toggle-group/disabled/gui.png": {
+      "sha256": "b87c875600cecf12f616d3baa7ba6a888b67cb208b92c2ababdfe25d1af7924d",
+      "bytes": 12212
+    },
+    "toggle-group/disabled/mono.gui.png": {
+      "sha256": "dfa4d13f8941a7162d185d5d0c0b28bc971d6c1fcdad3296d7d814c9d6ddbb1f",
+      "bytes": 11949
+    },
+    "toggle-group/disabled/mono.tui.80x24.cells.json": {
+      "sha256": "69f50108b42d9219d3d4db55bd91d261f8286152d4e61c5039a391d06c2d7480",
+      "bytes": 9756
+    },
+    "toggle-group/disabled/mono.tui.80x24.txt": {
+      "sha256": "fe228d9924ec5ded44a3c65608f84d07d723a39fd5d3a90360b01a59c4545549",
+      "bytes": 119
+    },
+    "toggle-group/disabled/mono.tui.cells.json": {
+      "sha256": "d43a23bd661db14c72ef03f5132c9c1b5f1541d61167e68b767bc1ca61cb1b69",
+      "bytes": 14307
+    },
+    "toggle-group/disabled/mono.tui.txt": {
+      "sha256": "5ea78ddb785ab174479c3ae8b7ce9da03bf45eef4a13c1bb4448c0c0152452fc",
+      "bytes": 135
+    },
+    "toggle-group/disabled/tui.80x24.cells.json": {
+      "sha256": "fc3fca9ccded8ea6d2aed5929294aca2209a88220af8cd90a594dc2fe64879db",
+      "bytes": 10216
+    },
+    "toggle-group/disabled/tui.80x24.txt": {
+      "sha256": "6a9cf3ace1f027b3a674a748b9b787bb23eb9f17242527a6bd8a6ab7ffc4ec34",
+      "bytes": 121
+    },
+    "toggle-group/disabled/tui.cells.json": {
+      "sha256": "66e651009a736cc1080bcf99aab033aa67848b52f1fe3e8e70eb8505e243dab2",
+      "bytes": 14767
+    },
+    "toggle-group/disabled/tui.txt": {
+      "sha256": "576ee0e4b7297e86eeed17f531660230d00aa9cee0c7804c3a15d33bd65931f4",
+      "bytes": 137
+    },
+    "toggle-group/single/dark.gui.png": {
+      "sha256": "c6d8e7d8ab8ab7e77ebea7fff48aeb3553653fd5f99fe64009aa81e53cbb8f18",
+      "bytes": 12252
+    },
+    "toggle-group/single/dark.tui.80x24.cells.json": {
+      "sha256": "d0859ac2dc3e65b6a7187bdc3dce0e201140783716118caf3c6788e4c3ea68fb",
+      "bytes": 12463
+    },
+    "toggle-group/single/dark.tui.80x24.txt": {
+      "sha256": "b16e75f61c93531a4639a4dfcfed6cb81d9d9077d262cabecb053628f7218e4b",
+      "bytes": 111
+    },
+    "toggle-group/single/dark.tui.cells.json": {
+      "sha256": "7d79224c777867beacb7c1347e62fb9798c2d6edb75e326b0413e7ee8a50fda3",
+      "bytes": 17013
+    },
+    "toggle-group/single/dark.tui.txt": {
+      "sha256": "ef22ea4830acb07e143a7fdf97bc64aa0fc15674b845b7b23f8cc3eb30d2cd1d",
+      "bytes": 127
+    },
+    "toggle-group/single/gui.png": {
+      "sha256": "f1e549c75ab61808e1ae29b588406240ece8cd2fec85c5f1c81b17abcf256cbf",
+      "bytes": 12290
+    },
+    "toggle-group/single/mono.gui.png": {
+      "sha256": "1ab3a42525e90c12f0f9ab024c01e0525398572e8d749ebdcbb5c633c5ebd309",
+      "bytes": 12035
+    },
+    "toggle-group/single/mono.tui.80x24.cells.json": {
+      "sha256": "883b1d9311f775be0fbe365d2d897823839987fc77fb75dedff1aaa5e311d5aa",
+      "bytes": 11548
+    },
+    "toggle-group/single/mono.tui.80x24.txt": {
+      "sha256": "4372a428374b6f1358753f5bc718f5aa73f1a58ea33f2da4e33eddf4b59eed57",
+      "bytes": 107
+    },
+    "toggle-group/single/mono.tui.cells.json": {
+      "sha256": "2ff39aa6cbb9489d9b80a3cd17c652fc493cff5c767f66a3c9462bb5f25ae3a9",
+      "bytes": 16099
+    },
+    "toggle-group/single/mono.tui.txt": {
+      "sha256": "09af00ff6da5c46fff344867321bf0251ce8937eab3dcf8861f84c04e98270cd",
+      "bytes": 123
+    },
+    "toggle-group/single/tui.80x24.cells.json": {
+      "sha256": "a3fe75988400bbb0891661f65a7f2049210e745e439bb3124c09fc490d2c8978",
+      "bytes": 12464
+    },
+    "toggle-group/single/tui.80x24.txt": {
+      "sha256": "b16e75f61c93531a4639a4dfcfed6cb81d9d9077d262cabecb053628f7218e4b",
+      "bytes": 111
+    },
+    "toggle-group/single/tui.cells.json": {
+      "sha256": "abb9beb7d8ae5829c7be41033110e5506c188711b4ab463af36ce62ed38944db",
+      "bytes": 17014
+    },
+    "toggle-group/single/tui.txt": {
+      "sha256": "ef22ea4830acb07e143a7fdf97bc64aa0fc15674b845b7b23f8cc3eb30d2cd1d",
+      "bytes": 127
+    },
+    "tool-call/error/dark.gui.png": {
+      "sha256": "1379a71691ab7824eee6d33aa72bfbd689b2296ebc0317e85f0c8b723cbde11a",
+      "bytes": 26902
+    },
+    "tool-call/error/dark.tui.80x24.cells.json": {
+      "sha256": "4920c87aefb0948ff5445818dd77911f55581ce77a99f49d881ebd947c9b7f0d",
+      "bytes": 14130
+    },
+    "tool-call/error/dark.tui.80x24.txt": {
+      "sha256": "a2036888559df237a6347633eee42c5359d1247045f076475a5bdd6137969481",
+      "bytes": 425
+    },
+    "tool-call/error/dark.tui.cells.json": {
+      "sha256": "a1c434afae607b85bef001e62777165eeeb30fe6d89e5a71d4253f6789e129eb",
+      "bytes": 18710
+    },
+    "tool-call/error/dark.tui.txt": {
+      "sha256": "b4fae4d1722d22cac44818487388e8e86628be91e528f4ae6bd5b47bc58e58f3",
+      "bytes": 469
+    },
+    "tool-call/error/gui.png": {
+      "sha256": "06aa08d61343220dccc623ef19894af8c3c97e4b0f8280cb32f3adff732878bd",
+      "bytes": 27020
+    },
+    "tool-call/error/mono.gui.png": {
+      "sha256": "a86e4b01d16bb77a5ff65f10c20f78a2335d708bcac86ce6e7c0fd9af28fcbcd",
+      "bytes": 26478
+    },
+    "tool-call/error/mono.tui.80x24.cells.json": {
+      "sha256": "4fa70254b47c851f0ad9eac1d5098af8f6b5c55a486e3ffd6dfe94b9cb102d3e",
+      "bytes": 11874
+    },
+    "tool-call/error/mono.tui.80x24.txt": {
+      "sha256": "cf55c6bcf7d6a9066001423d915630ae91209c81c3dc64b8ba1fe7944244fff9",
+      "bytes": 419
+    },
+    "tool-call/error/mono.tui.cells.json": {
+      "sha256": "46505ac5a33662b9e4227f0e20606f7133fbe0f05bcb5fb0fca53725af3cffc4",
+      "bytes": 16449
+    },
+    "tool-call/error/mono.tui.txt": {
+      "sha256": "ea65c00b0aefe3f84b9f19e6e40b571efef73d2ba33ba08791b595a55cb87902",
+      "bytes": 459
+    },
+    "tool-call/error/tui.80x24.cells.json": {
+      "sha256": "e39037e90577b3ec592999df88f2b7c6a615910a761faab27a5f53c373524bf3",
+      "bytes": 14131
+    },
+    "tool-call/error/tui.80x24.txt": {
+      "sha256": "a2036888559df237a6347633eee42c5359d1247045f076475a5bdd6137969481",
+      "bytes": 425
+    },
+    "tool-call/error/tui.cells.json": {
+      "sha256": "09cb8cdc3919569bc5452e38ecd23afb506843b1e68cf4469f1fad25c5d14e17",
+      "bytes": 18711
+    },
+    "tool-call/error/tui.txt": {
+      "sha256": "b4fae4d1722d22cac44818487388e8e86628be91e528f4ae6bd5b47bc58e58f3",
+      "bytes": 469
+    },
+    "tool-call/running/dark.gui.png": {
+      "sha256": "d6e263f0b424f90e6d6bfa7f8c40adec92f0e096c7577ffd40bdd2513011bf38",
+      "bytes": 21094
+    },
+    "tool-call/running/dark.tui.80x24.cells.json": {
+      "sha256": "f00873e4d69ee8009c369c290bdd0b3c1ed5841a01a0684fe34d7bfdd4aa8c37",
+      "bytes": 14916
+    },
+    "tool-call/running/dark.tui.80x24.txt": {
+      "sha256": "0ee7504729f7bfeb1d0029edb4b3d73314a501829b782161b7a90b0eb686c9ea",
+      "bytes": 291
+    },
+    "tool-call/running/dark.tui.cells.json": {
+      "sha256": "726f1609e25e5f23a48e7bf425cbd3edbe4140cd9a6374208fc114f19e821823",
+      "bytes": 19496
+    },
+    "tool-call/running/dark.tui.txt": {
+      "sha256": "690c9c53164e96e9816388f0030808bfb55c00b7c6b245b1de517f3fc535b454",
+      "bytes": 335
+    },
+    "tool-call/running/gui.png": {
+      "sha256": "3406e0c3013f57445142dc3b2b3c61e4414da52d8b8d6b88ff2d4666e2e6c83f",
+      "bytes": 21281
+    },
+    "tool-call/running/mono.gui.png": {
+      "sha256": "817fe26b0cf717f9fea82d51e26aa840a6958584bf9408220af1aa385269eec7",
+      "bytes": 19670
+    },
+    "tool-call/running/mono.tui.80x24.cells.json": {
+      "sha256": "aa6e03bddebc1fc0c35416ea1003c1ec916319c816e2511ea20ac47002a29c10",
+      "bytes": 12199
+    },
+    "tool-call/running/mono.tui.80x24.txt": {
+      "sha256": "f6c8c4166fc191c77f7f4496f9c03c8f4b225858e76f91907f3d331adfe03fe4",
+      "bytes": 288
+    },
+    "tool-call/running/mono.tui.cells.json": {
+      "sha256": "ddff7f52e032d7da14a9abd57b67e4141b243842134aa5727cb885748de71e37",
+      "bytes": 16775
+    },
+    "tool-call/running/mono.tui.txt": {
+      "sha256": "082e9b98251f7e52acb683114ffbe917b760f16e4381b1fa415cba42b041991d",
+      "bytes": 328
+    },
+    "tool-call/running/tui.80x24.cells.json": {
+      "sha256": "bf596900694df23a2ce0155f03af51138069c180a1c07649d5249cf3c3ca87c6",
+      "bytes": 14917
+    },
+    "tool-call/running/tui.80x24.txt": {
+      "sha256": "0ee7504729f7bfeb1d0029edb4b3d73314a501829b782161b7a90b0eb686c9ea",
+      "bytes": 291
+    },
+    "tool-call/running/tui.cells.json": {
+      "sha256": "af7e3952f878ad9232402c66d420ec5dc7b1d5cff75af455a54e31c01b9fd023",
+      "bytes": 19497
+    },
+    "tool-call/running/tui.txt": {
+      "sha256": "690c9c53164e96e9816388f0030808bfb55c00b7c6b245b1de517f3fc535b454",
+      "bytes": 335
+    },
+    "tree/error/dark.gui.png": {
+      "sha256": "a0f3a4c4bc61cd43ee2e81848ce5777112e9b7e3e8a4d8ba7c69063d7aaf3bfb",
+      "bytes": 14183
+    },
+    "tree/error/dark.tui.80x24.cells.json": {
+      "sha256": "31a41b4ad95bb6d0818fd7adcdd73c355db7a45f73b4800ca6cc93352512e0ef",
+      "bytes": 10245
+    },
+    "tree/error/dark.tui.80x24.txt": {
+      "sha256": "fa3c62136cee1ee56f6083dd39132e6fde9c7645c6a51360ec212d4123a7c87e",
+      "bytes": 162
+    },
+    "tree/error/dark.tui.cells.json": {
+      "sha256": "cfdc1b75cb1058cb9091b9dbdb3c004fd1be3a182e3493dcd93ca4a4cb66829d",
+      "bytes": 14795
+    },
+    "tree/error/dark.tui.txt": {
+      "sha256": "a9ded42960fbe296bd147ce476462af018eb4ef2e4e7a1786fe10c3cae227f64",
+      "bytes": 178
+    },
+    "tree/error/gui.png": {
+      "sha256": "559b8d11b6d7204aeb6211f693501ff6859744735ed72db3f97bf229b7b88242",
+      "bytes": 14240
+    },
+    "tree/error/mono.gui.png": {
+      "sha256": "87bc96eb1d37093c3883de7251b9643dd3cad11b371cba4d6f5edb17797356a5",
+      "bytes": 13989
+    },
+    "tree/error/mono.tui.80x24.cells.json": {
+      "sha256": "154191d3a85ffbf58ec2e7cd0357336699b45670bceddb78bb513b30ad37c4d0",
+      "bytes": 10241
+    },
+    "tree/error/mono.tui.80x24.txt": {
+      "sha256": "c092337f86b5f5f7b90f4147b63809bcf6aafc32d63d135c2c59fead6c47475c",
+      "bytes": 154
+    },
+    "tree/error/mono.tui.cells.json": {
+      "sha256": "127deb602a5451b2a692ba39723b91da709dd68dfa40b73d7ea21deb0fd1dc8b",
+      "bytes": 14791
+    },
+    "tree/error/mono.tui.txt": {
+      "sha256": "7003833cd294a41266d1fea6cbab32f8f336d045f99e39cc688ecc3ba382c65a",
+      "bytes": 170
+    },
+    "tree/error/tui.80x24.cells.json": {
+      "sha256": "72d6fcb74fb9459a8e3d984c96cb9774c10fbb08f7f46a901366aadae23154fe",
+      "bytes": 10246
+    },
+    "tree/error/tui.80x24.txt": {
+      "sha256": "fa3c62136cee1ee56f6083dd39132e6fde9c7645c6a51360ec212d4123a7c87e",
+      "bytes": 162
+    },
+    "tree/error/tui.cells.json": {
+      "sha256": "782569bfeeeeb34cb28b59b1cf6c31536074ac8ecd093c57086f046774a56769",
+      "bytes": 14796
+    },
+    "tree/error/tui.txt": {
+      "sha256": "a9ded42960fbe296bd147ce476462af018eb4ef2e4e7a1786fe10c3cae227f64",
+      "bytes": 178
+    },
+    "tree/files/dark.gui.png": {
+      "sha256": "43109ce2fb96e5ca5748ff7d7ecd1e04be0152fe360b8e19dd2b730bdd654188",
+      "bytes": 19088
+    },
+    "tree/files/dark.tui.80x24.cells.json": {
+      "sha256": "f4e3507b9bdce78ddcbe2348b7772906c7177a6dd7d3680ac7220ff186fec8a8",
+      "bytes": 16709
+    },
+    "tree/files/dark.tui.80x24.txt": {
+      "sha256": "f17bef95b0af7f1ae8366d11294d61ac3e5863e862ffeea7407d32954040cf53",
+      "bytes": 241
+    },
+    "tree/files/dark.tui.cells.json": {
+      "sha256": "53aed0b6ced0e597150cc7be4a5a8df5e598de0fad4fbb3fbdc864c771f5c39d",
+      "bytes": 21257
+    },
+    "tree/files/dark.tui.txt": {
+      "sha256": "75b4bcbd14dd6c6ddb9beffaf64d7aeb44183379d7f0d1ee4b0c264a37637f6c",
+      "bytes": 257
+    },
+    "tree/files/gui.png": {
+      "sha256": "99160ee8625edf290306198884e4b5b22d9f345d81a76a962e6e78ceb38d41c4",
+      "bytes": 19143
+    },
+    "tree/files/mono.gui.png": {
+      "sha256": "b27e957f7842c52371755966674a9128235679a3f971ab5d687179af1f7c2e20",
+      "bytes": 18517
+    },
+    "tree/files/mono.tui.80x24.cells.json": {
+      "sha256": "269cd11175f060df46fea0f9584abb56ead6edfeee51f4c0500106ab0f46837f",
+      "bytes": 14385
+    },
+    "tree/files/mono.tui.80x24.txt": {
+      "sha256": "34e07d78a43851c0a5d050fe8e3bced972fc05d3496af86ac8999976d0f27cb3",
+      "bytes": 224
+    },
+    "tree/files/mono.tui.cells.json": {
+      "sha256": "f3107dd807cf7eade65a6db59a7fc7fd93141d8e771ca6c62ad2d1b7f35782eb",
+      "bytes": 18933
+    },
+    "tree/files/mono.tui.txt": {
+      "sha256": "8b31f7900aa8e0422289fbb714e5e8cc71e06345ce6d2d97437feb0e71f5529c",
+      "bytes": 240
+    },
+    "tree/files/tui.80x24.cells.json": {
+      "sha256": "d2f7bd3f14688a0c32952fc120ae041d766f56fa7fe778350a1d6634f2c32366",
+      "bytes": 16710
+    },
+    "tree/files/tui.80x24.txt": {
+      "sha256": "f17bef95b0af7f1ae8366d11294d61ac3e5863e862ffeea7407d32954040cf53",
+      "bytes": 241
+    },
+    "tree/files/tui.cells.json": {
+      "sha256": "59599cda59e80886b6f9005f68ef52c305b3c5ede0c04091c64db3aaa6d66e40",
+      "bytes": 21258
+    },
+    "tree/files/tui.txt": {
+      "sha256": "75b4bcbd14dd6c6ddb9beffaf64d7aeb44183379d7f0d1ee4b0c264a37637f6c",
+      "bytes": 257
+    }
+  }
+}

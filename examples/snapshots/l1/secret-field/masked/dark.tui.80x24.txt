@@ -1,0 +1,24 @@
+
+  :: L1 SNAPSHOT SECRET-FIELD / MASKED
+
+  API KEY
+  ┌───────────────────────────────────────────────────────────────┐
+  │ API KEY  •••••••••••••••••••                             Show │
+  └───────────────────────────────────────────────────────────────┘
+  [OK] Saved · value remains masked
+  OPENAI KEY [ENV] OPENAI_API_KEY
+  ┌───────────────────────────────────────────────────────────────┐
+  │ [ENV]  Read from OPENAI_API_KEY                               │
+  └───────────────────────────────────────────────────────────────┘
+  [ENV] Read-only from environment: OPENAI_API_KEY
+
+
+
+
+
+
+
+
+
+
+

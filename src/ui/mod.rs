@@ -1,6 +1,7 @@
 //! The public component set.
 
 pub mod actions;
+pub mod agent;
 pub mod alert;
 pub mod badge;
 mod base_component;
@@ -42,6 +43,7 @@ use nsh_core::prelude::*;
 pub(crate) fn register(registry: &mut Registry) {
     button::register(registry);
     actions::register(registry);
+    agent::register(registry);
     calendar::register(registry);
     chat::register(registry);
     data_viz::register(registry);
