@@ -124,8 +124,9 @@ Each token has one job, taken from NSH's semantic vocabulary:
   replace the page instead of floating above it.
 - `secondary` and `secondary-foreground` mark a secondary action, such as the
   secondary button and badge. `muted` is a quiet surface, not an action.
-- `accent` and `accent-foreground` mark hover and selected surfaces only. They
-  are never emphasis text on the page background; that text is `foreground`.
+- `accent` and `accent-foreground` mark hover and selected surfaces and carry
+  the readable orange text role (design alias `signal-ink`) on neutral
+  surfaces. They are not decorative emphasis text.
 - `sidebar-*` tokens stay inside a sidebar.
 
 Selection and focus should be unmistakable in grayscale. Color is an
@@ -140,9 +141,10 @@ Fills stay out of page and panel surfaces, and remain reserved for reverse
 video and for destructive states outside those controls.
 
 Bright accent colors are borders, rules and decoration. Text and icons that
-must stay readable use `foreground` or the theme's `signal-ink` role, and
-`on-signal` only on top of an accent fill; a bright accent is not used as
-small text on the page background.
+must stay readable use `foreground` or `accent-foreground` (alias
+`signal-ink`). Use `primary-foreground` (alias `on-signal`) only on top of a
+primary fill; a bright accent is not used as small text on the page
+background.
 
 Semantic roles stay narrow. Success and warning both use `primary` and are
 distinguished by `[OK]` / `[~]` glyphs and status words, not by color alone.

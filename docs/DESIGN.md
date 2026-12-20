@@ -34,7 +34,7 @@ dependencies, and may be unavailable on another machine.
 
 | # | Principle | Review test |
 |---|---|---|
-| P1 | **Matte instrument.** Square corners, no shadows, glass or glow; three surface steps (`bg` → `card` → `recessed`); 1px lines only where they divide real structure. | A rounded card or soft shadow fails review. |
+| P1 | **Matte instrument.** Square corners, no shadows, glass or glow; three surface steps (`background` → `card` → `secondary`); 1px lines only where they divide real structure. | A rounded card or soft shadow fails review. |
 | P2 | **One signal orange.** `primary` is the single signal hue for active work, focus and primary action, the current session, the user-message edge, and success or warning state indication. | Orange used as decoration or ordinary text fails review. |
 | P3 | **Dot matrix is for readings.** Doto and `DotDigits` are limited to numerals and English display headings at 15px or larger. | Doto in body copy, buttons or menus fails review. |
 | P4 | **Machine voice.** Use `>` prompts, `[OK]`, `[ERR]`, `[~]`, `[i]`, `:: SECTION`, and dividers such as `─ TURN CANCELLED ─` for status and grouping. | Decorative ASCII art in the workspace fails review. |
@@ -50,22 +50,28 @@ for nsh-glyph components. Larger product prose may still use 14px.
 
 ## 2. Token contract
 
-The light (`paper`) and dark (`carbon`) palettes are the only base palettes.
-Components name roles, never literal colors.
+The light (`paper`) and dark (`carbon`) values come from
+`src/theme/themes/ascii/theme.json`. The monochrome theme maps the same roles
+to its black-and-white palette. Components name these theme tokens, never
+literal colors.
 
-| Role | Light | Dark | Job |
+The parenthetical names are design aliases used in prose, not extra Tailwind
+classes or theme keys.
+
+| Theme token (design alias) | Light | Dark | Job |
 |---|---|---|---|
-| `bg` | `#f1f0ec` | `#0c0c0d` | Paper or carbon canvas |
+| `background` (`bg`) | `#f1f0ec` | `#0c0c0d` | Paper or carbon canvas |
 | `card` | `#fafaf8` | `#141416` | Raised panel or card surface |
-| `recessed` | `#e6e5e0` | `#1e1e22` | Wells and selected backgrounds |
-| `foreground` / ink | `#161615` | `#f1f0ec` | Primary text and neutral information |
-| `muted-foreground` | `#605f5a` | `#9a9aa0` | Secondary text and metadata |
-| `line` | `#d4d3cd` | `#2a2a2f` | 1px structural dividers |
-| `line-strong` | `#85837c` | `#6a6a72` | Input borders with measured contrast |
-| `primary` / signal | `#d95d16` | `#ff7a1a` | The single signal orange |
-| `signal-ink` | `#9e3f08` | `#ff9f5a` | Readable orange text role |
-| `on-signal` | `#161615` | `#120900` | Ink placed on an orange fill |
-| `destructive` / danger | `#c82323` | `#ff453a` | Failure and dangerous actions |
+| `secondary` (`recessed`) | `#e6e5e0` | `#1e1e22` | Wells and selected backgrounds |
+| `foreground` (`ink`) | `#161615` | `#f1f0ec` | Primary text and neutral information |
+| `muted-foreground` | `#696863` | `#8e8e93` | Secondary text and metadata |
+| `border` (`line`) | `#d4d3cd` | `#2a2a2f` | 1px structural dividers |
+| `input` (`line-strong`) | `#c2c1ba` | `#38383f` | Text-entry and selection control borders |
+| `primary` (`signal`) | `#d95d16` | `#ff7a1a` | The single signal orange |
+| `ring` | `#d95d16` | `#ff7a1a` | Focus ring |
+| `accent-foreground` (`signal-ink`) | `#9e3f08` | `#ff9f5a` | Readable orange text role |
+| `primary-foreground` (`on-signal`) | `#ffffff` | `#120900` | Text placed on a primary fill |
+| `destructive` (`danger`) | `#c82323` | `#ff453a` | Failure and dangerous actions |
 
 ### Semantic mapping
 
@@ -334,6 +340,21 @@ monochrome. Do not treat TUI dark support as not applicable.
 Local snapshot checks remain available through
 `python3 examples/snapshots/tools/snapshot.py check`; they are optional review
 tools, not part of the v1.1 CI contract.
+
+### Settings window baseline
+
+Settings is a global layer opened by `Ctrl+,` or the command palette. Its
+168px left navigation lists eight pages: General, Appearance, Models, Context,
+Shortcuts, Tools, Data and About. The right side shows the page title and
+purpose, then grouped rows with name and description on the left and controls
+on the right; changes apply immediately with no Save button, unavailable
+controls stay disabled with a reason, narrow layouts wrap the navigation
+horizontally, and Shortcuts filters rows live.
+
+`SettingsList`, `SettingsRow` and `ThemeSwatches` remain registered P1
+nsh-glyph candidates, and dot-code's `SettingsWindow` is also P1. The
+settings-window section of the final design artifact cited above is the
+reference.
 
 ## 11. Reference routes and review notes
 
