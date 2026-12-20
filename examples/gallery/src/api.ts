@@ -9144,7 +9144,7 @@ export const apiByComponent: Record<string, ApiProp[]> = {
     {
       "name": "levels",
       "type": "(number)[]",
-      "doc": "Audio levels from 0 to 1, oldest first; empty uses a stepped mock wave.",
+      "doc": "Audio levels from 0 to 1, oldest first; empty uses a static mock wave.",
       "event": false
     },
     {

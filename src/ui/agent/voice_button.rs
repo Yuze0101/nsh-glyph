@@ -8,7 +8,7 @@ use nsh_core::time::unix_ms;
 
 use crate::ui::button::{ButtonSize, ButtonVariant, button};
 use crate::ui::foundation::dialect::Dialect;
-use crate::ui::foundation::motion::{Blink, FRAME_INTERVAL, motion_active};
+use crate::ui::foundation::motion::{Blink, motion_active};
 use crate::ui::foundation::pixel_icon::{PixelIconSize, PixelIconTone, pixel_icon_inline};
 
 const ROOT: &str = "inline-flex max-w-full flex-row flex-wrap items-center gap-2 \
@@ -94,7 +94,7 @@ pub struct VoiceButtonProps {
     pub disabled: Prop<bool>,
     /// Why the host disabled the button.
     pub disabled_reason: Prop<Option<SharedString>>,
-    /// Audio levels from 0 to 1, oldest first; empty uses a stepped mock wave.
+    /// Audio levels from 0 to 1, oldest first; empty uses a static mock wave.
     #[prop(default)]
     pub levels: Prop<Vec<f32>>,
     /// Controlled elapsed recording time in milliseconds.
@@ -123,7 +123,7 @@ fn format_timer(ms: f64) -> String {
     format!("{:02}:{:02}", seconds / 60, seconds % 60)
 }
 
-fn wave_levels(levels: &[f32], phase: u32) -> Vec<f32> {
+fn wave_levels(levels: &[f32]) -> Vec<f32> {
     if !levels.is_empty() {
         let start = levels.len().saturating_sub(10);
         levels[start..]
@@ -131,9 +131,7 @@ fn wave_levels(levels: &[f32], phase: u32) -> Vec<f32> {
             .map(|level| level.clamp(0.08, 1.0))
             .collect()
     } else {
-        (0..10)
-            .map(|index| WAVE_PATTERN[(index + phase as usize * 3) % WAVE_PATTERN.len()])
-            .collect()
+        WAVE_PATTERN.to_vec()
     }
 }
 
@@ -201,7 +199,6 @@ pub fn VoiceButton(props: VoiceButtonProps, cx: Scope<VoiceButtonEvent>) -> impl
     let blink = Blink::new();
     let recording_start = signal(unix_ms());
     let now = signal(unix_ms());
-    let phase = signal(0u32);
     let last_status = stored(VoiceStatus::Idle);
     effect(move || {
         let status = props.status.get();
@@ -209,7 +206,7 @@ pub fn VoiceButton(props: VoiceButtonProps, cx: Scope<VoiceButtonEvent>) -> impl
         if status == VoiceStatus::Recording && before != VoiceStatus::Recording {
             untracked(|| recording_start.set(unix_ms()));
         }
-        blink.arm(status == VoiceStatus::Recording, true);
+        blink.arm(status == VoiceStatus::Recording, motion_active(true));
         if status == VoiceStatus::Recording && props.elapsed_ms.get().is_none() {
             let task = set_interval(Duration::from_millis(250), move || {
                 untracked(|| now.set(unix_ms()));
@@ -218,19 +215,6 @@ pub fn VoiceButton(props: VoiceButtonProps, cx: Scope<VoiceButtonEvent>) -> impl
         } else if status != VoiceStatus::Recording {
             untracked(|| now.set(unix_ms()));
         }
-    });
-    effect(move || {
-        let live = props.status.get() == VoiceStatus::Recording
-            && props.levels.get().is_empty()
-            && motion_active(true);
-        if !live {
-            untracked(|| phase.set(0));
-            return;
-        }
-        let task = set_interval(FRAME_INTERVAL, move || {
-            untracked(|| phase.update(|value| *value = value.wrapping_add(1)));
-        });
-        cleanup(move || task.cancel());
     });
     let cancel = move || cx.emit(VoiceButtonEvent::Cancel);
     view()
@@ -345,7 +329,7 @@ pub fn VoiceButton(props: VoiceButtonProps, cx: Scope<VoiceButtonEvent>) -> impl
                         )
                     });
                     let wave = dynamic(move || {
-                        let bars = wave_levels(&props.levels.get(), phase.get());
+                        let bars = wave_levels(&props.levels.get());
                         let mut wave = view().app_class(Some(SharedString::from(WAVE)));
                         if !terminal {
                             for level in bars {
@@ -548,7 +532,8 @@ mod tests {
         assert_eq!(format_timer(0.0), "00:00");
         assert_eq!(format_timer(7_400.0), "00:07");
         assert_eq!(format_timer(64_000.0), "01:04");
-        assert_eq!(wave_levels(&[0.0, 2.0], 0), vec![0.08, 1.0]);
-        assert_eq!(wave_levels(&[], 3).len(), 10);
+        assert_eq!(wave_levels(&[0.0, 2.0]), vec![0.08, 1.0]);
+        assert_eq!(wave_levels(&[]), WAVE_PATTERN.to_vec());
+        assert_eq!(wave_levels(&[]), wave_levels(&[]));
     }
 }

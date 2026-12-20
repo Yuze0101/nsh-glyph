@@ -293,12 +293,15 @@ export function VoiceButtonDemo() {
             onCancel={() => holdStatus.set("idle")}
           />
         </Cell>
-        <Cell label="Recording" note="Waveform + timer + one pulse">
+        <Cell label="Recording" note="Static levels + timer + one pulse">
           <VoiceButton
             status="recording"
             elapsedMs={7000}
             levels={[0.25, 0.62, 0.4, 0.88, 0.5, 1.0, 0.42, 0.72, 0.3, 0.55]}
           />
+        </Cell>
+        <Cell label="Recording / mock wave" note="No levels · static bars + one pulse">
+          <VoiceButton status="recording" elapsedMs={7000} />
         </Cell>
         <Cell label="Transcribing" note="[~] + Cancel">
           <VoiceButton status="transcribing" />
