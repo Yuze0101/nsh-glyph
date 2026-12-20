@@ -52,7 +52,9 @@ by the terminal painter rather than imitated.
 | `DiffView` | native diff with `maxHeight` cap and parse fallback | native Cell diff; `maxHeight` caps the Cell viewport, and a malformed patch shows the same ASCII `[ERR] DIFF UNAVAILABLE` fallback plus `onParseError` |
 | `CodeText` / `CodeBlock` | selectable monospace text | leading spaces preserved; tabs expanded to ordinary spaces |
 | `MessageScroller` | native scroll + follow controller | native Cell scroll; same follow state, threshold, jump control and ref |
-| `ToolCall` | card with header, command, changes and output | Cell card, ASCII status/prefixes, bounded scroll output, ASCII meter progress |
+| `ToolCall` | card with header, command, changes and output | Cell card, ASCII status/prefixes, bounded scroll output, inline byte readout with compact ASCII meter |
+| `Bubble` | fit-content bubble capped at 80% | full-width fit-content bubble so long text wraps instead of clipping |
+| `Empty` | centered header capped by `max-w-sm` | `EmptyHeader` takes `w-full max-w-sm` so its description wraps inside the bound |
 | `DialogBody` | content-sized body capped by its semantic size + scrollbar gutter | content-sized Cell body bounded by its size cap with content padding |
 | `AlertAction` | bordered action strip | wrapping Cell action row with native buttons |
 | `Badge` (`dot`) | 2×2 LED dot | `■` glyph in the badge's text color |
@@ -134,3 +136,9 @@ transforms are intentionally left out by the terminal painter.
    `Skeleton` does) so `h-*` classes still apply.
 6. Add terminal classes to the component's `every_class_is_known_to_nsh`
    test and to the TUI gallery tests when behavior changes.
+7. A container's `max-w-*` does not narrow the room its children measure in
+   when it is narrower than the parent's width. Give the container an explicit
+   width alongside the maximum (as `EmptyHeader` does with `w-full`), or let
+   the text take the available width (as `Bubble` does with `max-w-full` in
+   the terminal); otherwise measured text wraps to the wider room and clips
+   at the box edge.

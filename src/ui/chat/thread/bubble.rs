@@ -4,6 +4,7 @@ use nsh_core::prelude::*;
 
 use super::message::MessageContext;
 use crate::cn::cn;
+use crate::ui::foundation::dialect::Dialect;
 
 /// How a bubble looks: shadcn's `variant`.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, PropEnum)]
@@ -61,6 +62,8 @@ pub enum BubbleReactionsAlign {
 
 const GROUP: &str = "flex min-w-0 flex-col gap-2";
 const BUBBLE: &str = "group/bubble relative flex w-fit max-w-[80%] min-w-0 flex-col gap-1 \
+    group-data-align-end/message:self-end data-align-end:self-end data-variant-ghost:max-w-full";
+const BUBBLE_TERMINAL: &str = "group/bubble relative flex w-fit max-w-full min-w-0 flex-col gap-1 \
     group-data-align-end/message:self-end data-align-end:self-end data-variant-ghost:max-w-full";
 const CONTENT: &str = "w-fit max-w-full min-w-0 overflow-hidden rounded-none border \
     border-transparent px-3 py-2 font-mono text-sm leading-relaxed \
@@ -264,8 +267,9 @@ pub struct BubbleProps {
     pub children: Prop<Children>,
 }
 
-/// A chat bubble: at most 80% of the width (a ghost bubble all of it), its
-/// look from its `variant`.
+/// A chat bubble: at most 80% of the width on desktop (a ghost bubble all
+/// of it), full conversation width in the terminal so text wraps without
+/// clipping; its look comes from its `variant`.
 #[component]
 pub fn Bubble(props: BubbleProps, _cx: Scope<NoEvent>) -> impl IntoElement {
     provide_context(BubbleContext {
@@ -278,7 +282,14 @@ pub fn Bubble(props: BubbleProps, _cx: Scope<NoEvent>) -> impl IntoElement {
     }
     view()
         .group_named("bubble")
-        .app_class(move || Some(cn([BUBBLE, props.variant.get().bubble_classes()])))
+        .app_class(move || {
+            let base = if !Dialect::current().has_pixel() {
+                BUBBLE_TERMINAL
+            } else {
+                BUBBLE
+            };
+            Some(cn([base, props.variant.get().bubble_classes()]))
+        })
         .project_data("align-end", move || props.align.get() == BubbleAlign::End)
         .project_data("variant-ghost", move || {
             props.variant.get() == BubbleVariant::Ghost
@@ -432,7 +443,14 @@ mod tests {
 
     #[test]
     fn every_class_is_known_to_nsh() {
-        let mut all = vec![cn([GROUP, BUBBLE, CONTENT, CONTENT_PRESSABLE, REACTIONS])];
+        let mut all = vec![cn([
+            GROUP,
+            BUBBLE,
+            BUBBLE_TERMINAL,
+            CONTENT,
+            CONTENT_PRESSABLE,
+            REACTIONS,
+        ])];
         for variant in [
             BubbleVariant::Default,
             BubbleVariant::Secondary,

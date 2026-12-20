@@ -204,3 +204,53 @@ test(
   },
   120000,
 );
+
+test(
+  "terminal: chat text and empty descriptions wrap across Cell rows",
+  async () => {
+    const app = await open("../App.tsx", { width: 800, height: 1000 });
+    if (!app.shows("id:terminal-root")) return;
+    const letters = (value: string) => value.replace(/[^A-Za-z0-9]/g, "");
+
+    await app.waitFor("Native UI components for Rust and TSX.");
+    await app.press("Components >> nth=0");
+    await app.waitFor("TUI component previews");
+
+    await openComponent(app, "Bubble", "Grouped / reactions / delivery");
+    const bubbleParagraph =
+      "I can group messages, switch sides, and keep the thread easy to scan. A longer reply should continue onto as many rows as it needs while the bubble itself stays aligned with the conversation column.";
+    let { rows } = await screen(app);
+    let start = rows.findIndex((row) => row.includes("I can group messages"));
+    let end = rows.findIndex((row) => row.includes("conversation column."));
+    expect(start).toBeGreaterThanOrEqual(0);
+    expect(end).toBeGreaterThan(start);
+    if (start >= 0 && end > start) {
+      const wrapped = rows.slice(start, end + 1).join("\n");
+      expect(wrapped).not.toContain("…");
+      expect(letters(wrapped)).toContain(letters(bubbleParagraph));
+    }
+
+    await app.press("Components >> nth=0");
+    await app.waitFor("TUI component previews");
+    await openComponent(
+      app,
+      "Empty",
+      "A composable empty view with media, title, description and actions.",
+    );
+    const emptyDescription =
+      "You have not created any projects yet. Get started by creating your first project.";
+    ({ rows } = await screen(app));
+    start = rows.findIndex((row) =>
+      row.includes("You have not created any projects"),
+    );
+    end = rows.findIndex((row) => row.includes("first project."));
+    expect(start).toBeGreaterThanOrEqual(0);
+    expect(end).toBeGreaterThan(start);
+    if (start >= 0 && end > start) {
+      const wrapped = rows.slice(start, end + 1).join("\n");
+      expect(wrapped).not.toContain("…");
+      expect(letters(wrapped)).toContain(letters(emptyDescription));
+    }
+  },
+  180000,
+);

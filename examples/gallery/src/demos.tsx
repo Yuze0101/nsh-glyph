@@ -5268,7 +5268,7 @@ function ChatDemo(props: { kind: string }) {
                 </Bubble>
                 <Bubble variant="muted">
                   <BubbleContent>
-                    <Text class="text-sm">I can group messages, switch sides, and keep the thread easy to scan.</Text>
+                    <Text class="text-sm">I can group messages, switch sides, and keep the thread easy to scan. A longer reply should continue onto as many rows as it needs while the bubble itself stays aligned with the conversation column.</Text>
                   </BubbleContent>
                   <BubbleReactions>
                     <Text class="text-xs">[+1]</Text>

@@ -584,4 +584,28 @@ mod tests {
         let _ = crate::alert_description();
         let _ = crate::alert_action();
     }
+
+    fn font_tables(data: &[u8]) -> Vec<[u8; 4]> {
+        let count = u16::from_be_bytes([data[4], data[5]]) as usize;
+        (0..count)
+            .map(|index| {
+                let start = 12 + index * 16;
+                [
+                    data[start],
+                    data[start + 1],
+                    data[start + 2],
+                    data[start + 3],
+                ]
+            })
+            .collect()
+    }
+
+    #[test]
+    fn bundled_display_font_keeps_its_small_size_hints() {
+        let font = include_bytes!("../assets/Doto.ttf");
+        let tables = font_tables(font);
+        assert!(tables.iter().any(|tag| tag == b"fpgm"));
+        assert!(tables.iter().any(|tag| tag == b"prep"));
+        assert!(tables.iter().any(|tag| tag == b"cvt "));
+    }
 }

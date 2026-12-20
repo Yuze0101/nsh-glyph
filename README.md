@@ -59,6 +59,17 @@ The Rust crate is the source of truth. Rust apps call constructors such as
 `#[native_module("nsh-glyph")]`. This avoids maintaining separate React and
 Rust component implementations.
 
+## Fonts
+
+`assets/Doto.ttf` is Doto 1.0, the upstream hinted static Black cut
+(SIL Open Font License, [docs/licenses/Doto-OFL.txt](docs/licenses/Doto-OFL.txt)).
+The bundled TrueType hints keep Doto's dot-matrix glyphs, including the
+small uppercase `T` crossbar, legible through Linux's FreeType and Pango
+rasterizer. `font-display` names `Doto` first and falls back to the system
+monospace stack; the static cut renders at Black weight, so weight utilities
+do not select lighter Doto instances. Use `font-display` for display headings
+and keep small uppercase labels on `font-mono`.
+
 ## Current components
 
 The showcase follows the reference `nsh-shadcn` families and page order:

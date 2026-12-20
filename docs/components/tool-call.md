@@ -81,7 +81,10 @@ ui::tool_call()
   reveals the rest. Long file paths truncate visually, while their full path
   stays in the row's accessibility label.
 - Lazy output shows loaded/total bytes when supplied. "Load more" is disabled
-  while `loading` and emits `onLoadMore` only after a real activation.
+  while `loading` and emits `onLoadMore` only after a real activation. The
+  readout and compact ASCII meter stay inline on one row; a narrow readout
+  truncates visually while the meter's accessibility label keeps the full
+  loaded and total values.
 - No timers are involved; all resting frames are complete and reduced motion
   does not change any state.
 
@@ -91,15 +94,18 @@ Header rows expose a composed spoken summary (`name`, status, duration, exit
 code) so truncated names do not lose information. File rows expose the full
 path, status word and addition/deletion counts. Status never relies on color
 alone. Action buttons use `nsh/base` button behavior and named labels; output
-groups expose busy/expanded state.
+groups expose busy/expanded state. The lazy-output meter announces the full
+loaded and total byte counts plus percentage.
 
 ## TUI dialect
 
 The same Rust tree renders in the Cell grid: card borders, status markers,
 command prefix, file rows and scroll region use character Cells; the progress
-meter uses the library's ASCII meter. `CodeText` preserves leading spaces and
-expands tabs, so command and output indentation match the desktop dialect.
-Button labels, Enter/Space activation and native scrolling are identical.
+meter uses the library's compact ASCII meter beside the inline byte readout,
+without wrapping the percentage onto its own row. `CodeText` preserves leading
+spaces and expands tabs, so command and output indentation match the desktop
+dialect. Button labels, Enter/Space activation and native scrolling are
+identical.
 
 ## Open questions
 

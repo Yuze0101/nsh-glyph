@@ -160,8 +160,22 @@ test("tool call loads more output, expands it and opens the file", async () => {
 
   expect(app.shows("1.2s")).toBe(true);
   expect(app.texts().some((value) => value.includes("RUNNING"))).toBe(true);
+  const readout = app.layout("text:1.5 KB / 4.0 KB");
+  const meter = app.layout("role:progressbar[Output loaded 1.5 KB of 4.0 KB, 38%]");
+  expect(readout).not.toBeNull();
+  expect(meter).not.toBeNull();
+  if (readout && meter) {
+    expect(readout.x + readout.width).toBeLessThanOrEqual(meter.x + 1);
+    expect(
+      Math.abs(readout.y + readout.height / 2 - (meter.y + meter.height / 2)),
+    ).toBeLessThan(12);
+    expect(meter.height).toBeLessThan(24);
+  }
   await app.press("Load more output");
   await app.waitFor("4.0 KB / 4.0 KB");
+  expect(
+    app.accessibility("role:progressbar[Output loaded 4.0 KB of 4.0 KB, 100%]"),
+  ).not.toBeNull();
   await app.press("Show full output");
   await app.waitFor("Collapse output");
   expect(app.texts().some((value) => value.includes("PASS  examples::gallery"))).toBe(true);
@@ -307,7 +321,25 @@ test("terminal: coding-agent components keep their Cell layout and interactions"
   rows = await tuiRows(app);
   expect(rows.join("\n")).toContain("RUNNING");
   expect(app.texts().some((value) => value.includes("CANCELLED"))).toBe(true);
+  const statusRows = rows.filter((row) => row.includes("1.5 KB / 4.0 KB"));
+  expect(statusRows).toHaveLength(1);
+  expect(statusRows[0]).toContain("38%");
+  expect(statusRows[0]).toMatch(/\[[#.]{8}\]/);
+  expect(
+    rows.filter((row) => row.includes("38%")),
+  ).toHaveLength(1);
+  expect(
+    app.accessibility("role:progressbar[Output loaded 1.5 KB of 4.0 KB, 38%]"),
+  ).not.toBeNull();
   await app.press("Load more output");
+  await app.waitFor("4.0 KB / 4.0 KB");
+  rows = await tuiRows(app);
+  const loadedRows = rows.filter((row) => row.includes("4.0 KB / 4.0 KB"));
+  expect(loadedRows).toHaveLength(1);
+  expect(loadedRows[0]).toContain("100%");
+  expect(
+    app.accessibility("role:progressbar[Output loaded 4.0 KB of 4.0 KB, 100%]"),
+  ).not.toBeNull();
   await app.press("Show full output");
   await app.waitFor("Collapse output");
   expect(app.texts().some((value) => value.includes("OK / 40 passed"))).toBe(true);

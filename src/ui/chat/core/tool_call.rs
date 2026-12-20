@@ -48,10 +48,11 @@ const OUTPUT_PREVIEW_NOTE: &str = "border-t border-border bg-background px-3 py-
 const OUTPUT_TRUNCATED: &str = "font-mono text-[11px] text-primary";
 const OUTPUT_FOOTER: &str = "flex min-w-0 flex-row flex-wrap items-center justify-between \
     gap-2 border-t border-border bg-background px-3 py-2";
-const OUTPUT_STATUS: &str = "flex min-w-0 flex-1 flex-row flex-wrap items-center gap-2 \
+const OUTPUT_STATUS: &str = "flex min-w-0 flex-1 flex-row items-center gap-2 \
     font-mono text-[11px] text-muted-foreground";
+const OUTPUT_READOUT: &str = "min-w-0 truncate";
 const OUTPUT_ACTIONS: &str = "flex shrink-0 flex-row flex-wrap items-center gap-2";
-const OUTPUT_METER: &str = "w-28 shrink-0";
+const OUTPUT_METER: &str = "shrink-0 whitespace-nowrap";
 
 /// The execution state of a [`ToolCall`].
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq, PropEnum)]
@@ -376,6 +377,15 @@ fn format_bytes(bytes: u64) -> String {
         1_048_576..=1_073_741_823 => format!("{:.1} MB", bytes as f64 / 1_048_576.0),
         _ => format!("{:.1} GB", bytes as f64 / 1_073_741_824.0),
     }
+}
+
+fn output_progress_label(loaded: u64, total: u64, percent: f32) -> SharedString {
+    SharedString::from(format!(
+        "Output loaded {} of {}, {}%",
+        format_bytes(loaded),
+        format_bytes(total),
+        percent.round() as u32
+    ))
 }
 
 fn header_summary(
@@ -962,7 +972,14 @@ pub fn ToolCallOutput(
             if !show_footer {
                 return None;
             }
-            let status_text = status.clone();
+            let status_text = status;
+            let meter = progress.map(|value| {
+                let label = total.map_or_else(
+                    || SharedString::from("Output progress"),
+                    |total| output_progress_label(loaded, total, value),
+                );
+                (value, label)
+            });
             let path_for_button = path.clone();
             let row = view()
                 .app_class(Some(SharedString::from(OUTPUT_FOOTER)))
@@ -970,16 +987,19 @@ pub fn ToolCallOutput(
                     view()
                         .app_class(Some(SharedString::from(OUTPUT_STATUS)))
                         .child(dynamic(move || {
-                            (!status_text.is_empty())
-                                .then(|| text(status_text.clone()).into_element())
+                            (!status_text.is_empty()).then(|| {
+                                text(status_text.clone())
+                                    .app_class(Some(SharedString::from(OUTPUT_READOUT)))
+                                    .into_element()
+                            })
                         }))
                         .child(dynamic(move || {
-                            progress.map(|value| {
+                            meter.as_ref().map(|(value, label)| {
                                 ascii_meter()
-                                    .value(value)
-                                    .width(12)
+                                    .value(*value)
+                                    .width(8)
                                     .style(MeterStyle::Ascii)
-                                    .accessibility_label(Some(SharedString::from("Output loaded")))
+                                    .accessibility_label(Some(label.clone()))
                                     .app_class(Some(SharedString::from(OUTPUT_METER)))
                                     .into_element()
                             })
@@ -1119,6 +1139,7 @@ mod tests {
             OUTPUT_TRUNCATED,
             OUTPUT_FOOTER,
             OUTPUT_STATUS,
+            OUTPUT_READOUT,
             OUTPUT_ACTIONS,
             OUTPUT_METER,
             "flex-col",
@@ -1138,6 +1159,10 @@ mod tests {
         assert_eq!(format_bytes(512), "512 B");
         assert_eq!(format_bytes(1_536), "1.5 KB");
         assert_eq!(format_bytes(2_097_152), "2.0 MB");
+        assert_eq!(
+            output_progress_label(65_536, 72_909, 89.9),
+            "Output loaded 64.0 KB of 71.2 KB, 90%"
+        );
     }
 
     #[test]
