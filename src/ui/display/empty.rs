@@ -5,8 +5,8 @@
 use nsh_core::prelude::*;
 
 use crate::cn::cn;
+use crate::ui::foundation::dialect::Dialect;
 use crate::ui::foundation::pixel_icon::{PixelIconSize, PixelIconTone, pixel_icon};
-use crate::ui::foundation::terminal::is_terminal;
 
 const EMPTY: &str = "flex min-w-0 flex-1 flex-col items-center justify-center gap-6 \
     rounded-none border-dashed p-6 text-center text-balance md:p-12 text-base";
@@ -66,11 +66,13 @@ pub fn Empty(props: EmptyPartProps, _cx: Scope<NoEvent>) -> impl IntoElement {
 #[component]
 pub fn EmptyHeader(props: EmptyPartProps, _cx: Scope<NoEvent>) -> impl IntoElement {
     view()
-        .app_class(Some(SharedString::from(if is_terminal() {
-            HEADER_TERMINAL
-        } else {
-            HEADER
-        })))
+        .app_class(Some(SharedString::from(
+            if !Dialect::current().has_pixel() {
+                HEADER_TERMINAL
+            } else {
+                HEADER
+            },
+        )))
         .child(props.children)
 }
 

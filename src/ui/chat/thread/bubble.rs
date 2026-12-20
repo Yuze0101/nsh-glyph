@@ -4,7 +4,7 @@ use nsh_core::prelude::*;
 
 use super::message::MessageContext;
 use crate::cn::cn;
-use crate::ui::foundation::terminal::is_terminal;
+use crate::ui::foundation::dialect::Dialect;
 
 /// How a bubble looks: shadcn's `variant`.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, PropEnum)]
@@ -283,7 +283,7 @@ pub fn Bubble(props: BubbleProps, _cx: Scope<NoEvent>) -> impl IntoElement {
     view()
         .group_named("bubble")
         .app_class(move || {
-            let base = if is_terminal() {
+            let base = if !Dialect::current().has_pixel() {
                 BUBBLE_TERMINAL
             } else {
                 BUBBLE
