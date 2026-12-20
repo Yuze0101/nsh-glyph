@@ -6,13 +6,13 @@
 use nsh_core::prelude::*;
 
 use crate::cn::cn;
+use crate::ui::foundation::dialect::Dialect;
 use crate::ui::foundation::matrix::BRAILLE_FRAMES;
 use crate::ui::foundation::motion::{FRAME_INTERVAL, motion_active};
 use crate::ui::foundation::pixel_motion::{
     PixelMotionPattern, PixelMotionSize, PixelMotionTone, pixel_motion_frame,
     pixel_motion_mask_frame, single_dot_orbit_mask,
 };
-use crate::ui::foundation::terminal::is_terminal;
 
 const BASE: &str = "inline-flex shrink-0 items-center justify-center \
     font-mono font-bold text-current";
@@ -150,7 +150,7 @@ pub fn Spinner(props: SpinnerProps, _cx: Scope<NoEvent>) -> impl IntoElement {
             } else {
                 0
             };
-            let terminal = is_terminal();
+            let terminal = !Dialect::current().has_pixel();
             let frame = if terminal {
                 match variant {
                     SpinnerVariant::Ascii => glyph_frame(&ASCII_FRAMES, tick, size),

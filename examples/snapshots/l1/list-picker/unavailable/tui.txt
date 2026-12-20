@@ -1,0 +1,40 @@
+
+  :: L1 SNAPSHOT LIST-PICKER / UNAVAILABLE
+
+  ┌────────────────────────────────────────────────────────────────────┐
+  │ :: SEARCH Search models...                                         │
+  │  :: OpenAI · unavailable                                           │
+  │   gpt-6.2-sol provider offline              256k not connected  ☆  │
+  │  :: Anthropic · unavailable                                        │
+  │   claude-opus-5-5 authentication expi… 200k reconnect required  ☆  │
+  │ ↑↓ Move Enter Select Esc Close                                     │
+  └────────────────────────────────────────────────────────────────────┘
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,11 +1,11 @@
-//! A key cap with a chunky pixel edge.
+//! A thin flat key cap.
 
 use nsh_core::prelude::*;
 
-const COMMON: &str = "inline-flex h-6 min-w-6 items-center justify-center rounded-none border \
-    border-b-2 border-border bg-card px-1.5 text-foreground";
-const ASCII: &str = "font-mono text-[11px] font-bold";
-const SYMBOL: &str = "font-[family-name:system-ui] text-sm font-semibold";
+const COMMON: &str = "inline-flex h-[18px] min-w-[18px] items-center justify-center rounded-none \
+    border border-border bg-background px-1 text-foreground";
+const ASCII: &str = "font-mono text-[10px] font-medium leading-none";
+const SYMBOL: &str = "font-[family-name:system-ui] text-[11px] font-medium leading-none";
 
 /// Props for [`Kbd`].
 #[derive(Debug, Clone, PartialEq, Props)]

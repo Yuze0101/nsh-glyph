@@ -1,0 +1,24 @@
+
+  :: L1 SNAPSHOT DECISION-CARD / EXPIRED
+
+   × Trust this workspace?                                       [i] Decision
+
+   The approval window closed before an answer arrived.
+    $ cargo test --workspace
+
+            1 Allow for session                         2 Deny
+     [!] This decision expired. Re-run the command to request approval again.
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -2,8 +2,8 @@
 
 use nsh_core::prelude::*;
 
+use crate::ui::foundation::dialect::Dialect;
 use crate::ui::foundation::motion::{Glow, Rung, motion_active};
-use crate::ui::foundation::terminal::is_terminal;
 
 /// The state shown by a [`StatusLine`].
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, PropEnum)]
@@ -88,7 +88,7 @@ pub fn StatusLine(props: StatusLineProps, _cx: Scope<NoEvent>) -> impl IntoEleme
                 .gap_2()
                 .child(dynamic(move || {
                     let rung = glow.rung();
-                    if is_terminal() {
+                    if !Dialect::current().has_pixel() {
                         let tone = props.tone.get();
                         let classes = if rung == Rung::Rest {
                             tone.ink().to_owned()

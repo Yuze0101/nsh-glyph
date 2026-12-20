@@ -1,0 +1,40 @@
+
+  :: L1 SNAPSHOT ATTACHMENT-STRIP / REJECTED
+
+     [IMG]    screenshot.png                                                    i   ×
+              optimized · 5.1 MB → 3.7 MB
+              manual.pdf
+     [PDF]    22.9 MB                                                               ×
+              [!] Exceeds 20 MB message budget
+   Add files  [i] 2/8 [!] 20.0 MB budget
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,40 @@
+
+  :: L1 SNAPSHOT TOOL-CALL / ERROR
+
+     [ERR] ERROR apply_patch                                                  420ms exit 1
+    $ apply_patch src/lib.rs
+   OUTPUT
+   Command failed with exit code 1.
+   error[E0308]: mismatched types
+     --> src/lib.rs:12:5
+      |
+   12 |     parse(input)
+      |     ^^^^^^^^^^^^ expected `&str`, found `String`
+                                                                    Collapse error output
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

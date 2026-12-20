@@ -323,6 +323,7 @@ import {
 import { Eyebrow, Mono, Muted } from "./ui";
 import { DocumentDemo } from "./document-demos";
 import { PlotDemo } from "./plot-demos";
+import { AgentP0Demo } from "./agent-demos";
 
 const toastDemoOpen = signal(false);
 const unitCount = signal<number | null>(3);
@@ -335,6 +336,57 @@ const composerLog = signal("IDLE / no submission");
 const composerRunning = signal(false);
 const composerCancelling = signal(false);
 const composerError = signal<string | null>(null);
+const composerMode = signal<"normal" | "shell" | "waiting" | "invalid">("normal");
+const composerSlotDraft = signal("");
+const composerSlotLog = signal("MODE / normal");
+const segmentedMode = signal(["plan"]);
+const commandLog = signal("COMMAND / idle");
+const toolRerunLog = signal("RERUN / idle");
+const treeLog = signal("TREE / idle");
+const treeFileItems = [
+  {
+    id: "src",
+    label: "src",
+    expandable: true,
+    children: [
+      {
+        id: "src/ui",
+        label: "ui",
+        expandable: true,
+        children: [
+          { id: "src/ui/composer.rs", label: "composer.rs" },
+          { id: "src/ui/tree.rs", label: "tree.rs" },
+          { id: "src/queue", label: "queue", expandable: true, children: [] },
+        ],
+      },
+      { id: "src/locked", label: "locked", expandable: true, children: [] },
+      { id: "src/legacy.rs", label: "legacy.rs" },
+    ],
+  },
+  {
+    id: "docs",
+    label: "docs",
+    children: [{ id: "docs/readme.md", label: "README.md" }],
+  },
+];
+const treeFileMeta = [
+  { id: "src", status: "modified" as const, added: 24, removed: 6, recent: true },
+  { id: "src/ui", status: "modified" as const, added: 82, removed: 7, recent: true },
+  {
+    id: "src/ui/composer.rs",
+    status: "modified" as const,
+    added: 18,
+    removed: 3,
+    reviewed: true,
+    recent: true,
+  },
+  { id: "src/ui/tree.rs", status: "added" as const, added: 64, removed: 0, recent: true },
+  { id: "src/queue", loading: true },
+  { id: "src/locked", error: "permission denied" },
+  { id: "src/legacy.rs", status: "deleted" as const, added: 0, removed: 44 },
+  { id: "docs", status: "modified" as const, added: 2, removed: 0 },
+  { id: "docs/readme.md", status: null, ignored: true },
+];
 const submittedNotes = signal("None");
 const selectedConfig = signal("local");
 const transcriptFollow = signal(true);
@@ -755,6 +807,62 @@ function ComposerDemo() {
           />
         </StateCell>
       </View>
+      <MatrixPanel title="Modes and slots" note="queue / header / toolbar / ghost / history">
+        <View class="w-full max-w-[680px] gap-2">
+          <Composer
+            value={composerSlotDraft()}
+            mode={composerMode()}
+            placeholder="Ask the agent..."
+            accessibilityLabel="Slot composer"
+            ghostSuggestion={composerMode() === "normal" ? "and update the regression test" : null}
+            history={[
+              "fix the failing tests",
+              "add a regression case",
+              "summarize the diff",
+            ]}
+            historySearch
+            queue={
+              <Text class="font-mono text-[11px] text-muted-foreground">
+                {"○ Also update the changelog · ↑ Take back"}
+              </Text>
+            }
+            header={
+              <View class="flex-row flex-wrap items-center gap-2">
+                <Kbd label="gpt-6.2-sol" />
+                <Kbd label="main" />
+              </View>
+            }
+            toolbar={
+              <View class="flex-row flex-wrap items-center gap-2">
+                <Kbd label="Enter" />
+                <Mono>send</Mono>
+                <Kbd label="Ctrl Enter" />
+                <Mono>queue</Mono>
+              </View>
+            }
+            onChange={(event) => composerSlotDraft.set(event.value)}
+            onSubmit={(event) =>
+              composerSlotLog.set(
+                `${composerMode().toUpperCase()} / SUBMITTED / ${event.value.length} chars`,
+              )
+            }
+          />
+          <View class="flex-row flex-wrap items-center gap-2">
+            {(["normal", "shell", "waiting", "invalid"] as const).map((mode) => (
+              <Button
+                label={`Mode ${mode}`}
+                variant={composerMode() === mode ? "default" : "ghost"}
+                size="xs"
+                onPress={() => {
+                  composerMode.set(mode);
+                  composerSlotLog.set(`MODE / ${mode}`);
+                }}
+              />
+            ))}
+            <Mono>{composerSlotLog()}</Mono>
+          </View>
+        </View>
+      </MatrixPanel>
     </View>
   );
 }
@@ -849,6 +957,47 @@ function ToolCallDemo() {
             />
           </ToolCall>
           <Text class="font-mono text-[11px] text-muted-foreground">{`OPENED / ${toolOpenedFile()}`}</Text>
+        </View>
+      </MatrixPanel>
+      <MatrixPanel
+        title="Live header and reviewed output"
+        note="[BG] / live timer / re-run / tail preview / auto-expand on error"
+      >
+        <View class="w-full max-w-[760px] flex-col gap-3">
+          <ToolCall>
+            <ToolCallHeader
+              name="run_command"
+              status="running"
+              startedAtMs={Date.now() - 6200}
+              background
+              canRerun
+              rerunLabel="Re-run command"
+              onRerun={() => toolRerunLog.set("RERUN / requested")}
+            />
+            <ToolCallCommand command="cargo test --workspace" />
+            <ToolCallOutput
+              output={"line 01\nline 02\nline 03\nline 04\nline 05\nline 06"}
+              previewLines={2}
+              previewFromTail
+              truncatedLines={12}
+              eof
+              expandLabel="Show full tail"
+              collapseLabel="Collapse tail"
+            />
+          </ToolCall>
+          <Text class="font-mono text-[11px] text-muted-foreground">{toolRerunLog()}</Text>
+          <ToolCall>
+            <ToolCallHeader name="apply_patch" status="error" durationMs={420} exitCode={1} />
+            <ToolCallOutput
+              output={
+                "error[E0308]: mismatched types\n  --> src/lib.rs:12:5\n   |\n12 |     parse(input)\n   |     ^^^^^^^^^^^^ expected `&str`, found `String`"
+              }
+              error="Command failed with exit code 1."
+              previewLines={2}
+              expandLabel="Show error output"
+              collapseLabel="Collapse error output"
+            />
+          </ToolCall>
         </View>
       </MatrixPanel>
       <MatrixPanel title="Status matrix" note="queued / ok / error / cancelled">
@@ -2580,6 +2729,26 @@ function ToggleDemo(props: { group: boolean }) {
             <ToggleGroupItem value="motion" icon="play" label="Motion" />
           </ToggleGroup>
         </MatrixPanel>
+        <MatrixPanel title="Segmented single mode" note="Ink fill / arrow keys / disabled reason">
+          <View class="flex-row flex-wrap items-center gap-4">
+            <ToggleGroup
+              type="single"
+              variant="segmented"
+              value={segmentedMode()}
+              onValueChange={(event) => segmentedMode.set(event.value)}
+            >
+              <ToggleGroupItem value="plan" label="Plan" />
+              <ToggleGroupItem value="act" label="Act" dot />
+              <ToggleGroupItem
+                value="goal"
+                label="Goal"
+                description="Not enabled for this workspace"
+                disabled
+              />
+            </ToggleGroup>
+            <Mono>{`MODE / ${segmentedMode().join(",") || "none"}`}</Mono>
+          </View>
+        </MatrixPanel>
         <View class="w-full flex-col gap-4 md:flex-row">
           <StateCell label="Single / icon-only" note="Alignment with spoken labels">
             <ToggleGroup type="single" defaultValue={["left"]} orientation="horizontal">
@@ -4022,6 +4191,53 @@ function MenuDemo(props: { kind: string }) {
               renderGroup={(group) => <CommandHeading group={group} />}
             />
           </MatrixPanel>
+          <MatrixPanel title="Prefix trigger + meta" note="Recent / source badges / detail / footer">
+            <View class="w-full max-w-[560px]">
+              <Command
+                trigger="/"
+                items={[
+                  { id: "review", label: "review", shortcut: "mod+shift+r", group: "Recent" },
+                  { id: "compact", label: "compact", shortcut: "mod+shift+c", group: "Session" },
+                  { id: "new", label: "new", group: "Session", keywords: ["reset", "chat"] },
+                  { id: "deploy", label: "deploy", group: "Project" },
+                ]}
+                meta={[
+                  {
+                    id: "review",
+                    description: "Review working tree changes",
+                    source: "project",
+                    recent: true,
+                  },
+                  {
+                    id: "compact",
+                    description: "Summarize and free context",
+                    source: "builtin",
+                    recent: true,
+                  },
+                  {
+                    id: "new",
+                    description: "Start a fresh conversation",
+                    source: "builtin",
+                  },
+                  {
+                    id: "deploy",
+                    description: "Run the release pipeline",
+                    source: "skill",
+                  },
+                ]}
+                showRecent
+                showDetail
+                showFooterHints
+                empty="No matching command"
+                emptySuggestion="/review or /compact"
+                placeholder="Type a slash command..."
+                accessibilityLabel="Slash command palette"
+                onSelect={(event) => commandLog.set(`COMMAND / ${event.id}`)}
+                onCancel={() => commandLog.set("COMMAND / cancelled")}
+              />
+              <Mono>{commandLog()}</Mono>
+            </View>
+          </MatrixPanel>
         </View>
       );
     case "NavigationMenu":
@@ -4506,6 +4722,39 @@ function NavigationDemo(props: { kind: string }) {
               </ResizablePanel>
             </ResizablePanelGroup>
           </MatrixPanel>
+          <MatrixPanel
+            title="Step / reset / collapse"
+            note="step 20 / double-click reset / collapsible rail / remember key"
+          >
+            <ResizablePanelGroup
+              orientation="horizontal"
+              withHandle
+              step={20}
+              resetOnDoubleClick
+              rememberKey="gallery-resizable-step"
+              handleAccessibilityLabel="Resize stepped panels"
+              class="h-[220px] w-full max-w-[560px]"
+            >
+              <ResizablePanel
+                size={180}
+                minSize={120}
+                collapsible
+                title="Files"
+                rememberKey="gallery-resizable-step-files"
+              >
+                <View class="h-full items-start justify-start gap-2 bg-background p-4">
+                  <Eyebrow>FILES</Eyebrow>
+                  <Mono>{"> collapse rail / drag / keyboard"}</Mono>
+                </View>
+              </ResizablePanel>
+              <ResizablePanel size={320} minSize={160}>
+                <View class="h-full items-start justify-start gap-2 bg-card p-4">
+                  <Eyebrow>DETAIL</Eyebrow>
+                  <Mono>{"> Ctrl+Arrow steps 20px / Home/End limits"}</Mono>
+                </View>
+              </ResizablePanel>
+            </ResizablePanelGroup>
+          </MatrixPanel>
         </View>
       );
     case "ScrollArea":
@@ -4837,6 +5086,54 @@ function DataDemo(props: { kind: string }) {
                   { id: "tests", label: "tests" },
                 ]}
               />
+            </View>
+          </MatrixPanel>
+          <MatrixPanel
+            title="File review mode"
+            note="M/A/D + counts / reviewed marks / filter / search / lazy folder"
+          >
+            <View class="w-full flex-col gap-4 lg:flex-row lg:items-start">
+              <View class="w-full max-w-[460px] gap-2">
+                <Tree
+                  accessibilityLabel="Changed files tree"
+                  fileMode
+                  showReviewed
+                  defaultExpanded={["src", "src/ui"]}
+                  defaultSelected="src/ui/composer.rs"
+                  items={treeFileItems}
+                  fileMeta={treeFileMeta}
+                  onLoadChildren={(event) => treeLog.set(`LOAD CHILDREN / ${event.id}`)}
+                  onContextMenu={(event) => treeLog.set(`CONTEXT MENU / ${event.id}`)}
+                  onAction={(event) => treeLog.set(`OPEN / ${event.id}`)}
+                />
+                <Mono>{treeLog()}</Mono>
+              </View>
+              <View class="w-full max-w-[360px] gap-4">
+                <View class="w-full gap-2">
+                  <Mono>{"FILTER / modified only"}</Mono>
+                  <Tree
+                    accessibilityLabel="Modified files only"
+                    fileMode
+                    fileFilter="modified"
+                    showReviewed
+                    defaultExpanded={["src", "src/ui"]}
+                    items={treeFileItems}
+                    fileMeta={treeFileMeta}
+                  />
+                </View>
+                <View class="w-full gap-2">
+                  <Mono>{"SEARCH / composer"}</Mono>
+                  <Tree
+                    accessibilityLabel="Files matching composer"
+                    fileMode
+                    fileQuery="composer"
+                    showReviewed
+                    defaultExpanded={["src", "src/ui"]}
+                    items={treeFileItems}
+                    fileMeta={treeFileMeta}
+                  />
+                </View>
+              </View>
             </View>
           </MatrixPanel>
         </View>
@@ -5563,6 +5860,21 @@ function renderDemo(name: string) {
       return <ButtonDemo />;
     case "Composer":
       return <ComposerDemo />;
+    case "RefChip":
+    case "AttachmentStrip":
+    case "QueueList":
+    case "Checklist":
+    case "DecisionCard":
+    case "QuestionForm":
+    case "ElapsedTimer":
+    case "ShimmerLabel":
+    case "NoticeBanner":
+    case "ErrorState":
+    case "ReconnectBar":
+    case "SecretField":
+    case "ListPicker":
+    case "ReviewFileList":
+      return <AgentP0Demo name={name} />;
     case "CodeText":
       return <CodeTextDemo />;
     case "ToolCall":

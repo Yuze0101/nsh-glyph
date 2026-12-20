@@ -28,8 +28,8 @@ pub use tool_call::{
     ToolCall, ToolCallChanges, ToolCallChangesElement, ToolCallChangesEvent, ToolCallChangesProps,
     ToolCallCommand, ToolCallCommandElement, ToolCallCommandProps, ToolCallElement, ToolCallFile,
     ToolCallFileChange, ToolCallFileElement, ToolCallFileProps, ToolCallFileStatus, ToolCallHeader,
-    ToolCallHeaderElement, ToolCallHeaderProps, ToolCallOutput, ToolCallOutputElement,
-    ToolCallOutputEvent, ToolCallOutputProps, ToolCallProps, ToolCallStatus,
+    ToolCallHeaderElement, ToolCallHeaderEvent, ToolCallHeaderProps, ToolCallOutput,
+    ToolCallOutputElement, ToolCallOutputEvent, ToolCallOutputProps, ToolCallProps, ToolCallStatus,
 };
 pub use trace::{
     Trace, TraceCollapsible, TraceCollapsibleContent, TraceCollapsibleContentElement,

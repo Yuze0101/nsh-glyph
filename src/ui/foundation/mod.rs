@@ -2,6 +2,7 @@
 
 pub mod ascii_rule;
 pub mod cursor;
+pub mod dialect;
 pub mod dither_surface;
 pub mod dot_digits;
 pub mod dot_matrix;
@@ -17,6 +18,10 @@ use nsh_core::prelude::*;
 
 pub use ascii_rule::{AsciiRule, AsciiRuleElement, AsciiRuleOrientation, AsciiRuleProps};
 pub use cursor::{Cursor, CursorElement, CursorMode, CursorProps};
+pub use dialect::{
+    Dialect, char_width, columns, display_width, encode_dot, has_hover, has_pixel, has_pointer,
+    is_terminal, mark,
+};
 pub use dither_surface::{
     DitherPattern, DitherSurface, DitherSurfaceElement, DitherSurfaceProps, DitherTone,
 };

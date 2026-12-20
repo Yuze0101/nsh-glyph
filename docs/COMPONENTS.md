@@ -47,7 +47,7 @@ sections below remain the component-by-component implementation checklist.
 | [x] | `Button` | Default, secondary, outline, ghost, destructive, link and ASCII; optional label truncation |
 | [x] | `ButtonGroup` | Joined action groups with collapsed interior borders |
 | [x] | `Toggle` | Pressed state with icon, label, outline and four sizes |
-| [x] | `ToggleGroup` | Single/multiple pressed group with inherited variant and size |
+| [x] | `ToggleGroup` | Single/multiple pressed group with inherited variant and size; segmented single mode, dot/description items, disabled reasons and focus-scoped arrow-key roving |
 | [x] | `Alert` | Info/success/warning/danger with `AlertTitle`, `AlertDescription` and `AlertAction` |
 | [x] | `AspectRatio` | Fixed-ratio media surface |
 | [x] | `Avatar` | Initials and tones |
@@ -84,7 +84,8 @@ sections below remain the component-by-component implementation checklist.
 | [x] | `Slider` | Native-adjustable range |
 | [x] | `Switch` | Pixel switch |
 | [x] | `Textarea` | Native multiline field surface: submit behavior, onSubmit, autocorrect, selection/paste/key events, tab-safe rendering and focus ref |
-| [x] | `Composer` | Thin prompt composition: ASCII prompt, native multiline input, Send/Stop toolbar, hint/error row, `cancelling` state, `fieldTestID`, trailing/footer slots and focus ref |
+| [x] | `Composer` | Prompt composition: ASCII prompt, native multiline input, Send/Stop, hint/error, `cancelling`, `fieldTestID`, focus ref and P0 `header`/`queue`/`toolbar` slots, `mode`, ghost suggestion and history |
+| [x] | `SecretField` | Masked secret input with explicit Show/Hide, validation states, env-var source, safe labels and no secret content in logs or accessibility labels |
 | [x] | `NumberInput` | ASCII step controls and clamped numeric values |
 | [x] | `DatePicker` | Date/range picker with optional time |
 | [x] | `TimeField` | Segment-based time editing |
@@ -101,7 +102,7 @@ sections below remain the component-by-component implementation checklist.
 | [x] | `Tabs` | Tab family |
 | [x] | `Stepper` | Process state |
 | [x] | `Toolbar` | Dense action group |
-| [x] | `Resizable` | Split panes |
+| [x] | `Resizable` | Split panes with drag, keyboard steps, Home/End limits, double-click reset, remembered sizes, collapsible panels and narrow-stack layout |
 | [x] | `ScrollArea` | Custom scroll region |
 | [x] | `Sidebar` | Sidebar navigation family |
 | [x] | `NavigationMenu` | Navigation menu family |
@@ -136,7 +137,8 @@ sections below remain the component-by-component implementation checklist.
 | [x] | `ApplicationMenuBar` | Native platform application menu bar |
 | [x] | `Select` | Option list field: `Select`, `SelectTrigger`, `SelectValue`, `SelectContent`, `SelectItem`, `SelectGroup`, `SelectLabel` |
 | [x] | `Combobox` | Searchable multi-select: `Combobox`, `ComboboxTrigger`, `ComboboxChips`, `ComboboxChip`, `ComboboxContent`, `ComboboxItem`, `ComboboxGroup`, `ComboboxLabel`, `ComboboxEmpty`, `ComboboxOption`, `ComboboxGroupLabel` |
-| [x] | `Command` | Command palette, with `CommandRow`, `CommandHeading`, `CommandEmpty`, `CommandShortcut` and `CommandSeparator` |
+| [x] | `Command` | Command palette with `CommandRow`, `CommandHeading`, `CommandEmpty`, `CommandShortcut` and `CommandSeparator`; P0 trigger prefixes, source badges, descriptions, recent group, detail and footer hints |
+| [x] | `ListPicker` | Searchable keyboard-driven listbox with groups, favorites, disabled reasons, loading skeleton, no-results clear and empty states |
 | [x] | `EmojiPicker` | Searchable grouped emoji panel with recents and skin tones |
 | [x] | `MenuButton` | Native system-menu trigger |
 | [x] | `Submenu` | Nested menu behavior |
@@ -160,7 +162,7 @@ counting as separate top-level catalog entries.
 |---|---|---|
 | [x] | `Chart` | Plot-backed charts with axes, grid, tooltip and legend |
 | [x] | `DataTable` | Complete native table, selection and ref surface |
-| [x] | `Tree` | Expandable hierarchy |
+| [x] | `Tree` | Expandable hierarchy; P0 file-review mode with M/A/D status, ± counts, reviewed marks, filters, query pruning, lazy folders, error/loading rows and context-menu hooks |
 | [x] | `ChartLegend` | Configured chart legend |
 | [x] | `ChartTooltip` | Complete chart tooltip content |
 | [x] | `Plot` | Native chart engine, 21 gallery scenarios and reusable chart recipes |
@@ -170,7 +172,7 @@ counting as separate top-level catalog entries.
 
 | Status | Component | Notes |
 |---|---|---|
-| [x] | `DiffView` | Native split or unified diff review with `maxHeight` viewport cap, `onParseError` and a plain-text parse-failure fallback |
+| [x] | `DiffView` | Native split or unified diff with `maxHeight`, `onParseError` fallback, and P0 scope toolbar, per-file reviewed bar, hunk accept/reject, summary strip and path-correct hunk events |
 | [x] | `CodeBlock` | Titled code block with copy, line numbers, diff line states and `CodeText` whitespace handling |
 | [x] | `CodeText` | Selectable code/output text preserving leading whitespace; tab stops expand to ordinary spaces |
 | [x] | `Editor` | Native code editor with highlighting and diagnostics |
@@ -205,6 +207,18 @@ reusable `WaterfallChart`, `FunnelChart`, `CandlestickChart`, `HeatmapChart` and
 | [x] | `MessageScroller` | Scrollable transcript with controlled follow, pause threshold, initial end, custom jump control and ref `scrollToEnd` |
 | [x] | `ToolCall` | Tool-call card: header status/duration/exit, command, bounded file changes and lazy bounded output viewer |
 | [x] | `Direction` | Incoming/outgoing direction |
+| [x] | `RefChip` | Removable `@` reference with path, range, preview loading/failure, plain-text write-back and Backspace removal |
+| [x] | `AttachmentStrip` | Staged attachments with size budget, optimization toggle, rejection reasons, adding/empty states and removal |
+| [x] | `QueueList` | Queued follow-ups with take-back, delete, drag/Alt+↑↓ reorder, collapse, inserted confirmation and editing state |
+| [x] | `Checklist` | Data-decoupled tasks with ASCII `[x]`/`[~]`/`[ ]`/`[!]` marks, progress meter, notes, folding and blocked rows |
+| [x] | `DecisionCard` | Approval card with risk tone, preview, default-safe options, number/Enter/Esc keys, note, submitting/decided/expired states |
+| [x] | `QuestionForm` | Keyboard single/multiple/yes-no/text questions with progress, read-back, skip/cancel, validation and one answer array |
+| [x] | `ElapsedTimer` | Injectable-clock duration readout with running, paused, timeout, compact and Braille/shade frames |
+| [x] | `ShimmerLabel` | Stepped activity label with slowed/reduced motion and success, failed and cancelled states |
+| [x] | `NoticeBanner` | Inline info/success/warning/danger notice with symbol + color, actions, collapsible details and dismissal |
+| [x] | `ErrorState` | Error line with code/tone, redacted details, guarded retry, cooldown, copy receipt, switch/edit actions and recovered state |
+| [x] | `ReconnectBar` | Connection status with disconnected/reconnecting/recovered/abandoned states, attempt counts, retry/cancel and collapse |
+| [x] | `ReviewFileList` | Changed-file list with M/A/D status, ± counts, reviewed marks, all/modified filter, recent sort and context-menu hooks |
 
 ### Themes
 
@@ -252,6 +266,12 @@ scrolling or a canvas.
    ProcessTable, StatusDashboard.
 6. **Final audit**: gallery coverage, docs, declarations, tests,
    formatting, clippy, web package and visual verification.
+7. **Wave 7 — P0 agent wave**: 14 new agent exports (`RefChip`,
+   `AttachmentStrip`, `QueueList`, `Checklist`, `DecisionCard`,
+   `QuestionForm`, `ElapsedTimer`, `ShimmerLabel`, `NoticeBanner`,
+   `ErrorState`, `ReconnectBar`, `SecretField`, `ListPicker`,
+   `ReviewFileList`) and 12 enhancements to `Resizable`, `DiffView`,
+   `Composer`, `Command`, `ToolCall`, `Tree` and `ToggleGroup`.
 
 Overlays, menus and advanced controls delegate focus, dismissal, keyboard
 handling and accessibility to `nsh/base` whenever a counterpart exists.
@@ -259,6 +279,6 @@ The planned catalog has no remaining PARTIAL entries: wrappers preserve their
 upstream props, events and required ref methods, while app classes and styles
 are applied after the ASCII defaults.
 
-The catalog has **126 entries**: 93 top-level pages (103 selectable variants)
+The catalog has **140 entries**: 107 top-level pages (117 selectable variants)
 and 23 composition-only parts, each with usage and generated API metadata.
 

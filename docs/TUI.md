@@ -36,7 +36,7 @@ by the terminal painter rather than imitated.
 | `RefreshIndicator` | LED orbit chip | single-cell Braille frame, `v` while pulling |
 | `Skeleton` | 18 × 8pt dither rows | rows from the app's height / Cell height, absolute fill so the explicit height applies |
 | `Progress` | segmented LED view bar | `nsh/base` terminal bar (`━` / `─`) |
-| `Switch` / `Checkbox` | pixel track / well | `nsh/base` terminal marks (`[✓]` / `[ ]` / `[-]`) |
+| `Switch` / `Checkbox` | 32×18 rectangular track with square thumb / pixel well | `nsh/base` terminal marks (`[✓]` / `[ ]` / `[-]`) |
 | `Radio` | 3×3 pixel well | `nsh/base` terminal mark (`[●]` / `[ ]`), custom mark omitted |
 | `Slider` | 2.5px rail + box thumb | `nsh/base` terminal track (`━` / `─` / `●`), perpendicular root so the track fills |
 | `Tabs` | underline pixel strip | selected reversed band from `nsh/base`; custom strip omitted |
@@ -44,7 +44,7 @@ by the terminal painter rather than imitated.
 | `StatusLine` | 8px filled dot | `●` / `○` glyph in the tone's ink |
 | `DropdownMenu` / `ContextMenu` / `Menubar` checkable items | 3×3 pixel well | `nsh/base` menu mark at the row's end (`✓` / `●`) |
 | `Select` / `Combobox` rows | pixel well / render item | `nsh/base` listbox terminal row and mark |
-| `ResizablePanelGroup` | grip dots | `nsh/base` terminal divider line |
+| `ResizablePanelGroup` | grip dots, collapsible rail, double-click reset | `nsh/base` terminal divider line; Ctrl/Cmd+Arrow steps and Home/End limits use the same geometry |
 | `PixelIcon` | 24×24 SVG | rasterized by the terminal image renderer, or its accessibility label where the terminal cannot draw it |
 | `AsciiRule` / `DitherSurface` / `PixelGrid` / `AsciiFrame` / `Cursor` / status chrome | glyph text | unchanged |
 | `AsciiRule` (`stretch`) | fills measured width | fills measured Cell width; label and gaps reserved |
@@ -58,6 +58,29 @@ by the terminal painter rather than imitated.
 | `DialogBody` | content-sized body capped by its semantic size + scrollbar gutter | content-sized Cell body bounded by its size cap with content padding |
 | `AlertAction` | bordered action strip | wrapping Cell action row with native buttons |
 | `Badge` (`dot`) | 2×2 LED dot | `■` glyph in the badge's text color |
+
+### P0 agent surface mappings
+
+| Component | GUI dialect | Terminal dialect |
+|---|---|---|
+| `RefChip` | `@path#range` chip with × remove | middle-truncated path with `@path#range`, `[!]`/`…` state and Backspace removal |
+| `AttachmentStrip` | thumbnail/file tiles with optimized sizes and × | `[IMG]`/`[TXT]`/`[PDF]` tiles, byte readings, `[!]` rejection reason and × |
+| `QueueList` | bordered action rows with ↑ Take back / × Delete and drag reorder | `>` + `○`/`●` rows, text actions, Alt+↑↓ reorder, same collapse footer |
+| `Checklist` | ASCII boxes, pixel meter, blocked notes | `[x]`/`[~]`/`[ ]`/`[!]`, Braille active frame, character meter |
+| `DecisionCard` | full card with tone line, Kbd number hints and option buttons | compact card, `[!]`/`[~]` tone, digit options and text footer hints |
+| `QuestionForm` | radio/checkbox glyphs, progress marks, underline text field | identical ASCII marks, one-Cell progress and native terminal input |
+| `ElapsedTimer` / `ShimmerLabel` | tabular digits with Braille/shade frames | single-Cell Braille frames, `[OK]`/`[ERR]`/`[-]` settled marks |
+| `NoticeBanner` / `ErrorState` | `[i]`/`[OK]`/`[~]`/`[!]` symbol with tone bar | identical symbol + word, wrapped actions and folded details |
+| `ReconnectBar` | status dot, attempt count, Retry/Cancel/Dismiss | `○`/Braille/`[OK]`/`×` markers, same actions and recovery text |
+| `SecretField` | masked field with explicit Show/Hide and validation mark | native terminal input/read-only, `[OK]`/`[ERR]`/Braille status, explicit text buttons |
+| `ListPicker` | grouped listbox, marker, meta/badge, star and disabled reason | `:: Group` headings, `▸` marker, text meta/reason, no pixel icons |
+| `ReviewFileList` | M/A/D row, tail-truncated path, ± counts, `[✓]`/`[ ]`, filter/sort | same rows in Cells, tail truncation, Alt+↑↓/keys where the base provides them |
+| `Composer` P0 slots | header/queue/toolbar chips, `! SHELL`, `[~] WAITING`, `[!] INVALID`, ghost/history | same badge text, native multiline input, Tab ghost accept and Up/Down history |
+| `Command` P0 metadata | `/`/`@`/`#` header, source badge, detail and Kbd footer | same text header/badges, Cell key hints, `▸` active row |
+| `ToolCall` P0 | status icon + word, `[BG]`, live timer, re-run, tail preview note | `[OK]`/`[ERR]`/`[~]` + word, `[BG]`, tail preview and truncation note, text re-run |
+| `Tree` file mode | Pixelarticons folder/file, chevrons, status letters and marks | `▸`/`▾`, M/A/D letters, ± counts, `[✓]`/`[ ]`, loading/error text |
+| `ToggleGroup` segmented | joined 1px border, ink-filled active segment, optional dot | `[Plan] Act` bracket styling, bold active, same disabled reason |
+| `DiffView` P0 | scope toolbar, reviewed bar, Accept/Reject hunk buttons, summary strip | unified Cells below 80 columns, text tabs/marks/hunk actions, same events |
 
 ## Preview
 

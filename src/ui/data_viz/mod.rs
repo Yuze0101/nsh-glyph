@@ -54,7 +54,7 @@ pub use recipes::{
     WaterfallChartElement, WaterfallChartProps, WaterfallRow, candlestick_chart, funnel_chart,
     heatmap_chart, radar_chart, waterfall_chart,
 };
-pub use tree::{Tree, TreeElement, TreeEvent, TreeProps};
+pub use tree::{Tree, TreeElement, TreeEvent, TreeFile, TreeFileFilter, TreeFileStatus, TreeProps};
 
 /// A chart over configured `config` series.
 pub fn chart(config: Vec<ChartConfigItem>) -> ChartElement {

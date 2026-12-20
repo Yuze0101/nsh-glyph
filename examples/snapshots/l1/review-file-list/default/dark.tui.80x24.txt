@@ -1,0 +1,24 @@
+
+  :: L1 SNAPSHOT REVIEW-FILE-LIST / DEFAULT
+
+   Changes                                               3 files · 1 reviewed
+   All  Modified                                              :: Recent first
+   ▸ M src/ui/forms_ext/composer.rs                               +42 −8  [✓]
+     A tests/agent_p0.test.tsx                                    +96 −0  [ ]
+     D src/ui/legacy_panel.rs                                     +0 −64  [ ]
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

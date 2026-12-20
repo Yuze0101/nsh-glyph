@@ -1,0 +1,40 @@
+
+ :: L1 SNAPSHOT DECISION-CARD / PENDING
+
+ │ ! Run cargo clean?                                                  ! Irreversible
+ │
+ │ This removes every build artifact under the workspace target directory.
+ │  $ cargo clean --manifest-path crates/ui/Cargo.toml
+ │
+ │        1 Allow once             2 Allow for session               3 Deny
+ │ Optional note
+ │  Tell the agent why, or what to do instead
+ │ 1–9  choose Enter  confirm Esc  cancel                           Awaiting decision
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

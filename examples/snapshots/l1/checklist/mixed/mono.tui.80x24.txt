@@ -1,0 +1,24 @@
+
+ :: L1 SNAPSHOT CHECKLIST / MIXED
+
+  ▾  Release checks                                   1/5 ██▍░░░░░░░░░
+  [x]      Read the failing spec
+  ⠋[~]     Patch the composer guard
+  [!]      Run the gallery suite         blocked · needs terminal host
+  [ ]      Summarize for review
+  1/5 · 1 blocked                                Show all 5 · 1 hidden
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

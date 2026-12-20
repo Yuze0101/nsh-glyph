@@ -3,21 +3,26 @@
 use nsh_core::prelude::*;
 
 use crate::cn::cn;
+use crate::ui::agent::elapsed_timer::elapsed_timer;
 use crate::ui::button::{ButtonSize, ButtonVariant, button};
 use crate::ui::document::code_text::code_text;
+use crate::ui::foundation::dialect::Dialect;
+use crate::ui::foundation::pixel_icon::{PixelIconSize, PixelIconTone, pixel_icon_inline};
 use crate::ui::progress::{MeterStyle, ascii_meter};
 
-const CARD: &str = "flex w-full min-w-0 flex-col overflow-hidden rounded-none border \
-    border-border bg-card font-mono text-xs text-foreground";
+const CARD: &str = "flex w-full min-w-0 flex-col overflow-hidden rounded-none \
+    bg-card font-mono text-xs text-foreground";
 const HEADER: &str = "flex min-w-0 flex-row flex-wrap items-center gap-x-2 gap-y-1 \
-    border-b border-border bg-background px-3 py-2";
+    bg-background px-3 py-2";
+const STATUS_ROW: &str = "flex shrink-0 flex-row items-center gap-1";
 const STATUS: &str = "shrink-0 font-mono text-[11px] font-bold";
 const STATUS_ERROR: &str = "text-destructive";
 const STATUS_MUTED: &str = "text-muted-foreground";
+const BG_BADGE: &str = "shrink-0 border border-primary px-1 py-0.5 font-mono text-[9px] \
+    font-bold text-primary";
 const NAME: &str = "min-w-0 flex-1 truncate font-mono text-xs font-bold text-foreground";
 const META: &str = "shrink-0 font-mono text-[11px] tabular-nums text-muted-foreground";
-const COMMAND: &str = "flex min-w-0 flex-row items-start gap-2 border-b border-border \
-    bg-card px-3 py-2";
+const COMMAND: &str = "flex min-w-0 flex-row items-start gap-2 bg-background px-3 py-2";
 const PROMPT: &str = "shrink-0 select-none font-mono text-xs font-bold text-muted-foreground";
 const COMMAND_TEXT: &str = "min-w-0 flex-1";
 const SECTION_HEAD: &str = "flex min-w-0 flex-row items-center gap-2 bg-background px-3 py-1.5 \
@@ -37,9 +42,10 @@ const OUTPUT_BODY: &str = "min-w-0 bg-card px-3 py-2";
 const OUTPUT_SCROLL: &str = "max-h-64 w-full";
 const OUTPUT_EMPTY: &str = "font-mono text-xs text-muted-foreground";
 const OUTPUT_ERROR: &str = "font-mono text-xs font-bold text-destructive";
-const OUTPUT_ERROR_BLOCK: &str = "min-w-0 border-b border-destructive bg-card px-3 py-2";
+const OUTPUT_ERROR_BLOCK: &str = "min-w-0 border-l-2 border-destructive bg-background px-3 py-2";
 const OUTPUT_PREVIEW_NOTE: &str = "border-t border-border bg-background px-3 py-1.5 \
     font-mono text-[11px] text-muted-foreground";
+const OUTPUT_TRUNCATED: &str = "font-mono text-[11px] text-primary";
 const OUTPUT_FOOTER: &str = "flex min-w-0 flex-row flex-wrap items-center justify-between \
     gap-2 border-t border-border bg-background px-3 py-2";
 const OUTPUT_STATUS: &str = "flex min-w-0 flex-1 flex-row items-center gap-2 \
@@ -209,12 +215,29 @@ pub struct ToolCallHeaderProps {
     pub status: Prop<ToolCallStatus>,
     /// Elapsed time in milliseconds.
     pub duration_ms: Prop<Option<u32>>,
+    /// Start timestamp in milliseconds for a live duration while running.
+    pub started_at_ms: Prop<Option<f64>>,
     /// Process exit code when the tool ran one.
     pub exit_code: Prop<Option<i32>>,
+    /// Marks the call as running in the background.
+    #[prop(default)]
+    pub background: Prop<bool>,
+    /// Shows a re-run action.
+    #[prop(default)]
+    pub can_rerun: Prop<bool>,
+    /// Label of the re-run action.
+    pub rerun_label: Prop<Option<SharedString>>,
     /// Spoken name overriding the composed header summary.
     pub accessibility_label: Prop<Option<SharedString>>,
     /// Additional trailing content.
     pub children: Prop<Children>,
+}
+
+/// Events emitted by [`ToolCallHeader`].
+#[derive(Debug, Clone, PartialEq, Event)]
+pub enum ToolCallHeaderEvent {
+    /// The user asked to run the tool again.
+    Rerun,
 }
 
 /// Props for [`ToolCallCommand`].
@@ -290,6 +313,14 @@ pub struct ToolCallOutputProps {
     /// A chunk is loading.
     #[prop(default)]
     pub loading: Prop<bool>,
+    /// Starts expanded on an error when uncontrolled.
+    #[prop(default = true)]
+    pub auto_expand_on_error: Prop<bool>,
+    /// Shows the tail (true) or the head (false) of long output when collapsed.
+    #[prop(default = true)]
+    pub preview_from_tail: Prop<bool>,
+    /// Lines the host has not loaded; shown as a truncation note.
+    pub truncated_lines: Prop<Option<u32>>,
     /// Every chunk has loaded; false offers the load-more action.
     #[prop(default = true)]
     pub eof: Prop<bool>,
@@ -439,6 +470,32 @@ fn bounded_preview(text: &str, max_lines: u32, max_chars: u32) -> Preview {
     }
 }
 
+fn bounded_tail_preview(text: &str, max_lines: u32, max_chars: u32) -> Preview {
+    let line_limit = max_lines.max(1) as usize;
+    let char_limit = max_chars.max(1) as usize;
+    let lines: Vec<&str> = text.lines().collect();
+    let total_lines = lines.len();
+    let start = total_lines.saturating_sub(line_limit);
+    let tail = lines[start..].join("\n");
+    let count = tail.chars().count();
+    let (output, char_limited) = if count > char_limit {
+        let chars: Vec<char> = tail.chars().collect();
+        (
+            chars[chars.len() - char_limit..].iter().collect::<String>(),
+            true,
+        )
+    } else {
+        (tail, false)
+    };
+    let shown_lines = output.lines().count().min(line_limit);
+    Preview {
+        text: output,
+        shown_lines,
+        total_lines,
+        char_limited,
+    }
+}
+
 fn file_row(file: ToolCallFileChange, accessibility_label: Option<SharedString>) -> AnyElement {
     let label = accessibility_label.unwrap_or_else(|| change_spoken(&file));
     view()
@@ -477,8 +534,12 @@ pub fn ToolCall(props: ToolCallProps, _cx: Scope<NoEvent>) -> impl IntoElement {
 
 /// The status, name, duration and exit code of a tool call.
 #[component]
-pub fn ToolCallHeader(props: ToolCallHeaderProps, _cx: Scope<NoEvent>) -> impl IntoElement {
+pub fn ToolCallHeader(
+    props: ToolCallHeaderProps,
+    cx: Scope<ToolCallHeaderEvent>,
+) -> impl IntoElement {
     let name = props.name;
+    let started_at_ms = props.started_at_ms;
     view()
         .role(AccessibilityRole::Group)
         .optional_label(move || {
@@ -504,12 +565,39 @@ pub fn ToolCallHeader(props: ToolCallHeaderProps, _cx: Scope<NoEvent>) -> impl I
                 .gap_y_1()
                 .child(dynamic(move || {
                     let status = props.status.get();
-                    let marker = format!("{} {}", status.marker(), status.word());
+                    let gui = Dialect::current().has_pixel();
+                    let marker = if gui {
+                        status.word().to_owned()
+                    } else {
+                        format!("{} {}", status.marker(), status.word())
+                    };
+                    let (icon, tone) = match status {
+                        ToolCallStatus::Queued => ("clock", PixelIconTone::Muted),
+                        ToolCallStatus::Running => ("loader", PixelIconTone::Primary),
+                        ToolCallStatus::Ok => ("check", PixelIconTone::Primary),
+                        ToolCallStatus::Error => ("square-alert", PixelIconTone::Danger),
+                        ToolCallStatus::Cancelled => ("close", PixelIconTone::Muted),
+                    };
                     Some(
-                        text(marker)
-                            .app_class(move || Some(cn([STATUS, props.status.get().classes()])))
+                        view()
+                            .app_class(Some(SharedString::from(STATUS_ROW)))
+                            .child(if gui {
+                                pixel_icon_inline(icon, PixelIconSize::Xs, tone)
+                            } else {
+                                view().into_element()
+                            })
+                            .child(text(marker).app_class(move || {
+                                Some(cn([STATUS, props.status.get().classes()]))
+                            }))
                             .into_element(),
                     )
+                }))
+                .child(dynamic(move || {
+                    props.background.get().then(|| {
+                        text("[BG]")
+                            .app_class(Some(SharedString::from(BG_BADGE)))
+                            .into_element()
+                    })
                 }))
                 .child(text(name).app_class(Some(SharedString::from(NAME))))
                 .child(dynamic(move || {
@@ -520,6 +608,22 @@ pub fn ToolCallHeader(props: ToolCallHeaderProps, _cx: Scope<NoEvent>) -> impl I
                     })
                 }))
                 .child(dynamic(move || {
+                    if props.duration_ms.get().is_some()
+                        || props.status.get() != ToolCallStatus::Running
+                    {
+                        return None;
+                    }
+                    started_at_ms.get()?;
+                    Some(
+                        elapsed_timer()
+                            .started_at_ms(started_at_ms)
+                            .running(true)
+                            .compact(true)
+                            .accessibility_label(Some(SharedString::from("Tool elapsed time")))
+                            .into_element(),
+                    )
+                }))
+                .child(dynamic(move || {
                     props.exit_code.get().map(|code| {
                         text(format!("exit {code}"))
                             .app_class(Some(SharedString::from(META)))
@@ -527,6 +631,23 @@ pub fn ToolCallHeader(props: ToolCallHeaderProps, _cx: Scope<NoEvent>) -> impl I
                     })
                 })),
         )
+        .child(dynamic(move || {
+            if !props.can_rerun.get() {
+                return None;
+            }
+            let label = props
+                .rerun_label
+                .get()
+                .unwrap_or_else(|| SharedString::from("Re-run"));
+            Some(
+                button()
+                    .label(Some(label))
+                    .variant(ButtonVariant::Outline)
+                    .size(ButtonSize::Xs)
+                    .on_press(move || cx.emit(ToolCallHeaderEvent::Rerun))
+                    .into_element(),
+            )
+        }))
         .child(props.children)
 }
 
@@ -667,6 +788,17 @@ pub fn ToolCallOutput(
     };
     let output = props.output;
     let loaded_override = props.loaded_bytes;
+    let auto_expand = props.auto_expand_on_error;
+    let error_for_expand = props.error;
+    let controlled_for_expand = props.expanded;
+    effect(move || {
+        if auto_expand.get()
+            && error_for_expand.get().is_some()
+            && controlled_for_expand.get().is_none()
+        {
+            untracked(|| own_open.set(true));
+        }
+    });
     view()
         .role(AccessibilityRole::Group)
         .optional_label(props.accessibility_label)
@@ -677,17 +809,16 @@ pub fn ToolCallOutput(
         })
         .app_class(Some(SharedString::from(OUTPUT)))
         .child(dynamic(move || {
-            let path = props.path.get();
-            let detail = path
-                .clone()
-                .unwrap_or_else(|| SharedString::from("No file"));
-            Some(
-                view()
-                    .app_class(Some(SharedString::from(SECTION_HEAD)))
-                    .child(text("OUTPUT").app_class(Some(SharedString::from(SECTION_TITLE))))
-                    .child(text(detail).app_class(Some(SharedString::from(SECTION_DETAIL))))
-                    .into_element(),
-            )
+            let head = view()
+                .app_class(Some(SharedString::from(SECTION_HEAD)))
+                .child(text("OUTPUT").app_class(Some(SharedString::from(SECTION_TITLE))));
+            let head = match props.path.get() {
+                Some(path) => {
+                    head.child(text(path).app_class(Some(SharedString::from(SECTION_DETAIL))))
+                }
+                None => head,
+            };
+            Some(head.into_element())
         }))
         .child(dynamic(move || {
             let loaded = loaded_override
@@ -739,17 +870,34 @@ pub fn ToolCallOutput(
                     .into_element(),
                 );
             }
-            let preview = bounded_preview(
-                value.as_ref(),
-                props.preview_lines.get(),
-                props.preview_chars.get(),
-            );
+            let from_tail = props.preview_from_tail.get();
+            let preview = if from_tail {
+                bounded_tail_preview(
+                    value.as_ref(),
+                    props.preview_lines.get(),
+                    props.preview_chars.get(),
+                )
+            } else {
+                bounded_preview(
+                    value.as_ref(),
+                    props.preview_lines.get(),
+                    props.preview_chars.get(),
+                )
+            };
             let hidden_lines = preview.total_lines.saturating_sub(preview.shown_lines);
             let note = match (hidden_lines, preview.char_limited) {
                 (0, false) => String::new(),
                 (0, true) => "… preview shortened; show full output".to_owned(),
+                (hidden, false) if from_tail => format!(
+                    "… {hidden} earlier {}",
+                    if hidden == 1 { "line" } else { "lines" }
+                ),
                 (hidden, false) => format!(
                     "… {hidden} more {}",
+                    if hidden == 1 { "line" } else { "lines" }
+                ),
+                (hidden, true) if from_tail => format!(
+                    "… {hidden} earlier {}; preview shortened",
                     if hidden == 1 { "line" } else { "lines" }
                 ),
                 (hidden, true) => format!(
@@ -786,12 +934,21 @@ pub fn ToolCallOutput(
             let loading = props.loading.get();
             let eof = props.eof.get();
             let path = props.path.get();
+            let truncated = props.truncated_lines.get().filter(|lines| *lines > 0);
             let preview_truncated = output.get().is_some_and(|value| {
-                let p = bounded_preview(
-                    value.as_ref(),
-                    props.preview_lines.get(),
-                    props.preview_chars.get(),
-                );
+                let p = if props.preview_from_tail.get() {
+                    bounded_tail_preview(
+                        value.as_ref(),
+                        props.preview_lines.get(),
+                        props.preview_chars.get(),
+                    )
+                } else {
+                    bounded_preview(
+                        value.as_ref(),
+                        props.preview_lines.get(),
+                        props.preview_chars.get(),
+                    )
+                };
                 p.total_lines > p.shown_lines || p.char_limited
             });
             let status = if loading {
@@ -806,8 +963,12 @@ pub fn ToolCallOutput(
             let progress = total
                 .filter(|total| *total > 0)
                 .map(|total| (loaded as f32 / total as f32 * 100.0).clamp(0.0, 100.0));
-            let show_footer =
-                !status.is_empty() || !eof || preview_truncated || open || path.is_some();
+            let show_footer = !status.is_empty()
+                || !eof
+                || preview_truncated
+                || open
+                || path.is_some()
+                || truncated.is_some();
             if !show_footer {
                 return None;
             }
@@ -841,6 +1002,16 @@ pub fn ToolCallOutput(
                                     .accessibility_label(Some(label.clone()))
                                     .app_class(Some(SharedString::from(OUTPUT_METER)))
                                     .into_element()
+                            })
+                        }))
+                        .child(dynamic(move || {
+                            truncated.map(|lines| {
+                                text(format!(
+                                    "… {lines} more {} not loaded",
+                                    if lines == 1 { "line" } else { "lines" }
+                                ))
+                                .app_class(Some(SharedString::from(OUTPUT_TRUNCATED)))
+                                .into_element()
                             })
                         })),
                 )
@@ -939,9 +1110,11 @@ mod tests {
         let all = crate::cn::cn([
             CARD,
             HEADER,
+            STATUS_ROW,
             STATUS,
             STATUS_ERROR,
             STATUS_MUTED,
+            BG_BADGE,
             NAME,
             META,
             COMMAND,
@@ -963,6 +1136,7 @@ mod tests {
             OUTPUT_ERROR,
             OUTPUT_ERROR_BLOCK,
             OUTPUT_PREVIEW_NOTE,
+            OUTPUT_TRUNCATED,
             OUTPUT_FOOTER,
             OUTPUT_STATUS,
             OUTPUT_READOUT,
@@ -1013,6 +1187,16 @@ mod tests {
 
         let preview = bounded_preview("    indented\n\tcolumn", 6, 100);
         assert_eq!(preview.text, "    indented\n\tcolumn");
+
+        let preview = bounded_tail_preview("1\n2\n3\n4\n5", 2, 100);
+        assert_eq!(preview.text, "4\n5");
+        assert_eq!(preview.shown_lines, 2);
+        assert_eq!(preview.total_lines, 5);
+        assert!(!preview.char_limited);
+
+        let preview = bounded_tail_preview("abcdefghij", 5, 4);
+        assert_eq!(preview.text, "ghij");
+        assert!(preview.char_limited);
     }
 
     #[test]

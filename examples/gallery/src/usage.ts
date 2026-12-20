@@ -953,6 +953,127 @@ import { Button, Composer } from "nsh-glyph";
   onLoadMore={() => loadNextChunk()}
   onOpenFile={() => openFile("target/test.log")}
 />`,
+  RefChip: `import { RefChip } from "nsh-glyph";
+
+<RefChip
+  kind="file"
+  label="src/auth.ts"
+  range="20-45"
+  onOpen={() => preview()}
+  onRemove={() => remove()}
+/>`,
+  AttachmentStrip: `import { AttachmentStrip } from "nsh-glyph";
+
+<AttachmentStrip
+  items={files()}
+  adding={uploading()}
+  maxCount={8}
+  maxBytes={20 * 1024 * 1024}
+  optimizeAboveBytes={4 * 1024 * 1024}
+  onAdd={() => pickFiles()}
+  onRemove={(event) => drop(event.id)}
+/>`,
+  QueueList: `import { QueueList } from "nsh-glyph";
+
+<QueueList
+  items={queue()}
+  onTakeBack={(event) => draft.set(event.text)}
+  onRemove={(event) => removeQueued(event.id)}
+  onReorder={(event) => reorderQueue(event.order)}
+/>`,
+  Checklist: `import { Checklist } from "nsh-glyph";
+
+<Checklist
+  title="Release checklist"
+  items={tasks()}
+  onCheckedChange={(event) => toggleTask(event.id, event.completed)}
+/>`,
+  DecisionCard: `import { DecisionCard } from "nsh-glyph";
+
+<DecisionCard
+  tone="danger"
+  title="Run cargo clean?"
+  body="This removes build artifacts in the workspace."
+  preview="cargo clean"
+  options={options}
+  showNote
+  onDecide={(event) => submitDecision(event.option, event.note)}
+/>`,
+  QuestionForm: `import { QuestionForm } from "nsh-glyph";
+
+<QuestionForm
+  questions={questions}
+  onSubmit={(event) => submitAnswers(event.answers)}
+  onCancel={() => cancel()}
+/>`,
+  ElapsedTimer: `import { ElapsedTimer } from "nsh-glyph";
+
+<ElapsedTimer startedAtMs={startedAt()} running={working()} label="Worked for" />
+<ElapsedTimer elapsedMs={4200} compact />`,
+  ShimmerLabel: `import { ShimmerLabel } from "nsh-glyph";
+
+<ShimmerLabel
+  label="Compacting"
+  state={compacting() ? "running" : "success"}
+  count="3/7"
+/>`,
+  NoticeBanner: `import { NoticeBanner } from "nsh-glyph";
+
+<NoticeBanner
+  tone="warning"
+  title="Rate limited"
+  body="Retrying in 12s."
+  actions={[{ id: "retry", label: "Retry", primary: true }]}
+  dismissible
+  onAction={(event) => runAction(event.id)}
+  onDismiss={() => dismissed.set(true)}
+/>`,
+  ErrorState: `import { ErrorState } from "nsh-glyph";
+
+<ErrorState
+  code="429"
+  tone="rateLimit"
+  message="Too many requests."
+  details={responseText()}
+  retrying={retrying()}
+  onRetry={() => retry()}
+  onCopy={() => copyDetails()}
+/>`,
+  ReconnectBar: `import { ReconnectBar } from "nsh-glyph";
+
+<ReconnectBar
+  state="reconnecting"
+  attempt={2}
+  maxAttempts={5}
+  message="The current turn continues."
+  onRetry={() => retry()}
+  onCancel={() => stop()}
+/>`,
+  SecretField: `import { SecretField } from "nsh-glyph";
+
+<SecretField
+  label="API KEY"
+  value={key()}
+  status={checked() ? "valid" : "idle"}
+  onChange={(event) => key.set(event.value)}
+  onSubmit={() => save()}
+/>`,
+  ListPicker: `import { ListPicker } from "nsh-glyph";
+
+<ListPicker
+  items={models()}
+  value={model()}
+  favoritesEnabled
+  onSelect={(event) => chooseModel(event.id)}
+/>`,
+  ReviewFileList: `import { ReviewFileList } from "nsh-glyph";
+
+<ReviewFileList
+  files={changedFiles()}
+  reviewed={reviewed()}
+  onSelect={(event) => openFile(event.id)}
+  onReviewedChange={(event) => markReviewed(event.id, event.reviewed)}
+/>`,
 };
 
 export function usageFor(name: string): string {
