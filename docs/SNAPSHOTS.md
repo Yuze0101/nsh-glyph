@@ -1,8 +1,8 @@
 # Snapshot baselines
 
-`examples/snapshots` is the golden-image and text-frame baseline for
-`nsh-glyph`. Goldens are split into independent sibling waves, each with its
-own `matrix.json` and `manifest.json`:
+`examples/snapshots` is the local golden-image and text-frame regression suite
+for `nsh-glyph`. Goldens are split into independent sibling waves, each with
+its own `matrix.json` and `manifest.json`:
 
 | Wave | Goldens | Coverage |
 |---|---|---|
@@ -211,9 +211,10 @@ actual line. A GUI mismatch prints the first differing pixel and total pixel
 count, and writes a diff image to
 `examples/snapshots/.out/diffs/<wave>/<component>/<state>/<file>.png`.
 
-`update` is refused when `CI` or `GITHUB_ACTIONS` is set. CI runs
-`snapshot.py check` for both waves on pull requests; TUI and GUI snapshots are
-both required.
+`update` is refused when `CI` or `GITHUB_ACTIONS` is set. These snapshot waves
+remain available for deterministic local review, but they are not a v1.1 CI
+gate and new components do not require a new L0/L1 matrix. See
+[DESIGN.md](DESIGN.md) for the gallery-first acceptance rule.
 
 ## Adding a capture
 

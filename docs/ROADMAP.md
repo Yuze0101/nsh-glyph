@@ -110,8 +110,10 @@ then the library pieces land against that baseline.
   `src/ui/foundation/dialect.rs` with a source guard; L0 snapshot app and
   tool for Button, Input, Checkbox, Select, Dialog, Tabs, Table and Toast at
   120×40 and 80×24 in the terminal and 1200×800 in the GUI, in ascii light,
-  ascii dark and monochrome; `tui.cells.json` role maps; manifest and CI
-  gate. The naming and applicability matrix are confirmed with the reviewer.
+  ascii dark and monochrome; `tui.cells.json` role maps; manifest. The naming
+  and applicability matrix are confirmed with the reviewer. The v1.1
+  baseline later keeps these snapshots as optional local checks rather than a
+  CI gate.
 - **Wave P0 new components (done)**: `RefChip`, `AttachmentStrip`,
   `QueueList`, `Checklist`, `QuestionForm`, `DecisionCard`, `ElapsedTimer`,
   `ShimmerLabel`, `NoticeBanner`, `ErrorState`, `ReconnectBar`,
