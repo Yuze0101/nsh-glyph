@@ -1,0 +1,1068 @@
+{
+  "format": "nsh-glyph-roles",
+  "version": 1,
+  "width": 120,
+  "height": 40,
+  "theme": "ascii",
+  "scheme": "dark",
+  "palette": {
+    "foreground": "#f1f0ec",
+    "background": "#0c0c0d",
+    "card": "#141416",
+    "popover": "#19191c",
+    "primary": "#ff7a1a",
+    "primary-foreground": "#120900",
+    "secondary": "#1e1e22",
+    "secondary-foreground": "#f1f0ec",
+    "muted": "#1a1a1e",
+    "muted-foreground": "#8e8e93",
+    "accent": "#2b1a0e",
+    "accent-foreground": "#ff9f5a",
+    "destructive": "#ff453a",
+    "border": "#2a2a2f",
+    "input": "#38383f",
+    "ring": "#ff7a1a"
+  },
+  "rows": [
+    {
+      "text": "",
+      "runs": [
+        {
+          "col": 0,
+          "len": 120,
+          "fg": "foreground",
+          "bg": "background",
+          "bold": false,
+          "dim": false,
+          "reverse": false,
+          "underline": false
+        }
+      ]
+    },
+    {
+      "text": "  :: L1 SNAPSHOT DECISION-CARD / PENDING",
+      "runs": [
+        {
+          "col": 0,
+          "len": 2,
+          "fg": "foreground",
+          "bg": "background",
+          "bold": false,
+          "dim": false,
+          "reverse": false,
+          "underline": false
+        },
+        {
+          "col": 2,
+          "len": 38,
+          "fg": "foreground",
+          "bg": "background",
+          "bold": true,
+          "dim": true,
+          "reverse": false,
+          "underline": false
+        },
+        {
+          "col": 40,
+          "len": 80,
+          "fg": "foreground",
+          "bg": "background",
+          "bold": false,
+          "dim": false,
+          "reverse": false,
+          "underline": false
+        }
+      ]
+    },
+    {
+      "text": "",
+      "runs": [
+        {
+          "col": 0,
+          "len": 120,
+          "fg": "foreground",
+          "bg": "background",
+          "bold": false,
+          "dim": false,
+          "reverse": false,
+          "underline": false
+        }
+      ]
+    },
+    {
+      "text": "   ! Run cargo clean?                                                   ! Irreversible",
+      "runs": [
+        {
+          "col": 0,
+          "len": 3,
+          "fg": "foreground",
+          "bg": "background",
+          "bold": false,
+          "dim": false,
+          "reverse": false,
+          "underline": false
+        },
+        {
+          "col": 3,
+          "len": 1,
+          "fg": "destructive",
+          "bg": "background",
+          "bold": false,
+          "dim": false,
+          "reverse": false,
+          "underline": false
+        },
+        {
+          "col": 4,
+          "len": 1,
+          "fg": "foreground",
+          "bg": "background",
+          "bold": false,
+          "dim": false,
+          "reverse": false,
+          "underline": false
+        },
+        {
+          "col": 5,
+          "len": 16,
+          "fg": "foreground",
+          "bg": "background",
+          "bold": true,
+          "dim": false,
+          "reverse": false,
+          "underline": false
+        },
+        {
+          "col": 21,
+          "len": 51,
+          "fg": "foreground",
+          "bg": "background",
+          "bold": false,
+          "dim": false,
+          "reverse": false,
+          "underline": false
+        },
+        {
+          "col": 72,
+          "len": 14,
+          "fg": "destructive",
+          "bg": "background",
+          "bold": true,
+          "dim": false,
+          "reverse": false,
+          "underline": false
+        },
+        {
+          "col": 86,
+          "len": 34,
+          "fg": "foreground",
+          "bg": "background",
+          "bold": false,
+          "dim": false,
+          "reverse": false,
+          "underline": false
+        }
+      ]
+    },
+    {
+      "text": "",
+      "runs": [
+        {
+          "col": 0,
+          "len": 120,
+          "fg": "foreground",
+          "bg": "background",
+          "bold": false,
+          "dim": false,
+          "reverse": false,
+          "underline": false
+        }
+      ]
+    },
+    {
+      "text": "   This removes every build artifact under the workspace target directory.",
+      "runs": [
+        {
+          "col": 0,
+          "len": 3,
+          "fg": "foreground",
+          "bg": "background",
+          "bold": false,
+          "dim": false,
+          "reverse": false,
+          "underline": false
+        },
+        {
+          "col": 3,
+          "len": 71,
+          "fg": "foreground",
+          "bg": "background",
+          "bold": false,
+          "dim": true,
+          "reverse": false,
+          "underline": false
+        },
+        {
+          "col": 74,
+          "len": 46,
+          "fg": "foreground",
+          "bg": "background",
+          "bold": false,
+          "dim": false,
+          "reverse": false,
+          "underline": false
+        }
+      ]
+    },
+    {
+      "text": "    $ cargo clean --manifest-path crates/ui/Cargo.toml",
+      "runs": [
+        {
+          "col": 0,
+          "len": 3,
+          "fg": "foreground",
+          "bg": "background",
+          "bold": false,
+          "dim": false,
+          "reverse": false,
+          "underline": false
+        },
+        {
+          "col": 3,
+          "len": 83,
+          "fg": "foreground",
+          "bg": "secondary",
+          "bold": false,
+          "dim": false,
+          "reverse": false,
+          "underline": false
+        },
+        {
+          "col": 86,
+          "len": 34,
+          "fg": "foreground",
+          "bg": "background",
+          "bold": false,
+          "dim": false,
+          "reverse": false,
+          "underline": false
+        }
+      ]
+    },
+    {
+      "text": "",
+      "runs": [
+        {
+          "col": 0,
+          "len": 120,
+          "fg": "foreground",
+          "bg": "background",
+          "bold": false,
+          "dim": false,
+          "reverse": false,
+          "underline": false
+        }
+      ]
+    },
+    {
+      "text": "          1 Allow once             2 Allow for session               3 Deny",
+      "runs": [
+        {
+          "col": 0,
+          "len": 10,
+          "fg": "foreground",
+          "bg": "background",
+          "bold": false,
+          "dim": false,
+          "reverse": false,
+          "underline": false
+        },
+        {
+          "col": 10,
+          "len": 1,
+          "fg": "foreground",
+          "bg": "background",
+          "bold": true,
+          "dim": true,
+          "reverse": false,
+          "underline": false
+        },
+        {
+          "col": 11,
+          "len": 1,
+          "fg": "foreground",
+          "bg": "background",
+          "bold": false,
+          "dim": false,
+          "reverse": false,
+          "underline": false
+        },
+        {
+          "col": 12,
+          "len": 10,
+          "fg": "foreground",
+          "bg": "background",
+          "bold": true,
+          "dim": false,
+          "reverse": false,
+          "underline": false
+        },
+        {
+          "col": 22,
+          "len": 13,
+          "fg": "foreground",
+          "bg": "background",
+          "bold": false,
+          "dim": false,
+          "reverse": false,
+          "underline": false
+        },
+        {
+          "col": 35,
+          "len": 1,
+          "fg": "foreground",
+          "bg": "background",
+          "bold": true,
+          "dim": true,
+          "reverse": false,
+          "underline": false
+        },
+        {
+          "col": 36,
+          "len": 1,
+          "fg": "foreground",
+          "bg": "background",
+          "bold": false,
+          "dim": false,
+          "reverse": false,
+          "underline": false
+        },
+        {
+          "col": 37,
+          "len": 17,
+          "fg": "foreground",
+          "bg": "background",
+          "bold": true,
+          "dim": false,
+          "reverse": false,
+          "underline": false
+        },
+        {
+          "col": 54,
+          "len": 5,
+          "fg": "foreground",
+          "bg": "background",
+          "bold": false,
+          "dim": false,
+          "reverse": false,
+          "underline": false
+        },
+        {
+          "col": 59,
+          "len": 10,
+          "fg": "primary",
+          "bg": "secondary",
+          "bold": false,
+          "dim": false,
+          "reverse": true,
+          "underline": false
+        },
+        {
+          "col": 69,
+          "len": 6,
+          "fg": "primary",
+          "bg": "secondary",
+          "bold": true,
+          "dim": false,
+          "reverse": true,
+          "underline": false
+        },
+        {
+          "col": 75,
+          "len": 11,
+          "fg": "primary",
+          "bg": "secondary",
+          "bold": false,
+          "dim": false,
+          "reverse": true,
+          "underline": false
+        },
+        {
+          "col": 86,
+          "len": 34,
+          "fg": "foreground",
+          "bg": "background",
+          "bold": false,
+          "dim": false,
+          "reverse": false,
+          "underline": false
+        }
+      ]
+    },
+    {
+      "text": "   Optional note",
+      "runs": [
+        {
+          "col": 0,
+          "len": 3,
+          "fg": "foreground",
+          "bg": "background",
+          "bold": false,
+          "dim": false,
+          "reverse": false,
+          "underline": false
+        },
+        {
+          "col": 3,
+          "len": 13,
+          "fg": "foreground",
+          "bg": "background",
+          "bold": true,
+          "dim": true,
+          "reverse": false,
+          "underline": false
+        },
+        {
+          "col": 16,
+          "len": 104,
+          "fg": "foreground",
+          "bg": "background",
+          "bold": false,
+          "dim": false,
+          "reverse": false,
+          "underline": false
+        }
+      ]
+    },
+    {
+      "text": "    Tell the agent why, or what to do instead",
+      "runs": [
+        {
+          "col": 0,
+          "len": 3,
+          "fg": "foreground",
+          "bg": "background",
+          "bold": false,
+          "dim": false,
+          "reverse": false,
+          "underline": false
+        },
+        {
+          "col": 3,
+          "len": 1,
+          "fg": "foreground",
+          "bg": "background",
+          "bold": false,
+          "dim": false,
+          "reverse": false,
+          "underline": true
+        },
+        {
+          "col": 4,
+          "len": 41,
+          "fg": "foreground",
+          "bg": "background",
+          "bold": false,
+          "dim": true,
+          "reverse": false,
+          "underline": true
+        },
+        {
+          "col": 45,
+          "len": 41,
+          "fg": "foreground",
+          "bg": "background",
+          "bold": false,
+          "dim": false,
+          "reverse": false,
+          "underline": true
+        },
+        {
+          "col": 86,
+          "len": 34,
+          "fg": "foreground",
+          "bg": "background",
+          "bold": false,
+          "dim": false,
+          "reverse": false,
+          "underline": false
+        }
+      ]
+    },
+    {
+      "text": "    1–9   choose  Enter   confirm  Esc   cancel                      Awaiting decision",
+      "runs": [
+        {
+          "col": 0,
+          "len": 3,
+          "fg": "foreground",
+          "bg": "background",
+          "bold": false,
+          "dim": false,
+          "reverse": false,
+          "underline": false
+        },
+        {
+          "col": 3,
+          "len": 5,
+          "fg": "foreground",
+          "bg": "secondary",
+          "bold": false,
+          "dim": false,
+          "reverse": false,
+          "underline": false
+        },
+        {
+          "col": 8,
+          "len": 1,
+          "fg": "foreground",
+          "bg": "background",
+          "bold": false,
+          "dim": false,
+          "reverse": false,
+          "underline": false
+        },
+        {
+          "col": 9,
+          "len": 7,
+          "fg": "foreground",
+          "bg": "background",
+          "bold": false,
+          "dim": true,
+          "reverse": false,
+          "underline": false
+        },
+        {
+          "col": 16,
+          "len": 1,
+          "fg": "foreground",
+          "bg": "background",
+          "bold": false,
+          "dim": false,
+          "reverse": false,
+          "underline": false
+        },
+        {
+          "col": 17,
+          "len": 7,
+          "fg": "foreground",
+          "bg": "secondary",
+          "bold": false,
+          "dim": false,
+          "reverse": false,
+          "underline": false
+        },
+        {
+          "col": 24,
+          "len": 1,
+          "fg": "foreground",
+          "bg": "background",
+          "bold": false,
+          "dim": false,
+          "reverse": false,
+          "underline": false
+        },
+        {
+          "col": 25,
+          "len": 8,
+          "fg": "foreground",
+          "bg": "background",
+          "bold": false,
+          "dim": true,
+          "reverse": false,
+          "underline": false
+        },
+        {
+          "col": 33,
+          "len": 1,
+          "fg": "foreground",
+          "bg": "background",
+          "bold": false,
+          "dim": false,
+          "reverse": false,
+          "underline": false
+        },
+        {
+          "col": 34,
+          "len": 5,
+          "fg": "foreground",
+          "bg": "secondary",
+          "bold": false,
+          "dim": false,
+          "reverse": false,
+          "underline": false
+        },
+        {
+          "col": 39,
+          "len": 1,
+          "fg": "foreground",
+          "bg": "background",
+          "bold": false,
+          "dim": false,
+          "reverse": false,
+          "underline": false
+        },
+        {
+          "col": 40,
+          "len": 7,
+          "fg": "foreground",
+          "bg": "background",
+          "bold": false,
+          "dim": true,
+          "reverse": false,
+          "underline": false
+        },
+        {
+          "col": 47,
+          "len": 22,
+          "fg": "foreground",
+          "bg": "background",
+          "bold": false,
+          "dim": false,
+          "reverse": false,
+          "underline": false
+        },
+        {
+          "col": 69,
+          "len": 17,
+          "fg": "foreground",
+          "bg": "background",
+          "bold": false,
+          "dim": true,
+          "reverse": false,
+          "underline": false
+        },
+        {
+          "col": 86,
+          "len": 34,
+          "fg": "foreground",
+          "bg": "background",
+          "bold": false,
+          "dim": false,
+          "reverse": false,
+          "underline": false
+        }
+      ]
+    },
+    {
+      "text": "",
+      "runs": [
+        {
+          "col": 0,
+          "len": 120,
+          "fg": "foreground",
+          "bg": "background",
+          "bold": false,
+          "dim": false,
+          "reverse": false,
+          "underline": false
+        }
+      ]
+    },
+    {
+      "text": "",
+      "runs": [
+        {
+          "col": 0,
+          "len": 120,
+          "fg": "foreground",
+          "bg": "background",
+          "bold": false,
+          "dim": false,
+          "reverse": false,
+          "underline": false
+        }
+      ]
+    },
+    {
+      "text": "",
+      "runs": [
+        {
+          "col": 0,
+          "len": 120,
+          "fg": "foreground",
+          "bg": "background",
+          "bold": false,
+          "dim": false,
+          "reverse": false,
+          "underline": false
+        }
+      ]
+    },
+    {
+      "text": "",
+      "runs": [
+        {
+          "col": 0,
+          "len": 120,
+          "fg": "foreground",
+          "bg": "background",
+          "bold": false,
+          "dim": false,
+          "reverse": false,
+          "underline": false
+        }
+      ]
+    },
+    {
+      "text": "",
+      "runs": [
+        {
+          "col": 0,
+          "len": 120,
+          "fg": "foreground",
+          "bg": "background",
+          "bold": false,
+          "dim": false,
+          "reverse": false,
+          "underline": false
+        }
+      ]
+    },
+    {
+      "text": "",
+      "runs": [
+        {
+          "col": 0,
+          "len": 120,
+          "fg": "foreground",
+          "bg": "background",
+          "bold": false,
+          "dim": false,
+          "reverse": false,
+          "underline": false
+        }
+      ]
+    },
+    {
+      "text": "",
+      "runs": [
+        {
+          "col": 0,
+          "len": 120,
+          "fg": "foreground",
+          "bg": "background",
+          "bold": false,
+          "dim": false,
+          "reverse": false,
+          "underline": false
+        }
+      ]
+    },
+    {
+      "text": "",
+      "runs": [
+        {
+          "col": 0,
+          "len": 120,
+          "fg": "foreground",
+          "bg": "background",
+          "bold": false,
+          "dim": false,
+          "reverse": false,
+          "underline": false
+        }
+      ]
+    },
+    {
+      "text": "",
+      "runs": [
+        {
+          "col": 0,
+          "len": 120,
+          "fg": "foreground",
+          "bg": "background",
+          "bold": false,
+          "dim": false,
+          "reverse": false,
+          "underline": false
+        }
+      ]
+    },
+    {
+      "text": "",
+      "runs": [
+        {
+          "col": 0,
+          "len": 120,
+          "fg": "foreground",
+          "bg": "background",
+          "bold": false,
+          "dim": false,
+          "reverse": false,
+          "underline": false
+        }
+      ]
+    },
+    {
+      "text": "",
+      "runs": [
+        {
+          "col": 0,
+          "len": 120,
+          "fg": "foreground",
+          "bg": "background",
+          "bold": false,
+          "dim": false,
+          "reverse": false,
+          "underline": false
+        }
+      ]
+    },
+    {
+      "text": "",
+      "runs": [
+        {
+          "col": 0,
+          "len": 120,
+          "fg": "foreground",
+          "bg": "background",
+          "bold": false,
+          "dim": false,
+          "reverse": false,
+          "underline": false
+        }
+      ]
+    },
+    {
+      "text": "",
+      "runs": [
+        {
+          "col": 0,
+          "len": 120,
+          "fg": "foreground",
+          "bg": "background",
+          "bold": false,
+          "dim": false,
+          "reverse": false,
+          "underline": false
+        }
+      ]
+    },
+    {
+      "text": "",
+      "runs": [
+        {
+          "col": 0,
+          "len": 120,
+          "fg": "foreground",
+          "bg": "background",
+          "bold": false,
+          "dim": false,
+          "reverse": false,
+          "underline": false
+        }
+      ]
+    },
+    {
+      "text": "",
+      "runs": [
+        {
+          "col": 0,
+          "len": 120,
+          "fg": "foreground",
+          "bg": "background",
+          "bold": false,
+          "dim": false,
+          "reverse": false,
+          "underline": false
+        }
+      ]
+    },
+    {
+      "text": "",
+      "runs": [
+        {
+          "col": 0,
+          "len": 120,
+          "fg": "foreground",
+          "bg": "background",
+          "bold": false,
+          "dim": false,
+          "reverse": false,
+          "underline": false
+        }
+      ]
+    },
+    {
+      "text": "",
+      "runs": [
+        {
+          "col": 0,
+          "len": 120,
+          "fg": "foreground",
+          "bg": "background",
+          "bold": false,
+          "dim": false,
+          "reverse": false,
+          "underline": false
+        }
+      ]
+    },
+    {
+      "text": "",
+      "runs": [
+        {
+          "col": 0,
+          "len": 120,
+          "fg": "foreground",
+          "bg": "background",
+          "bold": false,
+          "dim": false,
+          "reverse": false,
+          "underline": false
+        }
+      ]
+    },
+    {
+      "text": "",
+      "runs": [
+        {
+          "col": 0,
+          "len": 120,
+          "fg": "foreground",
+          "bg": "background",
+          "bold": false,
+          "dim": false,
+          "reverse": false,
+          "underline": false
+        }
+      ]
+    },
+    {
+      "text": "",
+      "runs": [
+        {
+          "col": 0,
+          "len": 120,
+          "fg": "foreground",
+          "bg": "background",
+          "bold": false,
+          "dim": false,
+          "reverse": false,
+          "underline": false
+        }
+      ]
+    },
+    {
+      "text": "",
+      "runs": [
+        {
+          "col": 0,
+          "len": 120,
+          "fg": "foreground",
+          "bg": "background",
+          "bold": false,
+          "dim": false,
+          "reverse": false,
+          "underline": false
+        }
+      ]
+    },
+    {
+      "text": "",
+      "runs": [
+        {
+          "col": 0,
+          "len": 120,
+          "fg": "foreground",
+          "bg": "background",
+          "bold": false,
+          "dim": false,
+          "reverse": false,
+          "underline": false
+        }
+      ]
+    },
+    {
+      "text": "",
+      "runs": [
+        {
+          "col": 0,
+          "len": 120,
+          "fg": "foreground",
+          "bg": "background",
+          "bold": false,
+          "dim": false,
+          "reverse": false,
+          "underline": false
+        }
+      ]
+    },
+    {
+      "text": "",
+      "runs": [
+        {
+          "col": 0,
+          "len": 120,
+          "fg": "foreground",
+          "bg": "background",
+          "bold": false,
+          "dim": false,
+          "reverse": false,
+          "underline": false
+        }
+      ]
+    },
+    {
+      "text": "",
+      "runs": [
+        {
+          "col": 0,
+          "len": 120,
+          "fg": "foreground",
+          "bg": "background",
+          "bold": false,
+          "dim": false,
+          "reverse": false,
+          "underline": false
+        }
+      ]
+    },
+    {
+      "text": "",
+      "runs": [
+        {
+          "col": 0,
+          "len": 120,
+          "fg": "foreground",
+          "bg": "background",
+          "bold": false,
+          "dim": false,
+          "reverse": false,
+          "underline": false
+        }
+      ]
+    },
+    {
+      "text": "",
+      "runs": [
+        {
+          "col": 0,
+          "len": 120,
+          "fg": "foreground",
+          "bg": "background",
+          "bold": false,
+          "dim": false,
+          "reverse": false,
+          "underline": false
+        }
+      ]
+    },
+    {
+      "text": "",
+      "runs": [
+        {
+          "col": 0,
+          "len": 120,
+          "fg": "foreground",
+          "bg": "background",
+          "bold": false,
+          "dim": false,
+          "reverse": false,
+          "underline": false
+        }
+      ]
+    }
+  ]
+}

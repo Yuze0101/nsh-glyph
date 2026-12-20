@@ -1,54 +1,27 @@
-//! A pixel switch on `nsh/base`'s behavior.
+//! A rectangular switch on `nsh/base`'s behavior.
 //!
-//! The track is a 3×7 dot matrix and the thumb is a 3×3 block of those
-//! dots. A change steps the thumb through the in-between detents on the
-//! lattice clock (on: 1, 2, 4; off: 2, 1, 0) with the accent on the moving
-//! cells, then settles on ink. `nsh/base` still owns press, keyboard,
-//! disabled and accessibility behavior; its own track and thumb are hidden.
+//! The track is a 32×18 hairline box with a square 12×12 thumb that steps
+//! from the left edge to the right edge. `nsh/base` still owns press,
+//! keyboard, disabled and accessibility behavior; its own track and thumb
+//! are hidden. The terminal dialect falls back to `nsh/base`'s built-in
+//! terminal marks.
 
 use nsh_core::prelude::*;
 
 use crate::cn::cn;
-use crate::ui::foundation::motion::{TickRun, motion_active};
 
 const ROOT: &str = "flex flex-row cursor-pointer items-center gap-3 border-0 bg-transparent p-0 \
     font-mono text-sm font-bold text-foreground disabled:opacity-40";
-const TRACK_MD: &str = "flex h-5 w-10 shrink-0 items-center justify-center border";
-const TRACK_SM: &str = "flex h-4 w-8 shrink-0 items-center justify-center border";
-const TRACK_OFF: &str = "border-input bg-muted";
+const TRACK_MD: &str = "relative flex h-[18px] w-8 shrink-0 items-center border";
+const TRACK_SM: &str = "relative flex h-[14px] w-6 shrink-0 items-center border";
+const TRACK_OFF: &str = "border-foreground bg-transparent";
 const TRACK_ON: &str = "border-primary bg-primary";
-const GRID_MD: &str = "flex flex-col gap-0.5";
-const ROW_MD: &str = "flex flex-row gap-0.5";
-const GRID_SM: &str = "flex flex-col gap-[1px]";
-const ROW_SM: &str = "flex flex-row gap-[1px]";
-const CELL: &str = "size-0.5 shrink-0";
-const CELL_OFF: &str = "bg-border";
-const CELL_ON: &str = "bg-primary";
-const THUMB_OFF: &str = "bg-foreground";
-const THUMB_ON: &str = "bg-primary-foreground";
-const THUMB_HOT: &str = "bg-primary";
+const THUMB_MD: &str = "absolute top-[2px] size-3";
+const THUMB_SM: &str = "absolute top-[2px] size-2";
+const THUMB_OFF: &str = "left-[2px] bg-foreground";
+const THUMB_ON: &str = "left-4 bg-primary-foreground";
+const THUMB_SM_ON: &str = "left-3 bg-primary-foreground";
 const HIDDEN: &str = "hidden";
-const TRACK_CELLS: usize = 7;
-const THUMB_CELLS: usize = 3;
-const TRACK_ROWS: usize = 3;
-/// Ticks the thumb takes to step between the end detents.
-const SWITCH_TICKS: u32 = 2;
-
-/// Where the three-cell thumb starts `phase` ticks into a change. On rests
-/// at cell 4, off at cell 0; the in-between detents are 1, 2 and 3.
-fn thumb_start(on: bool, phase: u32) -> usize {
-    if phase >= SWITCH_TICKS {
-        if on { TRACK_CELLS - THUMB_CELLS } else { 0 }
-    } else if on {
-        if phase == 0 { 1 } else { 2 }
-    } else {
-        match phase {
-            0 => 2,
-            1 => 1,
-            _ => 0,
-        }
-    }
-}
 
 /// Props for [`Switch`].
 #[derive(Debug, Clone, PartialEq, Props)]
@@ -74,10 +47,10 @@ pub struct SwitchProps {
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, PropEnum)]
 #[non_exhaustive]
 pub enum SwitchSize {
-    /// A 20-point track.
+    /// A 32×18 track with a 12×12 thumb.
     #[default]
     Md,
-    /// A 16-point track.
+    /// A 24×14 track with an 8×8 thumb.
     Sm,
 }
 
@@ -89,24 +62,13 @@ pub enum SwitchEvent {
     CheckedChange(bool),
 }
 
-/// A pixel switch with a dot-matrix track and a 3×3 thumb.
+/// A rectangular switch with a square thumb.
 #[component]
 pub fn Switch(props: SwitchProps, cx: Scope<SwitchEvent>) -> impl IntoElement {
     let own = signal(props.default_checked.get_untracked());
     let shown = computed(move || props.checked.get().unwrap_or_else(|| own.get()));
-    let phase = signal(SWITCH_TICKS);
-    let run = TickRun::new();
-    let last = stored(shown.get_untracked());
-    effect(move || {
-        let value = shown.get();
-        if last.replace(value) != value {
-            run.play(motion_active(true), SWITCH_TICKS, move |elapsed| {
-                phase.set(elapsed);
-            });
-        }
-    });
     let label = props.label;
-    let terminal = nsh_base::terminal::is_terminal();
+    let terminal = !crate::ui::foundation::dialect::Dialect::current().has_pixel();
     nsh_base::switch()
         .checked(move || shown.get())
         .disabled(props.disabled)
@@ -139,40 +101,20 @@ pub fn Switch(props: SwitchProps, cx: Scope<SwitchEvent>) -> impl IntoElement {
                 return None;
             }
             let on = shown.get();
-            let step = phase.get();
-            let position = thumb_start(on, step);
-            let (track, grid, row) = if props.size.get() == SwitchSize::Sm {
-                (TRACK_SM, GRID_SM, ROW_SM)
-            } else {
-                (TRACK_MD, GRID_MD, ROW_MD)
-            };
+            let small = props.size.get() == SwitchSize::Sm;
+            let track = if small { TRACK_SM } else { TRACK_MD };
             let track_state = if on { TRACK_ON } else { TRACK_OFF };
-            let unlit = if on { CELL_ON } else { CELL_OFF };
-            let lit = if step < SWITCH_TICKS && !on {
-                THUMB_HOT
-            } else if on {
-                THUMB_ON
+            let thumb = if small { THUMB_SM } else { THUMB_MD };
+            let thumb_state = if on {
+                if small { THUMB_SM_ON } else { THUMB_ON }
             } else {
                 THUMB_OFF
             };
-            let mut dots = view()
-                .accessibility_elements_hidden(true)
-                .app_class(Some(SharedString::from(grid)));
-            for _ in 0..TRACK_ROWS {
-                let mut line = view().app_class(Some(SharedString::from(row)));
-                for column in 0..TRACK_CELLS {
-                    let is_thumb = column >= position && column < position + THUMB_CELLS;
-                    line = line.child(
-                        view().app_class(Some(cn([CELL, if is_thumb { lit } else { unlit }]))),
-                    );
-                }
-                dots = dots.child(line);
-            }
             Some(
                 view()
                     .accessibility_elements_hidden(true)
                     .app_class(Some(cn([track, track_state])))
-                    .child(dots)
+                    .child(view().app_class(Some(cn([thumb, thumb_state]))))
                     .into_element(),
             )
         }))
@@ -197,21 +139,20 @@ mod tests {
     #[test]
     fn every_class_is_known_to_nsh() {
         let all = format!(
-            "{ROOT} {TRACK_MD} {TRACK_SM} {TRACK_OFF} {TRACK_ON} {GRID_MD} {ROW_MD} {GRID_SM} \
-             {ROW_SM} {CELL} {CELL_OFF} {CELL_ON} {THUMB_OFF} {THUMB_ON} {THUMB_HOT} {HIDDEN} \
-             text-[11px] text-sm"
+            "{ROOT} {TRACK_MD} {TRACK_SM} {TRACK_OFF} {TRACK_ON} {THUMB_MD} {THUMB_SM} \
+             {THUMB_OFF} {THUMB_ON} {THUMB_SM_ON} {HIDDEN} text-[11px] text-sm"
         );
         let unknown = crate::cn::unknown_classes(&all);
         assert!(unknown.is_empty(), "classes NSH does not know: {unknown:?}");
     }
 
     #[test]
-    fn thumb_steps_through_the_detents() {
-        assert_eq!(thumb_start(true, 0), 1);
-        assert_eq!(thumb_start(true, 1), 2);
-        assert_eq!(thumb_start(true, 2), 4);
-        assert_eq!(thumb_start(false, 0), 2);
-        assert_eq!(thumb_start(false, 1), 1);
-        assert_eq!(thumb_start(false, 2), 0);
+    fn the_thumb_is_a_square_on_a_rectangular_track() {
+        assert!(TRACK_MD.contains("h-[18px]") && TRACK_MD.contains("w-8"));
+        assert!(THUMB_MD.contains("size-3"));
+        assert!(THUMB_ON.contains("left-4"));
+        assert!(TRACK_SM.contains("h-[14px]") && TRACK_SM.contains("w-6"));
+        assert!(THUMB_SM.contains("size-2"));
+        assert!(THUMB_SM_ON.contains("left-3"));
     }
 }

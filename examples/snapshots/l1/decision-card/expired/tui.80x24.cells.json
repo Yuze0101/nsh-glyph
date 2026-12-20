@@ -1,0 +1,648 @@
+{
+  "format": "nsh-glyph-roles",
+  "version": 1,
+  "width": 80,
+  "height": 24,
+  "theme": "ascii",
+  "scheme": "light",
+  "palette": {
+    "foreground": "#161615",
+    "background": "#f1f0ec",
+    "card": "#fafaf8",
+    "popover": "#ffffff",
+    "primary": "#d95d16",
+    "primary-foreground": "#ffffff",
+    "secondary": "#e6e5e0",
+    "secondary-foreground": "#161615",
+    "muted": "#ebeae5",
+    "muted-foreground": "#696863",
+    "accent": "#faece2",
+    "accent-foreground": "#9e3f08",
+    "destructive": "#c82323",
+    "border": "#d4d3cd",
+    "input": "#c2c1ba",
+    "ring": "#d95d16"
+  },
+  "rows": [
+    {
+      "text": "",
+      "runs": [
+        {
+          "col": 0,
+          "len": 80,
+          "fg": "foreground",
+          "bg": "background",
+          "bold": false,
+          "dim": false,
+          "reverse": false,
+          "underline": false
+        }
+      ]
+    },
+    {
+      "text": "  :: L1 SNAPSHOT DECISION-CARD / EXPIRED",
+      "runs": [
+        {
+          "col": 0,
+          "len": 2,
+          "fg": "foreground",
+          "bg": "background",
+          "bold": false,
+          "dim": false,
+          "reverse": false,
+          "underline": false
+        },
+        {
+          "col": 2,
+          "len": 38,
+          "fg": "foreground",
+          "bg": "background",
+          "bold": true,
+          "dim": true,
+          "reverse": false,
+          "underline": false
+        },
+        {
+          "col": 40,
+          "len": 40,
+          "fg": "foreground",
+          "bg": "background",
+          "bold": false,
+          "dim": false,
+          "reverse": false,
+          "underline": false
+        }
+      ]
+    },
+    {
+      "text": "",
+      "runs": [
+        {
+          "col": 0,
+          "len": 80,
+          "fg": "foreground",
+          "bg": "background",
+          "bold": false,
+          "dim": false,
+          "reverse": false,
+          "underline": false
+        }
+      ]
+    },
+    {
+      "text": "   × Trust this workspace?                                       [i] Decision",
+      "runs": [
+        {
+          "col": 0,
+          "len": 3,
+          "fg": "foreground",
+          "bg": "background",
+          "bold": false,
+          "dim": false,
+          "reverse": false,
+          "underline": false
+        },
+        {
+          "col": 3,
+          "len": 1,
+          "fg": "destructive",
+          "bg": "background",
+          "bold": false,
+          "dim": false,
+          "reverse": false,
+          "underline": false
+        },
+        {
+          "col": 4,
+          "len": 1,
+          "fg": "foreground",
+          "bg": "background",
+          "bold": false,
+          "dim": false,
+          "reverse": false,
+          "underline": false
+        },
+        {
+          "col": 5,
+          "len": 21,
+          "fg": "foreground",
+          "bg": "background",
+          "bold": true,
+          "dim": false,
+          "reverse": false,
+          "underline": false
+        },
+        {
+          "col": 26,
+          "len": 39,
+          "fg": "foreground",
+          "bg": "background",
+          "bold": false,
+          "dim": false,
+          "reverse": false,
+          "underline": false
+        },
+        {
+          "col": 65,
+          "len": 12,
+          "fg": "foreground",
+          "bg": "background",
+          "bold": true,
+          "dim": true,
+          "reverse": false,
+          "underline": false
+        },
+        {
+          "col": 77,
+          "len": 3,
+          "fg": "foreground",
+          "bg": "background",
+          "bold": false,
+          "dim": false,
+          "reverse": false,
+          "underline": false
+        }
+      ]
+    },
+    {
+      "text": "",
+      "runs": [
+        {
+          "col": 0,
+          "len": 80,
+          "fg": "foreground",
+          "bg": "background",
+          "bold": false,
+          "dim": false,
+          "reverse": false,
+          "underline": false
+        }
+      ]
+    },
+    {
+      "text": "   The approval window closed before an answer arrived.",
+      "runs": [
+        {
+          "col": 0,
+          "len": 3,
+          "fg": "foreground",
+          "bg": "background",
+          "bold": false,
+          "dim": false,
+          "reverse": false,
+          "underline": false
+        },
+        {
+          "col": 3,
+          "len": 52,
+          "fg": "foreground",
+          "bg": "background",
+          "bold": false,
+          "dim": true,
+          "reverse": false,
+          "underline": false
+        },
+        {
+          "col": 55,
+          "len": 25,
+          "fg": "foreground",
+          "bg": "background",
+          "bold": false,
+          "dim": false,
+          "reverse": false,
+          "underline": false
+        }
+      ]
+    },
+    {
+      "text": "    $ cargo test --workspace",
+      "runs": [
+        {
+          "col": 0,
+          "len": 3,
+          "fg": "foreground",
+          "bg": "background",
+          "bold": false,
+          "dim": false,
+          "reverse": false,
+          "underline": false
+        },
+        {
+          "col": 3,
+          "len": 74,
+          "fg": "foreground",
+          "bg": "secondary",
+          "bold": false,
+          "dim": false,
+          "reverse": false,
+          "underline": false
+        },
+        {
+          "col": 77,
+          "len": 3,
+          "fg": "foreground",
+          "bg": "background",
+          "bold": false,
+          "dim": false,
+          "reverse": false,
+          "underline": false
+        }
+      ]
+    },
+    {
+      "text": "",
+      "runs": [
+        {
+          "col": 0,
+          "len": 80,
+          "fg": "foreground",
+          "bg": "background",
+          "bold": false,
+          "dim": false,
+          "reverse": false,
+          "underline": false
+        }
+      ]
+    },
+    {
+      "text": "            1 Allow for session                         2 Deny",
+      "runs": [
+        {
+          "col": 0,
+          "len": 12,
+          "fg": "foreground",
+          "bg": "background",
+          "bold": false,
+          "dim": false,
+          "reverse": false,
+          "underline": false
+        },
+        {
+          "col": 12,
+          "len": 1,
+          "fg": "foreground",
+          "bg": "background",
+          "bold": false,
+          "dim": true,
+          "reverse": false,
+          "underline": false
+        },
+        {
+          "col": 13,
+          "len": 1,
+          "fg": "foreground",
+          "bg": "background",
+          "bold": false,
+          "dim": false,
+          "reverse": false,
+          "underline": false
+        },
+        {
+          "col": 14,
+          "len": 5,
+          "fg": "foreground",
+          "bg": "background",
+          "bold": false,
+          "dim": true,
+          "reverse": false,
+          "underline": false
+        },
+        {
+          "col": 19,
+          "len": 1,
+          "fg": "foreground",
+          "bg": "background",
+          "bold": true,
+          "dim": false,
+          "reverse": false,
+          "underline": false
+        },
+        {
+          "col": 20,
+          "len": 3,
+          "fg": "foreground",
+          "bg": "background",
+          "bold": false,
+          "dim": true,
+          "reverse": false,
+          "underline": false
+        },
+        {
+          "col": 23,
+          "len": 1,
+          "fg": "foreground",
+          "bg": "background",
+          "bold": true,
+          "dim": false,
+          "reverse": false,
+          "underline": false
+        },
+        {
+          "col": 24,
+          "len": 7,
+          "fg": "foreground",
+          "bg": "background",
+          "bold": false,
+          "dim": true,
+          "reverse": false,
+          "underline": false
+        },
+        {
+          "col": 31,
+          "len": 25,
+          "fg": "foreground",
+          "bg": "background",
+          "bold": false,
+          "dim": false,
+          "reverse": false,
+          "underline": false
+        },
+        {
+          "col": 56,
+          "len": 1,
+          "fg": "foreground",
+          "bg": "background",
+          "bold": false,
+          "dim": true,
+          "reverse": false,
+          "underline": false
+        },
+        {
+          "col": 57,
+          "len": 1,
+          "fg": "foreground",
+          "bg": "background",
+          "bold": false,
+          "dim": false,
+          "reverse": false,
+          "underline": false
+        },
+        {
+          "col": 58,
+          "len": 4,
+          "fg": "destructive",
+          "bg": "background",
+          "bold": false,
+          "dim": true,
+          "reverse": false,
+          "underline": false
+        },
+        {
+          "col": 62,
+          "len": 18,
+          "fg": "foreground",
+          "bg": "background",
+          "bold": false,
+          "dim": false,
+          "reverse": false,
+          "underline": false
+        }
+      ]
+    },
+    {
+      "text": "     [!] This decision expired. Re-run the command to request approval again.",
+      "runs": [
+        {
+          "col": 0,
+          "len": 5,
+          "fg": "foreground",
+          "bg": "background",
+          "bold": false,
+          "dim": false,
+          "reverse": false,
+          "underline": false
+        },
+        {
+          "col": 5,
+          "len": 72,
+          "fg": "destructive",
+          "bg": "background",
+          "bold": true,
+          "dim": false,
+          "reverse": false,
+          "underline": false
+        },
+        {
+          "col": 77,
+          "len": 3,
+          "fg": "foreground",
+          "bg": "background",
+          "bold": false,
+          "dim": false,
+          "reverse": false,
+          "underline": false
+        }
+      ]
+    },
+    {
+      "text": "",
+      "runs": [
+        {
+          "col": 0,
+          "len": 80,
+          "fg": "foreground",
+          "bg": "background",
+          "bold": false,
+          "dim": false,
+          "reverse": false,
+          "underline": false
+        }
+      ]
+    },
+    {
+      "text": "",
+      "runs": [
+        {
+          "col": 0,
+          "len": 80,
+          "fg": "foreground",
+          "bg": "background",
+          "bold": false,
+          "dim": false,
+          "reverse": false,
+          "underline": false
+        }
+      ]
+    },
+    {
+      "text": "",
+      "runs": [
+        {
+          "col": 0,
+          "len": 80,
+          "fg": "foreground",
+          "bg": "background",
+          "bold": false,
+          "dim": false,
+          "reverse": false,
+          "underline": false
+        }
+      ]
+    },
+    {
+      "text": "",
+      "runs": [
+        {
+          "col": 0,
+          "len": 80,
+          "fg": "foreground",
+          "bg": "background",
+          "bold": false,
+          "dim": false,
+          "reverse": false,
+          "underline": false
+        }
+      ]
+    },
+    {
+      "text": "",
+      "runs": [
+        {
+          "col": 0,
+          "len": 80,
+          "fg": "foreground",
+          "bg": "background",
+          "bold": false,
+          "dim": false,
+          "reverse": false,
+          "underline": false
+        }
+      ]
+    },
+    {
+      "text": "",
+      "runs": [
+        {
+          "col": 0,
+          "len": 80,
+          "fg": "foreground",
+          "bg": "background",
+          "bold": false,
+          "dim": false,
+          "reverse": false,
+          "underline": false
+        }
+      ]
+    },
+    {
+      "text": "",
+      "runs": [
+        {
+          "col": 0,
+          "len": 80,
+          "fg": "foreground",
+          "bg": "background",
+          "bold": false,
+          "dim": false,
+          "reverse": false,
+          "underline": false
+        }
+      ]
+    },
+    {
+      "text": "",
+      "runs": [
+        {
+          "col": 0,
+          "len": 80,
+          "fg": "foreground",
+          "bg": "background",
+          "bold": false,
+          "dim": false,
+          "reverse": false,
+          "underline": false
+        }
+      ]
+    },
+    {
+      "text": "",
+      "runs": [
+        {
+          "col": 0,
+          "len": 80,
+          "fg": "foreground",
+          "bg": "background",
+          "bold": false,
+          "dim": false,
+          "reverse": false,
+          "underline": false
+        }
+      ]
+    },
+    {
+      "text": "",
+      "runs": [
+        {
+          "col": 0,
+          "len": 80,
+          "fg": "foreground",
+          "bg": "background",
+          "bold": false,
+          "dim": false,
+          "reverse": false,
+          "underline": false
+        }
+      ]
+    },
+    {
+      "text": "",
+      "runs": [
+        {
+          "col": 0,
+          "len": 80,
+          "fg": "foreground",
+          "bg": "background",
+          "bold": false,
+          "dim": false,
+          "reverse": false,
+          "underline": false
+        }
+      ]
+    },
+    {
+      "text": "",
+      "runs": [
+        {
+          "col": 0,
+          "len": 80,
+          "fg": "foreground",
+          "bg": "background",
+          "bold": false,
+          "dim": false,
+          "reverse": false,
+          "underline": false
+        }
+      ]
+    },
+    {
+      "text": "",
+      "runs": [
+        {
+          "col": 0,
+          "len": 80,
+          "fg": "foreground",
+          "bg": "background",
+          "bold": false,
+          "dim": false,
+          "reverse": false,
+          "underline": false
+        }
+      ]
+    },
+    {
+      "text": "",
+      "runs": [
+        {
+          "col": 0,
+          "len": 80,
+          "fg": "foreground",
+          "bg": "background",
+          "bold": false,
+          "dim": false,
+          "reverse": false,
+          "underline": false
+        }
+      ]
+    }
+  ]
+}

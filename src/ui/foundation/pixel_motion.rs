@@ -5,10 +5,10 @@ use std::time::Duration;
 use nsh_core::prelude::*;
 
 use crate::cn::cn;
+use crate::ui::foundation::dialect::{Dialect, braille_5x5};
 use crate::ui::foundation::motion::{
     BLINK_INTERVAL, FRAME_INTERVAL, SCAN_INTERVAL, WAVE_INTERVAL, motion_active,
 };
-use crate::ui::foundation::terminal::{braille_5x5, is_terminal};
 
 const BASE: &str = "inline-flex shrink-0 items-center justify-center";
 const GRID: &str = "inline-flex shrink-0 flex-col";
@@ -370,7 +370,7 @@ pub fn PixelMotion(props: PixelMotionProps, _cx: Scope<NoEvent>) -> impl IntoEle
             } else {
                 pattern.resting_phase()
             };
-            if is_terminal() {
+            if !Dialect::current().has_pixel() {
                 pixel_motion_terminal_frame(pattern, phase, props.tone.get())
             } else {
                 pixel_motion_frame(pattern, phase, props.size.get(), props.tone.get())

@@ -22,7 +22,9 @@ pub use color_picker::{
     ColorPickerEvent, ColorPickerProps, ColorSliderElement, ColorSliderProps, ColorSwatchElement,
     ColorSwatchEvent, ColorSwatchProps,
 };
-pub use composer::{Composer, ComposerApi, ComposerElement, ComposerEvent, ComposerProps};
+pub use composer::{
+    Composer, ComposerApi, ComposerElement, ComposerEvent, ComposerMode, ComposerProps,
+};
 pub use field::{
     Field, FieldContent, FieldContentElement, FieldDescription, FieldDescriptionElement,
     FieldElement, FieldError, FieldErrorElement, FieldGroup, FieldGroupElement, FieldGroupProps,

@@ -1,0 +1,24 @@
+
+ :: L1 SNAPSHOT QUESTION-FORM / SINGLE
+
+ │ Question 1/2 ■ □ Which local store should the review panel use?
+ │
+ │ The choice only affects this workspace.
+ │ ( ) SQLite
+ │     single file, no daemon
+ │ ( ) Postgres
+ │     requires a local server
+ │
+ │  Cancel     1–9  select · Enter next · Esc cancel     Skip   Next question
+
+
+
+
+
+
+
+
+
+
+
+

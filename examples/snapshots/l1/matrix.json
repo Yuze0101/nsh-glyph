@@ -1,0 +1,117 @@
+{
+  "schema": 1,
+  "themes": ["light", "dark", "mono"],
+  "dialects": {
+    "tui": {
+      "width": 120,
+      "height": 40,
+      "narrow": { "width": 80, "height": 24 }
+    },
+    "gui": {
+      "width": 1200,
+      "height": 800
+    }
+  },
+  "components": {
+    "ref-chip": {
+      "default": {},
+      "failed": {},
+      "removed": {}
+    },
+    "attachment-strip": {
+      "optimized": {},
+      "rejected": {}
+    },
+    "queue-list": {
+      "editing": {},
+      "collapsed": {}
+    },
+    "checklist": {
+      "mixed": {},
+      "completed": {}
+    },
+    "decision-card": {
+      "pending": {},
+      "expired": {}
+    },
+    "question-form": {
+      "single": {},
+      "answered": {}
+    },
+    "elapsed-timer": {
+      "running": {},
+      "timeout": {}
+    },
+    "shimmer-label": {
+      "running": {},
+      "failed": {}
+    },
+    "notice-banner": {
+      "info": {},
+      "warning": {},
+      "danger": {}
+    },
+    "error-state": {
+      "rate-limit": {},
+      "details": {}
+    },
+    "reconnect-bar": {
+      "reconnecting": {},
+      "recovered": {}
+    },
+    "secret-field": {
+      "masked": {},
+      "invalid": {}
+    },
+    "list-picker": {
+      "default": {},
+      "unavailable": {}
+    },
+    "review-file-list": {
+      "default": {},
+      "empty": {}
+    },
+    "resizable": {
+      "default": {},
+      "collapsed": {}
+    },
+    "diff-view": {
+      "review": {},
+      "invalid": {}
+    },
+    "composer": {
+      "slots": {},
+      "shell": {},
+      "invalid": {}
+    },
+    "command": {
+      "default": {},
+      "empty": {}
+    },
+    "tool-call": {
+      "running": {},
+      "error": {}
+    },
+    "tree": {
+      "files": {},
+      "error": {}
+    },
+    "toggle-group": {
+      "single": {},
+      "disabled": {}
+    },
+    "kbd": {
+      "labels": {},
+      "symbols": {}
+    },
+    "switch": {
+      "off": {},
+      "on": {},
+      "disabled": {}
+    },
+    "input": {
+      "invalid": {},
+      "disabled": {}
+    }
+  }
+}

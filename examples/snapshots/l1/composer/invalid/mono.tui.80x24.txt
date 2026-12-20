@@ -1,0 +1,24 @@
+
+ :: L1 SNAPSHOT COMPOSER / INVALID
+
+ ┌────────────────────────────────────────────────────────────────────────────┐
+ │ [!] INVALID                                                                │
+ │ > Run the stale command                                                    │
+ │ Credentials expired. Reconnect before sending.                       Send  │
+ └────────────────────────────────────────────────────────────────────────────┘
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

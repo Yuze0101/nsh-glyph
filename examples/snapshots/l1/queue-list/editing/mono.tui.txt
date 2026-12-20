@@ -1,0 +1,40 @@
+
+ :: L1 SNAPSHOT QUEUE-LIST / EDITING
+
+  > ○ Also update the changelog                         ↑ Take back  × Delete
+  > ○ Run the full gallery suite                 [EDIT] ↑ Take back  × Delete
+  > ○ Open a draft PR when green                        ↑ Take back  × Delete
+  :: Sends after this turn                                ▾ Collapse · show 2
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

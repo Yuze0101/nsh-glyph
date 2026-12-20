@@ -1,0 +1,40 @@
+
+ :: L1 SNAPSHOT RESIZABLE / COLLAPSED
+
+ ┌──────┬────────────────────────────────────────────────────────────────────────────┐
+ │  ▸   │ DETAIL                                                                     │
+ │      │ > expand the rail to restore files                                         │
+ └──────┴────────────────────────────────────────────────────────────────────────────┘
+ Collapsed rail keeps a visible Expand Files control.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

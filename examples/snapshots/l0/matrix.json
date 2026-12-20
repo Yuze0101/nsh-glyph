@@ -1,0 +1,97 @@
+{
+  "schema": 1,
+  "themes": ["light", "dark", "mono"],
+  "dialects": {
+    "tui": {
+      "width": 120,
+      "height": 40,
+      "narrow": { "width": 80, "height": 24 }
+    },
+    "gui": {
+      "width": 1200,
+      "height": 800
+    }
+  },
+  "components": {
+    "button": {
+      "default": {},
+      "hover": {
+        "tui": "Dialect.has_hover is false: the terminal has no pointer hover."
+      },
+      "focus": {},
+      "disabled": {},
+      "selected": "Button has no selected state; it is a press action.",
+      "invalid": "Button has no invalid state."
+    },
+    "input": {
+      "default": {},
+      "hover": {
+        "tui": "Dialect.has_hover is false: the terminal has no pointer hover."
+      },
+      "focus": {},
+      "disabled": {},
+      "selected": "Text selection is native editor runtime state, not a field state.",
+      "invalid": {}
+    },
+    "checkbox": {
+      "default": {},
+      "hover": {
+        "tui": "Dialect.has_hover is false: the terminal has no pointer hover."
+      },
+      "focus": {},
+      "disabled": {},
+      "selected": {},
+      "invalid": {}
+    },
+    "select": {
+      "default": {},
+      "hover": {
+        "tui": "Dialect.has_hover is false: the terminal has no pointer hover."
+      },
+      "focus": {},
+      "disabled": {},
+      "selected": {},
+      "invalid": {}
+    },
+    "dialog": {
+      "default": {},
+      "hover": {
+        "tui": "Dialect.has_hover is false: the terminal has no pointer hover."
+      },
+      "focus": {},
+      "disabled": {},
+      "selected": "Dialog has no selected state.",
+      "invalid": "Dialog has no invalid state."
+    },
+    "tabs": {
+      "default": {},
+      "hover": {
+        "tui": "Dialect.has_hover is false: the terminal has no pointer hover."
+      },
+      "focus": {},
+      "disabled": {},
+      "selected": {},
+      "invalid": "Tabs have no invalid state."
+    },
+    "table": {
+      "default": {},
+      "hover": {
+        "tui": "Dialect.has_hover is false: the terminal has no pointer hover."
+      },
+      "focus": "Table rows are not focusable; the grid has no focus state.",
+      "disabled": "Table has no disabled state.",
+      "selected": {},
+      "invalid": "Table has no invalid state."
+    },
+    "toast": {
+      "default": {},
+      "hover": {
+        "tui": "Dialect.has_hover is false: the terminal has no pointer hover."
+      },
+      "focus": {},
+      "disabled": "Toast has no disabled state.",
+      "selected": "Toast has no selected state.",
+      "invalid": "Toast has no invalid state."
+    }
+  }
+}

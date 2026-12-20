@@ -2,9 +2,9 @@
 
 use nsh_core::prelude::*;
 
+use crate::ui::foundation::dialect::Dialect;
 use crate::ui::foundation::matrix::{LedTone, segmented_led_bar};
 use crate::ui::foundation::motion::{Glow, Rung, SCAN_INTERVAL, motion_active};
-use crate::ui::foundation::terminal::is_terminal;
 
 const ROOT: &str = "h-4 w-full overflow-hidden rounded-none border border-border \
     bg-secondary p-0.5";
@@ -78,7 +78,7 @@ pub fn Progress(props: ProgressProps, _cx: Scope<NoEvent>) -> impl IntoElement {
         .track_class(Some(SharedString::from(TRACK)))
         .indicator_class(Some(SharedString::from(INDICATOR)))
         .child(dynamic(move || {
-            if is_terminal() {
+            if !Dialect::current().has_pixel() {
                 return None;
             }
             let scan = props

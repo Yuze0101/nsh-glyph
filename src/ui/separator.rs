@@ -2,7 +2,7 @@
 
 use nsh_core::prelude::*;
 
-use crate::ui::foundation::terminal::{cell_height, is_terminal};
+use crate::ui::foundation::dialect::{Dialect, cell_height};
 
 /// Which way a [`Separator`] runs.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, PropEnum)]
@@ -27,7 +27,7 @@ pub struct SeparatorProps {
 #[component]
 pub fn Separator(props: SeparatorProps, _cx: Scope<NoEvent>) -> impl IntoElement {
     let horizontal = move || props.orientation.get() == SeparatorOrientation::Horizontal;
-    if is_terminal() {
+    if !Dialect::current().has_pixel() {
         if horizontal() {
             return view()
                 .accessibility_elements_hidden(true)

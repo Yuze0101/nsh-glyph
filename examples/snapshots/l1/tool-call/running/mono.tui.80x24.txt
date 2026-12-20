@@ -1,0 +1,24 @@
+
+ :: L1 SNAPSHOT TOOL-CALL / RUNNING
+
+   [~] RUNNING [BG] run_command                          6.2s  Re-run command
+  $ cargo test --workspace
+  OUTPUT
+  line 05
+  line 06
+  … 4 earlier lines
+  … 12 more lines not loaded                                   Show full tail
+
+
+
+
+
+
+
+
+
+
+
+
+
+

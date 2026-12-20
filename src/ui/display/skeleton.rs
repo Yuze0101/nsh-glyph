@@ -4,8 +4,8 @@ use nsh_core::prelude::*;
 
 #[cfg(test)]
 use crate::cn::cn;
+use crate::ui::foundation::dialect::{Dialect, cell_height};
 use crate::ui::foundation::motion::{BLINK_INTERVAL, motion_active};
-use crate::ui::foundation::terminal::{cell_height, is_terminal};
 
 const SKELETON: &str = "relative flex flex-col overflow-hidden bg-muted font-mono \
     text-[8px] leading-[8px] text-muted-foreground select-none";
@@ -45,7 +45,7 @@ pub fn Skeleton(props: SkeletonProps, _cx: Scope<NoEvent>) -> impl IntoElement {
         cleanup(move || task.cancel());
     });
     let children = props.children;
-    if is_terminal() {
+    if !Dialect::current().has_pixel() {
         let rows = signal(1usize);
         let cell = cell_height();
         return view()

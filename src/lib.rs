@@ -23,6 +23,7 @@ mod ui;
 pub use nsh_base::plot::Curve;
 pub use nsh_base::{SelectItem, SliderValue};
 pub use ui::actions::*;
+pub use ui::agent::*;
 pub use ui::alert::{
     Alert, AlertAction, AlertActionElement, AlertActionProps, AlertDescription,
     AlertDescriptionElement, AlertDescriptionProps, AlertElement, AlertProps, AlertTitle,
@@ -142,6 +143,20 @@ pub fn status_line(
 )]
 fn native(registry: &mut Registry) {
     registry.register::<crate::ui::button::Button>();
+    registry.register::<crate::ui::agent::attachment_strip::AttachmentStrip>();
+    registry.register::<crate::ui::agent::checklist::Checklist>();
+    registry.register::<crate::ui::agent::decision_card::DecisionCard>();
+    registry.register::<crate::ui::agent::elapsed_timer::ElapsedTimer>();
+    registry.register::<crate::ui::agent::error_state::ErrorState>();
+    registry.register::<crate::ui::agent::list_picker::ListPicker>();
+    registry.register::<crate::ui::agent::notice_banner::NoticeBanner>();
+    registry.register::<crate::ui::agent::question_form::QuestionForm>();
+    registry.register::<crate::ui::agent::queue_list::QueueList>();
+    registry.register::<crate::ui::agent::reconnect_bar::ReconnectBar>();
+    registry.register::<crate::ui::agent::ref_chip::RefChip>();
+    registry.register::<crate::ui::agent::review_file_list::ReviewFileList>();
+    registry.register::<crate::ui::agent::secret_field::SecretField>();
+    registry.register::<crate::ui::agent::shimmer_label::ShimmerLabel>();
     registry.register::<crate::ui::actions::button_group::ButtonGroup>();
     registry.register::<crate::ui::actions::button_group::ButtonGroupText>();
     registry.register::<crate::ui::actions::button_group::ButtonGroupSeparator>();

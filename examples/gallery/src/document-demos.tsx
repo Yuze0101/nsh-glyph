@@ -50,6 +50,20 @@ const BROKEN_PATCH = `--- a/src/main.rs
 `;
 
 const diffParseError = signal("NONE");
+const diffReviewLog = signal("DIFF REVIEW / idle");
+
+const REVIEW_PATCH = `--- a/src/release.rs
++++ b/src/release.rs
+@@ -1,5 +1,5 @@
+ pub fn release() {
+-    let retries = 1;
+-    let label = "release";
+-    println!("{label}");
++    let timeout = 30;
++    let retries = 3;
++    println!("{label} / {retries}");
+ }
+`;
 
 const EDITOR_SOURCE = `fn main() {
     let status = build("release");
@@ -155,6 +169,42 @@ function DiffDemo() {
         />
         <Text class="font-mono text-[11px] text-muted-foreground">
           {`PARSE / ${diffParseError()}`}
+        </Text>
+      </DemoFrame>
+      <DemoFrame label="Review toolbar / hunk actions / summary">
+        <DiffView
+          testID="diff-review"
+          patch={REVIEW_PATCH}
+          language="rust"
+          layout="unified"
+          maxHeight={220}
+          toolbarTabs={["All", "Uncommitted", "Last turn"]}
+          defaultTab="Uncommitted"
+          defaultReviewedFiles={[]}
+          showReviewed
+          showHunkActions
+          acceptLabel="Accept hunk"
+          rejectLabel="Reject hunk"
+          summaryStrip={
+            <Text class="font-mono text-[11px] text-muted-foreground">
+              {"Review the hunk before committing."}
+            </Text>
+          }
+          onScopeChange={(event) => diffReviewLog.set(`SCOPE / ${event.scope}`)}
+          onReviewChange={(event) =>
+            diffReviewLog.set(
+              `REVIEWED / ${event.path} ${event.reviewed ? "on" : "off"}`,
+            )
+          }
+          onHunkAccept={(event) =>
+            diffReviewLog.set(`ACCEPT / ${event.path} #${event.index}`)
+          }
+          onHunkReject={(event) =>
+            diffReviewLog.set(`REJECT / ${event.path} #${event.index}`)
+          }
+        />
+        <Text class="font-mono text-[11px] text-muted-foreground">
+          {diffReviewLog()}
         </Text>
       </DemoFrame>
     </View>

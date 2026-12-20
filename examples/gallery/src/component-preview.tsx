@@ -13,6 +13,7 @@ import {
   AsciiRule,
   AspectRatio,
   Attachment,
+  AttachmentStrip,
   Avatar,
   AvatarBadge,
   Badge,
@@ -33,6 +34,7 @@ import {
   CarouselNext,
   CarouselPrevious,
   Checkbox,
+  Checklist,
   CodeBlockContent,
   CodeBlockHeader,
   CodeBlockTitle,
@@ -47,6 +49,7 @@ import {
   Cursor,
   DataTable,
   DatePicker,
+  DecisionCard,
   DiffView,
   DitherSurface,
   DotDigits,
@@ -56,6 +59,8 @@ import {
   EmptyHeader,
   EmptyMedia,
   EmptyTitle,
+  ElapsedTimer,
+  ErrorState,
   Field,
   Input,
   InputGroup,
@@ -66,6 +71,7 @@ import {
   Kbd,
   Label,
   Line,
+  ListPicker,
   Marker,
   MarkerContent,
   MarkerIcon,
@@ -77,15 +83,20 @@ import {
   MessageAvatar,
   MessageContent,
   NativeSelect,
+  NoticeBanner,
   NumberInput,
   PixelGrid,
   PixelIcon,
   PixelMotion,
   Plot,
   Progress,
+  QuestionForm,
+  QueueList,
   Radio,
   RadioGroup,
+  ReconnectBar,
   RefreshIndicator,
+  RefChip,
   ResizablePanel,
   ResizablePanelGroup,
   ScrollArea,
@@ -95,6 +106,7 @@ import {
   SelectTrigger,
   SelectValue,
   Separator,
+  SecretField,
   Sidebar,
   SidebarContent,
   SidebarGroup,
@@ -103,6 +115,7 @@ import {
   SidebarMenuItem,
   Skeleton,
   Slider,
+  ShimmerLabel,
   Spinner,
   Stat,
   StatusLine,
@@ -123,6 +136,8 @@ import {
   TimeField,
   Toast,
   Toggle,
+  ToggleGroup,
+  ToggleGroupItem,
   Toolbar,
   Trace,
   TraceDescription,
@@ -130,6 +145,7 @@ import {
   TraceLine,
   TraceTitle,
   TitleBar,
+  ReviewFileList,
 } from "nsh-glyph";
 import type { CatalogEntry, Family } from "./catalog";
 
@@ -1338,6 +1354,195 @@ function PreviewBody(props: { name: string }): JSX.Element {
             <PixelMotion pattern="wave" size="md" tone="muted" animated={false} decorative />
           </View>
           <Caption>ORBIT / SCAN / WAVE</Caption>
+        </View>
+      );
+    case "ToggleGroup":
+      return (
+        <View class="w-full items-center gap-2">
+          <ToggleGroup type="single" variant="segmented" defaultValue={["plan"]} size="sm">
+            <ToggleGroupItem value="plan" label="Plan" />
+            <ToggleGroupItem value="act" label="Act" />
+            <ToggleGroupItem value="goal" label="Goal" />
+          </ToggleGroup>
+          <Caption>SEGMENTED / SINGLE</Caption>
+        </View>
+      );
+    case "RefChip":
+      return (
+        <View class="w-full items-center gap-2">
+          <View class="flex-row items-center gap-2">
+            <RefChip kind="file" label="src/auth.ts" range="20-45" />
+            <RefChip kind="file" label="src/missing.rs" failed />
+          </View>
+          <Caption>@PATH / RANGE / FAILED</Caption>
+        </View>
+      );
+    case "AttachmentStrip":
+      return (
+        <View class="w-full gap-1 overflow-hidden">
+          <AttachmentStrip
+            items={[
+              {
+                id: "p1",
+                name: "screen.png",
+                kind: "image",
+                sizeBytes: 5_400_000,
+                optimizedBytes: 3_900_000,
+                state: "optimized",
+              },
+              { id: "p2", name: "notes.md", kind: "text", sizeBytes: 18_400, state: "ready" },
+            ]}
+            maxCount={8}
+            maxBytes={20 * 1024 * 1024}
+          />
+          <Caption>2/8 · OPTIMIZED / READY</Caption>
+        </View>
+      );
+    case "QueueList":
+      return (
+        <View class="w-full gap-1 overflow-hidden">
+          <QueueList
+            items={[
+              { id: "q1", text: "Update the changelog" },
+              { id: "q2", text: "Run the gallery suite" },
+            ]}
+            onRemove={() => {}}
+          />
+        </View>
+      );
+    case "Checklist":
+      return (
+        <View class="w-full gap-1 overflow-hidden">
+          <Checklist
+            title="P0 checks"
+            items={[
+              { id: "c1", label: "Read spec", status: "completed" },
+              { id: "c2", label: "Patch composer", status: "inProgress" },
+              { id: "c3", label: "Run gallery", status: "pending" },
+            ]}
+          />
+        </View>
+      );
+    case "DecisionCard":
+      return (
+        <View class="w-full gap-1 overflow-hidden">
+          <DecisionCard
+            tone="danger"
+            title="Run cargo clean?"
+            status="pending"
+            preview="$ cargo clean"
+            options={[
+              { id: "allow", label: "Allow once", kind: "outline" },
+              { id: "deny", label: "Deny", kind: "destructive", safe: true },
+            ]}
+          />
+        </View>
+      );
+    case "QuestionForm":
+      return (
+        <View class="w-full gap-1 overflow-hidden">
+          <QuestionForm
+            questions={[
+              {
+                id: "db",
+                title: "Which store?",
+                kind: "single",
+                options: [
+                  { id: "sqlite", label: "SQLite" },
+                  { id: "pg", label: "Postgres" },
+                ],
+              },
+            ]}
+          />
+        </View>
+      );
+    case "ElapsedTimer":
+      return (
+        <View class="w-full items-center gap-2">
+          <View class="flex-row flex-wrap items-center justify-center gap-3">
+            <ElapsedTimer startedAtMs={1000} nowMs={8400} />
+            <ElapsedTimer elapsedMs={64_000} />
+            <ElapsedTimer elapsedMs={500} compact />
+          </View>
+          <Caption>7.4s / 1m 04s / COMPACT</Caption>
+        </View>
+      );
+    case "ShimmerLabel":
+      return (
+        <View class="w-full items-center gap-2">
+          <ShimmerLabel label="Compacting" state="running" count="3/7" animated={false} />
+          <ShimmerLabel label="Patch applied" state="success" />
+          <Caption>ACTIVITY / [OK]</Caption>
+        </View>
+      );
+    case "NoticeBanner":
+      return (
+        <View class="w-full gap-1 overflow-hidden">
+          <NoticeBanner
+            tone="warning"
+            title="Rate limited"
+            body="Retrying in 12s."
+            dismissible
+            onDismiss={() => {}}
+          />
+          <NoticeBanner tone="info" title="Context updated" body="Three files were re-read." />
+        </View>
+      );
+    case "ErrorState":
+      return (
+        <View class="w-full gap-1 overflow-hidden">
+          <ErrorState
+            code="429"
+            tone="rateLimit"
+            message="Too many requests. Try again shortly."
+            retryLabel="Retry"
+          />
+        </View>
+      );
+    case "ReconnectBar":
+      return (
+        <View class="w-full gap-1 overflow-hidden">
+          <ReconnectBar
+            state="reconnecting"
+            attempt={2}
+            maxAttempts={5}
+            message="The current turn continues."
+            animated={false}
+          />
+        </View>
+      );
+    case "SecretField":
+      return (
+        <View class="w-full gap-2">
+          <SecretField label="API KEY" defaultValue="sk_live_demo" status="saved" />
+          <Caption>[OK] SAVED / MASKED</Caption>
+        </View>
+      );
+    case "ListPicker":
+      return (
+        <View class="w-full overflow-hidden">
+          <ListPicker
+            items={[
+              { id: "sol", label: "gpt-6.2-sol", meta: "256k", group: "OpenAI", favorite: true },
+              { id: "opus", label: "claude-opus-5-5", meta: "200k", group: "Anthropic" },
+              { id: "local", label: "local-mini", disabled: true, disabledReason: "not connected" },
+            ]}
+            defaultValue="sol"
+            favoritesEnabled
+          />
+        </View>
+      );
+    case "ReviewFileList":
+      return (
+        <View class="w-full gap-1 overflow-hidden">
+          <ReviewFileList
+            title="Changes"
+            files={[
+              { id: "f1", path: "src/composer.rs", status: "modified", added: 18, removed: 3, current: true },
+              { id: "f2", path: "src/legacy.rs", status: "deleted", added: 0, removed: 64 },
+            ]}
+            defaultReviewed={["f1"]}
+          />
         </View>
       );
     default:

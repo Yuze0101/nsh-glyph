@@ -29,8 +29,8 @@ pub use combobox::{
 };
 pub use command::{
     Command, CommandElement, CommandEmpty, CommandEmptyElement, CommandEmptyProps, CommandEvents,
-    CommandHeading, CommandHeadingElement, CommandHeadingProps, CommandProps, CommandRow,
-    CommandRowElement, CommandRowProps, CommandSeparator, CommandSeparatorElement,
+    CommandHeading, CommandHeadingElement, CommandHeadingProps, CommandMeta, CommandProps,
+    CommandRow, CommandRowElement, CommandRowProps, CommandSeparator, CommandSeparatorElement,
     CommandSeparatorProps, CommandShortcut, CommandShortcutElement, CommandShortcutProps,
 };
 pub use common::MenuItemVariant;

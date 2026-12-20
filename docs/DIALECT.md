@@ -1,0 +1,75 @@
+# Dialect capabilities
+
+`nsh-glyph` renders one Rust component tree on every NSH target. The
+presentation differences between the GUI pixel surface and the terminal Cell
+grid live in one capability interface:
+`src/ui/foundation/dialect.rs`.
+
+Components ask what the surface can draw instead of naming a platform or
+calling `nsh_base::terminal::is_terminal` themselves.
+
+## Interface
+
+```rust
+let dialect = Dialect::current();
+if dialect.has_pixel() {
+    // Pixel well, ring, fill, or sub-Cell glyph artwork.
+} else {
+    // Cell text: box drawing, shade blocks, Braille, or ASCII.
+}
+```
+
+| Capability | GUI pixel surface | Terminal Cell surface |
+|---|---|---|
+| `is_terminal()` / `is_gui()` | `false` / `true` | `true` / `false` |
+| `has_pixel()` | `true` | `false` |
+| `has_pointer()` | `true` on desktop and web | `false` (keyboard-first) |
+| `has_hover()` | `true` on desktop and web | `false` |
+| `columns(width)` | 2-point lattice columns | Cell columns |
+| `cell_width()` / `cell_height()` | platform text metrics | platform Cell metrics |
+| `rule(len)` / `rule_vertical(len)` | `─` / `│` | `─` / `│` |
+| `mark(checked)` | `[x]` / `[ ]` | `[x]` / `[ ]` |
+| `mark_indeterminate()` | `[-]` | `[-]` |
+| `radio(checked)` | `(•)` / `( )` | `(•)` / `( )` |
+| `encode_dot(mask)` | 5×5 mask to two Braille rows | same |
+| `meter(ratio, width)` | block meter with eighth-cell fill | same |
+| `truncate_middle(text, columns)` | `…` or `...` between head and tail | `…` between head and tail |
+| `truncate_tail(text, columns)` | leading ellipsis, keeps the end | same |
+
+`Dialect::gui()` and `Dialect::terminal()` construct the two fixed capability
+sets for tests and previews. `Dialect::current()` derives the live set from
+NSH's environment (`is_terminal()`, `is_desktop()`), which the core resolves
+from the host's idiom and modality; components never inspect the platform
+name.
+
+### Truncation and display columns
+
+`truncate_middle` and `truncate_tail` count **display columns**, not Unicode
+scalar values. CJK ideographs, Hangul, full-width forms and emoji occupy two
+columns; combining marks occupy none. The ellipsis follows the dialect:
+`…` in the terminal and `...` in the GUI. The tail-keeping form is meant for
+paths and file names, where the end carries the identity.
+
+### Free helpers
+
+The module exports free helpers for call sites that do not need the full
+capability struct: `is_terminal()`, `has_pixel()`, `has_pointer()`,
+`has_hover()`, `columns(width)`, `rule(len)`, `mark(checked)`,
+`encode_dot(mask)`, `char_width(ch)` and `display_width(text)`.
+
+## Compatibility layer
+
+`src/ui/foundation/terminal.rs` is a compatibility re-export of the old
+helpers (`is_terminal`, `cell_height`, `braille_5x5`). It exists so callers
+written against the earlier private helper module keep compiling.
+
+## Guard
+
+`ui::foundation::dialect::tests::components_query_dialect_capabilities_instead_of_platform_checks`
+walks `src/ui/**/*.rs` and fails when any file other than `dialect.rs` and the
+compatibility layer mentions `is_terminal(`, `nsh_base::terminal`,
+`platform_name`, `is_desktop(`, `target_os`, `target_family`,
+`target_pointer`, `cfg!(target` or `cfg(target`.
+
+New components should hold `let dialect = Dialect::current();` and branch on
+capabilities, not on a platform name.

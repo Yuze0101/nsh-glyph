@@ -3,7 +3,7 @@
 use nsh_core::prelude::*;
 
 use crate::cn::cn;
-use crate::ui::foundation::terminal::is_terminal;
+use crate::ui::foundation::dialect::Dialect;
 
 const BASE: &str = "inline-flex flex-col border border-border bg-card p-2 \
     font-mono text-[10px] leading-none text-foreground";
@@ -228,7 +228,7 @@ pub fn DotMatrix(props: DotMatrixProps, _cx: Scope<NoEvent>) -> impl IntoElement
                     }
                     matrix.into_element()
                 }
-                DotMatrixMode::Led if is_terminal() => {
+                DotMatrixMode::Led if !Dialect::current().has_pixel() => {
                     let columns = props.columns.get().clamp(1, 160) as usize;
                     let rows = props.rows.get().clamp(1, 80) as usize;
                     let mut matrix = view().flex_col();

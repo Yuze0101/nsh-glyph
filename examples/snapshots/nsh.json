@@ -1,0 +1,32 @@
+{
+  "name": "NSH Glyph Snapshots",
+  "id": "dev.nshglyph.snapshots",
+  "version": "1.0.0",
+  "build": 1,
+  "dependencies": {
+    "nsh-glyph": {
+      "path": "../.."
+    }
+  },
+  "theme": "../../src/theme/themes/ascii/theme.json",
+  "capabilities": {
+    "fs": {
+      "read": ["."],
+      "write": ["."]
+    }
+  },
+  "window": {
+    "title": "NSH Glyph Snapshots",
+    "defaultSize": {
+      "width": 1200,
+      "height": 800
+    },
+    "minSize": {
+      "width": 640,
+      "height": 384
+    }
+  },
+  "tui": {
+    "pointsPerCell": "8x16"
+  }
+}

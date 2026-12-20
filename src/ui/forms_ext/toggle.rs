@@ -49,6 +49,8 @@ pub enum ToggleVariant {
     Default,
     /// A bordered control on the page surface.
     Outline,
+    /// A joined segment of a segmented control.
+    Segmented,
 }
 
 impl ToggleVariant {
@@ -61,6 +63,11 @@ impl ToggleVariant {
             ToggleVariant::Outline => {
                 "border-border bg-card text-foreground hover:border-foreground \
                  hover:bg-secondary hover:text-foreground"
+            }
+            ToggleVariant::Segmented => {
+                "border-border bg-card text-foreground hover:bg-secondary \
+                 hover:text-foreground aria-pressed:border-foreground \
+                 aria-pressed:bg-foreground aria-pressed:text-background"
             }
         }
     }
@@ -183,7 +190,11 @@ mod tests {
     #[test]
     fn every_class_is_known_to_nsh() {
         let mut unknown = Vec::new();
-        for variant in [super::ToggleVariant::Default, super::ToggleVariant::Outline] {
+        for variant in [
+            super::ToggleVariant::Default,
+            super::ToggleVariant::Outline,
+            super::ToggleVariant::Segmented,
+        ] {
             for size in [
                 super::ToggleSize::Xs,
                 super::ToggleSize::Sm,

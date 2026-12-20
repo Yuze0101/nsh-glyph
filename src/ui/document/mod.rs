@@ -181,27 +181,46 @@ mod tests {
             upstream_props[..],
             "DiffView's upstream props changed"
         );
+        let added_props: Vec<&str> = ours_props[upstream_props.len()..]
+            .iter()
+            .map(|prop| prop.0.as_str())
+            .collect();
         assert_eq!(
-            ours_props.len(),
-            upstream_props.len() + 1,
-            "DiffView adds exactly maxHeight"
+            added_props,
+            vec![
+                "maxHeight",
+                "toolbarTabs",
+                "activeTab",
+                "defaultTab",
+                "reviewedFiles",
+                "defaultReviewedFiles",
+                "showReviewed",
+                "showHunkActions",
+                "acceptLabel",
+                "rejectLabel",
+                "summaryStrip"
+            ],
+            "DiffView adds its bounded viewport, toolbar and review props"
         );
-        let max_height = ours_props.last().expect("maxHeight");
-        assert_eq!(max_height.0, "maxHeight");
-        assert!(max_height.1, "maxHeight is optional");
         assert_eq!(
             ours_events[..upstream_events.len()],
             upstream_events[..],
             "DiffView's upstream events changed"
         );
+        let added_events: Vec<&str> = ours_events[upstream_events.len()..]
+            .iter()
+            .map(|event| event.0.as_str())
+            .collect();
         assert_eq!(
-            ours_events.len(),
-            upstream_events.len() + 1,
-            "DiffView adds exactly onParseError"
-        );
-        assert_eq!(
-            ours_events.last().map(|event| event.0.as_str()),
-            Some("parseError")
+            added_events,
+            vec![
+                "parseError",
+                "scopeChange",
+                "reviewChange",
+                "hunkAccept",
+                "hunkReject"
+            ],
+            "DiffView adds parse, scope and review events"
         );
     }
 

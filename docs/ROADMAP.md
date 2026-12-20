@@ -101,6 +101,54 @@ system's controls on iOS and Android and need `nsh-system-controls`.
   primitives (`nsh test examples/gallery --target tui --filter "terminal"`).
 - Document the dialect contract and mappings in [TUI.md](TUI.md).
 
+## Phase 5.7: P0 library wave (complete)
+
+The first P0 wave is split in two: Wave L0 fixes the rules and baseline,
+then the library pieces land against that baseline.
+
+- **Wave L0 (done)**: `Dialect` capability interface in
+  `src/ui/foundation/dialect.rs` with a source guard; L0 snapshot app and
+  tool for Button, Input, Checkbox, Select, Dialog, Tabs, Table and Toast at
+  120×40 and 80×24 in the terminal and 1200×800 in the GUI, in ascii light,
+  ascii dark and monochrome; `tui.cells.json` role maps; manifest and CI
+  gate. The naming and applicability matrix are confirmed with the reviewer.
+- **Wave P0 new components (done)**: `RefChip`, `AttachmentStrip`,
+  `QueueList`, `Checklist`, `QuestionForm`, `DecisionCard`, `ElapsedTimer`,
+  `ShimmerLabel`, `NoticeBanner`, `ErrorState`, `ReconnectBar`,
+  `SecretField`, `ListPicker`, `ReviewFileList`.
+- **Wave P0 enhancements (done)**: Resizable (step, reset, collapse,
+  remember), DiffView (scope toolbar, per-file reviewed, hunk accept/reject,
+  summary strip), Composer (toolbar/header/mode/ghost/queue/history slots),
+  Command (prefix trigger, source badges, descriptions, footer, recents),
+  ToolCall (live duration, background, collapsed preview, truncation,
+  re-run), Tree (file mode), ToggleGroup (single segmented mode).
+- **v0.4 settings alignment (done)**: `Kbd` uses a thin flat 1px cap, `Switch`
+  uses the 32×18 rectangular track with a square thumb, `ToggleGroup`
+  segmented items fill with ink and expose disabled reasons, and `Input` /
+  `ListPicker` follow the same hairline, square-cornered and disabled-reason
+  rules. No settings-specific exports were added to P0.
+- **L1 P0 snapshots (done)**: `examples/snapshots/l1/` captures 24 components
+  (14 new exports, 7 enhanced components and the v0.4-aligned `Kbd`, `Switch`
+  and `Input`) across 52 named states in ascii light, ascii dark and
+  monochrome, in both the 120×40 / 80×24 TUI dialects and 1200×800 GUI. The
+  wave has its own `matrix.json` and `manifest.json`; `snapshot.py check`
+  verifies both L0 and L1.
+
+### P1 candidates (registered, not started)
+
+The v0.4 settings window is the reference for these; P0 stays at 14 new
+exports plus 12 enhancements.
+
+- `SettingsList` (nsh-glyph): grouped settings rows with left name/description
+  and right control, used by the project settings window.
+- `SettingsRow` (nsh-glyph): one name/description/control row with disabled
+  reason support.
+- `ThemeSwatches` (nsh-glyph): compact semantic surface swatches for the
+  active theme.
+- `SettingsWindow` (dot-code project component): 8-page left navigation,
+  grouped rows, filterable shortcut list, narrow horizontal navigation and
+  `Ctrl+,` / command-palette entry.
+
 ## Phase 6: distribution and docs (planned)
 
 - Publish the Rust crate and verify `nsh add` installation.
