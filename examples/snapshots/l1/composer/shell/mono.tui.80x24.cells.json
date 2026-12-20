@@ -390,6 +390,161 @@
       ]
     },
     {
+      "text": " │ Tab complete · Ctrl+B background · Esc exit                                │",
+      "runs": [
+        {
+          "col": 0,
+          "len": 1,
+          "fg": "foreground",
+          "bg": "background",
+          "bold": false,
+          "dim": false,
+          "reverse": false,
+          "underline": false
+        },
+        {
+          "col": 1,
+          "len": 1,
+          "fg": "foreground",
+          "bg": "background",
+          "bold": false,
+          "dim": true,
+          "reverse": false,
+          "underline": false
+        },
+        {
+          "col": 2,
+          "len": 5,
+          "fg": "foreground",
+          "bg": "background",
+          "bold": false,
+          "dim": false,
+          "reverse": false,
+          "underline": false
+        },
+        {
+          "col": 7,
+          "len": 8,
+          "fg": "foreground",
+          "bg": "background",
+          "bold": false,
+          "dim": true,
+          "reverse": false,
+          "underline": false
+        },
+        {
+          "col": 15,
+          "len": 1,
+          "fg": "foreground",
+          "bg": "background",
+          "bold": false,
+          "dim": false,
+          "reverse": false,
+          "underline": false
+        },
+        {
+          "col": 16,
+          "len": 1,
+          "fg": "foreground",
+          "bg": "background",
+          "bold": false,
+          "dim": true,
+          "reverse": false,
+          "underline": false
+        },
+        {
+          "col": 17,
+          "len": 8,
+          "fg": "foreground",
+          "bg": "background",
+          "bold": false,
+          "dim": false,
+          "reverse": false,
+          "underline": false
+        },
+        {
+          "col": 25,
+          "len": 10,
+          "fg": "foreground",
+          "bg": "background",
+          "bold": false,
+          "dim": true,
+          "reverse": false,
+          "underline": false
+        },
+        {
+          "col": 35,
+          "len": 1,
+          "fg": "foreground",
+          "bg": "background",
+          "bold": false,
+          "dim": false,
+          "reverse": false,
+          "underline": false
+        },
+        {
+          "col": 36,
+          "len": 1,
+          "fg": "foreground",
+          "bg": "background",
+          "bold": false,
+          "dim": true,
+          "reverse": false,
+          "underline": false
+        },
+        {
+          "col": 37,
+          "len": 5,
+          "fg": "foreground",
+          "bg": "background",
+          "bold": false,
+          "dim": false,
+          "reverse": false,
+          "underline": false
+        },
+        {
+          "col": 42,
+          "len": 4,
+          "fg": "foreground",
+          "bg": "background",
+          "bold": false,
+          "dim": true,
+          "reverse": false,
+          "underline": false
+        },
+        {
+          "col": 46,
+          "len": 32,
+          "fg": "foreground",
+          "bg": "background",
+          "bold": false,
+          "dim": false,
+          "reverse": false,
+          "underline": false
+        },
+        {
+          "col": 78,
+          "len": 1,
+          "fg": "foreground",
+          "bg": "background",
+          "bold": false,
+          "dim": true,
+          "reverse": false,
+          "underline": false
+        },
+        {
+          "col": 79,
+          "len": 1,
+          "fg": "foreground",
+          "bg": "background",
+          "bold": false,
+          "dim": false,
+          "reverse": false,
+          "underline": false
+        }
+      ]
+    },
+    {
       "text": " └────────────────────────────────────────────────────────────────────────────┘",
       "runs": [
         {
@@ -415,21 +570,6 @@
         {
           "col": 79,
           "len": 1,
-          "fg": "foreground",
-          "bg": "background",
-          "bold": false,
-          "dim": false,
-          "reverse": false,
-          "underline": false
-        }
-      ]
-    },
-    {
-      "text": "",
-      "runs": [
-        {
-          "col": 0,
-          "len": 80,
           "fg": "foreground",
           "bg": "background",
           "bold": false,

@@ -5,8 +5,8 @@
  │  ! SHELL                                                                   │
  │ ! cargo test --workspace                                                   │
  │                                                                      Send  │
+ │ Tab complete · Ctrl+B background · Esc exit                                │
  └────────────────────────────────────────────────────────────────────────────┘
-
 
 
 
