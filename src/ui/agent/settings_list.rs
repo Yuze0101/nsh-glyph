@@ -54,7 +54,7 @@ pub enum SettingsControlKind {
     /// No control.
     #[default]
     None,
-    /// A 32x18 square switch.
+    /// A dot-matrix switch with a 3×7 track and 3×3 thumb.
     Switch,
     /// A segmented toggle group.
     Segmented,

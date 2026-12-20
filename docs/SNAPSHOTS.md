@@ -73,7 +73,7 @@ captured in all three themes and both dialects (120×40 and 80×24 TUI plus
 | `tree` | `files`, `error` | file mode status letters, ± counts, reviewed marks, lazy loading, unreadable folder |
 | `toggle-group` | `single`, `disabled` | ink-filled segmented selection, dot, disabled item with visible reason, multiple row |
 | `kbd` | `labels`, `symbols` | thin flat text keycaps and symbol keycaps |
-| `switch` | `off`, `on`, `disabled` | 32×18 rectangular track, square thumb, on fill, disabled label |
+| `switch` | `off`, `on`, `disabled` | 3×7 dot-matrix track, 3×3 thumb, on fill, disabled label |
 | `input` | `invalid`, `disabled` | hairline input border, destructive invalid frame, muted disabled state |
 
 L1 frames are deterministic by construction: each theme change remounts the

@@ -42,7 +42,7 @@ dependencies, and may be unavailable on another machine.
 | P6 | **TUI targets modern Ghostty.** True color and the `ascii-light`, `ascii-dark` and `monochrome` themes are all first-class. | A missing TUI dark theme or a skipped color role fails review. |
 | P7 | **Keyboard first.** Every action has a key path. Inside a text field, intercept only Enter, Ctrl+Enter, Shift+Enter, Esc and Up when empty. | A pointer-only action fails review. |
 | P8 | **Readable by default.** Meta text is at least 11px; new component body copy is 13px; Chinese text uses 1.7 line height and falls back to Noto Sans SC. Contrast is measured, not assumed. | A 12px component-body fallback or unreadable contrast fails review. |
-| P9 | **Hard cuts only.** No CSS transitions or interpolation; at most one looping indicator per region; reduced motion renders a static resting frame; blink is 540ms and matrix frames advance at 90ms. | Hover fade or tweened indicator fails review. |
+| P9 | **Hard cuts on a 45ms lattice.** No CSS transitions or interpolation: changes hit at once on the 45ms lattice tick, then cool for 5 ticks through accent → ink → shade → rest; the accent marks only the wavefront (a settled surface never wears it), and dot density (quarter, half, three-quarter or full), never opacity, carries scrims, placeholders and reveals. Nothing slides, scales or reflows: a thumb steps through its detents and only the `Slider` thumb or a dragged surface follows the pointer; Bloom grows Checkbox NONE→SEED→CROSS→FULL, Radio NONE→SEED→CROSS and Switch 3×7 + 3×3 (on 1→2→4, off 2→1→0); Tabs ink a 6-cell rule two cells per tick. Stepped busy frames advance every 90ms (2 ticks), blink is 540ms, at most one looping indicator sits per region, and reduced motion renders a static resting frame. | Hover fade or tweened indicator fails review. |
 | P10 | **Narrow screens collapse; they do not get a second skeleton.** At 768–1200px the inspection pane becomes an overlay. Below 768px the left and right panes become mutually exclusive full-height drawers. | A separate mobile information architecture fails review. |
 
 The 13px component-body rule in P8 supersedes the earlier broad 14px target
@@ -285,7 +285,7 @@ dock shows only hints useful in the current state.
 | Reduced motion | An L1 static frame is accepted as the resting-frame artifact. Determinism comes first; motion behavior is covered by the gallery Motion page and motion tests. |
 | `Resizable` | The collapsed rail shows only `▸` and exposes `Expand Files` as its accessible label. No extra caret label or text is required. |
 | Semantic colors | Success and warning share `primary`; `[OK]` and `[~]` plus words distinguish them. Info uses foreground ink; danger uses destructive red; warning never uses ink as its tone. |
-| Settings alignment | `Switch` uses a 32×18 rectangular track with a square thumb. `ToggleGroup` uses ink-filled active segments and exposes disabled reasons. `Input` and `ListPicker` keep hairlines, square corners and explicit disabled reasons. |
+| Settings alignment | `Switch` uses a 3×7 dot-matrix track with a 3×3 pixel thumb stepping through two detent Bloom frames (on 1→2→4, off 2→1→0). `ToggleGroup` uses ink-filled active segments and exposes disabled reasons. `Input` and `ListPicker` keep hairlines, square corners and explicit disabled reasons. |
 
 ### P0 agent-surface behavior
 

@@ -125,7 +125,7 @@
       ]
     },
     {
-      "text": "  │  ! SHELL                                                                 │",
+      "text": "  │   ! SHELL                                                                │",
       "runs": [
         {
           "col": 0,
@@ -149,7 +149,7 @@
         },
         {
           "col": 3,
-          "len": 2,
+          "len": 3,
           "fg": "foreground",
           "bg": "secondary",
           "bold": false,
@@ -158,7 +158,7 @@
           "underline": false
         },
         {
-          "col": 5,
+          "col": 6,
           "len": 7,
           "fg": "foreground",
           "bg": "secondary",
@@ -168,8 +168,8 @@
           "underline": false
         },
         {
-          "col": 12,
-          "len": 65,
+          "col": 13,
+          "len": 64,
           "fg": "foreground",
           "bg": "secondary",
           "bold": false,
@@ -350,6 +350,161 @@
       ]
     },
     {
+      "text": "  │  Tab complete · Ctrl+B background · Esc exit                             │",
+      "runs": [
+        {
+          "col": 0,
+          "len": 2,
+          "fg": "foreground",
+          "bg": "background",
+          "bold": false,
+          "dim": false,
+          "reverse": false,
+          "underline": false
+        },
+        {
+          "col": 2,
+          "len": 1,
+          "fg": "foreground",
+          "bg": "background",
+          "bold": false,
+          "dim": true,
+          "reverse": false,
+          "underline": false
+        },
+        {
+          "col": 3,
+          "len": 6,
+          "fg": "foreground",
+          "bg": "secondary",
+          "bold": false,
+          "dim": false,
+          "reverse": false,
+          "underline": false
+        },
+        {
+          "col": 9,
+          "len": 8,
+          "fg": "foreground",
+          "bg": "secondary",
+          "bold": false,
+          "dim": true,
+          "reverse": false,
+          "underline": false
+        },
+        {
+          "col": 17,
+          "len": 1,
+          "fg": "foreground",
+          "bg": "secondary",
+          "bold": false,
+          "dim": false,
+          "reverse": false,
+          "underline": false
+        },
+        {
+          "col": 18,
+          "len": 1,
+          "fg": "foreground",
+          "bg": "secondary",
+          "bold": false,
+          "dim": true,
+          "reverse": false,
+          "underline": false
+        },
+        {
+          "col": 19,
+          "len": 8,
+          "fg": "foreground",
+          "bg": "secondary",
+          "bold": false,
+          "dim": false,
+          "reverse": false,
+          "underline": false
+        },
+        {
+          "col": 27,
+          "len": 10,
+          "fg": "foreground",
+          "bg": "secondary",
+          "bold": false,
+          "dim": true,
+          "reverse": false,
+          "underline": false
+        },
+        {
+          "col": 37,
+          "len": 1,
+          "fg": "foreground",
+          "bg": "secondary",
+          "bold": false,
+          "dim": false,
+          "reverse": false,
+          "underline": false
+        },
+        {
+          "col": 38,
+          "len": 1,
+          "fg": "foreground",
+          "bg": "secondary",
+          "bold": false,
+          "dim": true,
+          "reverse": false,
+          "underline": false
+        },
+        {
+          "col": 39,
+          "len": 5,
+          "fg": "foreground",
+          "bg": "secondary",
+          "bold": false,
+          "dim": false,
+          "reverse": false,
+          "underline": false
+        },
+        {
+          "col": 44,
+          "len": 4,
+          "fg": "foreground",
+          "bg": "secondary",
+          "bold": false,
+          "dim": true,
+          "reverse": false,
+          "underline": false
+        },
+        {
+          "col": 48,
+          "len": 29,
+          "fg": "foreground",
+          "bg": "secondary",
+          "bold": false,
+          "dim": false,
+          "reverse": false,
+          "underline": false
+        },
+        {
+          "col": 77,
+          "len": 1,
+          "fg": "foreground",
+          "bg": "background",
+          "bold": false,
+          "dim": true,
+          "reverse": false,
+          "underline": false
+        },
+        {
+          "col": 78,
+          "len": 2,
+          "fg": "foreground",
+          "bg": "background",
+          "bold": false,
+          "dim": false,
+          "reverse": false,
+          "underline": false
+        }
+      ]
+    },
+    {
       "text": "  └──────────────────────────────────────────────────────────────────────────┘",
       "runs": [
         {
@@ -375,21 +530,6 @@
         {
           "col": 78,
           "len": 2,
-          "fg": "foreground",
-          "bg": "background",
-          "bold": false,
-          "dim": false,
-          "reverse": false,
-          "underline": false
-        }
-      ]
-    },
-    {
-      "text": "",
-      "runs": [
-        {
-          "col": 0,
-          "len": 80,
           "fg": "foreground",
           "bg": "background",
           "bold": false,
