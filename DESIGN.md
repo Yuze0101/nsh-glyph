@@ -1,7 +1,12 @@
 # Design contract
 
-This document is the visual and interaction source of truth. Update it before
-changing a shared rule or component convention.
+This document is the visual and interaction source of truth for the nsh-glyph
+library. Update it before changing a shared rule or component convention.
+
+The dot-code UI design baseline v1.1 lives in [docs/DESIGN.md](docs/DESIGN.md).
+It records owner-confirmed refinements and acceptance rules for the shared
+components used by dot-code. When that baseline states an explicit v1.1
+exception, it takes precedence for those components.
 
 ## Thesis
 
@@ -30,10 +35,11 @@ layers work together with clear roles:
 | Layout grid | 4 points |
 | Corners | Square by default; optional corner-bracket (`⌜ ⌝ ⌞ ⌟`) or Unicode box frames |
 | Surfaces | Matte stepped hardware planes (`background` canvas, `card` panel, `secondary` recessed well) |
-| Borders | Quiet 1-point hairline (`border-border`) for panels, inputs and dividers; 2-point single-edge rules only for live focus or active signal accents |
+| Borders | Quiet 1px hairlines for primary dividers, inputs and dividers; 2px single-edge rules only for live focus or active signal accents. Product workbench panes, status rows, queues and gate areas stay frameless and use surface value plus spacing instead. |
 | Type | System monospace first; uppercase for control chrome and micro-labels, sentence case for content |
+| Body type | New component body copy is 13px; 12px fallback is rejected because the fallback face clips the uppercase `T` crossbar |
 | Meta type | 11 points at the smallest; eyebrows, group labels and shortcuts never shrink below it |
-| Contrast | Matte stone-aluminum (light) and matte carbon (dark) with a single restrained signal-red accent |
+| Contrast | Matte stone-aluminum (light) and matte carbon (dark) with a single restrained signal-orange accent |
 | Shadows | None or hard flat surface stepping; no soft blurred elevation |
 | Icons | Pixelarticons via `PixelIcon`; Unicode and ASCII remain for structure and data marks, never mixed with smooth line icons |
 | Decoration | Braille matrices, LED dot arrays, dither (`░▒▓█`) and rules are first-class expressive surfaces |
@@ -84,6 +90,9 @@ from assistive technology and do not enter the reading order.
 - Meta text — eyebrows, group labels, shortcuts, timestamps and state dots —
   is 11 points at the smallest. Meta text is raised to that floor instead of
   body copy or control labels being enlarged.
+- New component body copy is 13px. Do not use a 12px component-body fallback:
+  the fallback face clips the uppercase `T` crossbar. Larger product prose may
+  still use 14px.
 - Glyph art (dot matrices, ASCII diagrams, texture grids) is not meta text and
   keeps the size its cell pitch requires.
 - The pixel grid controls insets and gaps, not font rendering. Text remains
@@ -96,8 +105,9 @@ The default palette is intentionally narrow:
 
 - `background`: paper or terminal black;
 - `foreground`: ink or phosphor white;
-- `primary`: one accent used sparingly;
-- `destructive`, `warning`, `success`: semantic exceptions, never decoration.
+- `primary`: one signal orange used sparingly for active work, focus, primary
+  actions and the success/warning state family;
+- `destructive`: danger and error, never decoration.
 
 Each token has one job, taken from NSH's semantic vocabulary:
 
@@ -130,14 +140,15 @@ Fills stay out of page and panel surfaces, and remain reserved for reverse
 video and for destructive states outside those controls.
 
 Bright accent colors are borders, rules and decoration. Text and icons that
-must stay readable use `foreground`, and `accent-foreground` only on top of an
-accent surface; a bright accent is not used as small text on the page
-background.
+must stay readable use `foreground` or the theme's `signal-ink` role, and
+`on-signal` only on top of an accent fill; a bright accent is not used as
+small text on the page background.
 
-Semantic tones do not invent a third hue. Warning has no colour of its own: a
-status row shows it as a hollow dot, sized to match the solid state dots, and a
-bordered surface marks it with an ink frame and the `!!` chrome, so the state
-still reads in grayscale.
+Semantic roles stay narrow. Success and warning both use `primary` and are
+distinguished by `[OK]` / `[~]` glyphs and status words, not by color alone.
+Info uses foreground ink; danger uses destructive red. Warning never uses an
+ink-only tone. The earlier separate green `ok` mapping and ink-only warning
+rule are superseded by [docs/DESIGN.md](docs/DESIGN.md).
 
 ## Interaction
 
@@ -206,7 +217,8 @@ Reduced motion freezes every indicator on its resting frame and creates no
 timer. Frame schedulers consult the platform setting directly, not only CSS
 classes, and no state depends on an animation completing. The gallery Motion
 page follows the same rule: every lab settles immediately and renders its
-resting frame.
+resting frame. An L1 static frame is accepted as the resting-frame artifact;
+motion behavior itself is covered by the gallery Motion page and motion tests.
 
 ## Component layers
 
@@ -248,7 +260,26 @@ mapping and preview/test commands are in [docs/TUI.md](TUI.md).
 - Components accept app-level classes/styles last, as NSH elements do.
 - Unknown Tailwind classes are test failures, not silent runtime drops.
 
-## Open visual decisions
+## Acceptance and CI
+
+- The gallery is the primary UI acceptance surface. Review live component
+  pages, state matrices, theme switching and interaction instead of collecting
+  a per-component screenshot packet.
+- CI keeps Rust formatting, clippy, tests and package verification plus
+  `nsh check` for the gallery and blocks examples. Do not add L0/L1 snapshot
+  matrices or large UI test suites to CI.
+- L0/L1 goldens remain in the repository for optional local checks. They are
+  not a CI gate, and new components do not require a new L0/L1 matrix.
+- Theme inconsistency, fake controls and states carried by color alone are
+  rejection conditions. The complete v1.1 rule set is in
+  [docs/DESIGN.md](docs/DESIGN.md).
+
+## Resolved visual direction
+
+The earlier open direction is resolved: the project follows direction 1,
+**Brutalist terminal**, with the v1.1 matte-instrument refinements recorded in
+[docs/DESIGN.md](docs/DESIGN.md). The other options remain historical context,
+not live choices.
 
 1. **Brutalist terminal** (recommended): monochrome, one acid accent, sparse
    ASCII and dense information. Best fit for developer tools and AI products.
@@ -257,6 +288,6 @@ mapping and preview/test commands are in [docs/TUI.md](TUI.md).
 3. **Printed ASCII zine**: paper texture, rules and typographic composition,
    lighter interaction and less terminal chrome.
 
-The current scaffold follows direction 1 so later changes can be judged against
-a concrete baseline.
+The current scaffold follows direction 1 so later changes can be judged
+against the concrete v1.1 baseline.
 

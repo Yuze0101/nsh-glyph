@@ -23,14 +23,17 @@ The working visual thesis is **ASCII + Unicode + Matrix Dot precision UI**:
   only carrier of meaning;
 - stepped, deliberate motion on fixed clocks: immediate state keys, a
   ~90 ms frame clock for Braille/LED spinners, flip-dot waves, type-on and
-  scanline reveals, a 530 ms hard blink and a slow standby heartbeat, all
+  scanline reveals, a 540 ms hard blink and a slow standby heartbeat, all
   frozen on a resting frame under reduced-motion settings.
 
-The design contract and open visual questions are in [DESIGN.md](DESIGN.md).
-The build plan is in [docs/ROADMAP.md](docs/ROADMAP.md), and the terminal
-(Cell) dialect is documented in [docs/TUI.md](docs/TUI.md). Capability queries
-for both dialects live in [docs/DIALECT.md](docs/DIALECT.md), and the visual
-snapshot contract is in [docs/SNAPSHOTS.md](docs/SNAPSHOTS.md).
+The library design contract is in [DESIGN.md](DESIGN.md). The dot-code UI
+design baseline v1.1, including its owner-confirmed token, workbench,
+state-machine, keyboard, component and acceptance rules, is in
+[docs/DESIGN.md](docs/DESIGN.md). The build plan is in
+[docs/ROADMAP.md](docs/ROADMAP.md), and the terminal (Cell) dialect is
+documented in [docs/TUI.md](docs/TUI.md). Capability queries for both dialects
+live in [docs/DIALECT.md](docs/DIALECT.md), and the local visual-snapshot
+contract is in [docs/SNAPSHOTS.md](docs/SNAPSHOTS.md).
 
 One Rust component tree renders on every NSH target, including the terminal:
 `nsh run --target tui` draws the same components in their Cell dialect
@@ -146,9 +149,10 @@ component page, LED/Skeleton/control adapters and menu marks). The blocks
 showcase runs on the web with `nsh run examples/blocks --target web`.
 
 Continuous integration in [.github/workflows/ci.yml](.github/workflows/ci.yml)
-runs the Rust, gallery and blocks checks on every push and pull request,
-including the TUI terminal-dialect suite and the L0 core plus L1 P0 TUI + GUI
-snapshot baselines. On `main` it
+runs Rust formatting, linting, tests and package verification plus
+`nsh check` for the gallery and blocks examples on every push and pull request.
+The L0/L1 snapshots and broader UI suites stay available as optional local
+checks rather than CI gates. On `main` it
 packages the web gallery and deploys it to
 [GitHub Pages](https://yuze0101.github.io/nsh-glyph/). Releases in
 [.github/workflows/release.yml](.github/workflows/release.yml) are tag-driven:
