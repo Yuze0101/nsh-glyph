@@ -136,7 +136,7 @@ const sourceCatalog: (Omit<CatalogEntry, "family"> & { family: string })[] = [
   entry("NativeSelect", "Forms", "A native selector styled as part of the system.", "forms", ["02"]),
   entry("RadioGroup", "Forms", "One choice from a visible, keyboard-native group.", "forms", ["05"]),
   entry("Slider", "Forms", "A native range control with a readable value.", "forms", ["07"]),
-  entry("Switch", "Forms", "A binary setting with a square pixel thumb.", "forms", ["05"]),
+  entry("Switch", "Forms", "A binary setting with a 3×7 dot-matrix track and 3×3 pixel thumb that steps through two detents.", "forms", ["05"]),
   entry("Textarea", "Forms", "A multiline field that keeps the terminal cadence.", "forms", ["06"]),
   entry(
     "Composer",

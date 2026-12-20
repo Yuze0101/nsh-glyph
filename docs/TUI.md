@@ -36,7 +36,7 @@ by the terminal painter rather than imitated.
 | `RefreshIndicator` | LED orbit chip | single-cell Braille frame, `v` while pulling |
 | `Skeleton` | 18 × 8pt dither rows | rows from the app's height / Cell height, absolute fill so the explicit height applies |
 | `Progress` | segmented LED view bar | `nsh/base` terminal bar (`━` / `─`) |
-| `Switch` / `Checkbox` | 32×18 rectangular track with square thumb / pixel well | `nsh/base` terminal marks (`[✓]` / `[ ]` / `[-]`) |
+| `Switch` / `Checkbox` | 3×7 dot-matrix track with 3×3 thumb / 3×3 pixel well | `nsh/base` terminal marks (`[✓]` / `[ ]` / `[-]`) |
 | `Radio` | 3×3 pixel well | `nsh/base` terminal mark (`[●]` / `[ ]`), custom mark omitted |
 | `Slider` | 2.5px rail + box thumb | `nsh/base` terminal track (`━` / `─` / `●`), perpendicular root so the track fills |
 | `Tabs` | underline pixel strip, closable tabs and `+N` overflow | selected reversed band from `nsh/base`; custom strip omitted, one-row close/status text and overflow menu kept |

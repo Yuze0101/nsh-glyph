@@ -965,64 +965,64 @@
       "bytes": 862
     },
     "composer/shell/dark.gui.png": {
-      "sha256": "da20135db6f83b4efb1f4cf35be0b8cc60b0f1606b2468f7f5e8388481ce9324",
-      "bytes": 12786
+      "sha256": "a95344735a84646fb9e5ec480b87689d02dd664dbc6d970731b0018aa4427ea5",
+      "bytes": 16045
     },
     "composer/shell/dark.tui.80x24.cells.json": {
-      "sha256": "5ffe27d88f08fd9011d4a0bfaebd4bd6ef7cd2041232ffa5556b7b294c0794ec",
-      "bytes": 13562
+      "sha256": "27d27913806483d814e9baf6c9b4d284c87f933a31f06a4ce3eaad6bb31b106b",
+      "bytes": 16818
     },
     "composer/shell/dark.tui.80x24.txt": {
-      "sha256": "90d5afcaecefc97afa18f60ea4ee8d3921686ae20eb8e9f0f2a93a6c02635234",
-      "bytes": 763
+      "sha256": "46079043e30005cf80b56e939fc96d328f6822ad65399dd5e3d14bd22909b6fa",
+      "bytes": 847
     },
     "composer/shell/dark.tui.cells.json": {
-      "sha256": "8f7b3eada334bec2ba3f0096cd9713e6ed55ac93ffad59faeb90db1dfe24e62e",
-      "bytes": 18195
+      "sha256": "1c8db6f114c9bc9b4038a7b7c0ccbc0f02ad29d92c621ae0394e10808fd0c39c",
+      "bytes": 21460
     },
     "composer/shell/dark.tui.txt": {
-      "sha256": "40bd1764ccb0bc2eb5036b25ecb5405610baef6e2507bbafd5db1f5dbd0dceac",
-      "bytes": 860
+      "sha256": "fcc1fe715edfadcf6f26efd64d9fbb32fc3d60f7d53f888b6303fd1bc4ef244e",
+      "bytes": 953
     },
     "composer/shell/gui.png": {
-      "sha256": "71c1a15844fe7b2e30d2c6f77316e8bec67674110236b6fad29151a68f5f9308",
-      "bytes": 12807
+      "sha256": "a23172217914473c87e9a0e4645e6a06ca9a58328c02589b216642c31662b7da",
+      "bytes": 16097
     },
     "composer/shell/mono.gui.png": {
-      "sha256": "a1f0fa566facc23a42d2465bf7bf17f676419e36a1b6f467d1f0cbc1347e89d7",
-      "bytes": 12530
+      "sha256": "b34ccc55ce052f507ba821a7f169a1b09ce35f9b1d41bd66f35070814d56c747",
+      "bytes": 15740
     },
     "composer/shell/mono.tui.80x24.cells.json": {
-      "sha256": "7288272d463bc1c10180ea65f0810b19592f17eba08da0581f96833b3d41c1fb",
-      "bytes": 14491
+      "sha256": "4160e719d1205eea64d52b6ad3a08517a2b4248b8267345ebffd51331f42b01d",
+      "bytes": 17759
     },
     "composer/shell/mono.tui.80x24.txt": {
-      "sha256": "44ec30795c9e59c68684fd6e5aad55b27c9a10061ca11b712d4081fe18faeb42",
-      "bytes": 775
+      "sha256": "31340b40ac0eddc6cd146ab3e80b5e23c93ef92647e66da5718189c03e6211e1",
+      "bytes": 860
     },
     "composer/shell/mono.tui.cells.json": {
-      "sha256": "09d88b834560bd6b4b330857089c14bd189f564fb67c52052a38aff1e8762d51",
-      "bytes": 19106
+      "sha256": "8c34c157d4bf4b43ff6569515a85a427464bbb784f10206a49e40cb592f38713",
+      "bytes": 22381
     },
     "composer/shell/mono.tui.txt": {
-      "sha256": "3f5118db1458dcaf3338649aa913e8c048c23aa41539431afdb81fa015acb2c4",
-      "bytes": 854
+      "sha256": "9bcbb064ca753f7db42089544bcd0aceb4febc7da98529f628ccef698ce27af0",
+      "bytes": 946
     },
     "composer/shell/tui.80x24.cells.json": {
-      "sha256": "412b264c27de7a6c260e3ccf8411a7e7bd8fb08238cdc8df2780d21efabf5a10",
-      "bytes": 13563
+      "sha256": "d1854e7cd38f664d3b87bb22c3fc4585bf79181f96045ded7ba2dbcb17ffaf47",
+      "bytes": 16819
     },
     "composer/shell/tui.80x24.txt": {
-      "sha256": "90d5afcaecefc97afa18f60ea4ee8d3921686ae20eb8e9f0f2a93a6c02635234",
-      "bytes": 763
+      "sha256": "46079043e30005cf80b56e939fc96d328f6822ad65399dd5e3d14bd22909b6fa",
+      "bytes": 847
     },
     "composer/shell/tui.cells.json": {
-      "sha256": "e9c9f28e76d7edc6db136d78dcd5d466230b066158a8b2c3c161f5f38b617c10",
-      "bytes": 18196
+      "sha256": "8c1ef69389ac8bc8967607359eda20b4e3ace0932697a951829eef31fc13268c",
+      "bytes": 21461
     },
     "composer/shell/tui.txt": {
-      "sha256": "40bd1764ccb0bc2eb5036b25ecb5405610baef6e2507bbafd5db1f5dbd0dceac",
-      "bytes": 860
+      "sha256": "fcc1fe715edfadcf6f26efd64d9fbb32fc3d60f7d53f888b6303fd1bc4ef244e",
+      "bytes": 953
     },
     "composer/slots/dark.gui.png": {
       "sha256": "6a07f384e3f8cb835a70f6280394d669d050de104d47849e173ff6466167ccec",
@@ -3125,8 +3125,8 @@
       "bytes": 100
     },
     "switch/disabled/dark.gui.png": {
-      "sha256": "daafe4b798796860c4891580cd93ec9d1c963d3885c11780d4a4b07b66e43bbf",
-      "bytes": 10983
+      "sha256": "b76673d57e8cf64c733d306cba2ad1dc918ef9832d76d156c05f01b2a74449e6",
+      "bytes": 11196
     },
     "switch/disabled/dark.tui.80x24.cells.json": {
       "sha256": "d8c9f6664fafc8bd8531230f740d64a078b93c5a04c1bc897f8df12687552347",
@@ -3145,12 +3145,12 @@
       "bytes": 108
     },
     "switch/disabled/gui.png": {
-      "sha256": "78a88bf5ba0bcc17b88f28011c1cb98da99150d2102c2254fce36f625e3e233f",
-      "bytes": 10995
+      "sha256": "3a644b05b3f91517bd79271047d5c08cd91dd68fb0ded6ce995ea25337a906c0",
+      "bytes": 11203
     },
     "switch/disabled/mono.gui.png": {
-      "sha256": "9aa43cceb96bc334e92376008b7f710b0eff42d6298ae78f341ad5e4e227606d",
-      "bytes": 10895
+      "sha256": "6aa773993467abaa04020773daed861a343be05968c7e426f4438e308733fd6d",
+      "bytes": 11133
     },
     "switch/disabled/mono.tui.80x24.cells.json": {
       "sha256": "c05324e798f6585fd34196271ddc1d52bdc372d25a1542f99dea81442ef3530c",
@@ -3185,8 +3185,8 @@
       "bytes": 108
     },
     "switch/off/dark.gui.png": {
-      "sha256": "026c204663a7804e0577b914b50520f65e36bca4e338c266a3ab381594ed4fc5",
-      "bytes": 10789
+      "sha256": "be7030fb857b29266d8fdf23c1bd24345155cddbd8e73f9faf57b2e5ee26837f",
+      "bytes": 10925
     },
     "switch/off/dark.tui.80x24.cells.json": {
       "sha256": "5b7a30b0637ace1890f90c8cb066e23febc6bc8e73688b63753ef601f5e4a39e",
@@ -3205,12 +3205,12 @@
       "bytes": 103
     },
     "switch/off/gui.png": {
-      "sha256": "e11bb81c129e26eddf8f7a9034ddf61178ea0b31e688d202a6d738a7c1b83fb9",
-      "bytes": 10802
+      "sha256": "4a468577aa3503ddf8e2cf3ab7848eaa2030ca92ea8eddb2da8d1a14cfad5214",
+      "bytes": 10955
     },
     "switch/off/mono.gui.png": {
-      "sha256": "f1a98ad8ed250f1f6715465e8c190df04e479e634a4b4b6a523c857ac7c3b70e",
-      "bytes": 10651
+      "sha256": "5c224abd594d835cebc1af64b4917cb1f03a30bd9fcf62724622fca7fa741e54",
+      "bytes": 10708
     },
     "switch/off/mono.tui.80x24.cells.json": {
       "sha256": "f5bde923c7f53272cc059820357c9aaa4b2e585c374fe5a7911415b3378e94df",
@@ -3245,8 +3245,8 @@
       "bytes": 103
     },
     "switch/on/dark.gui.png": {
-      "sha256": "88ca4ff099a9a6a47ff9ac59f732942a4e1ada48b23f9d608fa5543e2bed410c",
-      "bytes": 10771
+      "sha256": "60ec90517c10732b471915d3ddac1e99d873aa9c2bdef8d60f92af92ee4877cb",
+      "bytes": 10715
     },
     "switch/on/dark.tui.80x24.cells.json": {
       "sha256": "a77ebbbe59b81ed26864767dd6b663885e7870a2656f664c21bcb1edfeabea16",
@@ -3265,12 +3265,12 @@
       "bytes": 106
     },
     "switch/on/gui.png": {
-      "sha256": "e602f9149181d22e1a4bc87156fbf88293d9ad3ae670f5e5166aca9c6a0a2e70",
-      "bytes": 10709
+      "sha256": "464ed88e37b4e067717286bd4cac9b3d3776700e76b4761cf62bdac38923c63d",
+      "bytes": 10729
     },
     "switch/on/mono.gui.png": {
-      "sha256": "935f092ba0f9059845e5eb3cd1acf3883e0442376b51daec671936b2f7e6f8c4",
-      "bytes": 10520
+      "sha256": "a50a4645e6b92b992c9ea20ab5999f41aedcf6c74f2a312fd0636e003b34766b",
+      "bytes": 10559
     },
     "switch/on/mono.tui.80x24.cells.json": {
       "sha256": "e444e06095f793963e846389d54b554702dcd86eeb83488e889ada92ebec3640",
