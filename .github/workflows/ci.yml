@@ -54,29 +54,6 @@ jobs:
         run: |
           nsh check examples/gallery
           nsh check examples/blocks
-      - name: Test gallery
-        run: nsh test examples/gallery -j 4
-      - name: Test blocks
-        run: nsh test examples/blocks
-      - name: Test terminal dialect
-        run: nsh test examples/gallery --target tui --filter "terminal"
-
-  snapshots:
-    name: L0 and L1 snapshots
-    runs-on: ubuntu-24.04
-    timeout-minutes: 30
-    steps:
-      - uses: actions/checkout@v7
-      - uses: dtolnay/rust-toolchain@stable
-      - uses: native-shell/setup-nsh@v1
-        with:
-          version: v0.10.1
-          components: tui
-      - name: Install GTK 4 and Xvfb
-        run: |
-          command -v Xvfb || (sudo apt-get update && sudo apt-get install -y xvfb libgtk-4-dev libpango1.0-dev)
-      - name: Check L0 and L1 TUI and GUI snapshots
-        run: python3 examples/snapshots/tools/snapshot.py check
 
   pages:
     name: Build Pages

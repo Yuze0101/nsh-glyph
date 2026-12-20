@@ -115,7 +115,7 @@
         {
           "col": 4,
           "len": 3,
-          "fg": "foreground",
+          "fg": "accent-foreground",
           "bg": "secondary",
           "bold": true,
           "dim": false,

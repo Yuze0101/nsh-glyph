@@ -2045,28 +2045,28 @@
       "bytes": 312
     },
     "notice-banner/warning/dark.gui.png": {
-      "sha256": "4db9f70a7e6d13493c89e5887decac14221a02b66a5b75a517137b87e045bf53",
-      "bytes": 14833
+      "sha256": "778b234b7921f5e86d5b47ef067b1bf7425e26459601af093166d599ad78c688",
+      "bytes": 14829
     },
     "notice-banner/warning/dark.tui.80x24.cells.json": {
-      "sha256": "8e009a1b68e77fc5c3ae704f44edfe46cc5f0fd5f5471788db66749e6e1eb89e",
-      "bytes": 11172
+      "sha256": "a919b17067879a2bcdf43ed4d96fa23a3c78a5ad094d8ccbb6a8564a64d90d40",
+      "bytes": 11179
     },
     "notice-banner/warning/dark.tui.80x24.txt": {
       "sha256": "6582009d359085a6506c1beb86ca63ba1196682f4e55d048841990d2e29b5866",
       "bytes": 188
     },
     "notice-banner/warning/dark.tui.cells.json": {
-      "sha256": "4a01322f6bec95744e7f8131c98dcafa1d7bdedf0595e1fe7c850aeef9aca1bb",
-      "bytes": 15725
+      "sha256": "8955dae5c7170f7b2a72367f54e30477abbc431b0ff1875e1d59483b24a62d26",
+      "bytes": 15732
     },
     "notice-banner/warning/dark.tui.txt": {
       "sha256": "b7e19babc8644aae51ef5ecf6c8d88229d6801184c6d035825940a1c72ded8db",
       "bytes": 204
     },
     "notice-banner/warning/gui.png": {
-      "sha256": "d4f36baa40f986257f08ef77f53a77e2f396b714fe30e2e4d778783899dda58a",
-      "bytes": 14940
+      "sha256": "dbf0fea84aef5a0f1504efc0f5996ad62760116b2ae9548e9a546213858a4501",
+      "bytes": 14966
     },
     "notice-banner/warning/mono.gui.png": {
       "sha256": "2bede0c29cf4ff8bc4cb4fc612c8102792c099a53b0cf1762a43244805216e90",
@@ -2089,16 +2089,16 @@
       "bytes": 205
     },
     "notice-banner/warning/tui.80x24.cells.json": {
-      "sha256": "9b11e8cac3beec48defd02b54b468e067c537851f2d37ce6b89a1f1acad8156c",
-      "bytes": 11173
+      "sha256": "85995c9df031252e713a7b68bf55c28ea7ade9057f6d26b7db93aa08aae29817",
+      "bytes": 11180
     },
     "notice-banner/warning/tui.80x24.txt": {
       "sha256": "6582009d359085a6506c1beb86ca63ba1196682f4e55d048841990d2e29b5866",
       "bytes": 188
     },
     "notice-banner/warning/tui.cells.json": {
-      "sha256": "1765cdd8a537b5d9e81ee9be2b05bb153c8e6b00cbf564b440cc7e45461cfe7a",
-      "bytes": 15726
+      "sha256": "92950c43efa68b99445fc5427ed032ea06dc385dae06861a660d1bc10c9263e0",
+      "bytes": 15733
     },
     "notice-banner/warning/tui.txt": {
       "sha256": "b7e19babc8644aae51ef5ecf6c8d88229d6801184c6d035825940a1c72ded8db",

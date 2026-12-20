@@ -47,7 +47,7 @@ impl NoticeTone {
         match self {
             NoticeTone::Info => ("border-l-foreground", "text-foreground"),
             NoticeTone::Success => ("border-l-primary", "text-primary"),
-            NoticeTone::Warning => ("border-l-foreground", "text-foreground"),
+            NoticeTone::Warning => ("border-l-primary", "text-primary"),
             NoticeTone::Danger => ("border-l-destructive", "text-destructive"),
         }
     }
@@ -224,6 +224,23 @@ mod tests {
         assert_eq!(NoticeTone::Success.symbol(), "[OK]");
         assert_eq!(NoticeTone::Warning.symbol(), "[~]");
         assert_eq!(NoticeTone::Danger.symbol(), "[!]");
+        assert_eq!(
+            NoticeTone::Info.classes(),
+            ("border-l-foreground", "text-foreground")
+        );
+        assert_eq!(
+            NoticeTone::Success.classes(),
+            ("border-l-primary", "text-primary")
+        );
+        assert_eq!(
+            NoticeTone::Warning.classes(),
+            ("border-l-primary", "text-primary"),
+            "warning shares the single signal accent with success; the [~] symbol and word keep them apart"
+        );
+        assert_eq!(
+            NoticeTone::Danger.classes(),
+            ("border-l-destructive", "text-destructive")
+        );
         assert_ne!(
             NoticeTone::Danger.classes(),
             NoticeTone::Success.classes(),
