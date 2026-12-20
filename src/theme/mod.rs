@@ -134,6 +134,46 @@ mod tests {
     }
 
     #[test]
+    fn built_in_themes_share_the_cross_platform_font_stacks() {
+        const MONO: &str = "\"JetBrains Mono\", \"JetBrainsMono Nerd Font\", Menlo, Consolas, \"SF Mono\", \"Noto Sans Mono CJK SC\", \"PingFang SC\", \"Microsoft YaHei\", \"Liberation Mono\", monospace";
+        const DISPLAY: &str = "\"Doto\", \"JetBrains Mono\", \"JetBrainsMono Nerd Font\", Menlo, Consolas, \"SF Mono\", \"Noto Sans Mono CJK SC\", \"PingFang SC\", \"Microsoft YaHei\", monospace";
+
+        for theme in THEMES {
+            let parsed = nsh_base::Theme::from_json(theme.file)
+                .unwrap_or_else(|error| panic!("theme {} does not parse: {error}", theme.id));
+            assert_eq!(
+                parsed.font("font-mono").as_deref(),
+                Some(MONO),
+                "{}",
+                theme.id
+            );
+            assert_eq!(
+                parsed.font("font-display").as_deref(),
+                Some(DISPLAY),
+                "{}",
+                theme.id
+            );
+        }
+
+        let families: Vec<_> = nsh_core::font_families(MONO).collect();
+        assert_eq!(
+            families,
+            [
+                nsh_core::FamilyName::Named("JetBrains Mono"),
+                nsh_core::FamilyName::Named("JetBrainsMono Nerd Font"),
+                nsh_core::FamilyName::Named("Menlo"),
+                nsh_core::FamilyName::Named("Consolas"),
+                nsh_core::FamilyName::Named("SF Mono"),
+                nsh_core::FamilyName::Named("Noto Sans Mono CJK SC"),
+                nsh_core::FamilyName::Named("PingFang SC"),
+                nsh_core::FamilyName::Named("Microsoft YaHei"),
+                nsh_core::FamilyName::Named("Liberation Mono"),
+                nsh_core::FamilyName::Monospace,
+            ]
+        );
+    }
+
+    #[test]
     fn themes_have_unique_ids_and_names() {
         let ids: Vec<_> = THEMES.iter().map(|theme| theme.id).collect();
         let names: Vec<_> = THEMES.iter().map(|theme| theme.name).collect();
