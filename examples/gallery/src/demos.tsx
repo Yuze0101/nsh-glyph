@@ -378,6 +378,10 @@ const gallerySessionTabs = signal<GallerySessionTab[]>([
 ]);
 const gallerySessionTab = signal("s1");
 const gallerySessionLog = signal("SESSIONS / 9 open · 6 inline +3 overflow");
+const galleryTabOrderProbe = signal(["a", "b", "c", "d", "e", "f", "g"]);
+const galleryTabOrderSelected = signal("a");
+const galleryTabOrderLog = signal("PROBE / 7 tabs · 6 inline +1 overflow");
+const galleryTabOrderRefs = new Map<string, { focus(): void }>();
 let galleryClosedSessions: GallerySessionTab[] = [];
 const segmentedMode = signal(["plan"]);
 const commandLog = signal("COMMAND / idle");
@@ -5272,6 +5276,73 @@ function NavigationDemo(props: { kind: string }) {
                   />
                 </View>
                 <Mono>{gallerySessionLog()}</Mono>
+              </View>
+            </MatrixPanel>
+            <MatrixPanel
+              title="Order probe"
+              note="Middle insert · 6 inline + overflow · Alt+←→ reorder"
+            >
+              <View class="w-full gap-3">
+                <Tabs
+                  value={galleryTabOrderSelected()}
+                  reorderable
+                  onValueChange={(event) => galleryTabOrderSelected.set(event.value)}
+                  onReorder={(event) => {
+                    galleryTabOrderProbe.set(event.order);
+                    galleryTabOrderLog.set(`PROBE REORDER / ${event.order.join(" < ")}`);
+                  }}
+                >
+                  <TabsList maxVisible={6} accessibilityLabel="Order probe tabs">
+                    {galleryTabOrderProbe().map((id) => (
+                      <TabsTrigger
+                        value={id}
+                        label={id}
+                        focusable={id === galleryTabOrderSelected()}
+                        ref={(node) => {
+                          galleryTabOrderRefs.set(id, node);
+                        }}
+                      />
+                    ))}
+                  </TabsList>
+                  {galleryTabOrderProbe().map((id) => (
+                    <TabsContent value={id}>
+                      <Mono>{`PROBE PANEL / ${id}`}</Mono>
+                    </TabsContent>
+                  ))}
+                </Tabs>
+                <View class="flex-row flex-wrap items-center gap-2">
+                  <Button
+                    label="Insert mid"
+                    size="xs"
+                    variant="outline"
+                    onPress={() => {
+                      const current = galleryTabOrderProbe();
+                      if (current.includes("x")) return;
+                      const next = [current[0], "x", ...current.slice(1)];
+                      galleryTabOrderProbe.set(next);
+                      galleryTabOrderLog.set(`PROBE / insert x → ${next.join(" ")}`);
+                    }}
+                  />
+                  <Button
+                    label="Reset probe"
+                    size="xs"
+                    variant="ghost"
+                    onPress={() => {
+                      galleryTabOrderProbe.set(["a", "b", "c", "d", "e", "f", "g"]);
+                      galleryTabOrderSelected.set("a");
+                      galleryTabOrderLog.set("PROBE / reset · 7 tabs");
+                    }}
+                  />
+                  <Button
+                    label="Focus selected tab"
+                    size="xs"
+                    variant="ghost"
+                    onPress={() => {
+                      galleryTabOrderRefs.get(galleryTabOrderSelected())?.focus();
+                    }}
+                  />
+                </View>
+                <Mono>{galleryTabOrderLog()}</Mono>
               </View>
             </MatrixPanel>
           </View>

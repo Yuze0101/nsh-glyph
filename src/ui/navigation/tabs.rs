@@ -71,11 +71,18 @@ struct TabEntry {
     label: SharedString,
 }
 
-type TabMount = (Rc<()>, SharedString);
+#[derive(Clone, Copy)]
+struct ChildIndex(Prop<u32>);
+
+struct TabMount {
+    token: Rc<()>,
+    value: SharedString,
+    label: SharedString,
+    index: Option<Prop<u32>>,
+}
 
 #[derive(Clone)]
 struct TabRegistry {
-    entries: Rc<RefCell<Vec<TabEntry>>>,
     mounted: Rc<RefCell<Vec<TabMount>>>,
     reconcile_scheduled: Rc<Cell<bool>>,
     version: Signal<u32>,
@@ -84,107 +91,125 @@ struct TabRegistry {
 impl TabRegistry {
     fn new() -> Self {
         Self {
-            entries: Rc::new(RefCell::new(Vec::new())),
             mounted: Rc::new(RefCell::new(Vec::new())),
             reconcile_scheduled: Rc::new(Cell::new(false)),
             version: signal(0),
         }
     }
 
-    fn bump(&self) {
-        if let Some(current) = self.version.try_get() {
-            let _ = self.version.try_set(current.wrapping_add(1));
-        }
-    }
-
-    fn register(&self, token: &Rc<()>, value: SharedString, label: SharedString) {
-        {
-            let mut mounted = self.mounted.borrow_mut();
-            if let Some(entry) = mounted
-                .iter_mut()
-                .find(|(current, _)| Rc::ptr_eq(current, token))
-            {
-                entry.1 = value.clone();
-            } else {
-                mounted.push((token.clone(), value.clone()));
-            }
-        }
-        {
-            let mut entries = self.entries.borrow_mut();
-            if let Some(entry) = entries.iter_mut().find(|entry| entry.value == value) {
-                entry.label = label;
-            } else {
-                entries.push(TabEntry { value, label });
-            }
-        }
-        self.schedule_reconcile();
-    }
-
-    fn unregister(&self, token: &Rc<()>) {
-        {
-            let mut mounted = self.mounted.borrow_mut();
-            mounted.retain(|(current, _)| !Rc::ptr_eq(current, token));
-        }
-        self.schedule_reconcile();
-    }
-
-    fn schedule_reconcile(&self) {
+    fn schedule_bump(&self) {
         if self.reconcile_scheduled.replace(true) {
             return;
         }
-        let entries = self.entries.clone();
-        let mounted = self.mounted.clone();
         let scheduled = self.reconcile_scheduled.clone();
         let version = self.version;
         nsh_core::element::after_render(move || {
             scheduled.set(false);
-            let live_values: Vec<SharedString> = mounted
-                .borrow()
-                .iter()
-                .map(|(_, value)| value.clone())
-                .collect();
-            entries
-                .borrow_mut()
-                .retain(|entry| live_values.iter().any(|value| value == &entry.value));
             if let Some(current) = version.try_get() {
                 let _ = version.try_set(current.wrapping_add(1));
             }
         });
     }
 
-    fn position(&self, value: &str) -> Option<usize> {
-        self.entries
+    fn register(
+        &self,
+        token: &Rc<()>,
+        value: SharedString,
+        label: SharedString,
+        index: Option<Prop<u32>>,
+    ) {
+        let changed = {
+            let mut mounted = self.mounted.borrow_mut();
+            match mounted
+                .iter_mut()
+                .find(|mount| Rc::ptr_eq(&mount.token, token))
+            {
+                Some(mount) => {
+                    let changed = mount.value != value || mount.label != label;
+                    mount.value = value;
+                    mount.label = label;
+                    if mount.index.is_none() {
+                        mount.index = index;
+                    }
+                    changed
+                }
+                None => {
+                    mounted.push(TabMount {
+                        token: token.clone(),
+                        value,
+                        label,
+                        index,
+                    });
+                    true
+                }
+            }
+        };
+        if changed {
+            self.schedule_bump();
+        }
+    }
+
+    fn unregister(&self, token: &Rc<()>) {
+        let removed = {
+            let mut mounted = self.mounted.borrow_mut();
+            let before = mounted.len();
+            mounted.retain(|mount| !Rc::ptr_eq(&mount.token, token));
+            mounted.len() != before
+        };
+        if removed {
+            self.schedule_bump();
+        }
+    }
+
+    fn position_changed(&self) {
+        self.schedule_bump();
+    }
+
+    fn ordered(&self) -> Vec<TabEntry> {
+        let mut rows: Vec<(Option<usize>, usize, TabEntry)> = self
+            .mounted
             .borrow()
+            .iter()
+            .enumerate()
+            .map(|(ordinal, mount)| {
+                (
+                    mount.index.map(|index| index.get() as usize),
+                    ordinal,
+                    TabEntry {
+                        value: mount.value.clone(),
+                        label: mount.label.clone(),
+                    },
+                )
+            })
+            .collect();
+        rows.sort_by_key(|(index, ordinal, _)| (index.is_none(), index.unwrap_or(0), *ordinal));
+        let mut out: Vec<TabEntry> = Vec::with_capacity(rows.len());
+        for (_, _, entry) in rows {
+            if !out.iter().any(|seen| seen.value == entry.value) {
+                out.push(entry);
+            }
+        }
+        out
+    }
+
+    fn position(&self, value: &str) -> Option<usize> {
+        self.ordered()
             .iter()
             .position(|entry| entry.value.as_str() == value)
     }
 
-    fn visible(&self) -> Vec<TabEntry> {
-        self.entries.borrow().clone()
-    }
-
     fn order(&self) -> Vec<SharedString> {
-        self.entries
-            .borrow()
-            .iter()
-            .map(|entry| entry.value.clone())
+        self.ordered()
+            .into_iter()
+            .map(|entry| entry.value)
             .collect()
     }
 
     fn move_entry(&self, from: usize, to: usize) -> Vec<SharedString> {
-        let order = {
-            let mut entries = self.entries.borrow_mut();
-            if from < entries.len() && to < entries.len() && from != to {
-                let moved = entries.remove(from);
-                entries.insert(to, moved);
-            }
-            entries
-                .iter()
-                .map(|entry| entry.value.clone())
-                .collect::<Vec<_>>()
-        };
-        if from != to {
-            self.bump();
+        let mut order = self.order();
+        if from < order.len() && to < order.len() && from != to {
+            let moved = order.remove(from);
+            order.insert(to, moved);
         }
         order
     }
@@ -365,8 +390,28 @@ pub fn TabsList(props: TabsListProps, _cx: Scope<NoEvent>) -> impl IntoElement {
         }))
         .accessibility_label(props.accessibility_label)
         .app_class(move || Some(list_classes(props.variant.get(), orientation)))
-        .child(props.children)
+        .children_each(props.children, |child, at| {
+            tab_position()
+                .index(Prop::bind(move || at.index() as u32))
+                .child(child)
+        })
         .child(overflow_control(tabs, max_visible))
+}
+
+/// Props for [`TabPosition`].
+#[derive(Debug, Clone, PartialEq, Props)]
+struct TabPositionProps {
+    /// The child's current index among the tab list's children.
+    index: Prop<u32>,
+    /// The tab trigger.
+    children: Prop<Children>,
+}
+
+/// Places one child of a [`TabsList`] and provides its current index.
+#[component]
+fn TabPosition(props: TabPositionProps, _cx: Scope<NoEvent>) -> impl IntoElement {
+    provide_context(ChildIndex(props.index));
+    view().child(props.children)
 }
 
 fn overflow_control(tabs: Option<TabsContext>, max_visible: Prop<u32>) -> AnyElement {
@@ -376,7 +421,7 @@ fn overflow_control(tabs: Option<TabsContext>, max_visible: Prop<u32>) -> AnyEle
     dynamic(move || {
         let _ = tabs.registry.version.get();
         let max = max_visible.get().max(1) as usize;
-        let entries = tabs.registry.visible();
+        let entries = tabs.registry.ordered();
         if entries.len() <= max {
             return None;
         }
@@ -464,6 +509,7 @@ pub fn TabsTrigger(props: TabsTriggerProps, _cx: Scope<NoEvent>) -> impl IntoEle
     let value = props.value;
     let label = props.label;
     let token = Rc::new(());
+    let child_index = use_context::<ChildIndex>().map(|index| index.0);
     if let Some(context) = &tabs {
         let initial_value = value.get_untracked();
         let initial_label = label
@@ -471,14 +517,24 @@ pub fn TabsTrigger(props: TabsTriggerProps, _cx: Scope<NoEvent>) -> impl IntoEle
             .unwrap_or_else(|| initial_value.clone());
         context
             .registry
-            .register(&token, initial_value, initial_label);
+            .register(&token, initial_value, initial_label, child_index);
         let effect_registry = context.registry.clone();
         let effect_token = token.clone();
         effect(move || {
             let current = value.get();
             let current_label = label.get().unwrap_or_else(|| current.clone());
-            effect_registry.register(&effect_token, current, current_label);
+            effect_registry.register(&effect_token, current, current_label, child_index);
         });
+        if let Some(index) = child_index {
+            let last_index = stored(untracked(|| index.get()));
+            let index_registry = context.registry.clone();
+            effect(move || {
+                let current = index.get();
+                if last_index.replace(current) != current {
+                    index_registry.position_changed();
+                }
+            });
+        }
         let cleanup_registry = context.registry.clone();
         cleanup(move || cleanup_registry.unregister(&token));
     }
