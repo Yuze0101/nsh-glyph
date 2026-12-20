@@ -39,7 +39,7 @@ by the terminal painter rather than imitated.
 | `Switch` / `Checkbox` | 32×18 rectangular track with square thumb / pixel well | `nsh/base` terminal marks (`[✓]` / `[ ]` / `[-]`) |
 | `Radio` | 3×3 pixel well | `nsh/base` terminal mark (`[●]` / `[ ]`), custom mark omitted |
 | `Slider` | 2.5px rail + box thumb | `nsh/base` terminal track (`━` / `─` / `●`), perpendicular root so the track fills |
-| `Tabs` | underline pixel strip | selected reversed band from `nsh/base`; custom strip omitted |
+| `Tabs` | underline pixel strip, closable tabs and `+N` overflow | selected reversed band from `nsh/base`; custom strip omitted, one-row close/status text and overflow menu kept |
 | `Separator` | 1px filled rule | `─` row / `│` column sized to the Cell grid |
 | `StatusLine` | 8px filled dot | `●` / `○` glyph in the tone's ink |
 | `DropdownMenu` / `ContextMenu` / `Menubar` checkable items | 3×3 pixel well | `nsh/base` menu mark at the row's end (`✓` / `●`) |
@@ -81,6 +81,46 @@ by the terminal painter rather than imitated.
 | `Tree` file mode | Pixelarticons folder/file, chevrons, status letters and marks | `▸`/`▾`, M/A/D letters, ± counts, `[✓]`/`[ ]`, loading/error text |
 | `ToggleGroup` segmented | joined 1px border, ink-filled active segment, optional dot | `[Plan] Act` bracket styling, bold active, same disabled reason |
 | `DiffView` P0 | scope toolbar, reviewed bar, Accept/Reject hunk buttons, summary strip | unified Cells below 80 columns, text tabs/marks/hunk actions, same events |
+
+### P1 agent surface mappings
+
+| Component | GUI dialect | Terminal dialect |
+|---|---|---|
+| `HintNote` | `[i]` title, numbered options, inline details and read collapse | same `[i]`/1–9/Enter/Esc marks, wrapped text and one-row read state |
+| `PasteChip` | `Pasted text #N · M lines` chip, expandable numbered raw text, remove | same chip text, `▸`/`▾` state, numbered lines and `[OK]`/`×` actions |
+| `ImageAttachmentCard` | square thumbnail/placeholder, dimensions, byte before/after, status | `[IMG]`/`[TXT]`/`[PDF]` placeholder, dimensions, byte readings and status words |
+| `DraftChip` | saved time, restore and dismiss, hidden when empty | one-row saved time and text actions, hidden when empty |
+| `StepGroup` | collapsible group header, `›` step rows, forced-open failures | same `▸`/`▾` header, `›` rows and `[!]` failure reason without pixel icons |
+| `KeyValueList` | grouped left-label/right-value rows, right-aligned tabular values | same left/right Cell columns, `—` unknown value and `::` footer |
+| `CommentThread` | anchor, comment headers, pending/resolved, drift, quote, composer | text thread with `[✓]`/`●`/`[~]` marks, resolved collapse and native input |
+| `ChangeSummary` | file count, `+N −M`, undo and action slot, hidden at zero | same one-row `3 files · +66 −12` text and undo action |
+| `FilterBar` | scope/status controls, search, active count, clear, empty result | `/` search icon, bracket segmented scopes and status chips, same clear/empty text |
+| `ViewToolbar` | search, filter menu, show-all, export, actions, narrow icon folding | text labels, `/` search icon, same filter menu and show-all state |
+| `FindBar` | match count, previous/next, `Aa`/`.*`, error, close | same count and text buttons, `n`/`p` keys and inline error suggestion |
+| `AnchorRail` | right-edge turn ticks, status glyphs, hover labels, jump highlight | hidden in terminal so it never covers text |
+| `SettingsList` | page title, groups, rows with right controls, keyword search, disabled reasons | same text groups, search field, row descriptions, control slots and reasons |
+| `ThemeSwatches` | mini-workbench previews, current `[✓]`, hover preview, Auto, disabled reasons | `[Current]` text marker, theme names/descriptions and palette labels, no color-only cue |
+| `PermissionCard` | status line, real notification triggers, request/test/disable/settings actions | same `[OK]`/`[!]`/`[~]` status, trigger list, text actions and unsupported reason |
+| `CommandMeta` | description, wrapped command, cwd, duration, background/kill/output actions | `$` command row, tail/middle-truncated cwd, `●`/`[OK]`/`[!]`/`[BG]` marks and text actions |
+
+### P1 enhancement states
+
+- `Trace` collapsible groups keep the `▸`/`▾` summary row, step count, duration
+  and `[!]` failure marker in Cells; failures stay forced open.
+- `MessageScroller` keeps the same follow state, jump button with `· N new`
+  count, `End` key and latest highlight behavior on a Cell scroll view.
+- `Toast` keeps the three-item stack, same-id replacement, timer pause and
+  every `[OK]`/`[!]`/`[~]`/`[i]` tone in the terminal.
+- `Composer` keeps `! SHELL`, `[~] WAITING`, `[!] INVALID`, ghost text and
+  disabled reasons as text on its native terminal input.
+- `QueueList` keeps inserted correction numbers, `●` insert note, withdraw
+  action and 2-second confirmation fade (immediate under reduced motion).
+- `Progress` keeps the terminal bar and renders the P1 label slot with the
+  same screen-reader count and completion copy.
+- `Tabs` keeps Delete close, `+N` overflow, unread/running words, and
+  Alt+←→ reorder in the one-row terminal tab list.
+- `Breadcrumb` keeps middle truncation and `Copy`/`[OK]` receipt as text in
+  the terminal trail.
 
 ## Preview
 

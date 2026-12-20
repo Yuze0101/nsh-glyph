@@ -55,6 +55,18 @@ impl OpenContext {
         (self.set)(open)
     }
 
+    /// Keeps the context open while `forced` is true.
+    pub(crate) fn force_when(self, forced: impl Fn() -> bool + 'static) -> Self {
+        let open = self.get.clone();
+        let forced = std::rc::Rc::new(forced);
+        Self {
+            get: std::rc::Rc::new(move || open() || forced()),
+            set: self.set,
+            title: self.title,
+            description: self.description,
+        }
+    }
+
     pub(crate) fn register_title(&self, title: impl Fn() -> Option<SharedString> + 'static) {
         let slot = self.title;
         effect(move || {

@@ -1074,6 +1074,234 @@ import { Button, Composer } from "nsh-glyph";
   onSelect={(event) => openFile(event.id)}
   onReviewedChange={(event) => markReviewed(event.id, event.reviewed)}
 />`,
+  HintNote: `import { HintNote } from "nsh-glyph";
+
+<HintNote
+  title="Rate limit approaching"
+  body="Retries slow down after ten calls."
+  read={hintRead()}
+  options={[
+    { id: "ok", label: "Understood", kind: "read" },
+    { id: "details", label: "Details", kind: "details", details: "Limits reset every 60s." },
+    { id: "chat", label: "Chat about this", kind: "ghost" },
+  ]}
+  onChoose={(event) => chose(event.id)}
+  onDismiss={() => hintRead.set(true)}
+/>`,
+  PasteChip: `import { PasteChip } from "nsh-glyph";
+
+<PasteChip
+  id="2"
+  text={rawPaste()}
+  preview={preview()}
+  onExpand={(event) => setExpanded(event.expanded)}
+  onRemove={() => removePaste("2")}
+/>`,
+  ImageAttachmentCard: `import { ImageAttachmentCard } from "nsh-glyph";
+
+<ImageAttachmentCard
+  name="screenshot.png"
+  dimensions="1280×800"
+  bytes={1_800_000}
+  optimizedBytes={420_000}
+  thumbnail={previewSrc()}
+  status="optimized"
+  onPreview={() => openPreview()}
+  onRemove={() => removeAttachment()}
+/>`,
+  DraftChip: `import { DraftChip } from "nsh-glyph";
+
+<DraftChip
+  savedAt={draftSavedAt()}
+  restoreLabel="Restore"
+  onRestore={() => confirmRestoreDraft()}
+  onDismiss={() => discardDraft()}
+/>`,
+  StepGroup: `import { StepGroup } from "nsh-glyph";
+
+<StepGroup
+  summary="Explored 4 files · 3 searches"
+  steps={steps()}
+  defaultOpen
+  maxVisible={4}
+  onToggle={(event) => setOpen(event.open)}
+  onStepPress={(event) => openStep(event.id)}
+/>`,
+  KeyValueList: `import { KeyValueList } from "nsh-glyph";
+
+<KeyValueList
+  groups={[
+    {
+      title: "Usage",
+      rows: [
+        { label: "Input tokens", value: "12.4k" },
+        { label: "Output tokens", value: "1.8k" },
+        { label: "Unit price", value: "", unknown: true },
+      ],
+    },
+  ]}
+  footer="Unknown unit price items: 1"
+  onRowPress={(event) => inspect(event.label)}
+/>`,
+  CommentThread: `import { CommentThread } from "nsh-glyph";
+
+<CommentThread
+  anchor="src/ui/agent/composer.rs:118"
+  excerpt="if mode == Waiting"
+  comments={comments()}
+  draftValue={draft()}
+  onSubmit={(event) => addComment(event.value)}
+  onResolve={(event) => resolve(event.id)}
+  onReopen={(event) => reopen(event.id)}
+  onQuote={(event) => quote(event.anchor, event.excerpt)}
+/>`,
+  ChangeSummary: `import { ChangeSummary } from "nsh-glyph";
+
+<ChangeSummary
+  files={3}
+  added={66}
+  removed={12}
+  undoLabel="Undo these"
+  onUndo={() => undoChanges()}
+/>`,
+  FilterBar: `import { FilterBar } from "nsh-glyph";
+
+<FilterBar
+  scope={scope()}
+  status={statuses()}
+  query={query()}
+  empty={results().length === 0}
+  onChange={(event) => {
+    scope.set(event.scope);
+    statuses.set(event.status);
+    query.set(event.query);
+  }}
+  onClear={() => clearFilters()}
+/>`,
+  ViewToolbar: `import { ViewToolbar } from "nsh-glyph";
+
+<ViewToolbar
+  query={query()}
+  filters={[
+    { id: "user", label: "User prompts" },
+    { id: "tools", label: "Tool calls" },
+    { id: "errors", label: "Errors" },
+  ]}
+  activeFilter={filter()}
+  showAll={showAll()}
+  matchCount={matches().length}
+  currentIndex={1}
+  onQueryChange={(event) => query.set(event.query)}
+  onFilterChange={(event) => filter.set(event.filter)}
+  onShowAllChange={(event) => showAll.set(event.showAll)}
+  onExport={() => exportTranscript()}
+/>`,
+  FindBar: `import { FindBar } from "nsh-glyph";
+
+<FindBar
+  query={query()}
+  matchCount={count()}
+  currentIndex={current()}
+  caseSensitive={caseSensitive()}
+  regex={regex()}
+  error={patternError()}
+  onQueryChange={(event) => query.set(event.query)}
+  onNext={() => stepMatch(1)}
+  onPrev={() => stepMatch(-1)}
+  onClose={() => closeFind()}
+  onOptionsChange={(event) => {
+    caseSensitive.set(event.caseSensitive);
+    regex.set(event.regex);
+  }}
+/>`,
+  AnchorRail: `import { AnchorRail } from "nsh-glyph";
+
+<AnchorRail
+  items={[
+    { id: "t1", label: "Fix the scroll bug", status: "completed" },
+    { id: "t2", label: "Add a regression test", status: "failed" },
+    { id: "t3", label: "Summarize the diff", status: "cancelled" },
+    { id: "t4", label: "Run the gallery suite", status: "completed", current: true },
+  ]}
+  position="right"
+  onJump={(event) => jumpToTurn(event.id)}
+/>`,
+  SettingsList: `import { SettingsList } from "nsh-glyph";
+
+<SettingsList
+  title="Appearance"
+  purpose="Choose how the workbench is drawn."
+  search={search()}
+  groups={[
+    {
+      title: "GENERAL",
+      rows: [
+        {
+          id: "theme",
+          label: "Theme",
+          description: "Palette used for every surface.",
+          keywords: ["appearance", "color"],
+          control: {
+            kind: "segmented",
+            value: theme(),
+            options: [
+              { value: "system", label: "System" },
+              { value: "light", label: "Light" },
+              { value: "dark", label: "Dark" },
+            ],
+          },
+        },
+        {
+          id: "notifications",
+          label: "Notifications",
+          control: { kind: "switch", checked: notifications() },
+        },
+      ],
+    },
+  ]}
+  onChange={(event) => saveSetting(event.id, event.value)}
+  onSearchChange={(event) => search.set(event.query)}
+/>`,
+  ThemeSwatches: `import { ThemeSwatches } from "nsh-glyph";
+
+<ThemeSwatches
+  themes={[
+    { id: "auto", name: "Auto", palette: "auto", description: "Follows the system." },
+    { id: "ascii", name: "ASCII Terminal", palette: "asciiLight", description: "Paper and carbon." },
+    { id: "monochrome", name: "Monochrome", palette: "monochromeLight", description: "Black and white." },
+  ]}
+  value={theme()}
+  onPreview={(event) => previewTheme(event.id)}
+  onSelect={(event) => {
+    theme.set(event.id);
+    selectTheme(event.id);
+  }}
+/>`,
+  PermissionCard: `import { PermissionCard } from "nsh-glyph";
+
+<PermissionCard
+  status={permission()}
+  supported={supportsNotifications()}
+  labels={{ title: "Notifications" }}
+  onRequest={() => requestPermission()}
+  onTest={() => sendTestNotification()}
+  onDisable={() => disableNotifications()}
+  onOpenSettings={() => openNotificationSettings()}
+/>`,
+  CommandMeta: `import { CommandMeta } from "nsh-glyph";
+
+<CommandMeta
+  description="Run the test suite"
+  command="cargo test --all-features"
+  cwd="~/code/nsh-glyph"
+  duration="1m 04s"
+  status={status()}
+  exitCode={exitCode()}
+  background={backgrounded()}
+  onBackground={() => moveToBackground()}
+  onKill={() => killProcess()}
+  onViewOutput={() => openBackgroundOutput()}
+/>`,
 };
 
 export function usageFor(name: string): string {

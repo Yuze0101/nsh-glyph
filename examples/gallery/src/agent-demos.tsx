@@ -228,6 +228,20 @@ export function QueueListDemo() {
             onRemove={() => {}}
           />
         </Cell>
+        <Cell label="Multiple inserted" note="Numbered 1/2 · Withdraw calls back only">
+          <QueueList
+            items={[
+              { id: "m1", text: "Keep the run active while editing" },
+              { id: "m2", text: "Preserve the queued order" },
+            ]}
+            insertedIds={["m1", "m2"]}
+            withdrawLabel="Withdraw"
+            takeBackLabel="Pull"
+            deleteLabel="Drop"
+            onWithdraw={(event) => queueLog.set(`WITHDRAW / ${event.id}`)}
+            onRemove={() => {}}
+          />
+        </Cell>
         <Cell label="Empty" note="Nothing queued">
           <QueueList items={[]} />
         </Cell>
@@ -239,6 +253,10 @@ export function QueueListDemo() {
           />
         </Cell>
       </View>
+      <Text class="font-mono text-[11px] text-muted-foreground">
+        Hosts that cannot steer mid-turn omit insertedIds; no confirmation row appears. A single
+        inserted correction keeps the legacy `inserted` prop.
+      </Text>
     </View>
   );
 }

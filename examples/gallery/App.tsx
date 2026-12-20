@@ -33,10 +33,18 @@ import {
   Slider,
   StatusLine,
   Switch,
+  Theme,
   Toaster,
 } from "nsh-glyph";
 
 const REPO_URL = "https://github.com/Yuze0101/nsh-glyph";
+const GALLERY_THEMES = ["ascii", "monochrome", "amber"] as const;
+type GalleryTheme = (typeof GALLERY_THEMES)[number];
+const galleryTheme = signal<GalleryTheme>("ascii");
+
+function galleryThemeLabel(theme: GalleryTheme) {
+  return theme === "ascii" ? "ASCII" : theme === "monochrome" ? "Mono" : "Amber";
+}
 import {
   catalog,
   catalogPages,
@@ -331,6 +339,7 @@ function Header(props: {
   onMenu: () => void;
   onSearch: () => void;
   onTheme: () => void;
+  onPalette: () => void;
 }) {
   const inComponents = () => props.route() === "components" || props.route() === "component";
   return (
@@ -441,6 +450,13 @@ function Header(props: {
         <Text class="hidden sm:flex font-mono text-xs font-medium">GitHub</Text>
       </View>
 
+      <Button
+        label={galleryThemeLabel(galleryTheme())}
+        accessibilityLabel="Cycle theme palette"
+        size="sm"
+        variant="ghost"
+        onPress={props.onPalette}
+      />
       <Button label={isDark() ? "Light" : "Dark"} size="sm" variant="outline" onPress={props.onTheme} />
       <View class="xl:hidden">
         <Button label="Menu" size="sm" variant="outline" onPress={props.onMenu} />
@@ -1320,6 +1336,12 @@ function App() {
           onMenu={() => navOpen.set(true)}
           onSearch={() => searchOpen.set(true)}
           onTheme={() => setColorScheme(isDark() ? "light" : "dark")}
+          onPalette={() => {
+            const index = GALLERY_THEMES.indexOf(galleryTheme());
+            const next = GALLERY_THEMES[(index + 1) % GALLERY_THEMES.length];
+            galleryTheme.set(next);
+            Theme.selectTheme(next);
+          }}
         />
         <View class="min-h-0 flex-1 flex-row">
           {route() !== "intro" ? (

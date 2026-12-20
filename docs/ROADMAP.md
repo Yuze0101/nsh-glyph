@@ -136,20 +136,33 @@ then the library pieces land against that baseline.
   wave has its own `matrix.json` and `manifest.json`; `snapshot.py check`
   verifies both L0 and L1.
 
-### P1 candidates (registered, not started)
+## Phase 5.8: P1 library wave (complete)
 
-The v0.4 settings window is the reference for these; P0 stays at 14 new
-exports plus 12 enhancements.
+The P1 library wave delivers 16 new agent-surface exports and 10 in-place
+enhancements. Component pages live at `/c/<component-name>` with ascii
+light/dark, monochrome and light/dark switching state matrices. CI stays
+small: Rust formatting, clippy, tests and packaging plus `nsh check` for the
+gallery and blocks examples, with no new L0/L1 snapshot gates.
 
-- `SettingsList` (nsh-glyph): grouped settings rows with left name/description
-  and right control, used by the project settings window.
-- `SettingsRow` (nsh-glyph): one name/description/control row with disabled
-  reason support.
-- `ThemeSwatches` (nsh-glyph): compact semantic surface swatches for the
-  active theme.
-- `SettingsWindow` (dot-code project component): 8-page left navigation,
-  grouped rows, filterable shortcut list, narrow horizontal navigation and
-  `Ctrl+,` / command-palette entry.
+- **Wave P1 new components (done)**: `HintNote`, `PasteChip`,
+  `ImageAttachmentCard`, `DraftChip`, `StepGroup`, `KeyValueList`,
+  `CommentThread`, `ChangeSummary`, `FilterBar`, `ViewToolbar`, `FindBar`,
+  `AnchorRail`, `SettingsList` (with `SettingsGroup` and `SettingsRow`
+  subcomponents), `ThemeSwatches`, `PermissionCard` and `CommandMeta`.
+- **Wave P1 enhancements (done)**: `Trace` collapsible groups with
+  summary/count/duration and forced-open errors, `MessageScroller` unread
+  jump state and latest highlight, `Toast` stack cap and timer pause,
+  `Composer` shell/waiting states and ghost lifecycle, `QueueList` numbered
+  inserted corrections and withdraw, `Progress` label/completion slots,
+  `Tabs` close/overflow/unread/running/drag and Alt+Arrow reorder, and
+  `Breadcrumb` long-path truncation, copy receipt and unreachable marks.
+
+### Remaining project candidate (dot-code)
+
+- `SettingsWindow`: 8-page left navigation, grouped rows, filterable shortcut
+  list, narrow horizontal navigation and `Ctrl+,` / command-palette entry.
+  The `SettingsList`, `SettingsGroup`, `SettingsRow` and `ThemeSwatches`
+  primitives it assembles are delivered in nsh-glyph.
 
 ## Phase 6: distribution and docs (planned)
 

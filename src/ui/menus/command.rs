@@ -49,7 +49,7 @@ const EMPTY_SUGGESTION: &str = "mt-1 block px-3 pb-5 text-center font-mono text-
 /// Additional presentation metadata for a command id.
 #[derive(Debug, Clone, Default, PartialEq, JsObject)]
 #[non_exhaustive]
-pub struct CommandMeta {
+pub struct CommandItemMeta {
     /// The command's id.
     pub id: SharedString,
     /// Supporting line shown when the row is highlighted.
@@ -63,7 +63,7 @@ pub struct CommandMeta {
     pub recent: bool,
 }
 
-impl CommandMeta {
+impl CommandItemMeta {
     /// Metadata for `id`.
     pub fn new(id: impl Into<SharedString>) -> Self {
         Self {
@@ -121,7 +121,7 @@ pub struct CommandProps {
     pub trigger: Prop<Option<SharedString>>,
     /// Optional descriptions, source badges and recent flags keyed by item id.
     #[prop(default)]
-    pub meta: Prop<Vec<CommandMeta>>,
+    pub meta: Prop<Vec<CommandItemMeta>>,
     /// Places recent metadata items in a leading `Recent` group.
     #[prop(default = true)]
     pub show_recent: Prop<bool>,
@@ -151,13 +151,13 @@ pub enum CommandEvents {
     HighlightChange(Option<SharedString>),
 }
 
-fn meta_for<'a>(meta: &'a [CommandMeta], id: &str) -> Option<&'a CommandMeta> {
+fn meta_for<'a>(meta: &'a [CommandItemMeta], id: &str) -> Option<&'a CommandItemMeta> {
     meta.iter().find(|item| item.id.as_str() == id)
 }
 
 fn arranged_items(
     items: Vec<CommandItem>,
-    meta: &[CommandMeta],
+    meta: &[CommandItemMeta],
     show_recent: bool,
 ) -> Vec<CommandItem> {
     if !show_recent || !meta.iter().any(|item| item.recent) {

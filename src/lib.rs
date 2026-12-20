@@ -144,6 +144,22 @@ pub fn status_line(
 fn native(registry: &mut Registry) {
     registry.register::<crate::ui::button::Button>();
     registry.register::<crate::ui::agent::attachment_strip::AttachmentStrip>();
+    registry.register::<crate::ui::agent::hint_note::HintNote>();
+    registry.register::<crate::ui::agent::paste_chip::PasteChip>();
+    registry.register::<crate::ui::agent::image_attachment_card::ImageAttachmentCard>();
+    registry.register::<crate::ui::agent::draft_chip::DraftChip>();
+    registry.register::<crate::ui::agent::step_group::StepGroup>();
+    registry.register::<crate::ui::agent::key_value_list::KeyValueList>();
+    registry.register::<crate::ui::agent::comment_thread::CommentThread>();
+    registry.register::<crate::ui::agent::change_summary::ChangeSummary>();
+    registry.register::<crate::ui::agent::filter_bar::FilterBar>();
+    registry.register::<crate::ui::agent::view_toolbar::ViewToolbar>();
+    registry.register::<crate::ui::agent::find_bar::FindBar>();
+    registry.register::<crate::ui::agent::anchor_rail::AnchorRail>();
+    registry.register::<crate::ui::agent::settings_list::SettingsList>();
+    registry.register::<crate::ui::agent::theme_swatches::ThemeSwatches>();
+    registry.register::<crate::ui::agent::permission_card::PermissionCard>();
+    registry.register::<crate::ui::agent::command_meta::CommandMeta>();
     registry.register::<crate::ui::agent::checklist::Checklist>();
     registry.register::<crate::ui::agent::decision_card::DecisionCard>();
     registry.register::<crate::ui::agent::elapsed_timer::ElapsedTimer>();

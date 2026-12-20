@@ -9,6 +9,7 @@ use super::textarea::{Textarea, TextareaApi, textarea};
 use crate::cn::cn;
 use crate::ui::foundation::dialect::Dialect;
 use crate::ui::foundation::motion::Refusal;
+use crate::ui::kbd::kbd;
 
 const ROOT: &str = "flex w-full min-w-0 flex-col rounded-none border border-input \
     bg-card font-mono focus-within:border-primary focus-within:ring-1 \
@@ -16,7 +17,8 @@ const ROOT: &str = "flex w-full min-w-0 flex-col rounded-none border border-inpu
 const INVALID: &str = "border-destructive focus-within:border-destructive \
     focus-within:ring-destructive";
 const INVALID_INK: &str = "border-primary focus-within:border-primary focus-within:ring-primary";
-const DISABLED: &str = "border-border bg-muted";
+const DISABLED: &str = "border-border bg-muted opacity-40";
+const WAITING_EDGE: &str = "border-l-2 border-l-primary";
 const ROW: &str = "flex min-w-0 flex-row items-start gap-2 px-3 pt-3";
 const PROMPT: &str = "shrink-0 pt-1 font-mono text-sm font-bold text-muted-foreground \
     select-none";
@@ -49,6 +51,10 @@ const GHOST: &str = "pointer-events-none absolute left-0 right-0 top-0 truncate 
     text-muted-foreground opacity-70";
 const GHOST_ROW: &str = "flex min-w-0 flex-row items-center gap-1 bg-background px-3 py-1 \
     font-mono text-[11px] text-muted-foreground";
+const MODE_HINT_ROW: &str = "flex w-full min-w-0 flex-row flex-wrap items-center gap-1.5 \
+    border-t border-border bg-background px-3 py-2 font-mono text-[11px] text-muted-foreground";
+const DISABLED_REASON: &str = "flex w-full min-w-0 flex-row items-center gap-1 bg-background \
+    px-3 pb-2 font-mono text-[11px] text-destructive";
 
 /// The interaction mode of a [`Composer`].
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, PropEnum)]
@@ -120,6 +126,8 @@ pub struct ComposerProps {
     pub mode: Prop<ComposerMode>,
     /// A muted inline suggestion accepted with Tab.
     pub ghost_suggestion: Prop<Option<SharedString>>,
+    /// Why the composer is disabled, shown as a quiet destructive note.
+    pub disabled_reason: Prop<Option<SharedString>>,
     /// Earlier submitted prompts available with Up/Down.
     #[prop(default)]
     pub history: Prop<Vec<SharedString>>,
@@ -139,6 +147,18 @@ pub enum ComposerEvent {
     Submit(SharedString),
     /// The user pressed Stop while `running`.
     Stop,
+    /// The effective mode changed, including automatic `!` shell entry and Esc exit.
+    #[args(mode)]
+    ModeChange(ComposerMode),
+    /// The user submitted text while in `Waiting` mode; this is an answer, not a new task.
+    #[args(value)]
+    Answer(SharedString),
+    /// The user asked for shell completion and no local history matched.
+    #[args(value)]
+    Complete(SharedString),
+    /// The user pressed the background key in shell mode.
+    #[args(value)]
+    Background(SharedString),
 }
 
 /// The methods of a [`Composer`]'s ref.
@@ -185,18 +205,70 @@ pub fn Composer(props: ComposerProps, cx: Scope<ComposerEvent>) -> impl IntoElem
             untracked(|| draft.set(value));
         }
     });
-    let mode = props.mode;
-    let is_invalid = move || props.invalid.get() || mode.get() == ComposerMode::Invalid;
+    let last_prop_mode = stored(props.mode.get_untracked());
+    let mode_override = signal(None::<ComposerMode>);
+    effect(move || {
+        let next = props.mode.get();
+        let was = last_prop_mode.replace(next);
+        if was != next
+            && mode_override
+                .get_untracked()
+                .is_some_and(|current| current != next)
+        {
+            untracked(|| mode_override.set(None));
+        }
+    });
+    let mode = computed(move || mode_override.get().unwrap_or_else(|| props.mode.get()));
+    let mode_for_invalid = mode;
+    let is_invalid = move || props.invalid.get() || mode_for_invalid.get() == ComposerMode::Invalid;
     let refusal = Refusal::new();
     refusal.watch(is_invalid);
     let current = move || props.value.get().unwrap_or_else(|| draft.get()).to_string();
     let field_focused = signal(false);
+    let ghost_dismissed = signal(false);
+    let last_suggestion = stored(props.ghost_suggestion.get_untracked());
+    effect(move || {
+        let next = props.ghost_suggestion.get();
+        if last_suggestion.replace(next.clone()) != next {
+            untracked(|| ghost_dismissed.set(false));
+        }
+    });
     let history_index = signal(None::<usize>);
     let saved_draft = signal(SharedString::default());
     let field_handle = field;
     let apply_value = move |value: SharedString| {
         untracked(|| draft.set(value.clone()));
         cx.emit(ComposerEvent::Change(value));
+    };
+    let exit_shell = move || {
+        untracked(|| mode_override.set(Some(ComposerMode::Normal)));
+        cx.emit(ComposerEvent::ModeChange(ComposerMode::Normal));
+    };
+    let enter_shell = move || {
+        untracked(|| mode_override.set(Some(ComposerMode::Shell)));
+        cx.emit(ComposerEvent::ModeChange(ComposerMode::Shell));
+    };
+    let complete_shell = move || {
+        if untracked(|| props.disabled.get()) {
+            return;
+        }
+        let value = current();
+        let next = props
+            .history
+            .get_untracked()
+            .into_iter()
+            .rev()
+            .find(|entry| {
+                entry.as_str().starts_with(value.as_str()) && entry.as_str() != value.as_str()
+            });
+        match next {
+            Some(next) => {
+                untracked(|| ghost_dismissed.set(true));
+                untracked(|| draft.set(next.clone()));
+                cx.emit(ComposerEvent::Change(next));
+            }
+            None => cx.emit(ComposerEvent::Complete(SharedString::from(value))),
+        }
     };
     let step_history = move |delta: i32| {
         let history = props.history.get_untracked();
@@ -240,16 +312,23 @@ pub fn Composer(props: ComposerProps, cx: Scope<ComposerEvent>) -> impl IntoElem
         on_key_with("up", options, move |_| step_history(-1));
         on_key_with("down", options, move |_| step_history(1));
     });
+    let ghost_available = computed(move || {
+        !props.disabled.get()
+            && !ghost_dismissed.get()
+            && mode.get() == ComposerMode::Normal
+            && current().is_empty()
+            && props
+                .ghost_suggestion
+                .get()
+                .is_some_and(|value| !value.is_empty())
+    });
     effect(move || {
         if !field_focused.get() || props.disabled.get() {
             return;
         }
-        let Some(suggestion) = props.ghost_suggestion.get() else {
-            return;
-        };
-        if !current().is_empty() {
-            return;
-        }
+        let mode_for_tab = mode;
+        let complete = complete_shell;
+        let accept = apply_value;
         on_key_with(
             "tab",
             KeyOptions {
@@ -257,15 +336,49 @@ pub fn Composer(props: ComposerProps, cx: Scope<ComposerEvent>) -> impl IntoElem
                 ..KeyOptions::default()
             },
             move |_| {
-                apply_value(suggestion.clone());
+                if mode_for_tab.get() == ComposerMode::Shell {
+                    complete();
+                    return;
+                }
+                if !ghost_available.get() {
+                    return;
+                }
+                let Some(suggestion) = untracked(|| props.ghost_suggestion.get()) else {
+                    return;
+                };
+                untracked(|| ghost_dismissed.set(true));
+                accept(suggestion);
+                if let Some(api) = field_handle.api::<TextareaApi>() {
+                    api.focus();
+                }
+            },
+        );
+        let mode_for_right = mode;
+        let ghost_for_right = ghost_available;
+        on_key_with(
+            "right",
+            KeyOptions {
+                when: When::Always,
+                ..KeyOptions::default()
+            },
+            move |_| {
+                if mode_for_right.get() != ComposerMode::Normal || !ghost_for_right.get() {
+                    return;
+                }
+                let Some(suggestion) = untracked(|| props.ghost_suggestion.get()) else {
+                    return;
+                };
+                untracked(|| ghost_dismissed.set(true));
+                apply_value(suggestion);
                 if let Some(api) = field_handle.api::<TextareaApi>() {
                     api.focus();
                 }
             },
         );
     });
+    let current_mode = move || mode_override.get().unwrap_or_else(|| props.mode.get());
     let can_submit = move || {
-        props.mode.get() != ComposerMode::Waiting
+        current_mode() != ComposerMode::Waiting
             && !props.disabled.get()
             && !props.running.get()
             && !props.cancelling.get()
@@ -280,32 +393,71 @@ pub fn Composer(props: ComposerProps, cx: Scope<ComposerEvent>) -> impl IntoElem
             busy: props.running.get() || props.cancelling.get(),
             ..AccessibilityState::default()
         })
-        .app_class(move || {
-            let state = if props.disabled.get() {
-                DISABLED
-            } else if is_invalid() {
-                if refusal.heating() {
-                    INVALID_INK
+        .app_class({
+            let mode_for_class = mode;
+            move || {
+                let state = if props.disabled.get() {
+                    DISABLED
+                } else if is_invalid() {
+                    if refusal.heating() {
+                        INVALID_INK
+                    } else {
+                        INVALID
+                    }
+                } else if mode_for_class.get() == ComposerMode::Waiting {
+                    WAITING_EDGE
                 } else {
-                    INVALID
+                    ""
+                };
+                Some(cn([ROOT, state]))
+            }
+        })
+        .on_key_down({
+            let mode_for_keys = mode;
+            move |event: &KeyEvent| {
+                if event.is_composing || untracked(|| props.disabled.get()) {
+                    return;
                 }
-            } else {
-                ""
-            };
-            Some(cn([ROOT, state]))
+                if event.modifiers.ctrl
+                    && !event.modifiers.cmd
+                    && !event.modifiers.alt
+                    && event.key.as_str() == "b"
+                    && mode_for_keys.get() == ComposerMode::Shell
+                {
+                    cx.emit(ComposerEvent::Background(SharedString::from(current())));
+                } else if event.key.as_str() == "Escape"
+                    && mode_for_keys.get() == ComposerMode::Shell
+                {
+                    exit_shell();
+                }
+            }
         })
         .child(when(
-            move || mode.get() != ComposerMode::Normal || props.header.get().is_some(),
+            {
+                let mode_for_header = mode;
+                move || {
+                    mode_for_header.get() != ComposerMode::Normal || props.header.get().is_some()
+                }
+            },
             move || {
+                let mode_for_badge = mode;
                 view()
                     .app_class(Some(SharedString::from(HEADER_ROW)))
-                    .child(dynamic(move || match mode.get() {
+                    .child(dynamic(move || match mode_for_badge.get() {
                         ComposerMode::Normal => None,
-                        ComposerMode::Shell => Some(
-                            text("! SHELL")
-                                .app_class(Some(SharedString::from(MODE_BADGE)))
-                                .into_element(),
-                        ),
+                        ComposerMode::Shell => Some({
+                            let mut badge = view().flex_row().items_center().gap_1().child(
+                                text("! SHELL").app_class(Some(SharedString::from(MODE_BADGE))),
+                            );
+                            if props.running.get() {
+                                badge = badge.child(
+                                    text("●")
+                                        .accessibility_elements_hidden(true)
+                                        .app_class(Some(SharedString::from("text-primary"))),
+                                );
+                            }
+                            badge.into_element()
+                        }),
                         ComposerMode::Waiting => Some(
                             text("[~] WAITING")
                                 .app_class(Some(SharedString::from(MODE_WAIT)))
@@ -332,11 +484,19 @@ pub fn Composer(props: ComposerProps, cx: Scope<ComposerEvent>) -> impl IntoElem
                     .child(props.queue.place(|slot| slot))
             },
         ))
-        .child(
+        .child({
+            let mode_for_prompt = mode;
+            let mode_for_placeholder = mode;
+            let mode_for_hint = mode;
+            let mode_for_change = mode;
+            let mode_for_submit = mode;
+            let mode_for_event = mode;
+            let ghost_for_placeholder = ghost_available;
+            let ghost_for_overlay = ghost_available;
             view()
                 .app_class(Some(SharedString::from(ROW)))
                 .child(dynamic(move || {
-                    let prompt = if mode.get() == ComposerMode::Shell {
+                    let prompt = if mode_for_prompt.get() == ComposerMode::Shell {
                         SharedString::from("!")
                     } else {
                         props
@@ -351,17 +511,22 @@ pub fn Composer(props: ComposerProps, cx: Scope<ComposerEvent>) -> impl IntoElem
                     )
                 }))
                 .child({
-                    let placeholder = if terminal {
-                        props.placeholder
-                    } else {
-                        Prop::bind(move || {
-                            if !props.disabled.get() && props.ghost_suggestion.get().is_some() {
-                                None
-                            } else {
-                                props.placeholder.get()
-                            }
-                        })
-                    };
+                    let ghost_placeholder = ghost_for_placeholder;
+                    let placeholder = Prop::bind(move || {
+                        if !terminal && ghost_placeholder.get() {
+                            return None;
+                        }
+                        match mode_for_placeholder.get() {
+                            ComposerMode::Shell => props
+                                .placeholder
+                                .get()
+                                .or_else(|| Some(SharedString::from("! command"))),
+                            ComposerMode::Waiting => props.placeholder.get().or_else(|| {
+                                Some(SharedString::from("Answer the question above..."))
+                            }),
+                            ComposerMode::Normal | ComposerMode::Invalid => props.placeholder.get(),
+                        }
+                    });
                     let field_element = textarea()
                         .component_ref(&field)
                         .value(Prop::bind(move || {
@@ -374,21 +539,68 @@ pub fn Composer(props: ComposerProps, cx: Scope<ComposerEvent>) -> impl IntoElem
                         .submit_behavior(SubmitBehavior::Submit)
                         .return_key_type(ReturnKeyType::Send)
                         .accessibility_label(props.accessibility_label)
+                        .accessibility_hint(Prop::bind(move || match mode_for_hint.get() {
+                            ComposerMode::Normal => None,
+                            ComposerMode::Shell => Some(SharedString::from("Shell mode")),
+                            ComposerMode::Waiting => {
+                                Some(SharedString::from("Waiting for an answer"))
+                            }
+                            ComposerMode::Invalid => Some(SharedString::from("Invalid input")),
+                        }))
                         .app_class(Some(SharedString::from(FIELD)))
                         .on_change(move |value: &SharedString| {
+                            let before = current();
+                            let enter_shell_now = before.is_empty()
+                                && value.starts_with('!')
+                                && mode_for_change.get() == ComposerMode::Normal
+                                && !untracked(|| props.disabled.get());
+                            if enter_shell_now {
+                                let command = SharedString::from(value[1..].to_owned());
+                                untracked(|| {
+                                    draft.set(command.clone());
+                                    history_index.set(None);
+                                    ghost_dismissed.set(true);
+                                    mode_override.set(Some(ComposerMode::Shell));
+                                });
+                                cx.emit(ComposerEvent::Change(command));
+                                cx.emit(ComposerEvent::ModeChange(ComposerMode::Shell));
+                                return;
+                            }
                             untracked(|| {
                                 draft.set(value.clone());
                                 history_index.set(None);
+                                ghost_dismissed.set(false);
                             });
                             cx.emit(ComposerEvent::Change(value.clone()));
                         })
                         .on_submit(move |value: &SharedString| {
+                            if untracked(|| props.disabled.get()) {
+                                return;
+                            }
+                            if mode_for_submit.get() == ComposerMode::Waiting {
+                                cx.emit(ComposerEvent::Answer(value.clone()));
+                                return;
+                            }
                             if untracked(can_submit) && !value.trim().is_empty() {
                                 cx.emit(ComposerEvent::Submit(value.clone()));
                             }
                         })
+                        .on_key_press(move |key: &SharedString| {
+                            if key.as_str() == "Escape" && !untracked(|| props.disabled.get()) {
+                                if mode_for_event.get() == ComposerMode::Shell {
+                                    exit_shell();
+                                } else {
+                                    untracked(|| ghost_dismissed.set(true));
+                                }
+                            }
+                        })
                         .on_focus(move || untracked(|| field_focused.set(true)))
-                        .on_blur(move || untracked(|| field_focused.set(false)));
+                        .on_blur(move || {
+                            untracked(|| {
+                                field_focused.set(false);
+                                ghost_dismissed.set(true);
+                            })
+                        });
                     let field_element = match props.field_test_id.get_untracked() {
                         Some(id) => field_element.test_id(id.as_str()),
                         None => field_element,
@@ -400,13 +612,10 @@ pub fn Composer(props: ComposerProps, cx: Scope<ComposerEvent>) -> impl IntoElem
                             .app_class(Some(SharedString::from(FIELD_WRAP)))
                             .child(field_element)
                             .child(dynamic(move || {
-                                if props.disabled.get() {
+                                if !ghost_for_overlay.get() {
                                     return None;
                                 }
                                 let suggestion = props.ghost_suggestion.get()?;
-                                if !current().is_empty() {
-                                    return None;
-                                }
                                 Some(
                                     text(suggestion)
                                         .app_class(Some(SharedString::from(GHOST)))
@@ -415,16 +624,13 @@ pub fn Composer(props: ComposerProps, cx: Scope<ComposerEvent>) -> impl IntoElem
                             }))
                             .into_element()
                     }
-                }),
-        )
+                })
+        })
         .child(dynamic(move || {
-            if !terminal || props.disabled.get() {
+            if !terminal || !ghost_available.get() {
                 return None;
             }
             let suggestion = props.ghost_suggestion.get()?;
-            if !current().is_empty() {
-                return None;
-            }
             Some(
                 view()
                     .app_class(Some(SharedString::from(GHOST_ROW)))
@@ -520,6 +726,44 @@ pub fn Composer(props: ComposerProps, cx: Scope<ComposerEvent>) -> impl IntoElem
                         })),
                 ),
         )
+        .child(dynamic(move || {
+            if props.disabled.get() {
+                return None;
+            }
+            let row = match mode.get() {
+                ComposerMode::Shell => view()
+                    .app_class(Some(SharedString::from(MODE_HINT_ROW)))
+                    .child(kbd().label(Some(SharedString::from("Tab"))))
+                    .child(text("complete"))
+                    .child(text("·"))
+                    .child(kbd().label(Some(SharedString::from("Ctrl+B"))))
+                    .child(text("background"))
+                    .child(text("·"))
+                    .child(kbd().label(Some(SharedString::from("Esc"))))
+                    .child(text("exit")),
+                ComposerMode::Waiting => view()
+                    .app_class(Some(SharedString::from(MODE_HINT_ROW)))
+                    .child(kbd().label(Some(SharedString::from("Enter"))))
+                    .child(text("submit"))
+                    .child(text("·"))
+                    .child(kbd().label(Some(SharedString::from("Shift+Enter"))))
+                    .child(text("newline")),
+                ComposerMode::Normal | ComposerMode::Invalid => return None,
+            };
+            Some(row.into_element())
+        }))
+        .child(dynamic(move || {
+            if !props.disabled.get() {
+                return None;
+            }
+            let reason = props.disabled_reason.get()?;
+            Some(
+                view()
+                    .app_class(Some(SharedString::from(DISABLED_REASON)))
+                    .child(text(format!("[!] {reason}")))
+                    .into_element(),
+            )
+        }))
         .child(
             props
                 .footer
@@ -545,6 +789,7 @@ mod tests {
             super::INVALID,
             super::INVALID_INK,
             super::DISABLED,
+            super::WAITING_EDGE,
             super::ROW,
             super::PROMPT,
             super::FIELD,
@@ -564,6 +809,9 @@ mod tests {
             super::MODE_INVALID,
             super::GHOST,
             super::GHOST_ROW,
+            super::MODE_HINT_ROW,
+            super::DISABLED_REASON,
+            "text-primary",
         ]);
         let unknown = crate::cn::unknown_classes(&all);
         assert!(unknown.is_empty(), "classes NSH does not know: {unknown:?}");

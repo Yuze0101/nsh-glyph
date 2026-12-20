@@ -53,14 +53,14 @@ sections below remain the component-by-component implementation checklist.
 | [x] | `Avatar` | Initials and tones |
 | [x] | `AvatarGroup` | Overlap and overflow count |
 | [x] | `Badge` | Compact status labels; terminal `dot` uses the `■` glyph |
-| [x] | `Breadcrumb` | ASCII path |
+| [x] | `Breadcrumb` | ASCII path; P1 long-path middle truncation, full-path tooltip, copy with `[OK]` receipt and unreachable marks |
 | [x] | `Card` | Terminal-header surface |
 | [x] | `Empty` | Composable empty view with media, title, description and actions |
 | [x] | `Item` | Structured row/card family: media, two-line content, badge actions, selected/disabled, pressable and compact density |
 | [x] | `Kbd` | Key cap |
 | [x] | `Label` | Standalone form label |
 | [x] | `Pagination` | Page navigation |
-| [x] | `Progress` | Solid bar |
+| [x] | `Progress` | Solid bar; P1 label slot with screen-reader count, completion guidance and interruption copy |
 | [x] | `AsciiMeter` | Text meter |
 | [x] | `Separator` | Divider |
 | [x] | `Skeleton` | Loading block |
@@ -84,12 +84,14 @@ sections below remain the component-by-component implementation checklist.
 | [x] | `Slider` | Native-adjustable range |
 | [x] | `Switch` | Pixel switch |
 | [x] | `Textarea` | Native multiline field surface: submit behavior, onSubmit, autocorrect, selection/paste/key events, tab-safe rendering and focus ref |
-| [x] | `Composer` | Prompt composition: ASCII prompt, native multiline input, Send/Stop, hint/error, `cancelling`, `fieldTestID`, focus ref and P0 `header`/`queue`/`toolbar` slots, `mode`, ghost suggestion and history |
+| [x] | `Composer` | Prompt composition: ASCII prompt, native multiline input, Send/Stop, hint/error, `cancelling`, `fieldTestID`, focus ref and P0 `header`/`queue`/`toolbar` slots, `mode`, ghost suggestion and history; P1 shell/waiting visuals, ghost generation/dismiss and disabled reason |
 | [x] | `SecretField` | Masked secret input with explicit Show/Hide, validation states, env-var source, safe labels and no secret content in logs or accessibility labels |
 | [x] | `NumberInput` | ASCII step controls and clamped numeric values |
 | [x] | `DatePicker` | Date/range picker with optional time |
 | [x] | `TimeField` | Segment-based time editing |
 | [x] | `ColorPicker` | Explicit text label and color value |
+| [x] | `SettingsList` | Grouped settings rows with `SettingsGroup`/`SettingsRow`, controls, keywords search, disabled reasons and saving/error states |
+| [x] | `ThemeSwatches` | Mini-workbench theme previews with current marker, hover preview, Auto option and disabled reasons |
 
 ### Navigation and layout
 
@@ -99,7 +101,7 @@ sections below remain the component-by-component implementation checklist.
 | [x] | `Calendar` | Month/date selection |
 | [x] | `Carousel` | Previous/next content flow |
 | [x] | `Collapsible` | Single disclosure region |
-| [x] | `Tabs` | Tab family |
+| [x] | `Tabs` | Tab family; P1 closable tabs, `+N` overflow menu, unread/running states, drag and Alt+Arrow reorder, Delete close |
 | [x] | `Stepper` | Process state |
 | [x] | `Toolbar` | Dense action group |
 | [x] | `Resizable` | Split panes with drag, keyboard steps, Home/End limits, double-click reset, remembered sizes, collapsible panels and narrow-stack layout |
@@ -124,7 +126,7 @@ sections below remain the component-by-component implementation checklist.
 | [x] | `Popover` | Anchored popup: `Popover`, `PopoverTrigger`, `PopoverContent` and its header, title, description and footer |
 | [x] | `Tooltip` | Short hint |
 | [x] | `HoverCard` | Rich hover content |
-| [x] | `Toast` | Controlled toasts and a global timed toaster |
+| [x] | `Toast` | Controlled toasts and a global timed toaster; P1 three-toast stack cap, same-id replacement and hover/focus timer pause |
 | [x] | `ImageViewer` | Full-screen image over the page ground |
 
 ### Menus and selection
@@ -166,7 +168,7 @@ counting as separate top-level catalog entries.
 | [x] | `ChartLegend` | Configured chart legend |
 | [x] | `ChartTooltip` | Complete chart tooltip content |
 | [x] | `Plot` | Native chart engine, 21 gallery scenarios and reusable chart recipes |
-| [x] | `Trace` | Step lines with status and collapsible detail |
+| [x] | `Trace` | Step lines with status and collapsible detail; P1 collapsible groups with summary, count, duration and forced open on failure |
 
 ### Documents and workspace
 
@@ -204,12 +206,12 @@ reusable `WaterfallChart`, `FunnelChart`, `CandlestickChart`, `HeatmapChart` and
 | [x] | `Bubble` | Chat bubble family |
 | [x] | `Marker` | Timeline/status marker |
 | [x] | `Message` | Message family |
-| [x] | `MessageScroller` | Scrollable transcript with controlled follow, pause threshold, initial end, custom jump control and ref `scrollToEnd` |
+| [x] | `MessageScroller` | Scrollable transcript with controlled follow, pause threshold, initial end, custom jump control and ref `scrollToEnd`; P1 unread jump count, latest highlight and End key |
 | [x] | `ToolCall` | Tool-call card: header status/duration/exit, command, bounded file changes and lazy bounded output viewer |
 | [x] | `Direction` | Incoming/outgoing direction |
 | [x] | `RefChip` | Removable `@` reference with path, range, preview loading/failure, plain-text write-back and Backspace removal |
 | [x] | `AttachmentStrip` | Staged attachments with size budget, optimization toggle, rejection reasons, adding/empty states and removal |
-| [x] | `QueueList` | Queued follow-ups with take-back, delete, drag/Alt+↑↓ reorder, collapse, inserted confirmation and editing state |
+| [x] | `QueueList` | Queued follow-ups with take-back, delete, drag/Alt+↑↓ reorder, collapse and editing state; P1 numbered inserted corrections, withdraw event and reduced-motion fade |
 | [x] | `Checklist` | Data-decoupled tasks with ASCII `[x]`/`[~]`/`[ ]`/`[!]` marks, progress meter, notes, folding and blocked rows |
 | [x] | `DecisionCard` | Approval card with risk tone, preview, default-safe options, number/Enter/Esc keys, note, submitting/decided/expired states |
 | [x] | `QuestionForm` | Keyboard single/multiple/yes-no/text questions with progress, read-back, skip/cancel, validation and one answer array |
@@ -219,6 +221,20 @@ reusable `WaterfallChart`, `FunnelChart`, `CandlestickChart`, `HeatmapChart` and
 | [x] | `ErrorState` | Error line with code/tone, redacted details, guarded retry, cooldown, copy receipt, switch/edit actions and recovered state |
 | [x] | `ReconnectBar` | Connection status with disconnected/reconnecting/recovered/abandoned states, attempt counts, retry/cancel and collapse |
 | [x] | `ReviewFileList` | Changed-file list with M/A/D status, ± counts, reviewed marks, all/modified filter, recent sort and context-menu hooks |
+| [x] | `HintNote` | Non-blocking hint with numbered choices, inline details, read collapse and dismissal |
+| [x] | `PasteChip` | Pasted-text chip that expands to numbered raw lines and restores the exact text on send |
+| [x] | `ImageAttachmentCard` | Square image attachment with dimensions, optimization sizes, status placeholders, preview and removal |
+| [x] | `DraftChip` | Saved-draft chip with time, restore confirmation and dismiss, hidden when empty |
+| [x] | `StepGroup` | Collapsible tool-step group with summary, count, duration, forced-open failures and show-all |
+| [x] | `KeyValueList` | Left-label right-value rows with groups, units, unknown values, dense mode and machine-voice footer |
+| [x] | `CommentThread` | Anchored inline comment thread with pending/resolved states, drift, reopen, quote and read-only modes |
+| [x] | `ChangeSummary` | Changed-file count strip with added/removed readings, undo, actions and hidden zero state |
+| [x] | `FilterBar` | Session filter bar with scopes, status, search, active count, clear and empty results |
+| [x] | `ViewToolbar` | Transcript toolbar with search count, filter menu, show-all toggle, export and action slot |
+| [x] | `FindBar` | Inline find bar with match count, previous/next, case and regex toggles, errors and close |
+| [x] | `AnchorRail` | Right-edge transcript rail with turn ticks, status glyphs, hover labels and keyboard jumps |
+| [x] | `PermissionCard` | Notification permission card with real triggers, request/test/disable/settings actions and unsupported reasons |
+| [x] | `CommandMeta` | Command row with cwd, duration, background and kill confirmation, output entry and exit codes |
 
 ### Themes
 
@@ -272,6 +288,12 @@ scrolling or a canvas.
    `ErrorState`, `ReconnectBar`, `SecretField`, `ListPicker`,
    `ReviewFileList`) and 12 enhancements to `Resizable`, `DiffView`,
    `Composer`, `Command`, `ToolCall`, `Tree` and `ToggleGroup`.
+8. **Wave 8 — P1 agent wave**: 16 new agent exports (`HintNote`, `PasteChip`,
+   `ImageAttachmentCard`, `DraftChip`, `StepGroup`, `KeyValueList`,
+   `CommentThread`, `ChangeSummary`, `FilterBar`, `ViewToolbar`, `FindBar`,
+   `AnchorRail`, `SettingsList`, `ThemeSwatches`, `PermissionCard`,
+   `CommandMeta`) and 10 in-place enhancements to `Trace`, `MessageScroller`,
+   `Toast`, `Composer`, `QueueList`, `Progress`, `Tabs` and `Breadcrumb`.
 
 Overlays, menus and advanced controls delegate focus, dismissal, keyboard
 handling and accessibility to `nsh/base` whenever a counterpart exists.
@@ -279,6 +301,6 @@ The planned catalog has no remaining PARTIAL entries: wrappers preserve their
 upstream props, events and required ref methods, while app classes and styles
 are applied after the ASCII defaults.
 
-The catalog has **140 entries**: 107 top-level pages (117 selectable variants)
+The catalog has **156 entries**: 123 top-level pages (133 selectable variants)
 and 23 composition-only parts, each with usage and generated API metadata.
 
