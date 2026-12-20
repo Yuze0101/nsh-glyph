@@ -24,7 +24,8 @@ runs the terminal-only tests; without the target they are skipped.
 The gallery is a TSX documentation site modeled on the `nsh-shadcn` site:
 
 - an introduction page with install snippets, feature cards and a component grid;
-- a searchable sidebar and command palette across all 121 components;
+- a searchable sidebar and command palette across all 123 component pages,
+  each addressable at `/c/<component-name>`;
 - a component index with the reference gallery's family filters and page order:
   Actions, Basics, Forms, Overlays, Menus, Layout and Chat, followed by the
   extended Data, Documents, Workspace, Recipes, ASCII and Motion families;
@@ -43,9 +44,10 @@ The gallery is a TSX documentation site modeled on the `nsh-shadcn` site:
   login and sign-up) from the same components, importing `examples/blocks/src` directly.
 
 It imports the components from `nsh-glyph` directly; the Rust crate stays the
-single implementation. The showcase includes a light/dark switch, controlled
-inputs and checkboxes, overlay interactions, menus, the full Plot scenario
-set, reusable Rust chart recipes, document/workspace surfaces and chat surfaces.
+single implementation. The showcase includes a light/dark switch, ASCII,
+Monochrome and Amber palette cycling, controlled inputs and checkboxes, overlay
+interactions, menus, the full Plot scenario set, reusable Rust chart recipes,
+document/workspace surfaces and chat surfaces.
 
 The same showcase runs in the terminal with `--target tui`: the Components
 index uses a terminal layout with live per-component TUI previews, and every

@@ -1,13 +1,18 @@
 //! Hard-edged tabs with ASCII-selected states.
 
-use std::rc::Rc;
+use std::{
+    cell::{Cell, RefCell},
+    rc::Rc,
+};
 
 use nsh_core::geometry::Axis;
 use nsh_core::prelude::*;
 
 use crate::cn::cn;
+use crate::ui::drag_drop::{accepts, drag_payload, payload_id};
 use crate::ui::foundation::dialect::Dialect;
 use crate::ui::foundation::motion::{Rung, TickRun, motion_active};
+use crate::ui::foundation::pixel_icon::{PixelIconSize, PixelIconTone, pixel_icon_inline};
 
 /// The direction a tab list runs.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, PropEnum)]
@@ -39,6 +44,151 @@ const TAB_STRIP: &str = "flex w-full flex-row gap-[2px]";
 const TAB_CELL: &str = "h-1 w-2 shrink-0";
 const COLUMN: &str = "flex flex-col items-center gap-1";
 const LABEL_ROW: &str = "flex flex-row items-center gap-1.5";
+const TAB_KIND: &str = "tabs";
+const DEFAULT_MAX_VISIBLE: u32 = 6;
+const TRIGGER_WRAP: &str = "group flex flex-row items-center";
+const STATUS_GLYPH: &str = "shrink-0 font-mono text-[10px] text-primary";
+const TAB_BADGE: &str = "shrink-0 border border-border px-1 font-mono text-[10px] \
+    font-bold tabular-nums text-muted-foreground";
+const CLOSE: &str = "flex size-5 shrink-0 cursor-pointer items-center justify-center \
+    border-0 bg-transparent text-muted-foreground opacity-0 hover:bg-secondary \
+    hover:text-foreground group-hover:opacity-100 group-focus-within:opacity-100 \
+    focus-visible:opacity-100 \
+    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
+const OVERFLOW_TRIGGER: &str = "inline-flex h-8 shrink-0 cursor-pointer items-center \
+    gap-1 border border-border bg-card px-2 font-mono text-[11px] font-bold text-foreground \
+    hover:border-foreground hover:bg-secondary hover:text-foreground \
+    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
+const OVERFLOW_ITEM: &str = "flex w-full cursor-default flex-row items-center gap-2 px-2 py-1.5 \
+    font-mono text-xs font-bold hover:bg-accent hover:text-accent-foreground \
+    focus:bg-accent focus:text-accent-foreground";
+const OVERFLOW_POPUP: &str = "border border-border bg-popover font-mono text-popover-foreground";
+const DROP_BEFORE: &str = "border-l-2 border-l-primary";
+
+#[derive(Clone)]
+struct TabEntry {
+    value: SharedString,
+    label: SharedString,
+}
+
+type TabMount = (Rc<()>, SharedString);
+
+#[derive(Clone)]
+struct TabRegistry {
+    entries: Rc<RefCell<Vec<TabEntry>>>,
+    mounted: Rc<RefCell<Vec<TabMount>>>,
+    reconcile_scheduled: Rc<Cell<bool>>,
+    version: Signal<u32>,
+}
+
+impl TabRegistry {
+    fn new() -> Self {
+        Self {
+            entries: Rc::new(RefCell::new(Vec::new())),
+            mounted: Rc::new(RefCell::new(Vec::new())),
+            reconcile_scheduled: Rc::new(Cell::new(false)),
+            version: signal(0),
+        }
+    }
+
+    fn bump(&self) {
+        if let Some(current) = self.version.try_get() {
+            let _ = self.version.try_set(current.wrapping_add(1));
+        }
+    }
+
+    fn register(&self, token: &Rc<()>, value: SharedString, label: SharedString) {
+        {
+            let mut mounted = self.mounted.borrow_mut();
+            if let Some(entry) = mounted
+                .iter_mut()
+                .find(|(current, _)| Rc::ptr_eq(current, token))
+            {
+                entry.1 = value.clone();
+            } else {
+                mounted.push((token.clone(), value.clone()));
+            }
+        }
+        {
+            let mut entries = self.entries.borrow_mut();
+            if let Some(entry) = entries.iter_mut().find(|entry| entry.value == value) {
+                entry.label = label;
+            } else {
+                entries.push(TabEntry { value, label });
+            }
+        }
+        self.schedule_reconcile();
+    }
+
+    fn unregister(&self, token: &Rc<()>) {
+        {
+            let mut mounted = self.mounted.borrow_mut();
+            mounted.retain(|(current, _)| !Rc::ptr_eq(current, token));
+        }
+        self.schedule_reconcile();
+    }
+
+    fn schedule_reconcile(&self) {
+        if self.reconcile_scheduled.replace(true) {
+            return;
+        }
+        let entries = self.entries.clone();
+        let mounted = self.mounted.clone();
+        let scheduled = self.reconcile_scheduled.clone();
+        let version = self.version;
+        nsh_core::element::after_render(move || {
+            scheduled.set(false);
+            let live_values: Vec<SharedString> = mounted
+                .borrow()
+                .iter()
+                .map(|(_, value)| value.clone())
+                .collect();
+            entries
+                .borrow_mut()
+                .retain(|entry| live_values.iter().any(|value| value == &entry.value));
+            if let Some(current) = version.try_get() {
+                let _ = version.try_set(current.wrapping_add(1));
+            }
+        });
+    }
+
+    fn position(&self, value: &str) -> Option<usize> {
+        self.entries
+            .borrow()
+            .iter()
+            .position(|entry| entry.value.as_str() == value)
+    }
+
+    fn visible(&self) -> Vec<TabEntry> {
+        self.entries.borrow().clone()
+    }
+
+    fn order(&self) -> Vec<SharedString> {
+        self.entries
+            .borrow()
+            .iter()
+            .map(|entry| entry.value.clone())
+            .collect()
+    }
+
+    fn move_entry(&self, from: usize, to: usize) -> Vec<SharedString> {
+        let order = {
+            let mut entries = self.entries.borrow_mut();
+            if from < entries.len() && to < entries.len() && from != to {
+                let moved = entries.remove(from);
+                entries.insert(to, moved);
+            }
+            entries
+                .iter()
+                .map(|entry| entry.value.clone())
+                .collect::<Vec<_>>()
+        };
+        if from != to {
+            self.bump();
+        }
+        order
+    }
+}
 
 #[derive(Clone)]
 struct TabsContext {
@@ -46,11 +196,18 @@ struct TabsContext {
     previous: Signal<SharedString>,
     phase: Signal<u32>,
     select: Rc<dyn Fn(SharedString)>,
+    close: Rc<dyn Fn(SharedString)>,
+    reorder: Rc<dyn Fn(Vec<SharedString>)>,
+    registry: TabRegistry,
+    reorderable: bool,
     orientation: TabsOrientation,
 }
 
 #[derive(Clone, Copy)]
-struct ListContext(TabsListVariant);
+struct ListContext {
+    variant: TabsListVariant,
+    max_visible: u32,
+}
 
 fn root_classes(orientation: TabsOrientation) -> &'static str {
     match orientation {
@@ -108,6 +265,9 @@ pub struct TabsProps {
     /// Layout and keyboard direction.
     #[prop(default)]
     pub orientation: Prop<TabsOrientation>,
+    /// Enables drag and Alt+Arrow reordering; the app applies `onReorder`.
+    #[prop(default)]
+    pub reorderable: Prop<bool>,
     /// The list and content panels.
     pub children: Prop<Children>,
 }
@@ -118,6 +278,12 @@ pub enum TabsEvent {
     /// A tab was selected.
     #[args(value)]
     ValueChange(SharedString),
+    /// A closable tab asked to close.
+    #[args(value)]
+    Close(SharedString),
+    /// Tabs were reordered by drag or Alt+Arrow; the app applies the order.
+    #[args(order)]
+    Reorder(Vec<SharedString>),
 }
 
 /// A controlled or uncontrolled tab set.
@@ -141,6 +307,10 @@ pub fn Tabs(props: TabsProps, cx: Scope<TabsEvent>) -> impl IntoElement {
         }
     });
     let orientation = props.orientation.get_untracked();
+    let registry_store = stored(None::<TabRegistry>);
+    let registry = registry_store.with(|slot| slot.get_or_insert_with(TabRegistry::new).clone());
+    let close = Rc::new(move |value: SharedString| cx.emit(TabsEvent::Close(value)));
+    let reorder = Rc::new(move |order: Vec<SharedString>| cx.emit(TabsEvent::Reorder(order)));
     provide_context(TabsContext {
         value,
         previous,
@@ -149,6 +319,10 @@ pub fn Tabs(props: TabsProps, cx: Scope<TabsEvent>) -> impl IntoElement {
             own.set(next.clone());
             cx.emit(TabsEvent::ValueChange(next));
         }),
+        close,
+        reorder,
+        registry,
+        reorderable: props.reorderable.get_untracked(),
         orientation,
     });
     view()
@@ -162,6 +336,9 @@ pub struct TabsListProps {
     /// Boxed or underlined selected state.
     #[prop(default)]
     pub variant: Prop<TabsListVariant>,
+    /// Tabs shown inline before folding the rest into a `+N` menu.
+    #[prop(default = DEFAULT_MAX_VISIBLE)]
+    pub max_visible: Prop<u32>,
     /// Spoken list label.
     pub accessibility_label: Prop<Option<SharedString>>,
     /// Tab triggers.
@@ -171,10 +348,16 @@ pub struct TabsListProps {
 /// A row or column of tab triggers.
 #[component]
 pub fn TabsList(props: TabsListProps, _cx: Scope<NoEvent>) -> impl IntoElement {
-    let orientation = use_context::<TabsContext>()
+    let tabs = use_context::<TabsContext>();
+    let orientation = tabs
+        .as_ref()
         .map_or(TabsOrientation::Horizontal, |context| context.orientation);
     let variant = props.variant.get_untracked();
-    provide_context(ListContext(variant));
+    let max_visible = props.max_visible;
+    provide_context(ListContext {
+        variant,
+        max_visible: max_visible.get_untracked(),
+    });
     nsh_base::tabs()
         .orientation(Some(match orientation {
             TabsOrientation::Horizontal => Axis::Horizontal,
@@ -183,6 +366,59 @@ pub fn TabsList(props: TabsListProps, _cx: Scope<NoEvent>) -> impl IntoElement {
         .accessibility_label(props.accessibility_label)
         .app_class(move || Some(list_classes(props.variant.get(), orientation)))
         .child(props.children)
+        .child(overflow_control(tabs, max_visible))
+}
+
+fn overflow_control(tabs: Option<TabsContext>, max_visible: Prop<u32>) -> AnyElement {
+    let Some(tabs) = tabs else {
+        return view().into_element();
+    };
+    dynamic(move || {
+        let _ = tabs.registry.version.get();
+        let max = max_visible.get().max(1) as usize;
+        let entries = tabs.registry.visible();
+        if entries.len() <= max {
+            return None;
+        }
+        let overflow: Vec<TabEntry> = entries.into_iter().skip(max).collect();
+        let selected = tabs.value.get();
+        let selected_overflow = overflow.iter().any(|entry| entry.value == selected);
+        let mut trigger = view()
+            .role(AccessibilityRole::Button)
+            .label(format!("Show {} more tabs", overflow.len()))
+            .focusable(true)
+            .app_class(Some(SharedString::from(OVERFLOW_TRIGGER)))
+            .child(text(format!("+{}", overflow.len())));
+        if selected_overflow {
+            trigger = trigger.child(
+                text("●")
+                    .accessibility_elements_hidden(true)
+                    .app_class(Some(SharedString::from(STATUS_GLYPH))),
+            );
+        }
+        let mut menu = nsh_base::menu()
+            .popup_class(Some(SharedString::from(OVERFLOW_POPUP)))
+            .trigger(trigger);
+        let mut rows = view().flex_col().p_1();
+        for entry in overflow {
+            let is_selected = entry.value == selected;
+            let value = entry.value.clone();
+            let select = tabs.select.clone();
+            rows = rows.child(
+                nsh_base::menu_item()
+                    .app_class(Some(SharedString::from(OVERFLOW_ITEM)))
+                    .on_select(move || select(value.clone()))
+                    .child(text(format!(
+                        "{}{}",
+                        if is_selected { "[✓] " } else { "" },
+                        entry.label
+                    ))),
+            );
+        }
+        menu = menu.child(rows);
+        Some(menu.into_element())
+    })
+    .into_element()
 }
 
 /// Props for [`TabsTrigger`].
@@ -196,6 +432,17 @@ pub struct TabsTriggerProps {
     /// Blocks selection.
     #[prop(default)]
     pub disabled: Prop<bool>,
+    /// Draws a close control and enables Delete to close.
+    #[prop(default)]
+    pub closable: Prop<bool>,
+    /// Marks the tab unread with a dot and spoken status.
+    #[prop(default)]
+    pub unread: Prop<bool>,
+    /// Marks the tab running with a glyph and spoken status.
+    #[prop(default)]
+    pub running: Prop<bool>,
+    /// A compact trailing badge such as a count or exit code.
+    pub badge: Prop<Option<SharedString>>,
     /// Spoken label when there is no visible text.
     pub accessibility_label: Prop<Option<SharedString>>,
     /// Content after the label.
@@ -209,16 +456,53 @@ pub fn TabsTrigger(props: TabsTriggerProps, _cx: Scope<NoEvent>) -> impl IntoEle
     let orientation = tabs
         .as_ref()
         .map_or(TabsOrientation::Horizontal, |context| context.orientation);
-    let variant = use_context::<ListContext>().map_or(TabsListVariant::Boxed, |list| list.0);
+    let list = use_context::<ListContext>().unwrap_or(ListContext {
+        variant: TabsListVariant::Boxed,
+        max_visible: DEFAULT_MAX_VISIBLE,
+    });
+    let variant = list.variant;
+    let value = props.value;
+    let label = props.label;
+    let token = Rc::new(());
+    if let Some(context) = &tabs {
+        let initial_value = value.get_untracked();
+        let initial_label = label
+            .get_untracked()
+            .unwrap_or_else(|| initial_value.clone());
+        context
+            .registry
+            .register(&token, initial_value, initial_label);
+        let effect_registry = context.registry.clone();
+        let effect_token = token.clone();
+        effect(move || {
+            let current = value.get();
+            let current_label = label.get().unwrap_or_else(|| current.clone());
+            effect_registry.register(&effect_token, current, current_label);
+        });
+        let cleanup_registry = context.registry.clone();
+        cleanup(move || cleanup_registry.unregister(&token));
+    }
+    let overflowed = {
+        let registry = tabs.as_ref().map(|context| context.registry.clone());
+        let max = list.max_visible.max(1) as usize;
+        computed(move || {
+            let Some(registry) = &registry else {
+                return false;
+            };
+            let _ = registry.version.get();
+            registry
+                .position(value.get().as_str())
+                .is_some_and(|index| index >= max)
+        })
+    };
     let selected = {
         let tabs = tabs.clone();
         computed(move || {
             tabs.as_ref()
-                .is_some_and(|context| context.value.get() == props.value.get())
+                .is_some_and(|context| context.value.get() == value.get())
         })
     };
-    let label = props.label;
-    let value = props.value;
+    let reorderable = tabs.as_ref().is_some_and(|context| context.reorderable);
     let strip_tabs = tabs.clone();
     let strip = dynamic(move || {
         let own_value = value.get();
@@ -262,7 +546,28 @@ pub fn TabsTrigger(props: TabsTriggerProps, _cx: Scope<NoEvent>) -> impl IntoEle
     let top = view()
         .app_class(Some(SharedString::from(LABEL_ROW)))
         .child(dynamic(move || {
+            props.unread.get().then(|| {
+                text("●")
+                    .accessibility_elements_hidden(true)
+                    .app_class(Some(SharedString::from(STATUS_GLYPH)))
+            })
+        }))
+        .child(dynamic(move || {
+            props.running.get().then(|| {
+                text("[~]")
+                    .accessibility_elements_hidden(true)
+                    .app_class(Some(SharedString::from(STATUS_GLYPH)))
+            })
+        }))
+        .child(dynamic(move || {
             label.get().map(|label| text(label).into_element())
+        }))
+        .child(dynamic(move || {
+            props.badge.get().map(|badge| {
+                text(badge)
+                    .app_class(Some(SharedString::from(TAB_BADGE)))
+                    .into_element()
+            })
         }))
         .child(props.children);
     let body = if !Dialect::current().has_pixel() {
@@ -274,17 +579,156 @@ pub fn TabsTrigger(props: TabsTriggerProps, _cx: Scope<NoEvent>) -> impl IntoEle
             .child(strip)
             .into_element()
     };
-    nsh_base::tab()
+    let press_tabs = tabs.clone();
+    let tab = nsh_base::tab()
         .selected(move || selected.get())
-        .disabled(props.disabled)
+        .disabled(move || props.disabled.get() || overflowed.get())
         .accessibility_label(move || props.accessibility_label.get().or_else(|| label.get()))
+        .accessibility_description(Prop::bind(move || {
+            let mut parts = Vec::new();
+            if props.unread.get() {
+                parts.push("Unread");
+            }
+            if props.running.get() {
+                parts.push("Running");
+            }
+            if props.closable.get() {
+                parts.push("Closable, Delete to close");
+            }
+            (!parts.is_empty()).then(|| SharedString::from(parts.join(", ")))
+        }))
         .on_press(move || {
-            if let Some(tabs) = &tabs {
-                (tabs.select)(props.value.get_untracked());
+            if let Some(tabs) = &press_tabs {
+                (tabs.select)(value.get_untracked());
             }
         })
         .app_class(Some(trigger_classes(variant, orientation)))
-        .child(body)
+        .child(body);
+    let drop_over = signal(false);
+    let key_tabs = tabs.clone();
+    let close_tabs = tabs.clone();
+    let mut wrapper = view()
+        .app_class(move || {
+            Some(cn([
+                TRIGGER_WRAP,
+                if drop_over.get() { DROP_BEFORE } else { "" },
+            ]))
+        })
+        .style_when(move || overflowed.get(), |style| style.hidden())
+        .on_key_down(move |event: &KeyEvent| {
+            if event.is_composing {
+                return;
+            }
+            let Some(context) = &key_tabs else {
+                return;
+            };
+            if event.key.as_str() == "Delete" && props.closable.get_untracked() {
+                (context.close)(value.get_untracked());
+                return;
+            }
+            if !context.reorderable || !event.modifiers.alt {
+                return;
+            }
+            let delta = match event.key.as_str() {
+                "ArrowLeft" => -1,
+                "ArrowRight" => 1,
+                _ => return,
+            };
+            let order = context.registry.order();
+            let Some(from) = order
+                .iter()
+                .position(|id| id.as_str() == value.get_untracked().as_str())
+            else {
+                return;
+            };
+            let to = (from as i32 + delta).clamp(0, order.len() as i32 - 1) as usize;
+            if from == to {
+                return;
+            }
+            let reordered = context.registry.move_entry(from, to);
+            (context.reorder)(reordered);
+        })
+        .child(tab);
+    if let Some(context) = close_tabs {
+        wrapper = wrapper.child(dynamic(move || {
+            if !props.closable.get() || !Dialect::current().has_pixel() {
+                return None;
+            }
+            let close_label = props.label.get().unwrap_or_else(|| value.get());
+            let close_context = context.clone();
+            Some(
+                view()
+                    .role(AccessibilityRole::Button)
+                    .label(format!("Close {close_label}"))
+                    .focusable(true)
+                    .app_class(Some(SharedString::from(CLOSE)))
+                    .on_press(move |_: &()| {
+                        if !untracked(|| props.disabled.get()) {
+                            (close_context.close)(value.get_untracked());
+                        }
+                    })
+                    .child(pixel_icon_inline(
+                        "close",
+                        PixelIconSize::Xs,
+                        PixelIconTone::Muted,
+                    ))
+                    .into_element(),
+            )
+        }));
+    }
+    if reorderable && Dialect::current().has_pointer() {
+        let drop_tabs = tabs.clone();
+        let preview_label = props.label;
+        let preview_value = value;
+        wrapper = wrapper
+            .drag_value(move || {
+                DragValue::new(drag_payload(TAB_KIND, preview_value.get().as_str()))
+            })
+            .drag_preview(
+                view()
+                    .accessibility_elements_hidden(true)
+                    .app_class(Some(SharedString::from(
+                        "flex w-fit flex-row items-center gap-2 border border-primary \
+                         bg-background px-2 py-1 font-mono text-xs font-bold text-foreground",
+                    )))
+                    .child(text(move || {
+                        preview_label.get().unwrap_or_else(|| preview_value.get())
+                    })),
+            )
+            .can_drop(CanDrop::new(move |drag: &DragValue| {
+                accepts(drag, Some(TAB_KIND))
+                    && payload_id(drag)
+                        .is_some_and(|id| id.as_str() != value.get_untracked().as_str())
+            }))
+            .on_drag_enter(move |_: &DragEvent| drop_over.set(true))
+            .on_drag_over(move |_: &DragEvent| drop_over.set(true))
+            .on_drag_leave(move |_: &DragEvent| drop_over.set(false))
+            .on_drop(move |event: &DragEvent| {
+                drop_over.set(false);
+                let Some(context) = &drop_tabs else {
+                    return;
+                };
+                if !context.reorderable {
+                    return;
+                }
+                let Some(dragged) = payload_id(&event.value) else {
+                    return;
+                };
+                let order = context.registry.order();
+                let Some(from) = order.iter().position(|id| *id == dragged) else {
+                    return;
+                };
+                let Some(to) = context.registry.position(value.get_untracked().as_str()) else {
+                    return;
+                };
+                if from == to {
+                    return;
+                }
+                let reordered = context.registry.move_entry(from, to);
+                (context.reorder)(reordered);
+            });
+    }
+    wrapper
 }
 
 /// Props for [`TabsContent`].
@@ -337,6 +781,18 @@ mod tests {
             SharedString::from(TAB_CELL),
             SharedString::from(COLUMN),
             SharedString::from(LABEL_ROW),
+            SharedString::from(TRIGGER_WRAP),
+            SharedString::from(STATUS_GLYPH),
+            SharedString::from(TAB_BADGE),
+            SharedString::from(CLOSE),
+            SharedString::from(OVERFLOW_TRIGGER),
+            SharedString::from(OVERFLOW_ITEM),
+            SharedString::from(OVERFLOW_POPUP),
+            SharedString::from(DROP_BEFORE),
+            SharedString::from(
+                "flex w-fit flex-row items-center gap-2 border border-primary \
+                 bg-background px-2 py-1 font-mono text-xs font-bold text-foreground",
+            ),
         ];
         for orientation in [TabsOrientation::Horizontal, TabsOrientation::Vertical] {
             classes.push(SharedString::from(root_classes(orientation)));

@@ -2,35 +2,81 @@
 
 use nsh_core::prelude::*;
 
+pub mod anchor_rail;
 pub mod attachment_strip;
+pub mod change_summary;
 pub mod checklist;
+pub mod command_meta;
+pub mod comment_thread;
 pub mod decision_card;
+pub mod draft_chip;
 pub mod elapsed_timer;
 pub mod error_state;
+pub mod filter_bar;
+pub mod find_bar;
+pub mod hint_note;
+pub mod image_attachment_card;
+pub mod key_value_list;
 pub mod list_picker;
 pub mod notice_banner;
+pub mod paste_chip;
+pub mod permission_card;
 pub mod question_form;
 pub mod queue_list;
 pub mod reconnect_bar;
 pub mod ref_chip;
 pub mod review_file_list;
 pub mod secret_field;
+pub mod settings_list;
 pub mod shimmer_label;
+pub mod step_group;
+pub mod theme_swatches;
+pub mod view_toolbar;
 
+pub use anchor_rail::{
+    AnchorItem, AnchorRail, AnchorRailElement, AnchorRailEvent, AnchorRailPosition,
+    AnchorRailProps, AnchorStatus,
+};
 pub use attachment_strip::{
     AttachmentItem, AttachmentItemState, AttachmentKind, AttachmentStrip, AttachmentStripElement,
     AttachmentStripEvent, AttachmentStripProps, format_attachment_bytes,
 };
+pub use change_summary::{
+    ChangeSummary, ChangeSummaryElement, ChangeSummaryEvent, ChangeSummaryProps,
+};
 pub use checklist::{
     Checklist, ChecklistElement, ChecklistEvent, ChecklistItem, ChecklistProps, ChecklistStatus,
+};
+pub use command_meta::{
+    CommandMeta, CommandMetaElement, CommandMetaEvent, CommandMetaProps, CommandMetaStatus,
+};
+pub use comment_thread::{
+    CommentItem, CommentThread, CommentThreadElement, CommentThreadEvent, CommentThreadProps,
 };
 pub use decision_card::{
     DecisionCard, DecisionCardElement, DecisionCardEvent, DecisionCardProps, DecisionOption,
     DecisionOptionKind, DecisionStatus, DecisionTone,
 };
+pub use draft_chip::{DraftChip, DraftChipElement, DraftChipEvent, DraftChipProps};
 pub use elapsed_timer::{ElapsedTimer, ElapsedTimerElement, ElapsedTimerProps};
 pub use error_state::{
     ErrorState, ErrorStateElement, ErrorStateEvent, ErrorStateProps, ErrorTone, redact_secrets,
+};
+pub use filter_bar::{
+    FilterBar, FilterBarElement, FilterBarEvent, FilterBarLabels, FilterBarOptions, FilterBarProps,
+    FilterOption,
+};
+pub use find_bar::{FindBar, FindBarElement, FindBarEvent, FindBarProps};
+pub use hint_note::{
+    HintNote, HintNoteElement, HintNoteEvent, HintNoteProps, HintOption, HintOptionKind,
+};
+pub use image_attachment_card::{
+    ImageAttachmentCard, ImageAttachmentCardElement, ImageAttachmentCardEvent,
+    ImageAttachmentCardProps, ImageAttachmentStatus,
+};
+pub use key_value_list::{
+    KeyValueGroup, KeyValueItem, KeyValueList, KeyValueListElement, KeyValueListEvent,
+    KeyValueListProps,
 };
 pub use list_picker::{
     ListPicker, ListPickerElement, ListPickerEvent, ListPickerItem, ListPickerProps,
@@ -38,6 +84,11 @@ pub use list_picker::{
 pub use notice_banner::{
     NoticeAction, NoticeBanner, NoticeBannerElement, NoticeBannerEvent, NoticeBannerProps,
     NoticeTone,
+};
+pub use paste_chip::{PasteChip, PasteChipElement, PasteChipEvent, PasteChipProps};
+pub use permission_card::{
+    PermissionCard, PermissionCardElement, PermissionCardEvent, PermissionCardProps,
+    PermissionEvent, PermissionLabels, PermissionStatus,
 };
 pub use question_form::{
     QuestionAnswer, QuestionChoice, QuestionForm, QuestionFormElement, QuestionFormEvent,
@@ -55,7 +106,21 @@ pub use review_file_list::{
 pub use secret_field::{
     SecretField, SecretFieldElement, SecretFieldEvent, SecretFieldProps, SecretFieldStatus,
 };
+pub use settings_list::{
+    SettingsControl, SettingsControlKind, SettingsGroup, SettingsList, SettingsListElement,
+    SettingsListEvent, SettingsListProps, SettingsOption, SettingsRow,
+};
 pub use shimmer_label::{ShimmerLabel, ShimmerLabelElement, ShimmerLabelProps, ShimmerState};
+pub use step_group::{
+    StepGroup, StepGroupElement, StepGroupEvent, StepGroupProps, StepItem, StepStatus,
+};
+pub use theme_swatches::{
+    ThemeOption, ThemePalette, ThemeSwatches, ThemeSwatchesElement, ThemeSwatchesEvent,
+    ThemeSwatchesProps,
+};
+pub use view_toolbar::{
+    ViewFilter, ViewToolbar, ViewToolbarElement, ViewToolbarEvent, ViewToolbarProps,
+};
 
 /// A plain-text reference such as `@src/main.ts#20-45`.
 pub fn ref_chip(label: impl Into<SharedString>) -> RefChipElement {
@@ -127,24 +192,120 @@ pub fn secret_field() -> SecretFieldElement {
     secret_field::secret_field()
 }
 
+/// A non-blocking hint note with numbered choices.
+pub fn hint_note(title: impl Into<SharedString>) -> HintNoteElement {
+    hint_note::hint_note().title(Some(title.into()))
+}
+
+/// An inline pasted-text chip.
+pub fn paste_chip(id: impl Into<SharedString>) -> PasteChipElement {
+    paste_chip::paste_chip().id(id.into())
+}
+
+/// A square image attachment card.
+pub fn image_attachment_card(name: impl Into<SharedString>) -> ImageAttachmentCardElement {
+    image_attachment_card::image_attachment_card().name(name.into())
+}
+
+/// A saved-draft chip.
+pub fn draft_chip(saved_at: impl Into<SharedString>) -> DraftChipElement {
+    draft_chip::draft_chip().saved_at(Some(saved_at.into()))
+}
+
+/// A collapsible group of steps.
+pub fn step_group() -> StepGroupElement {
+    step_group::step_group()
+}
+
+/// A left-label, right-value list.
+pub fn key_value_list() -> KeyValueListElement {
+    key_value_list::key_value_list()
+}
+
+/// An anchored inline comment thread.
+pub fn comment_thread() -> CommentThreadElement {
+    comment_thread::comment_thread()
+}
+
+/// A changed-file summary strip.
+pub fn change_summary() -> ChangeSummaryElement {
+    change_summary::change_summary()
+}
+
+/// A session filter bar.
+pub fn filter_bar() -> FilterBarElement {
+    filter_bar::filter_bar()
+}
+
+/// A transcript view toolbar.
+pub fn view_toolbar() -> ViewToolbarElement {
+    view_toolbar::view_toolbar()
+}
+
+/// A transcript find bar.
+pub fn find_bar() -> FindBarElement {
+    find_bar::find_bar()
+}
+
+/// A transcript anchor rail.
+pub fn anchor_rail() -> AnchorRailElement {
+    anchor_rail::anchor_rail()
+}
+
+/// A settings list primitive.
+pub fn settings_list() -> SettingsListElement {
+    settings_list::settings_list()
+}
+
+/// A theme picker of mini-workbench previews.
+pub fn theme_swatches() -> ThemeSwatchesElement {
+    theme_swatches::theme_swatches()
+}
+
+/// A notification permission card.
+pub fn permission_card() -> PermissionCardElement {
+    permission_card::permission_card()
+}
+
+/// A command metadata row.
+pub fn command_meta(command: impl Into<SharedString>) -> CommandMetaElement {
+    command_meta::command_meta().command(command.into())
+}
+
 #[cfg(test)]
 #[allow(
     dead_code,
     reason = "the whole set for a lone module's tests; the crate root registers each component itself"
 )]
 pub(crate) fn register(registry: &mut Registry) {
+    anchor_rail::register(registry);
     attachment_strip::register(registry);
+    change_summary::register(registry);
     checklist::register(registry);
+    command_meta::register(registry);
+    comment_thread::register(registry);
     decision_card::register(registry);
+    draft_chip::register(registry);
     elapsed_timer::register(registry);
     error_state::register(registry);
+    filter_bar::register(registry);
+    find_bar::register(registry);
+    hint_note::register(registry);
+    image_attachment_card::register(registry);
+    key_value_list::register(registry);
     list_picker::register(registry);
     notice_banner::register(registry);
+    paste_chip::register(registry);
+    permission_card::register(registry);
     question_form::register(registry);
     queue_list::register(registry);
     reconnect_bar::register(registry);
     ref_chip::register(registry);
     review_file_list::register(registry);
     secret_field::register(registry);
+    settings_list::register(registry);
     shimmer_label::register(registry);
+    step_group::register(registry);
+    theme_swatches::register(registry);
+    view_toolbar::register(registry);
 }

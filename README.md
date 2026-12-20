@@ -4,7 +4,7 @@ A glyph-drawn and dot-pixel component library for [NSH (Native Shell)](https://n
 with ASCII art as part of the visual and interaction language.
 
 Status: **planned catalog complete**. The Rust nshm and TSX web showcase cover
-all 140 catalog entries: 107 top-level pages (117 selectable variants) and 23
+all 156 catalog entries: 123 top-level pages (133 selectable variants) and 23
 composition-only parts. The API is still allowed to evolve.
 
 ## Direction
@@ -80,7 +80,7 @@ The showcase follows the reference `nsh-shadcn` families and page order:
   with their composable parts.
 - Forms: input, textarea, composer, checkbox, radio group, switch, slider,
   toggle, toggle group, button group, native select, input OTP, input group and
-  field, plus the masked secret field.
+  field, plus the masked secret field, settings list, and theme swatches.
 - Overlays: dialog, alert dialog, sheet, drawer, popover, hover card, tooltip
   and toast.
 - Menus: dropdown menu, context menu, menubar, select, combobox, command,
@@ -91,7 +91,16 @@ The showcase follows the reference `nsh-shadcn` families and page order:
 - Chat: message, message scroller, tool call, bubble, attachment, marker and
   direction, plus the P0 agent surface: ref chip, attachment strip, queue list,
   checklist, decision card, question form, elapsed timer, shimmer label, notice
-  banner, error state, reconnect bar and review file list.
+  banner, error state, reconnect bar and review file list; the P1 agent surface
+  adds hint note, paste chip, image attachment card, draft chip, step group,
+  key-value list, comment thread, change summary, filter bar, view toolbar, find
+  bar, anchor rail, permission card and command metadata.
+
+The P1 wave also enhances existing components in place: `Trace` grouping and
+timing metadata, `MessageScroller` unread jump state, `Toast` stacking and
+timer pause, `Composer` shell/waiting states, `QueueList` inserted corrections,
+`Progress` copy slots, closable/reorderable/overflowing `Tabs`, and long-path
+copyable `Breadcrumb`.
 
 The runtime theme module ships three built-in palettes (ASCII Terminal,
 Amber Phosphor and Monochrome) and switches them with `selectTheme(id)`,
@@ -105,8 +114,8 @@ dither, dot matrix, cursor, pixel icons and LED frame motion).
 - Recipes: terminal windows, boot sequences, log viewers, process tables and
   status dashboards.
 
-The completion checklist contains **140 catalog entries**: 107 top-level pages
-(117 selectable variants) plus exported composition parts such as menu
+The completion checklist contains **156 catalog entries**: 123 top-level pages
+(133 selectable variants) plus exported composition parts such as menu
 checkbox rows, table captions, dialog bodies and the individual color-picker
 controls. The Plot catalog entry exposes the native NSH plot
 engine with line, area, bar, rule, dot, cell, grid, axis, label, pie, arc,

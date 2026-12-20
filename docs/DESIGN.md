@@ -351,10 +351,10 @@ on the right; changes apply immediately with no Save button, unavailable
 controls stay disabled with a reason, narrow layouts wrap the navigation
 horizontally, and Shortcuts filters rows live.
 
-`SettingsList`, `SettingsRow` and `ThemeSwatches` remain registered P1
-nsh-glyph candidates, and dot-code's `SettingsWindow` is also P1. The
-settings-window section of the final design artifact cited above is the
-reference.
+`SettingsList` (with `SettingsGroup` and `SettingsRow`) and `ThemeSwatches`
+are delivered in the nsh-glyph P1 wave. dot-code's `SettingsWindow` remains a
+P1 project component and assembles those primitives. The settings-window
+section of the final design artifact cited above is the reference.
 
 ## 11. Reference routes and review notes
 

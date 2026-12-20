@@ -498,6 +498,118 @@ const sourceCatalog: (Omit<CatalogEntry, "family"> & { family: string })[] = [
     "terminal",
     ["05"],
   ),
+  entry(
+    "HintNote",
+    "Chat",
+    "A non-blocking hint with numbered choices, inline details, a read collapse and dismissal.",
+    "terminal",
+    ["05"],
+  ),
+  entry(
+    "PasteChip",
+    "Chat",
+    "A pasted-text chip that expands to numbered raw lines and restores the exact text on send.",
+    "terminal",
+    ["05"],
+  ),
+  entry(
+    "ImageAttachmentCard",
+    "Chat",
+    "A square image attachment with dimensions, optimization sizes, status placeholders, preview and removal.",
+    "terminal",
+    ["05"],
+  ),
+  entry(
+    "DraftChip",
+    "Chat",
+    "A saved-draft chip with time, restore confirmation and dismiss, hidden when empty.",
+    "terminal",
+    ["05"],
+  ),
+  entry(
+    "StepGroup",
+    "Chat",
+    "A collapsible group of tool steps with summary, count, duration, forced-open failures and show-all.",
+    "terminal",
+    ["05"],
+  ),
+  entry(
+    "KeyValueList",
+    "Chat",
+    "Left-label right-value rows with groups, units, unknown values, dense mode and a machine-voice footer.",
+    "terminal",
+    ["05"],
+  ),
+  entry(
+    "CommentThread",
+    "Chat",
+    "An anchored inline comment thread with pending/resolved states, drift, reopen, quote and read-only modes.",
+    "terminal",
+    ["05"],
+  ),
+  entry(
+    "ChangeSummary",
+    "Chat",
+    "A changed-file count strip with added/removed readings, undo, actions and a hidden zero state.",
+    "terminal",
+    ["05"],
+  ),
+  entry(
+    "FilterBar",
+    "Chat",
+    "A session filter bar with scopes, multi-select status, search, active count, clear and empty results.",
+    "terminal",
+    ["05"],
+  ),
+  entry(
+    "ViewToolbar",
+    "Chat",
+    "A transcript toolbar with search count, filter menu, show-all toggle, export and action slot.",
+    "terminal",
+    ["05"],
+  ),
+  entry(
+    "FindBar",
+    "Chat",
+    "An inline find bar with match count, previous/next, case and regex toggles, errors and close.",
+    "terminal",
+    ["05"],
+  ),
+  entry(
+    "AnchorRail",
+    "Chat",
+    "A thin right-edge transcript rail with turn ticks, status glyphs, hover labels and keyboard jumps.",
+    "terminal",
+    ["05"],
+  ),
+  entry(
+    "SettingsList",
+    "Forms",
+    "Grouped settings rows with controls, descriptions, keywords search, disabled reasons and saving/error states.",
+    "terminal",
+    ["05"],
+  ),
+  entry(
+    "ThemeSwatches",
+    "Forms",
+    "Theme cards with mini-workbench token previews, current marker, hover preview, auto and disabled states.",
+    "terminal",
+    ["05"],
+  ),
+  entry(
+    "PermissionCard",
+    "Chat",
+    "A notification permission card with real triggers, request/test/disable/settings actions and unsupported reasons.",
+    "terminal",
+    ["05"],
+  ),
+  entry(
+    "CommandMeta",
+    "Chat",
+    "A command row with cwd, duration, background and kill confirmation, output entry and exit codes.",
+    "terminal",
+    ["05"],
+  ),
 
 
   entry(
@@ -696,6 +808,22 @@ const referenceFamily: Record<string, Family> = {
   ErrorState: "Chat",
   ReconnectBar: "Chat",
   ReviewFileList: "Chat",
+  HintNote: "Chat",
+  PasteChip: "Chat",
+  ImageAttachmentCard: "Chat",
+  DraftChip: "Chat",
+  StepGroup: "Chat",
+  KeyValueList: "Chat",
+  CommentThread: "Chat",
+  ChangeSummary: "Chat",
+  FilterBar: "Chat",
+  ViewToolbar: "Chat",
+  FindBar: "Chat",
+  AnchorRail: "Chat",
+  SettingsList: "Forms",
+  ThemeSwatches: "Forms",
+  PermissionCard: "Chat",
+  CommandMeta: "Chat",
 };
 
 export const catalog: CatalogEntry[] = sourceCatalog.map((item) => ({
@@ -1163,6 +1291,56 @@ Too many requests. [Retry] [Copy]`,
   local-mini  [offline]  (unavailable)`,
   ReviewFileList: `Changes 3 files · 1/3 viewed
 ▸ M src/composer.rs   +18 -3  [ ]  [✓]`,
+  HintNote: `[i] Rate limit approaching     1/1
+Retries slow down after 10 calls.
+[1 Understood] [2 Details] [4 Chat]`,
+  PasteChip: `Pasted text #2 · 412 lines ▸ ×
+01 fn handle_paste() {
+02     stash(raw);`,
+  ImageAttachmentCard: `[IMG] screenshot.png
+1280×800 · 1.8 MB → 420 KB
+[OK] Optimized   [preview] [×]`,
+  DraftChip: `Draft saved 14:02   [restore] ×`,
+  StepGroup: `▾ Explored 4 files · 3 searches  2.4s [!]
+  › read src/composer.rs          0.4s ✓
+  › grep "Waiting"                1.1s ✓
+  › cargo test                    0.9s [!]`,
+  KeyValueList: `:: Usage
+Input tokens              12.4k
+Output tokens              1.8k
+Cached                     72%`,
+  CommentThread: `src/composer.rs:118  if mode == Waiting
+● Pending  reviewer  2m
+Patch should keep drafts.
+[Resolve] [↵ Quote]`,
+  ChangeSummary: `3 files · +66 −12   [Undo these]`,
+  FilterBar: `[Current][All][Archived]
+[Running][Failed][Unread]  / filter...
+2 filters  [Clear]`,
+  ViewToolbar: `[ / find...        ] 1/4  [Filter v]
+[Show all] [Export]`,
+  FindBar: `/ pytest________  2 / 7  ↑ ↓  [Aa] [.*] ×
+[!] Unclosed group · missing )`,
+  AnchorRail: `●  current turn
+○  completed turn
+!  failed turn
+/  cancelled turn`,
+  SettingsList: `:: GENERAL
+Appearance     [System][Light][Dark]
+Density        [Compact][Relaxed]
+:: AGENT
+Notifications             [on ]`,
+  ThemeSwatches: `┌───────────┐ ┌───────────┐
+│ [A] AUTO  │ │ [✓] ASCII │
+│ ▷ line    │ │ ▷ line    │
+│ [ btn ]   │ │ [ btn ]   │
+└───────────┘ └───────────┘`,
+  PermissionCard: `[bell] Notifications   [~] Not asked
+Turns finished · Needs you · Error
+[Enable notifications]  [Off]`,
+  CommandMeta: `Run the test suite
+$ cargo test --all-features
+● Running  1m 04s  [Background Ctrl+B] [Kill]`,
 };
 
 export function previewArt(item: CatalogEntry): string {

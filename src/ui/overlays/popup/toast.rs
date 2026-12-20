@@ -3,6 +3,7 @@
 use std::time::Duration;
 
 use nsh_core::prelude::*;
+use nsh_core::time::{Instant, now};
 
 use crate::cn::cn;
 use crate::ui::foundation::pixel_icon::{PixelIconSize, PixelIconTone, pixel_icon_inline};
@@ -149,23 +150,69 @@ pub fn Toast(props: ToastProps, cx: Scope<ToastEvent>) -> impl IntoElement {
     let action = props.action;
     let closable = props.closable;
     let duration = props.duration;
+    let hovered = signal(false);
+    let focused = signal(false);
+    let paused = computed(move || hovered.get() || focused.get());
+    let initial_ms = duration.get_untracked().filter(|ms| *ms > 0).unwrap_or(0);
+    let remaining = signal(initial_ms);
+    let started = stored(None::<Instant>);
+    let last_ms = stored(initial_ms);
+    let fired = stored(false);
+    let toast_ref = element_ref();
+    toast_ref.on_focus_in(move || focused.set(true));
+    toast_ref.on_focus_out(move || focused.set(false));
     effect(move || {
-        let Some(ms) = duration.get().filter(|ms| *ms > 0) else {
+        let ms = duration.get().filter(|ms| *ms > 0).unwrap_or(0);
+        let previous_ms = last_ms.replace(ms);
+        if previous_ms != ms {
+            untracked(|| {
+                remaining.set(ms);
+                started.replace(None);
+                fired.replace(false);
+            });
+        }
+        if ms == 0 {
             return;
-        };
-        let task = set_timeout(Duration::from_millis(ms), move || {
-            if duration.get_untracked() == Some(ms) {
+        }
+        if paused.get() {
+            if let Some(at) = started.get() {
+                let elapsed = now().saturating_duration_since(at).as_millis() as u64;
+                untracked(|| {
+                    remaining.set(remaining.get_untracked().saturating_sub(elapsed));
+                    started.replace(None);
+                });
+            }
+            return;
+        }
+        let left = remaining.get();
+        if left == 0 {
+            if !fired.get() {
+                untracked(|| fired.replace(true));
+                cx.emit(ToastEvent::Timeout);
+            }
+            return;
+        }
+        if started.get().is_none() {
+            untracked(|| started.replace(Some(now())));
+        }
+        let paused_for_task = paused;
+        let task = set_timeout(Duration::from_millis(left), move || {
+            if !paused_for_task.get() && !fired.get() {
+                untracked(|| fired.replace(true));
                 cx.emit(ToastEvent::Timeout);
             }
         });
         cleanup(move || task.cancel());
     });
     nsh_base::toast()
+        .element_ref(&toast_ref)
         .transition_status(nsh_base::ToastTransitionStatus::Present)
         .starting_class(Some(SharedString::from(STARTING)))
         .ending_class(Some(SharedString::from(ENDING)))
         .accessibility_label(move || props.accessibility_label.get().or_else(|| title.get()))
         .on_dismiss_request(move || cx.emit(ToastEvent::DismissRequest))
+        .on_mouse_enter(move |_: &MouseEvent| hovered.set(true))
+        .on_mouse_leave(move |_: &MouseEvent| hovered.set(false))
         .app_class(move || Some(cn([TOAST, "transition", props.tone.get().classes()])))
         .child(dynamic(move || {
             let (icon_name, icon_tone) = props.tone.get().icon();

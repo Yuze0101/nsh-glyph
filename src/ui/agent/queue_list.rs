@@ -2,11 +2,13 @@
 
 use std::{rc::Rc, time::Duration};
 
+use nsh_core::LiveRegion;
 use nsh_core::prelude::*;
 
 use crate::cn::cn;
 use crate::ui::drag_drop::{accepts, drag_payload, payload_id};
 use crate::ui::foundation::dialect::Dialect;
+use crate::ui::foundation::motion::motion_active;
 
 const QUEUE_KIND: &str = "queue-item";
 
@@ -30,6 +32,8 @@ const TEXT: &str =
 const EDIT_BADGE: &str = "shrink-0 border border-primary px-1 font-mono text-[10px] \
     font-bold text-primary";
 const NOTE: &str = "shrink-0 font-mono text-[10px] font-bold text-primary";
+const INSERTED_NUMBER: &str = "shrink-0 border border-primary px-1 font-mono text-[10px] \
+    font-bold tabular-nums text-primary";
 const ACTIONS: &str = "flex shrink-0 flex-row items-center gap-1";
 const ACTION: &str = "flex h-6 shrink-0 cursor-pointer items-center justify-center border-0 \
     bg-transparent px-1 font-mono text-[11px] text-muted-foreground \
@@ -78,6 +82,9 @@ pub struct QueueListProps {
     pub editing: Prop<Option<SharedString>>,
     /// A message just inserted into the active turn.
     pub inserted: Prop<Option<SharedString>>,
+    /// Messages inserted into the active turn, in insertion order.
+    #[prop(default)]
+    pub inserted_ids: Prop<Vec<SharedString>>,
     /// Controlled collapsed state.
     pub collapsed: Prop<Option<bool>>,
     /// Starts collapsed when uncontrolled.
@@ -99,6 +106,8 @@ pub struct QueueListProps {
     pub footer_label: Prop<Option<SharedString>>,
     /// Confirmation shown briefly after a correction is inserted.
     pub inserted_label: Prop<Option<SharedString>>,
+    /// Action label for taking back an inserted correction.
+    pub withdraw_label: Prop<Option<SharedString>>,
     /// Spoken name for the queue.
     pub accessibility_label: Prop<Option<SharedString>>,
 }
@@ -121,6 +130,9 @@ pub enum QueueListEvent {
     /// Collapsed state changed.
     #[args(collapsed)]
     CollapseChange(bool),
+    /// The user asked to withdraw an inserted correction.
+    #[args(id)]
+    Withdraw(SharedString),
 }
 
 fn reordered(ids: &[SharedString], from: usize, to: usize) -> Vec<SharedString> {
@@ -139,22 +151,45 @@ pub fn QueueList(props: QueueListProps, cx: Scope<QueueListEvent>) -> impl IntoE
     let own_collapsed = signal(props.default_collapsed.get_untracked());
     let collapsed = computed(move || props.collapsed.get().unwrap_or_else(|| own_collapsed.get()));
     let drag_target = signal(None::<SharedString>);
-    let shown_inserted = signal(props.inserted.get_untracked());
+    let initial_inserted = if !motion_active(true) {
+        Vec::new()
+    } else {
+        let mut ids = Vec::new();
+        if let Some(id) = props.inserted.get_untracked() {
+            ids.push(id);
+        }
+        for id in props.inserted_ids.get_untracked() {
+            if !ids.contains(&id) {
+                ids.push(id);
+            }
+        }
+        ids
+    };
+    let shown_inserted = signal(initial_inserted);
+    let requested_inserted = computed(move || {
+        let mut ids = Vec::new();
+        if let Some(id) = props.inserted.get() {
+            ids.push(id);
+        }
+        for id in props.inserted_ids.get() {
+            if !ids.contains(&id) {
+                ids.push(id);
+            }
+        }
+        ids
+    });
 
     effect(move || {
-        let id = props.inserted.get();
-        untracked(|| shown_inserted.set(id.clone()));
-        let Some(id) = id else {
+        let ids = requested_inserted.get();
+        if ids.is_empty() || !motion_active(true) {
+            untracked(|| shown_inserted.set(Vec::new()));
             return;
-        };
+        }
+        untracked(|| shown_inserted.set(ids.clone()));
         let task = set_timeout(Duration::from_millis(2000), move || {
-            let clear = shown_inserted
-                .get_untracked()
-                .as_deref()
-                .is_some_and(|current| current == id.as_str());
-            if clear {
-                untracked(|| shown_inserted.set(None));
-            }
+            let mut current = shown_inserted.get_untracked();
+            current.retain(|id| !ids.contains(id));
+            untracked(|| shown_inserted.set(current));
         });
         cleanup(move || task.cancel());
     });
@@ -215,7 +250,11 @@ pub fn QueueList(props: QueueListProps, cx: Scope<QueueListEvent>) -> impl IntoE
                 });
                 let text_value = item.text.clone();
                 let editing = props.editing.get().as_deref() == Some(item.id.as_str());
-                let inserted = shown_inserted.get().as_deref() == Some(item.id.as_str());
+                let inserted_index = shown_inserted
+                    .get()
+                    .iter()
+                    .position(|id| id.as_str() == item.id.as_str());
+                let inserted = inserted_index.is_some();
                 let dragging_over = drag_target.get().as_deref() == Some(item.id.as_str());
                 let disabled = props.disabled.get() || props.editing.get().is_some();
                 let preview = view()
@@ -346,6 +385,13 @@ pub fn QueueList(props: QueueListProps, cx: Scope<QueueListEvent>) -> impl IntoE
                 }
                 row = row
                     .child(text(">").app_class(Some(SharedString::from(PROMPT))))
+                    .child(dynamic(move || {
+                        inserted_index.map(|index| {
+                            text(format!("{}", index + 1))
+                                .app_class(Some(SharedString::from(INSERTED_NUMBER)))
+                                .into_element()
+                        })
+                    }))
                     .child(
                         view()
                             .accessibility_elements_hidden(true)
@@ -383,7 +429,12 @@ pub fn QueueList(props: QueueListProps, cx: Scope<QueueListEvent>) -> impl IntoE
                         .get()
                         .unwrap_or_else(|| SharedString::from("Inserted in this turn"));
                     row = row.child(
-                        text(format!("● {label}")).app_class(Some(SharedString::from(NOTE))),
+                        text(format!("● {label}"))
+                            .accessibility_live_region(|| LiveRegion::Polite)
+                            .label(move || {
+                                SharedString::from(format!("{label} — inserted in this turn"))
+                            })
+                            .app_class(Some(SharedString::from(NOTE))),
                     );
                 }
                 if editing {
@@ -399,9 +450,36 @@ pub fn QueueList(props: QueueListProps, cx: Scope<QueueListEvent>) -> impl IntoE
                     .unwrap_or_else(|| SharedString::from("× Delete"));
                 let take_label_text = take_label.clone();
                 let delete_label_text = delete_label.clone();
+                let withdraw_label = props
+                    .withdraw_label
+                    .get()
+                    .unwrap_or_else(|| SharedString::from("Withdraw"));
+                let withdraw_id = id_for_remove.clone();
                 row.child(
                     view()
                         .app_class(Some(SharedString::from(ACTIONS)))
+                        .child(dynamic(move || {
+                            let index = inserted_index?;
+                            let label = withdraw_label.clone();
+                            let id_for_press = withdraw_id.clone();
+                            Some(
+                                view()
+                                    .role(AccessibilityRole::Button)
+                                    .label(format!("{} inserted correction {}", label, index + 1))
+                                    .disabled(disabled)
+                                    .focusable(!disabled)
+                                    .app_class(Some(SharedString::from(ACTION)))
+                                    .on_press(move |_: &()| {
+                                        if !untracked(|| props.disabled.get())
+                                            && untracked(|| props.editing.get()).is_none()
+                                        {
+                                            cx.emit(QueueListEvent::Withdraw(id_for_press.clone()));
+                                        }
+                                    })
+                                    .child(text(label))
+                                    .into_element(),
+                            )
+                        }))
                         .child({
                             let position_for_take = position.clone();
                             let take_label = take_label.clone();
@@ -555,6 +633,7 @@ mod tests {
             TEXT,
             EDIT_BADGE,
             NOTE,
+            INSERTED_NUMBER,
             ACTIONS,
             ACTION,
             FOOTER,

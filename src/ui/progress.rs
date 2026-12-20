@@ -8,6 +8,10 @@ use crate::ui::foundation::motion::{Glow, Rung, SCAN_INTERVAL, motion_active};
 
 const ROOT: &str = "h-4 w-full overflow-hidden rounded-none border border-border \
     bg-secondary p-0.5";
+const ROOT_GUI: &str = "flex h-4 w-full min-w-0 flex-row items-center gap-2 rounded-none";
+const BAR_GUI: &str = "h-4 min-w-0 flex-1 overflow-hidden rounded-none border border-border \
+    bg-secondary p-0.5";
+const LABEL_SLOT: &str = "shrink-0 font-mono text-[11px] tabular-nums text-muted-foreground";
 const TRACK: &str = "hidden";
 const INDICATOR: &str = "hidden";
 const SEGMENTS: usize = 16;
@@ -70,15 +74,16 @@ pub fn Progress(props: ProgressProps, _cx: Scope<NoEvent>) -> impl IntoElement {
         }
     });
 
-    nsh_base::progress()
+    let gui = Dialect::current().has_pixel();
+    let node = nsh_base::progress()
         .value(props.value)
         .indeterminate(props.indeterminate)
         .accessibility_label(props.accessibility_label)
-        .app_class(Some(SharedString::from(ROOT)))
+        .app_class(Some(SharedString::from(if gui { ROOT_GUI } else { ROOT })))
         .track_class(Some(SharedString::from(TRACK)))
         .indicator_class(Some(SharedString::from(INDICATOR)))
         .child(dynamic(move || {
-            if !Dialect::current().has_pixel() {
+            if !gui {
                 return None;
             }
             let scan = props
@@ -86,15 +91,28 @@ pub fn Progress(props: ProgressProps, _cx: Scope<NoEvent>) -> impl IntoElement {
                 .get()
                 .then(|| if motion_active(true) { head.get() } else { 0 });
             let ghost = (glow.rung() != Rung::Rest).then(|| previous.get());
-            Some(segmented_led_bar(
-                props.value.get(),
-                SEGMENTS,
-                scan,
-                LedTone::Primary,
-                ghost,
-            ))
-        }))
-        .child(props.children)
+            Some(
+                view()
+                    .app_class(Some(SharedString::from(BAR_GUI)))
+                    .child(segmented_led_bar(
+                        props.value.get(),
+                        SEGMENTS,
+                        scan,
+                        LedTone::Primary,
+                        ghost,
+                    ))
+                    .into_element(),
+            )
+        }));
+    if gui {
+        node.child(
+            view()
+                .app_class(Some(SharedString::from(LABEL_SLOT)))
+                .child(props.children),
+        )
+    } else {
+        node.child(props.children)
+    }
 }
 
 /// Props for [`AsciiMeter`].
@@ -206,7 +224,7 @@ mod tests {
 
     #[test]
     fn every_class_is_known_to_nsh() {
-        let all = format!("{ROOT} {TRACK} {INDICATOR} {METER}");
+        let all = format!("{ROOT} {ROOT_GUI} {BAR_GUI} {LABEL_SLOT} {TRACK} {INDICATOR} {METER}");
         let unknown = crate::cn::unknown_classes(&all);
         assert!(unknown.is_empty(), "classes NSH does not know: {unknown:?}");
     }

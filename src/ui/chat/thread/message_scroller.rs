@@ -1,6 +1,7 @@
 //! A native scroll transcript with follow state, jump-to-end and an imperative ref.
 
 use std::rc::Rc;
+use std::time::Duration;
 
 use nsh_core::prelude::*;
 
@@ -8,13 +9,15 @@ use crate::ui::foundation::pixel_icon::{PixelIconSize, PixelIconTone, pixel_icon
 
 const ROOT: &str = "relative flex h-full min-h-0 w-full flex-col";
 const VIEWPORT: &str = "min-h-0 flex-1";
-const CONTENT_WRAP: &str = "flex w-full flex-col gap-3 p-3";
+const CONTENT_WRAP: &str = "relative flex w-full flex-col gap-3 p-3";
 const CONTENT: &str = "flex w-full flex-col gap-3";
 const JUMP: &str = "mt-2 self-end border border-border bg-card px-2 py-1 \
     font-mono text-[11px] font-bold text-foreground \
     hover:border-foreground hover:bg-secondary hover:text-foreground \
     focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
 const JUMP_ROW: &str = "flex flex-row items-center gap-1";
+const JUMP_COUNT: &str = "shrink-0 font-mono text-[11px] font-bold tabular-nums text-primary";
+const FLASH: &str = "pointer-events-none absolute bottom-0 left-0 right-0 h-[2px] bg-primary";
 
 /// Props for [`MessageScroller`] and its parts.
 #[derive(Debug, Clone, PartialEq, Props)]
@@ -36,6 +39,12 @@ pub struct MessageScrollerProps {
     pub scroll_to_bottom_label: Prop<Option<SharedString>>,
     /// Custom content for the jump control, rendered inside the named button.
     pub render_jump: Prop<Option<Renderer<SharedString>>>,
+    /// Optional unread count shown on the jump control while not following.
+    #[prop(default)]
+    pub new_message_count: Prop<u32>,
+    /// Briefly highlights the latest edge after jumping back to the end.
+    #[prop(default)]
+    pub highlight_latest: Prop<bool>,
     /// Message rows.
     pub children: Prop<Children>,
 }
@@ -71,6 +80,8 @@ struct ScrollerController {
     follow: Prop<Option<bool>>,
     own_follow: Signal<bool>,
     threshold: Prop<f32>,
+    highlight_latest: Prop<bool>,
+    flash: Signal<u32>,
     scroller: ElementRef,
     changed: Rc<dyn Fn(bool)>,
 }
@@ -80,6 +91,7 @@ impl ScrollerController {
         follow: Prop<Option<bool>>,
         initial_scroll_at_end: Prop<bool>,
         threshold: Prop<f32>,
+        highlight_latest: Prop<bool>,
         changed: impl Fn(bool) + 'static,
     ) -> Self {
         let initial = follow
@@ -89,6 +101,8 @@ impl ScrollerController {
             follow,
             own_follow: signal(initial),
             threshold,
+            highlight_latest,
+            flash: signal(0),
             scroller: element_ref(),
             changed: Rc::new(changed),
         }
@@ -118,6 +132,20 @@ impl ScrollerController {
         self.set_following(true);
     }
 
+    fn flash_latest(&self) {
+        if !self.highlight_latest.get_untracked() {
+            return;
+        }
+        let next = self.flash.get_untracked().wrapping_add(1).max(1);
+        untracked(|| self.flash.set(next));
+        let flash = self.flash;
+        set_timeout(Duration::from_millis(1200), move || {
+            if flash.get_untracked() == next {
+                untracked(|| flash.set(0));
+            }
+        });
+    }
+
     fn threshold(&self) -> f32 {
         self.threshold.get_untracked().max(0.0)
     }
@@ -140,27 +168,41 @@ fn jump_control(
             return None;
         }
         let label = default_label(&props);
+        let count = props.new_message_count.get();
         let press = controller.clone();
         let content = if let Some(render) = props.render_jump.get() {
             render.render(label.clone(), label.clone()).into_element()
         } else {
-            view()
+            let mut row = view()
                 .app_class(Some(SharedString::from(JUMP_ROW)))
                 .child(pixel_icon_inline(
                     "arrow-down",
                     PixelIconSize::Xs,
                     PixelIconTone::Inherit,
                 ))
-                .child(text(label.clone()))
-                .into_element()
+                .child(text(label.clone()));
+            if count > 0 {
+                row = row.child(
+                    text(format!("· {count} new")).app_class(Some(SharedString::from(JUMP_COUNT))),
+                );
+            }
+            row.into_element()
+        };
+        let spoken = if count > 0 {
+            SharedString::from(format!("{label}, {count} new messages"))
+        } else {
+            label.clone()
         };
         Some(
             view()
                 .role(AccessibilityRole::Button)
-                .label(label)
+                .label(spoken)
                 .cursor_pointer()
                 .app_class(Some(SharedString::from(JUMP)))
-                .on_press(move || press.scroll_to_end(true))
+                .on_press(move || {
+                    press.scroll_to_end(true);
+                    press.flash_latest();
+                })
                 .child(content)
                 .into_element(),
         )
@@ -183,9 +225,13 @@ fn viewport(
     };
     let scroll_controller = controller.clone();
     let content_controller = scroll_controller.clone();
+    let follow_controller = controller.clone();
+    let end_controller = controller.clone();
+    let flash_controller = controller.clone();
     let scroll_label = props.accessibility_label;
     scroll()
         .element_ref(&controller.scroller)
+        .focusable(true)
         .app_class(Some(SharedString::from(VIEWPORT)))
         .label(move || scroll_label.get().unwrap_or_default())
         .on_layout(move |bounds: &Bounds<Points>| {
@@ -201,8 +247,13 @@ fn viewport(
         .on_scroll(move |event: &ScrollEvent| {
             let distance =
                 (event.content_size.height.0 - (event.offset.y.0 + event.size.height.0)).max(0.0);
-            let at_end = distance <= controller.threshold() + 0.5;
-            controller.set_following(at_end);
+            let at_end = distance <= follow_controller.threshold() + 0.5;
+            follow_controller.set_following(at_end);
+        })
+        .on_key_down(move |event: &KeyEvent| {
+            if !event.is_composing && event.key.as_str() == "End" {
+                end_controller.scroll_to_end(false);
+            }
         })
         .child(
             view()
@@ -221,7 +272,15 @@ fn viewport(
                         content_controller.scroll_to_end(false);
                     }
                 })
-                .child(props.children),
+                .child(props.children)
+                .child(when(
+                    move || flash_controller.flash.get() > 0,
+                    move || {
+                        view()
+                            .accessibility_elements_hidden(true)
+                            .app_class(Some(SharedString::from(FLASH)))
+                    },
+                )),
         )
 }
 
@@ -235,6 +294,7 @@ pub fn MessageScroller(
         props.follow,
         props.initial_scroll_at_end,
         props.threshold,
+        props.highlight_latest,
         move |follow| cx.emit(MessageScrollerEvent::FollowChange(follow)),
     )
     .provide();
@@ -258,6 +318,7 @@ pub fn MessageScrollerProvider(
         props.follow,
         props.initial_scroll_at_end,
         props.threshold,
+        props.highlight_latest,
         move |follow| cx.emit(MessageScrollerEvent::FollowChange(follow)),
     )
     .provide();
@@ -278,6 +339,7 @@ pub fn MessageScrollerViewport(
             props.follow,
             props.initial_scroll_at_end,
             props.threshold,
+            props.highlight_latest,
             |_| {},
         )
         .provide()
@@ -309,28 +371,50 @@ pub fn MessageScrollerButton(props: MessageScrollerProps, _cx: Scope<NoEvent>) -
     let controller = use_context::<ScrollerController>();
     let label = props.scroll_to_bottom_label;
     let children = props.children;
+    let count = props.new_message_count;
     view()
         .role(AccessibilityRole::Button)
         .cursor_pointer()
         .optional_label(move || {
-            label.get().or_else(|| {
+            let text = label.get().or_else(|| {
                 if children.get().is_empty() {
                     Some(SharedString::from("Jump to latest"))
                 } else {
                     None
                 }
-            })
+            })?;
+            if children.get().is_empty() && count.get() > 0 {
+                Some(SharedString::from(format!(
+                    "{text}, {} new messages",
+                    count.get()
+                )))
+            } else {
+                Some(text)
+            }
         })
         .app_class(Some(SharedString::from(JUMP)))
         .on_press(move || {
             if let Some(controller) = &controller {
                 controller.scroll_to_end(true);
+                controller.flash_latest();
             }
         })
         .child(children)
         .child(dynamic(move || {
             if children.get().is_empty() {
-                label.get().map(|value| text(value).into_element())
+                label.get().map(|value| {
+                    let mut row = view()
+                        .app_class(Some(SharedString::from(JUMP_ROW)))
+                        .child(text(value));
+                    let count = count.get();
+                    if count > 0 {
+                        row = row.child(
+                            text(format!("· {count} new"))
+                                .app_class(Some(SharedString::from(JUMP_COUNT))),
+                        );
+                    }
+                    row.into_element()
+                })
             } else {
                 None
             }
@@ -356,13 +440,15 @@ mod tests {
     #[test]
     fn every_class_is_known_to_nsh() {
         let all = format!(
-            "{} {} {} {} {} {}",
+            "{} {} {} {} {} {} {} {}",
             super::ROOT,
             super::VIEWPORT,
             super::CONTENT_WRAP,
             super::CONTENT,
             super::JUMP,
-            super::JUMP_ROW
+            super::JUMP_ROW,
+            super::JUMP_COUNT,
+            super::FLASH,
         );
         let unknown = crate::cn::unknown_classes(&all);
         assert!(unknown.is_empty(), "classes NSH does not know: {unknown:?}");

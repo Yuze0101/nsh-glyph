@@ -18,6 +18,16 @@ const DESCRIPTION: &str = "shrink-0 font-mono text-[11px] tabular-nums text-mute
 const TRIGGER: &str = "flex max-w-full min-w-0 flex-row items-center gap-2 self-start \
     rounded-none cursor-pointer hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring";
 const CONTENT: &str = "flex flex-col items-stretch gap-1 pt-1 pl-6 text-xs text-muted-foreground";
+const GROUP_HEADER: &str = "flex min-h-7 min-w-0 cursor-pointer flex-row items-center gap-2 \
+    border-t border-border py-1 font-mono text-xs \
+    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
+const GROUP_CHEVRON: &str = "shrink-0 font-mono text-xs text-muted-foreground";
+const GROUP_SUMMARY: &str = "min-w-0 flex-1 truncate font-mono text-xs font-bold text-foreground";
+const GROUP_META: &str = "shrink-0 font-mono text-[11px] tabular-nums text-muted-foreground";
+const GROUP_MARK_RUNNING: &str = "shrink-0 font-mono text-[11px] text-primary";
+const GROUP_MARK_DONE: &str = "shrink-0 font-mono text-[11px] text-primary";
+const GROUP_MARK_ERROR: &str = "shrink-0 font-mono text-[11px] font-bold text-destructive";
+const GROUP_MARK_PENDING: &str = "shrink-0 font-mono text-[11px] text-muted-foreground";
 
 /// The state of a trace line.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, PropEnum)]
@@ -98,6 +108,16 @@ pub struct TraceCollapsibleProps {
     /// Open initially.
     #[prop(default)]
     pub default_open: Prop<bool>,
+    /// A group summary. When set, a built-in `▸`/`▾` group header is drawn
+    /// above the content.
+    pub summary: Prop<Option<SharedString>>,
+    /// Optional step count shown in the built-in group header.
+    pub count: Prop<Option<u32>>,
+    /// Optional duration readout shown in the built-in group header.
+    pub duration: Prop<Option<SharedString>>,
+    /// Group status. `Error` forces the group open.
+    #[prop(default)]
+    pub status: Prop<TraceStatus>,
     /// The trigger and the content.
     pub children: Prop<Children>,
 }
@@ -262,9 +282,101 @@ pub fn TraceCollapsible(
 ) -> impl IntoElement {
     let state = OpenContext::new(props.open, props.default_open, move |open| {
         cx.emit(TraceCollapsibleEvent::OpenChange(open))
-    })
-    .provide();
-    view().flex_col().child(props.children).into_element()
+    });
+    let state = if props.summary.get_untracked().is_some() {
+        state.force_when(move || props.status.get() == TraceStatus::Error)
+    } else {
+        state
+    };
+    let state = state.provide();
+    let blink = Blink::new();
+    effect(move || {
+        let running = props.summary.get().is_some()
+            && props.status.get() == TraceStatus::Running
+            && motion_active(true);
+        blink.arm(running, true);
+    });
+    let header_state = state.clone();
+    let toggle_state = state;
+    view()
+        .flex_col()
+        .child(dynamic(move || {
+            let summary = props.summary.get()?;
+            let status = props.status.get();
+            let open = header_state.get();
+            let count = props.count.get();
+            let duration = props.duration.get();
+            let blink_on = motion_active(true) && blink.lit();
+            let (mark, mark_class) = match status {
+                TraceStatus::Running => (
+                    if motion_active(true) {
+                        if blink_on { "●" } else { "○" }
+                    } else {
+                        "◐"
+                    },
+                    GROUP_MARK_RUNNING,
+                ),
+                TraceStatus::Done => ("●", GROUP_MARK_DONE),
+                TraceStatus::Error => ("[!]", GROUP_MARK_ERROR),
+                TraceStatus::Pending => ("[~]", GROUP_MARK_PENDING),
+            };
+            let status_word = match status {
+                TraceStatus::Running => "running",
+                TraceStatus::Done => "done",
+                TraceStatus::Error => "failed",
+                TraceStatus::Pending => "pending",
+            };
+            let mut spoken = format!("{summary}, {status_word}");
+            if let Some(count) = count {
+                spoken.push_str(&format!(", {count} steps"));
+            }
+            if let Some(duration) = duration.as_ref() {
+                spoken.push_str(&format!(", {duration}"));
+            }
+            let expand_state = header_state.clone();
+            let press_state = toggle_state.clone();
+            let mut row = view()
+                .role(AccessibilityRole::Button)
+                .label(spoken)
+                .focusable(true)
+                .cursor_pointer()
+                .accessibility_state(move || AccessibilityState {
+                    expanded: Some(expand_state.get()),
+                    disabled: props.status.get() == TraceStatus::Error,
+                    ..AccessibilityState::default()
+                })
+                .app_class(Some(SharedString::from(GROUP_HEADER)))
+                .on_press(move |_: &()| {
+                    if untracked(|| props.status.get()) != TraceStatus::Error {
+                        let current = press_state.get();
+                        press_state.set(!current);
+                    }
+                })
+                .child(
+                    text(if open { "▾" } else { "▸" })
+                        .accessibility_elements_hidden(true)
+                        .app_class(Some(SharedString::from(GROUP_CHEVRON))),
+                )
+                .child(text(summary).app_class(Some(SharedString::from(GROUP_SUMMARY))));
+            if let Some(count) = count {
+                row = row.child(
+                    text(format!("{count} steps")).app_class(Some(SharedString::from(GROUP_META))),
+                );
+            }
+            if let Some(duration) = duration {
+                row = row.child(text(duration).app_class(Some(SharedString::from(GROUP_META))));
+            }
+            Some(
+                row.child(
+                    text(mark)
+                        .accessibility_elements_hidden(true)
+                        .app_class(Some(SharedString::from(mark_class))),
+                )
+                .into_element(),
+            )
+        }))
+        .child(props.children)
+        .into_element()
 }
 
 /// Props for [`TraceTriggerRow`] used inside [`TraceCollapsible`].
@@ -354,6 +466,14 @@ mod tests {
             super::DESCRIPTION,
             super::TRIGGER,
             super::CONTENT,
+            super::GROUP_HEADER,
+            super::GROUP_CHEVRON,
+            super::GROUP_SUMMARY,
+            super::GROUP_META,
+            super::GROUP_MARK_RUNNING,
+            super::GROUP_MARK_DONE,
+            super::GROUP_MARK_ERROR,
+            super::GROUP_MARK_PENDING,
             "text-primary",
         ]);
         let unknown = crate::cn::unknown_classes(all.as_ref());

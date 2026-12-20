@@ -8,6 +8,7 @@ import {
   Alert,
   AlertDescription,
   AlertTitle,
+  AnchorRail,
   Area,
   AsciiFrame,
   AsciiRule,
@@ -35,6 +36,9 @@ import {
   CarouselPrevious,
   Checkbox,
   Checklist,
+  ChangeSummary,
+  CommandMeta,
+  CommentThread,
   CodeBlockContent,
   CodeBlockHeader,
   CodeBlockTitle,
@@ -52,6 +56,7 @@ import {
   DecisionCard,
   DiffView,
   DitherSurface,
+  DraftChip,
   DotDigits,
   DotMatrix,
   Empty,
@@ -62,6 +67,10 @@ import {
   ElapsedTimer,
   ErrorState,
   Field,
+  FilterBar,
+  FindBar,
+  HintNote,
+  ImageAttachmentCard,
   Input,
   InputGroup,
   InputGroupAddon,
@@ -69,6 +78,7 @@ import {
   InputGroupText,
   InputOtp,
   Kbd,
+  KeyValueList,
   Label,
   Line,
   ListPicker,
@@ -85,10 +95,12 @@ import {
   NativeSelect,
   NoticeBanner,
   NumberInput,
+  PasteChip,
   PixelGrid,
   PixelIcon,
   PixelMotion,
   Plot,
+  PermissionCard,
   Progress,
   QuestionForm,
   QueueList,
@@ -116,10 +128,12 @@ import {
   Skeleton,
   Slider,
   ShimmerLabel,
+  SettingsList,
   Spinner,
   Stat,
   StatusLine,
   Stepper,
+  StepGroup,
   Switch,
   Table,
   TableBody,
@@ -146,6 +160,8 @@ import {
   TraceTitle,
   TitleBar,
   ReviewFileList,
+  ThemeSwatches,
+  ViewToolbar,
 } from "nsh-glyph";
 import type { CatalogEntry, Family } from "./catalog";
 
@@ -1542,6 +1558,194 @@ function PreviewBody(props: { name: string }): JSX.Element {
               { id: "f2", path: "src/legacy.rs", status: "deleted", added: 0, removed: 64 },
             ]}
             defaultReviewed={["f1"]}
+          />
+        </View>
+      );
+    case "HintNote":
+      return (
+        <View class="w-full gap-1 overflow-hidden">
+          <HintNote
+            title="Rate limit"
+            body="Retries slow down."
+            options={[
+              { id: "ok", label: "Understood", kind: "read" },
+              { id: "details", label: "Details", kind: "details", details: "Limits reset every 60s." },
+            ]}
+          />
+          <Caption>1–9 / ENTER / ESC</Caption>
+        </View>
+      );
+    case "PasteChip":
+      return (
+        <View class="w-full gap-1 overflow-hidden">
+          <PasteChip id="2" lines={412} text={"fn main() {\n    run();\n}"} />
+          <Caption>PASTED TEXT #2 · 412 LINES</Caption>
+        </View>
+      );
+    case "ImageAttachmentCard":
+      return (
+        <View class="w-full overflow-hidden">
+          <ImageAttachmentCard
+            name="shot.png"
+            dimensions="1280×800"
+            bytes={1_800_000}
+            optimizedBytes={420_000}
+            status="optimized"
+          />
+        </View>
+      );
+    case "DraftChip":
+      return (
+        <View class="w-full items-center gap-2">
+          <DraftChip savedAt="14:02" />
+          <Caption>DRAFT SAVED / RESTORE / ×</Caption>
+        </View>
+      );
+    case "StepGroup":
+      return (
+        <View class="w-full gap-1 overflow-hidden">
+          <StepGroup
+            summary="Explored 4 files"
+            defaultOpen
+            maxVisible={2}
+            steps={[
+              { id: "p1", title: "Read composer.rs", result: "ok", duration: "0.4s", status: "done" },
+              { id: "p2", title: "cargo test", result: "ok", duration: "7.1s", status: "done" },
+              { id: "p3", title: "cargo clippy", result: "ok", duration: "4.2s", status: "done" },
+            ]}
+          />
+        </View>
+      );
+    case "KeyValueList":
+      return (
+        <View class="w-full overflow-hidden">
+          <KeyValueList
+            dense
+            rows={[
+              { label: "Input", value: "12.4k" },
+              { label: "Output", value: "1.8k" },
+              { label: "Cache", value: "72", unit: "%" },
+            ]}
+          />
+        </View>
+      );
+    case "CommentThread":
+      return (
+        <View class="w-full gap-1 overflow-hidden">
+          <CommentThread
+            anchor="src/composer.rs:118"
+            comments={[
+              {
+                id: "c1",
+                author: "reviewer",
+                time: "2m",
+                body: "Keep the draft while waiting.",
+              },
+            ]}
+          />
+        </View>
+      );
+    case "ChangeSummary":
+      return (
+        <View class="w-full items-center gap-2">
+          <ChangeSummary files={3} added={66} removed={12} undoLabel="Undo" />
+          <Caption>3 FILES · +66 −12</Caption>
+        </View>
+      );
+    case "FilterBar":
+      return (
+        <View class="w-full gap-1 overflow-hidden">
+          <FilterBar scope="all" status={["unread"]} query="tests" />
+          <Caption>ALL / UNREAD / QUERY</Caption>
+        </View>
+      );
+    case "ViewToolbar":
+      return (
+        <View class="w-full gap-1 overflow-hidden">
+          <ViewToolbar
+            query="scroll"
+            filters={[{ id: "tools", label: "Tool calls" }]}
+            matchCount={4}
+            currentIndex={1}
+            showAll
+          />
+          <Caption>FIND / FILTER / SHOW ALL</Caption>
+        </View>
+      );
+    case "FindBar":
+      return (
+        <View class="w-full gap-1 overflow-hidden">
+          <FindBar query="pytest" matchCount={7} currentIndex={2} />
+          <Caption>2 / 7 · n / p · ESC</Caption>
+        </View>
+      );
+    case "AnchorRail":
+      return (
+        <View class="relative h-20 w-full items-center justify-center border border-border bg-card">
+          <Text class="font-mono text-[11px] text-muted-foreground">TRANSCRIPT</Text>
+          <AnchorRail
+            items={[
+              { id: "a1", label: "First", status: "completed" },
+              { id: "a2", label: "Second", status: "failed" },
+              { id: "a3", label: "Third", status: "completed", current: true },
+            ]}
+          />
+        </View>
+      );
+    case "SettingsList":
+      return (
+        <View class="w-full gap-1 overflow-hidden">
+          <SettingsList
+            rows={[
+              {
+                id: "theme",
+                label: "Appearance",
+                control: {
+                  kind: "segmented",
+                  value: "system",
+                  options: [
+                    { value: "system", label: "System" },
+                    { value: "dark", label: "Dark" },
+                  ],
+                },
+              },
+              {
+                id: "notify",
+                label: "Notifications",
+                control: { kind: "switch", checked: true },
+              },
+            ]}
+          />
+        </View>
+      );
+    case "ThemeSwatches":
+      return (
+        <View class="w-full gap-1 overflow-hidden">
+          <ThemeSwatches
+            themes={[
+              { id: "ascii", name: "ASCII", palette: "asciiLight" },
+              { id: "mono", name: "Monochrome", palette: "monochromeLight" },
+              { id: "auto", name: "Auto", palette: "auto" },
+            ]}
+            value="ascii"
+          />
+        </View>
+      );
+    case "PermissionCard":
+      return (
+        <View class="w-full gap-1 overflow-hidden">
+          <PermissionCard status="notAsked" />
+        </View>
+      );
+    case "CommandMeta":
+      return (
+        <View class="w-full overflow-hidden">
+          <CommandMeta
+            description="Run tests"
+            command="cargo test"
+            cwd="~/code/nsh-glyph"
+            duration="1m 04s"
+            status="running"
           />
         </View>
       );

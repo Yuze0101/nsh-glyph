@@ -223,6 +223,7 @@ import {
   SheetHeader,
   SheetTitle,
   showToast,
+  updateToast,
   Sidebar,
   SidebarContent,
   SidebarFooter,
@@ -246,6 +247,9 @@ import {
   CollapsingHeaderBar,
   CollapsingHeaderTitle,
   Trace,
+  TraceCollapsible,
+  TraceCollapsibleContent,
+  TraceCollapsibleTrigger,
   TraceIcon,
   TraceLine,
   TraceTitle,
@@ -324,8 +328,10 @@ import { Eyebrow, Mono, Muted } from "./ui";
 import { DocumentDemo } from "./document-demos";
 import { PlotDemo } from "./plot-demos";
 import { AgentP0Demo } from "./agent-demos";
+import { AgentP1Demo } from "./agent-p1-demos";
 
 const toastDemoOpen = signal(false);
+let toastReplaceId: number | null = null;
 const unitCount = signal<number | null>(3);
 const dueDate = signal<string | null>("2026-12-12");
 const startTime = signal("09:30");
@@ -339,6 +345,40 @@ const composerError = signal<string | null>(null);
 const composerMode = signal<"normal" | "shell" | "waiting" | "invalid">("normal");
 const composerSlotDraft = signal("");
 const composerSlotLog = signal("MODE / normal");
+const composerShellDraft = signal("");
+const composerShellMode = signal<"normal" | "shell">("normal");
+const composerShellLog = signal("SHELL / normal · type ! at the start of an empty input");
+const composerGhostDraft = signal("");
+const composerGhostEnabled = signal(true);
+const composerGhostLog = signal("GHOST / visible");
+const composerWaitingDraft = signal("Keep this draft while the run waits");
+const composerWaitingMode = signal<"waiting" | "normal">("waiting");
+const composerWaitingLog = signal("WAITING / draft kept");
+const traceShowAll = signal(false);
+const reviewCount = signal(2);
+const reviewTotal = signal(3);
+const reviewReason = signal<string | null>(null);
+type GallerySessionTab = {
+  id: string;
+  label: string;
+  unread?: boolean;
+  running?: boolean;
+  badge?: string | null;
+};
+const gallerySessionTabs = signal<GallerySessionTab[]>([
+  { id: "s1", label: "auth", unread: true },
+  { id: "s2", label: "scroll", running: true, badge: "1" },
+  { id: "s3", label: "gallery" },
+  { id: "s4", label: "docs" },
+  { id: "s5", label: "settings" },
+  { id: "s6", label: "tabs", badge: "0" },
+  { id: "s7", label: "queue", unread: true },
+  { id: "s8", label: "theme" },
+  { id: "s9", label: "release" },
+]);
+const gallerySessionTab = signal("s1");
+const gallerySessionLog = signal("SESSIONS / 9 open · 6 inline +3 overflow");
+let galleryClosedSessions: GallerySessionTab[] = [];
 const segmentedMode = signal(["plan"]);
 const commandLog = signal("COMMAND / idle");
 const toolRerunLog = signal("RERUN / idle");
@@ -390,6 +430,7 @@ const treeFileMeta = [
 const submittedNotes = signal("None");
 const selectedConfig = signal("local");
 const transcriptFollow = signal(true);
+const transcriptUnread = signal(0);
 const toolOutput = signal(
   "$ cargo test --all-targets\n   Compiling nsh-glyph v0.1.0\n    Finished test build in 2.1s\n     Running 197 tests\n        PASS  ui::button::tests\n        PASS  ui::chat::core::tool_call::tests\n",
 );
@@ -557,28 +598,185 @@ function NewComponentDemo(props: { kind: string }) {
       );
     case "Trace":
       return (
-        <MatrixPanel title="Agent steps" note="Running / pending / error / done">
-          <Trace>
-            <TraceLine status="done">
-              <TraceIcon>{"[v]"}</TraceIcon>
-              <TraceTitle title="Read the build log" />
-              <TraceDescription>{"18 lines"}</TraceDescription>
-            </TraceLine>
-            <TraceLine status="running">
-              <TraceIcon>{"[ ]"}</TraceIcon>
-              <TraceTitle title="Compiling the crate" />
-              <TraceDescription>{"2.4s"}</TraceDescription>
-            </TraceLine>
-            <TraceLine status="pending">
-              <TraceIcon>{"[ ]"}</TraceIcon>
-              <TraceTitle title="Packaging the app" />
-            </TraceLine>
-            <TraceLine status="error">
-              <TraceIcon>{"[!]"}</TraceIcon>
-              <TraceTitle title="Linker failed" />
-            </TraceLine>
-          </Trace>
-        </MatrixPanel>
+        <View class="w-full gap-4">
+          <MatrixPanel title="Agent steps" note="Running / pending / error / done">
+            <Trace>
+              <TraceLine status="done">
+                <TraceIcon>{"[v]"}</TraceIcon>
+                <TraceTitle title="Read the build log" />
+                <TraceDescription>{"18 lines"}</TraceDescription>
+              </TraceLine>
+              <TraceLine status="running">
+                <TraceIcon>{"[ ]"}</TraceIcon>
+                <TraceTitle title="Compiling the crate" />
+                <TraceDescription>{"2.4s"}</TraceDescription>
+              </TraceLine>
+              <TraceLine status="pending">
+                <TraceIcon>{"[ ]"}</TraceIcon>
+                <TraceTitle title="Packaging the app" />
+              </TraceLine>
+              <TraceLine status="error">
+                <TraceIcon>{"[!]"}</TraceIcon>
+                <TraceTitle title="Linker failed" />
+              </TraceLine>
+            </Trace>
+          </MatrixPanel>
+          <MatrixPanel title="Grouped steps" note="Summary · count · duration · failed forces open">
+            <View class="w-full max-w-[620px] gap-4">
+              <View class="w-full flex-col gap-1">
+                <Text class="font-mono text-[11px] font-bold tracking-[0.12em] text-muted-foreground">
+                  COLLAPSED / DONE
+                </Text>
+                <TraceCollapsible
+                  summary="Explored 4 files · 3 searches"
+                  count={4}
+                  duration="2.4s"
+                  status="done"
+                  defaultOpen={false}
+                >
+                  <TraceCollapsibleContent>
+                    <Trace>
+                      <TraceLine status="done">
+                        <TraceIcon>{"›"}</TraceIcon>
+                        <TraceTitle title="Read composer.rs" />
+                        <TraceDescription>{"0.4s"}</TraceDescription>
+                      </TraceLine>
+                      <TraceLine status="done">
+                        <TraceIcon>{"›"}</TraceIcon>
+                        <TraceTitle title="Search Waiting" />
+                        <TraceDescription>{"6 matches"}</TraceDescription>
+                      </TraceLine>
+                    </Trace>
+                  </TraceCollapsibleContent>
+                </TraceCollapsible>
+              </View>
+              <View class="w-full flex-col gap-1">
+                <Text class="font-mono text-[11px] font-bold tracking-[0.12em] text-muted-foreground">
+                  RUNNING
+                </Text>
+                <TraceCollapsible
+                  summary="Ran 3 checks"
+                  count={3}
+                  duration="8.1s"
+                  status="running"
+                  defaultOpen
+                >
+                  <TraceCollapsibleContent>
+                    <Trace>
+                      <TraceLine status="done">
+                        <TraceIcon>{"›"}</TraceIcon>
+                        <TraceTitle title="cargo fmt --check" />
+                        <TraceDescription>{"0.4s"}</TraceDescription>
+                      </TraceLine>
+                      <TraceLine status="running">
+                        <TraceIcon>{"›"}</TraceIcon>
+                        <TraceTitle title="cargo test" />
+                        <TraceDescription>{"7.1s"}</TraceDescription>
+                      </TraceLine>
+                    </Trace>
+                  </TraceCollapsibleContent>
+                </TraceCollapsible>
+              </View>
+              <View class="w-full flex-col gap-1">
+                <Text class="font-mono text-[11px] font-bold tracking-[0.12em] text-muted-foreground">
+                  FAILED / FORCED OPEN
+                </Text>
+                <TraceCollapsible
+                  summary="Verified the workspace"
+                  count={2}
+                  duration="4.2s"
+                  status="error"
+                >
+                  <TraceCollapsibleContent>
+                    <Trace>
+                      <TraceLine status="error">
+                        <TraceIcon>{"[!]"}</TraceIcon>
+                        <TraceTitle title="Linker failed: fixture missing" />
+                        <TraceDescription>{"exit 1"}</TraceDescription>
+                      </TraceLine>
+                      <TraceLine status="pending">
+                        <TraceIcon>{"[~]"}</TraceIcon>
+                        <TraceTitle title="Packaging the app" />
+                      </TraceLine>
+                    </Trace>
+                  </TraceCollapsibleContent>
+                </TraceCollapsible>
+              </View>
+              <View class="w-full flex-col gap-1">
+                <Text class="font-mono text-[11px] font-bold tracking-[0.12em] text-muted-foreground">
+                  LONG / SHOW ALL
+                </Text>
+                <TraceCollapsible
+                  summary="Touched 6 files in the workspace"
+                  count={6}
+                  duration="12.0s"
+                  status="done"
+                  defaultOpen
+                >
+                  <TraceCollapsibleContent>
+                    <Trace>
+                      <TraceLine status="done">
+                        <TraceIcon>{"›"}</TraceIcon>
+                        <TraceTitle title="Read src/ui/agent/mod.rs" />
+                      </TraceLine>
+                      <TraceLine status="done">
+                        <TraceIcon>{"›"}</TraceIcon>
+                        <TraceTitle title="Read src/ui/agent/queue_list.rs" />
+                      </TraceLine>
+                      <TraceLine status="done">
+                        <TraceIcon>{"›"}</TraceIcon>
+                        <TraceTitle title="Read src/ui/agent/trace.rs" />
+                      </TraceLine>
+                      {traceShowAll() ? (
+                        <View class="w-full flex-col gap-1">
+                          <TraceLine status="done">
+                            <TraceIcon>{"›"}</TraceIcon>
+                            <TraceTitle title="Read src/ui/navigation/tabs.rs" />
+                          </TraceLine>
+                          <TraceLine status="done">
+                            <TraceIcon>{"›"}</TraceIcon>
+                            <TraceTitle title="Read src/ui/navigation/breadcrumb.rs" />
+                          </TraceLine>
+                          <TraceLine status="done">
+                            <TraceIcon>{"›"}</TraceIcon>
+                            <TraceTitle title="Read src/ui/forms_ext/composer.rs" />
+                          </TraceLine>
+                        </View>
+                      ) : null}
+                    </Trace>
+                    <Button
+                      label={traceShowAll() ? "Show fewer" : "Show all 6"}
+                      size="xs"
+                      variant="ghost"
+                      onPress={() => traceShowAll.set(!traceShowAll())}
+                    />
+                  </TraceCollapsibleContent>
+                </TraceCollapsible>
+              </View>
+              <View class="w-full flex-col gap-1">
+                <Text class="font-mono text-[11px] font-bold tracking-[0.12em] text-muted-foreground">
+                  LEGACY TRIGGER / EXPANDED
+                </Text>
+                <TraceCollapsible defaultOpen>
+                  <TraceCollapsibleTrigger accessibilityLabel="Show group detail">
+                    <TraceIcon>{"[i]"}</TraceIcon>
+                    <TraceTitle title="Grouped detail with a custom trigger" />
+                  </TraceCollapsibleTrigger>
+                  <TraceCollapsibleContent>
+                    <TraceLine status="done">
+                      <TraceIcon>{"›"}</TraceIcon>
+                      <TraceTitle title="Single step inside the group" />
+                    </TraceLine>
+                  </TraceCollapsibleContent>
+                </TraceCollapsible>
+              </View>
+              <Text class="font-mono text-[11px] text-muted-foreground">
+                Empty group: omit the group so it occupies no height. The built-in group header
+                keeps the single-step TraceLine API unchanged.
+              </Text>
+            </View>
+          </MatrixPanel>
+        </View>
       );
     case "CodeBlock": {
       const sampleCode = "fn main() {\n    run();\n}";
@@ -803,6 +1001,7 @@ function ComposerDemo() {
             placeholder="Message"
             hint="Reconnect to edit"
             disabled
+            disabledReason="Reconnect to edit queued prompts"
             accessibilityLabel="Disabled composer"
           />
         </StateCell>
@@ -860,6 +1059,158 @@ function ComposerDemo() {
               />
             ))}
             <Mono>{composerSlotLog()}</Mono>
+          </View>
+        </View>
+      </MatrixPanel>
+      <MatrixPanel
+        title="Shell mode"
+        note="! at the start of an empty input · Tab completes · Ctrl+B backgrounds · Esc exits"
+      >
+        <View class="w-full max-w-[680px] gap-2">
+          <Composer
+            value={composerShellDraft()}
+            mode={composerShellMode()}
+            accessibilityLabel="Shell composer"
+            history={["cargo test", "cargo fmt --check", "git status"]}
+            onChange={(event) => composerShellDraft.set(event.value)}
+            onModeChange={(event) => {
+              composerShellMode.set(event.mode === "shell" ? "shell" : "normal");
+              composerShellLog.set(`MODE / ${event.mode}`);
+            }}
+            onComplete={(event) => composerShellLog.set(`COMPLETE / no history for ${event.value}`)}
+            onBackground={(event) => composerShellLog.set(`BACKGROUND / ${event.value}`)}
+            onSubmit={(event) =>
+              composerShellLog.set(`SHELL / SUBMITTED / ${event.value.length} chars`)
+            }
+          />
+          <View class="flex-row flex-wrap items-center gap-2">
+            <Button
+              label="Exit shell"
+              size="xs"
+              variant="ghost"
+              onPress={() => {
+                composerShellMode.set("normal");
+                composerShellLog.set("MODE / normal");
+              }}
+            />
+            <Button
+              label="Clear shell"
+              size="xs"
+              variant="ghost"
+              onPress={() => {
+                composerShellDraft.set("");
+                composerShellLog.set("SHELL / cleared");
+              }}
+            />
+            <Mono>{composerShellLog()}</Mono>
+          </View>
+        </View>
+      </MatrixPanel>
+      <MatrixPanel
+        title="Ghost suggestion"
+        note="Tab or → accepts into editable text · never auto-sends · Esc/blur discards"
+      >
+        <View class="w-full max-w-[680px] gap-2">
+          <Composer
+            value={composerGhostDraft()}
+            mode="normal"
+            accessibilityLabel="Ghost composer"
+            ghostSuggestion={composerGhostEnabled() ? "and update the regression test" : null}
+            onChange={(event) => {
+              composerGhostDraft.set(event.value);
+              composerGhostLog.set(
+                event.value
+                  ? `GHOST / accepted or typed · ${event.value.length} chars`
+                  : composerGhostEnabled()
+                    ? "GHOST / visible"
+                    : "GHOST / generating, none shown",
+              );
+            }}
+            onSubmit={(event) =>
+              composerGhostLog.set(`SUBMITTED / ${event.value.length} chars (after Enter)`)
+            }
+          />
+          <View class="flex-row flex-wrap items-center gap-2">
+            <Button
+              label="Suggestion on"
+              size="xs"
+              variant="outline"
+              onPress={() => {
+                composerGhostEnabled.set(true);
+                composerGhostLog.set("GHOST / visible");
+              }}
+            />
+            <Button
+              label="Suggestion off"
+              size="xs"
+              variant="outline"
+              onPress={() => {
+                composerGhostEnabled.set(false);
+                composerGhostLog.set("GHOST / generating, none shown");
+              }}
+            />
+            <Button
+              label="Clear ghost input"
+              size="xs"
+              variant="ghost"
+              onPress={() => {
+                composerGhostDraft.set("");
+                composerGhostLog.set(
+                  composerGhostEnabled() ? "GHOST / visible" : "GHOST / generating, none shown",
+                );
+              }}
+            />
+            <Mono>{composerGhostLog()}</Mono>
+          </View>
+        </View>
+      </MatrixPanel>
+      <MatrixPanel
+        title="Waiting mode"
+        note="Orange edge · Enter answers the question instead of sending a new task · draft kept"
+      >
+        <View class="w-full max-w-[680px] gap-2">
+          <Composer
+            value={composerWaitingDraft()}
+            mode={composerWaitingMode()}
+            accessibilityLabel="Waiting composer"
+            onChange={(event) => composerWaitingDraft.set(event.value)}
+            onAnswer={(event) => {
+              composerWaitingLog.set(`ANSWER / ${event.value.length} chars · back to normal`);
+              composerWaitingMode.set("normal");
+            }}
+            onSubmit={(event) =>
+              composerWaitingLog.set(`SUBMIT / ${event.value.length} chars`)
+            }
+          />
+          <View class="flex-row flex-wrap items-center gap-2">
+            <Button
+              label="Wait again"
+              size="xs"
+              variant="outline"
+              onPress={() => {
+                composerWaitingMode.set("waiting");
+                composerWaitingLog.set("WAITING / draft kept");
+              }}
+            />
+            <Button
+              label="Back to normal"
+              size="xs"
+              variant="ghost"
+              onPress={() => {
+                composerWaitingMode.set("normal");
+                composerWaitingLog.set("NORMAL / draft kept");
+              }}
+            />
+            <Button
+              label="Clear waiting draft"
+              size="xs"
+              variant="ghost"
+              onPress={() => {
+                composerWaitingDraft.set("");
+                composerWaitingLog.set("WAITING / draft cleared");
+              }}
+            />
+            <Mono>{composerWaitingLog()}</Mono>
           </View>
         </View>
       </MatrixPanel>
@@ -2033,6 +2384,66 @@ function DisplayBasicDemo(props: { kind: string }) {
               </BreadcrumbList>
             </Breadcrumb>
           </MatrixPanel>
+          <MatrixPanel
+            title="Long path"
+            note="Middle truncation keeps the first segment + … + last two · hover shows the full path"
+          >
+            <View class="w-full max-w-[560px] gap-2">
+              <Breadcrumb
+                path="~/code/nsh-glyph/crates/ui/src/agent/settings_list.rs"
+                copyable
+                onCopy={(event) => showToast("Copied", event.path, "success")}
+                onNavigate={(event) => showToast("Open", event.path, "info")}
+              />
+              <Text class="font-mono text-[11px] text-muted-foreground">
+                Focus the copy control or click Copy; feedback reads [OK] Copied for 1.5s.
+              </Text>
+            </View>
+          </MatrixPanel>
+          <View class="w-full flex-col gap-4 md:flex-row">
+            <StateCell label="Unreachable" note="[!] + reason, no navigation">
+              <Breadcrumb
+                path="root/archive/2025/report.md"
+                unreachable="archive"
+                unreachableReason="Directory no longer exists"
+                copyable
+                onCopy={(event) => showToast("Copied", event.path, "success")}
+              />
+            </StateCell>
+            <StateCell label="Single segment" note="File name only">
+              <Breadcrumb
+                path="README.md"
+                copyable
+                onCopy={(event) => showToast("Copied", event.path, "success")}
+              />
+            </StateCell>
+            <StateCell label="Explicit parts" note="Unreachable link">
+              <Breadcrumb>
+                <BreadcrumbList>
+                  <BreadcrumbItem>
+                    <BreadcrumbLink label="root" href="#" />
+                  </BreadcrumbItem>
+                  <BreadcrumbItem>
+                    <BreadcrumbSeparator />
+                  </BreadcrumbItem>
+                  <BreadcrumbItem>
+                    <BreadcrumbLink
+                      label="deleted-folder"
+                      href="#"
+                      unreachable
+                      unreachableReason="Removed in the last commit"
+                    />
+                  </BreadcrumbItem>
+                  <BreadcrumbItem>
+                    <BreadcrumbSeparator />
+                  </BreadcrumbItem>
+                  <BreadcrumbItem>
+                    <BreadcrumbPage label="file.md" />
+                  </BreadcrumbItem>
+                </BreadcrumbList>
+              </Breadcrumb>
+            </StateCell>
+          </View>
         </View>
       );
     case "Card":
@@ -2413,6 +2824,98 @@ function DisplayBasicDemo(props: { kind: string }) {
               </Progress>
             </View>
           </MatrixPanel>
+          <MatrixPanel
+            title="Review progress"
+            note="Right-side label slot · screen reader reads the count · complete guides to Git"
+          >
+            <View class="w-full max-w-[560px] gap-3">
+              {reviewCount() > 0 ? (
+                <Progress
+                  value={(reviewCount() / reviewTotal()) * 100}
+                  accessibilityLabel={`${reviewCount()} of ${reviewTotal()} files reviewed`}
+                >
+                  <Text
+                    class={`font-mono text-[11px] tabular-nums ${
+                      reviewCount() >= reviewTotal()
+                        ? "font-bold text-primary"
+                        : "text-muted-foreground"
+                    }`}
+                  >
+                    {reviewReason()
+                      ? reviewReason()!
+                      : reviewCount() >= reviewTotal()
+                        ? `${reviewCount()} of ${reviewTotal()} files reviewed · Ready to commit → Git`
+                        : `${reviewCount()} of ${reviewTotal()} files reviewed`}
+                  </Text>
+                </Progress>
+              ) : (
+                <Text class="font-mono text-[11px] text-muted-foreground">
+                  0 files reviewed — hidden by the caller.
+                </Text>
+              )}
+              <View class="flex-row flex-wrap items-center gap-2">
+                <Button
+                  label="Mark next"
+                  size="xs"
+                  variant="outline"
+                  onPress={() => {
+                    reviewCount.set(Math.min(reviewTotal(), reviewCount() + 1));
+                    reviewReason.set(null);
+                  }}
+                />
+                <Button
+                  label="Complete"
+                  size="xs"
+                  variant="outline"
+                  onPress={() => {
+                    reviewCount.set(reviewTotal());
+                    reviewReason.set(null);
+                  }}
+                />
+                <Button
+                  label="New changes"
+                  size="xs"
+                  variant="outline"
+                  onPress={() => {
+                    reviewCount.set(1);
+                    reviewReason.set("New changes in src/ui/agent/new.rs · review reset to 1 of 3");
+                  }}
+                />
+                <Button
+                  label="Hide at zero"
+                  size="xs"
+                  variant="ghost"
+                  onPress={() => {
+                    reviewCount.set(0);
+                    reviewReason.set(null);
+                  }}
+                />
+              </View>
+            </View>
+          </MatrixPanel>
+          <View class="w-full flex-col gap-4 md:flex-row">
+            <StateCell label="In progress" note="Label sits on the right in GUI">
+              <Progress value={66} accessibilityLabel="2 of 3 files reviewed">
+                <Text class="font-mono text-[11px] tabular-nums text-muted-foreground">
+                  2 of 3 files reviewed
+                </Text>
+              </Progress>
+            </StateCell>
+            <StateCell label="Complete" note="Full bar + guidance">
+              <Progress value={100} accessibilityLabel="3 of 3 files reviewed">
+                <Text class="font-mono text-[11px] font-bold tabular-nums text-primary">
+                  3 of 3 · Ready to commit → Git
+                </Text>
+              </Progress>
+            </StateCell>
+            <StateCell label="Interrupted" note="Value drops back + reason">
+              <Progress value={33} accessibilityLabel="1 of 3 files reviewed">
+                <Text class="font-mono text-[11px] text-muted-foreground">
+                  1 of 3 · new changes in src/lib.rs
+                </Text>
+              </Progress>
+            </StateCell>
+          </View>
         </View>
       );
     case "AsciiMeter":
@@ -3795,6 +4298,64 @@ function OverlayDemo(props: { kind: string }) {
             </View>
             <Mono>GLOBAL STORE / 4000MS / TIMER PAUSES WHILE THE STACK IS EXPANDED</Mono>
           </MatrixPanel>
+          <MatrixPanel
+            title="Stack, replacement and pause"
+            note="At most 3 visible · same id replaces · hover or focus pauses the remaining time"
+          >
+            <View class="flex-row flex-wrap items-center gap-2">
+              <Button
+                label="Push 4 toasts"
+                size="sm"
+                variant="outline"
+                onPress={() => {
+                  showToast("Build 1", "Queued result one.", "info", 8000);
+                  showToast("Build 2", "Queued result two.", "info", 8000);
+                  showToast("Build 3", "Queued result three.", "info", 8000);
+                  showToast("Build 4", "Newest result pushes the oldest out.", "success", 8000);
+                }}
+              />
+              <Button
+                label="Replace same id"
+                size="sm"
+                variant="outline"
+                onPress={() => {
+                  toastReplaceId = showToast(
+                    "Draft saved",
+                    "Saved at 14:02.",
+                    "success",
+                    8000,
+                  );
+                  updateToast(
+                    toastReplaceId,
+                    "Draft updated",
+                    "Saved at 14:03 in place.",
+                    "success",
+                    8000,
+                  );
+                }}
+              />
+              <Button
+                label="Hover pause 10s"
+                size="sm"
+                variant="outline"
+                onPress={() =>
+                  showToast(
+                    "Needs your attention",
+                    "Hover or focus here to pause the 10 second timer.",
+                    "warning",
+                    10000,
+                  )
+                }
+              />
+              <Button
+                label="Dismiss stack"
+                size="sm"
+                variant="ghost"
+                onPress={() => dismissAllToasts()}
+              />
+            </View>
+            <Mono>{"STACK MAX 3 · REPLACE BY ID · HOVER/FOCUS PAUSES · ACTION DOES NOT BUBBLE"}</Mono>
+          </MatrixPanel>
           {toastDemoOpen() ? (
             <ToastHost placement="bottomRight">
               <Toast
@@ -4603,6 +5164,115 @@ function NavigationDemo(props: { kind: string }) {
                   <Mono>BILLING / UNAVAILABLE</Mono>
                 </TabsContent>
               </Tabs>
+            </MatrixPanel>
+            <MatrixPanel
+              title="Session tabs"
+              note="Closable · unread/running glyphs · 6 inline + overflow menu · drag or Alt+←→ reorder"
+            >
+              <View class="w-full gap-3">
+                <Tabs
+                  value={gallerySessionTab()}
+                  reorderable
+                  onValueChange={(event) => {
+                    gallerySessionTab.set(event.value);
+                    gallerySessionLog.set(`SESSIONS / ${event.value}`);
+                  }}
+                  onClose={(event) => {
+                    const closing = gallerySessionTabs().find((tab) => tab.id === event.value);
+                    if (!closing) return;
+                    const remaining = gallerySessionTabs().filter((tab) => tab.id !== event.value);
+                    gallerySessionTabs.set(remaining);
+                    galleryClosedSessions = [closing, ...galleryClosedSessions];
+                    if (gallerySessionTab() === event.value) {
+                      gallerySessionTab.set(remaining[0]?.id ?? "");
+                    }
+                    gallerySessionLog.set(
+                      `CLOSE / ${closing.label} · ${remaining.length} open · reopen available`,
+                    );
+                  }}
+                  onReorder={(event) => {
+                    const ordered = event.order
+                      .map((id) => gallerySessionTabs().find((tab) => tab.id === id))
+                      .filter((tab): tab is GallerySessionTab => Boolean(tab));
+                    gallerySessionTabs.set(ordered);
+                    gallerySessionLog.set(`REORDER / ${event.order.join(" < ")}`);
+                  }}
+                >
+                  <TabsList maxVisible={6} accessibilityLabel="Session tabs">
+                    {gallerySessionTabs().map((tab) => (
+                      <TabsTrigger
+                        value={tab.id}
+                        label={tab.label}
+                        closable
+                        unread={tab.unread}
+                        running={tab.running}
+                        badge={tab.badge}
+                      />
+                    ))}
+                  </TabsList>
+                  {gallerySessionTabs().map((tab) => (
+                    <TabsContent value={tab.id}>
+                      <Mono>{`${tab.label} transcript · ${
+                        tab.running ? "running" : tab.unread ? "unread" : "idle"
+                      }`}</Mono>
+                    </TabsContent>
+                  ))}
+                </Tabs>
+                <View class="flex-row flex-wrap items-center gap-2">
+                  <Button
+                    label="New session"
+                    size="xs"
+                    variant="outline"
+                    onPress={() => {
+                      const next = gallerySessionTabs().length + 1;
+                      const tab: GallerySessionTab = {
+                        id: `s${next}-${gallerySessionTabs().length}`,
+                        label: `session ${next}`,
+                      };
+                      gallerySessionTabs.set([...gallerySessionTabs(), tab]);
+                      gallerySessionTab.set(tab.id);
+                      gallerySessionLog.set(`NEW / ${tab.label} · overflow +${Math.max(0, gallerySessionTabs().length - 6)}`);
+                    }}
+                  />
+                  <Button
+                    label="Reopen last closed"
+                    size="xs"
+                    variant="outline"
+                    onPress={() => {
+                      const last = galleryClosedSessions.shift();
+                      if (!last) {
+                        gallerySessionLog.set("REOPEN / nothing closed");
+                        return;
+                      }
+                      gallerySessionTabs.set([...gallerySessionTabs(), last]);
+                      gallerySessionTab.set(last.id);
+                      gallerySessionLog.set(`REOPEN / ${last.label}`);
+                    }}
+                  />
+                  <Button
+                    label="Reset sessions"
+                    size="xs"
+                    variant="ghost"
+                    onPress={() => {
+                      gallerySessionTabs.set([
+                        { id: "s1", label: "auth", unread: true },
+                        { id: "s2", label: "scroll", running: true, badge: "1" },
+                        { id: "s3", label: "gallery" },
+                        { id: "s4", label: "docs" },
+                        { id: "s5", label: "settings" },
+                        { id: "s6", label: "tabs", badge: "0" },
+                        { id: "s7", label: "queue", unread: true },
+                        { id: "s8", label: "theme" },
+                        { id: "s9", label: "release" },
+                      ]);
+                      gallerySessionTab.set("s1");
+                      galleryClosedSessions = [];
+                      gallerySessionLog.set("SESSIONS / reset · 9 open");
+                    }}
+                  />
+                </View>
+                <Mono>{gallerySessionLog()}</Mono>
+              </View>
             </MatrixPanel>
           </View>
         </View>
@@ -5480,20 +6150,23 @@ function ChatDemo(props: { kind: string }) {
       );
     case "MessageScroller":
       return (
-        <MessageScrollerProvider
-          follow={transcriptFollow()}
-          onFollowChange={(event) => transcriptFollow.set(event.follow)}
-          ref={(node) => {
-            transcriptRef = node;
-          }}
-        >
-          <View class="h-[360px] w-full flex-col overflow-hidden border border-border bg-card">
+        <View class="w-full gap-4">
+          <MatrixPanel title="Custom parts" note="Off-bottom jump control · new count · highlight latest">
+            <MessageScrollerProvider
+              follow={transcriptFollow()}
+              highlightLatest
+              onFollowChange={(event) => transcriptFollow.set(event.follow)}
+              ref={(node) => {
+                transcriptRef = node;
+              }}
+            >
+              <View class="h-[340px] w-full flex-col overflow-hidden border border-border bg-card">
             <View class="flex-row items-start gap-3 border-b border-border px-4 py-3">
               <View class="flex-1 gap-1">
                 <Text class="font-mono text-sm font-bold">New chat</Text>
                 <Text class="text-xs text-muted-foreground">How can I help you today?</Text>
               </View>
-              <Badge label="4 turns" variant="outline" />
+              <Badge label="7 turns" variant="outline" />
             </View>
             <MessageScrollerViewport accessibilityLabel="Build chat" class="flex-1">
               <MessageScrollerContent>
@@ -5560,6 +6233,40 @@ function ChatDemo(props: { kind: string }) {
                     </MessageContent>
                   </Message>
                 </MessageScrollerItem>
+                <MessageScrollerItem>
+                  <Message align="end">
+                    <MessageAvatar><Avatar fallback="ME" alt="Me" /></MessageAvatar>
+                    <MessageContent><Bubble align="end">
+                          <BubbleContent>
+                            <Text class="text-sm">Does the button show a new-message count?</Text>
+                          </BubbleContent>
+                        </Bubble></MessageContent>
+                  </Message>
+                </MessageScrollerItem>
+                <MessageScrollerItem>
+                  <Message align="start">
+                    <MessageAvatar><Avatar fallback="AI" alt="AI" /></MessageAvatar>
+                    <MessageContent><Bubble variant="muted">
+                          <BubbleContent>
+                            <Text class="text-sm">
+                              Only while you are off the bottom. Jumping back highlights the latest edge briefly.
+                            </Text>
+                          </BubbleContent>
+                        </Bubble>
+                      <MessageFooter text="delivered" />
+                    </MessageContent>
+                  </Message>
+                </MessageScrollerItem>
+                <MessageScrollerItem>
+                  <Message align="end">
+                    <MessageAvatar><Avatar fallback="ME" alt="Me" /></MessageAvatar>
+                    <MessageContent><Bubble align="end">
+                          <BubbleContent>
+                            <Text class="text-sm">And End jumps back too?</Text>
+                          </BubbleContent>
+                        </Bubble></MessageContent>
+                  </Message>
+                </MessageScrollerItem>
               </View>
               </MessageScrollerContent>
             </MessageScrollerViewport>
@@ -5567,20 +6274,73 @@ function ChatDemo(props: { kind: string }) {
               <Text class="flex-1 font-mono text-[11px] text-muted-foreground">
                 {`FOLLOW / ${transcriptFollow() ? "ON" : "PAUSED"}`}
               </Text>
+              <Text class="font-mono text-[11px] text-muted-foreground">
+                {`UNREAD ${transcriptUnread()}`}
+              </Text>
               <Button
                 label="Jump via ref"
                 size="xs"
                 variant="ghost"
                 onPress={() => transcriptRef?.scrollToEnd(false)}
               />
+              <Button
+                label="3 new"
+                size="xs"
+                variant="outline"
+                onPress={() => transcriptUnread.set(3)}
+              />
+              <Button
+                label="Clear new"
+                size="xs"
+                variant="ghost"
+                onPress={() => transcriptUnread.set(0)}
+              />
               {transcriptFollow() ? null : (
-                <MessageScrollerButton scrollToBottomLabel="Return to latest">
+                <MessageScrollerButton
+                  scrollToBottomLabel="Return to latest"
+                  newMessageCount={transcriptUnread()}
+                >
                   <Text class="font-mono text-[11px] font-bold">[ RETURN TO LATEST ]</Text>
                 </MessageScrollerButton>
               )}
             </View>
-          </View>
-        </MessageScrollerProvider>
+              </View>
+            </MessageScrollerProvider>
+          </MatrixPanel>
+          <MatrixPanel
+            title="Built-in jump control"
+            note="Starts off the bottom with 3 new · click or press End to jump · highlight fades"
+          >
+            <View class="h-[240px] w-full max-w-[620px] overflow-hidden border border-border bg-card">
+              <MessageScroller
+                accessibilityLabel="Compact transcript"
+                initialScrollAtEnd={false}
+                newMessageCount={3}
+                highlightLatest
+                scrollToBottomLabel="Return to latest"
+              >
+                <MessageScrollerContent>
+                  <View class="w-full gap-3">
+                    {[
+                      "Pinned transcript items stay mounted.",
+                      "Off-bottom shows the jump control.",
+                      "The count is displayed beside the label.",
+                      "Jumping back flashes the latest edge.",
+                      "End returns to the bottom.",
+                      "The control hides immediately at the end.",
+                    ].map((line, index) => (
+                      <MessageScrollerItem>
+                        <View class="w-full border-l-2 border-l-border bg-secondary px-3 py-2">
+                          <Text class="font-mono text-xs text-foreground">{`${index + 1}. ${line}`}</Text>
+                        </View>
+                      </MessageScrollerItem>
+                    ))}
+                  </View>
+                </MessageScrollerContent>
+              </MessageScroller>
+            </View>
+          </MatrixPanel>
+        </View>
       );
     case "Direction":
       return (
@@ -5875,6 +6635,23 @@ function renderDemo(name: string) {
     case "ListPicker":
     case "ReviewFileList":
       return <AgentP0Demo name={name} />;
+    case "HintNote":
+    case "PasteChip":
+    case "ImageAttachmentCard":
+    case "DraftChip":
+    case "StepGroup":
+    case "KeyValueList":
+    case "CommentThread":
+    case "ChangeSummary":
+    case "FilterBar":
+    case "ViewToolbar":
+    case "FindBar":
+    case "AnchorRail":
+    case "SettingsList":
+    case "ThemeSwatches":
+    case "PermissionCard":
+    case "CommandMeta":
+      return <AgentP1Demo name={name} />;
     case "CodeText":
       return <CodeTextDemo />;
     case "ToolCall":
