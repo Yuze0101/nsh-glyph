@@ -99,8 +99,17 @@ monochrome themes stay consistent.
 - New nsh-glyph component body copy is **13px**. Do not fall back to 12px:
   the fallback face clips the crossbar of an uppercase `T`.
 - Meta text, eyebrows, shortcuts and timestamps have an **11px** floor.
-- Chinese text uses **1.7** line height and Noto Sans SC before the system
-  sans fallback.
+- The `font-mono` stack is
+  `"JetBrains Mono", "JetBrainsMono Nerd Font", Menlo, Consolas, "SF Mono", "Noto Sans Mono CJK SC", "PingFang SC", "Microsoft YaHei", "Liberation Mono", monospace`.
+  The `font-display` stack is
+  `"Doto", "JetBrains Mono", "JetBrainsMono Nerd Font", Menlo, Consolas, "SF Mono", "Noto Sans Mono CJK SC", "PingFang SC", "Microsoft YaHei", monospace`.
+  On Linux, JetBrains Mono carries Latin glyphs and Noto Sans Mono CJK SC
+  carries monospaced CJK; macOS prefers Menlo and PingFang SC, and Windows
+  prefers Consolas and Microsoft YaHei.
+- Chinese text uses **1.7** line height and prefers Noto Sans Mono CJK SC, the
+  monospaced CJK face, before any system sans fallback. Linux must not fall
+  back to Liberation Mono (which has no Chinese glyphs) followed by a
+  proportional CJK face.
 - Use bundled Doto or `DotDigits` only for dot-matrix numerals and English
   display headings at 15px or larger. JetBrains Mono carries data and labels.
   Body copy, buttons and menus never use the dot face.
