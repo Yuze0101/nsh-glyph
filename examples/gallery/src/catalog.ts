@@ -610,6 +610,62 @@ const sourceCatalog: (Omit<CatalogEntry, "family"> & { family: string })[] = [
     "terminal",
     ["05"],
   ),
+  entry(
+    "HistorySearchPopover",
+    "Chat",
+    "Reverse-search composer history with highlighted matches, keyboard selection and fill-only Enter.",
+    "terminal",
+    ["05"],
+  ),
+  entry(
+    "VoiceButton",
+    "Chat",
+    "Voice input states from idle and recording waveform to transcription, errors and unavailable reasons.",
+    "terminal",
+    ["05"],
+  ),
+  entry(
+    "ChecksList",
+    "Chat",
+    "Check rows with status symbols, durations, auto-expanded failure log tails and rerun or open-log actions.",
+    "terminal",
+    ["05"],
+  ),
+  entry(
+    "LayoutSwitcher",
+    "Chat",
+    "Edit, Split and Full layout bar with bottom-panel and terminal toggles and shortcut key caps.",
+    "terminal",
+    ["05"],
+  ),
+  entry(
+    "ShortcutRecorder",
+    "Chat",
+    "Shortcut capture row with platform key caps, named conflicts, reset and Escape cancel.",
+    "terminal",
+    ["05"],
+  ),
+  entry(
+    "DensitySwitch",
+    "Chat",
+    "Three-tier density selector with a bounded font-size stepper, reset and TUI cell note.",
+    "terminal",
+    ["05"],
+  ),
+  entry(
+    "BrowserBar",
+    "Chat",
+    "Preview address bar with URL validation, viewport width switch, external open and annotation mode.",
+    "terminal",
+    ["05"],
+  ),
+  entry(
+    "AnnotatedScreenshot",
+    "Chat",
+    "Screenshot block with numbered markers, editable annotations and insert-into-input callback.",
+    "terminal",
+    ["05"],
+  ),
 
 
   entry(
@@ -824,6 +880,14 @@ const referenceFamily: Record<string, Family> = {
   ThemeSwatches: "Forms",
   PermissionCard: "Chat",
   CommandMeta: "Chat",
+  HistorySearchPopover: "Chat",
+  VoiceButton: "Chat",
+  ChecksList: "Chat",
+  LayoutSwitcher: "Chat",
+  ShortcutRecorder: "Chat",
+  DensitySwitch: "Chat",
+  BrowserBar: "Chat",
+  AnnotatedScreenshot: "Chat",
 };
 
 export const catalog: CatalogEntry[] = sourceCatalog.map((item) => ({
@@ -1341,6 +1405,33 @@ Turns finished · Needs you · Error
   CommandMeta: `Run the test suite
 $ cargo test --all-features
 ● Running  1m 04s  [Background Ctrl+B] [Kill]`,
+  HistorySearchPopover: `> <Search history...>       2/4
+› cargo test --all-targets    14:02
+  cargo fmt --check           13:41`,
+  VoiceButton: `● [~] Recording 00:07  ▁▃▅▂▇▃  [Stop] [Cancel]
+[OK] Transcribed
+[!] No microphone detected`,
+  ChecksList: `2/5 passed  [!] 1 failed  [~] 2 waiting
+[OK] fmt        0.4s  [Rerun]
+[ERR] test      7.1s  [Rerun] [Open log]
+  [!] 2 tests failed
+  Last 5 of 12 lines · failure tail`,
+  LayoutSwitcher: `[Edit][Split][Full]  [Bottom Ctrl+J] [Term Ctrl+\`]
+:: Split · panel on · terminal off`,
+  ShortcutRecorder: `Open command palette       [⌘] [K]  [Record] [Reset]
+[~] Waiting for keys...  [Esc] Cancel
+[!] Conflicts with "Search history"`,
+  DensitySwitch: `Density  [Compact][Cozy][Spacious]
+:: Cozy · Balanced spacing
+[A−] 14px [A+]  [Reset]
+:: Ties density to TUI cell size`,
+  BrowserBar: `[←][→] http://localhost:4173  [Refresh] [Desktop|Mobile]
+Desktop 1280  [Open]  [Annotate]
+[!] Address is invalid or empty`,
+  AnnotatedScreenshot: `[IMG] gallery-icon.png · 2 annotations
+1 Describe the primary action      ×
+2 Note the footer alignment         ×
+[Add annotation]  [Insert into input]`,
 };
 
 export function previewArt(item: CatalogEntry): string {

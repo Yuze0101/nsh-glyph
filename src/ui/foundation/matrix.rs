@@ -13,6 +13,7 @@ pub(crate) const BRAILLE_FRAMES: [&str; 10] = ["⠋", "⠙", "⠹", "⠸", "⠼"
 
 const LIT_DEFAULT: &str = "bg-foreground";
 const LIT_PRIMARY: &str = "bg-primary";
+const LIT_DANGER: &str = "bg-destructive";
 const LIT_INVERSE: &str = "bg-background";
 
 const SEG_TRACK: &str = "flex h-full w-full flex-row items-center gap-0.5";
@@ -71,6 +72,7 @@ pub(crate) fn radio_well(selected: bool, phase: u32) -> [bool; 9] {
 pub(crate) enum LedTone {
     Foreground,
     Primary,
+    Danger,
     Inverse,
 }
 
@@ -79,6 +81,7 @@ impl LedTone {
         match self {
             LedTone::Foreground => LIT_DEFAULT,
             LedTone::Primary => LIT_PRIMARY,
+            LedTone::Danger => LIT_DANGER,
             LedTone::Inverse => LIT_INVERSE,
         }
     }
@@ -207,6 +210,7 @@ mod tests {
         let all = cn([
             LIT_DEFAULT,
             LIT_PRIMARY,
+            LIT_DANGER,
             LIT_INVERSE,
             SEG_TRACK,
             SEG_CELL,

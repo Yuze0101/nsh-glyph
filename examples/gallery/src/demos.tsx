@@ -329,6 +329,7 @@ import { DocumentDemo } from "./document-demos";
 import { PlotDemo } from "./plot-demos";
 import { AgentP0Demo } from "./agent-demos";
 import { AgentP1Demo } from "./agent-p1-demos";
+import { AgentP2Demo } from "./agent-p2-demos";
 
 const toastDemoOpen = signal(false);
 let toastReplaceId: number | null = null;
@@ -384,6 +385,72 @@ const galleryTabOrderLog = signal("PROBE / 7 tabs · 6 inline +1 overflow");
 const galleryTabOrderRefs = new Map<string, { focus(): void }>();
 let galleryClosedSessions: GallerySessionTab[] = [];
 const segmentedMode = signal(["plan"]);
+const budgetUsed = signal(12.4);
+const budgetLimit = signal(20);
+const budgetLog = signal("BUDGET / $12.40 of $20.00 · 62%");
+const verbosity = signal(["standard"]);
+const verbosityLog = signal("VERBOSITY / standard");
+const verbosityLocked = signal(false);
+type GalleryFileTab = {
+  id: string;
+  label: string;
+  path: string;
+  unread?: boolean;
+  running?: boolean;
+  view: { scroll: number; mode: "source" | "rendered" };
+};
+const galleryFileInitial = (): GalleryFileTab[] => [
+  { id: "f1", label: "tabs.rs", path: "src/ui/navigation/tabs.rs", unread: true, view: { scroll: 0, mode: "source" } },
+  { id: "f2", label: "progress.rs", path: "src/ui/progress.rs", running: true, view: { scroll: 120, mode: "source" } },
+  { id: "f3", label: "voice.rs", path: "src/ui/agent/voice_button.rs", view: { scroll: 0, mode: "rendered" } },
+  { id: "f4", label: "checks.rs", path: "src/ui/agent/checks_list.rs", unread: true, view: { scroll: 40, mode: "source" } },
+  { id: "f5", label: "browser.rs", path: "src/ui/agent/browser_bar.rs", view: { scroll: 0, mode: "source" } },
+  { id: "f6", label: "density.rs", path: "src/ui/agent/density_switch.rs", view: { scroll: 0, mode: "rendered" } },
+  { id: "f7", label: "layout.rs", path: "src/ui/agent/layout_switcher.rs", unread: true, view: { scroll: 0, mode: "source" } },
+  { id: "f8", label: "shortcut.rs", path: "src/ui/agent/shortcut_recorder.rs", view: { scroll: 80, mode: "source" } },
+];
+const galleryFileTabs = signal<GalleryFileTab[]>(galleryFileInitial());
+const galleryFileSelected = signal("f1");
+const galleryFileClosed = signal<GalleryFileTab[]>([]);
+const galleryFileLog = signal("FILE TABS / 8 open · 5 inline +3 overflow");
+let galleryFileSeq = 9;
+const galleryFilePool: Array<{ label: string; path: string }> = [
+  { label: "history.rs", path: "src/ui/agent/history_search_popover.rs" },
+  { label: "annotate.rs", path: "src/ui/agent/annotated_screenshot.rs" },
+  { label: "toggle_group.rs", path: "src/ui/actions/toggle_group.rs" },
+  { label: "tabs_extra.rs", path: "src/ui/navigation/tabs.rs" },
+  { label: "progress_extra.rs", path: "src/ui/progress.rs" },
+  { label: "voice_extra.rs", path: "src/ui/agent/voice_button.rs" },
+];
+const addGalleryFile = (): GalleryFileTab | null => {
+  const current = galleryFileTabs();
+  if (current.length >= 12) return null;
+  const pool = galleryFilePool[(galleryFileSeq - 9) % galleryFilePool.length];
+  const tab: GalleryFileTab = {
+    id: `f${galleryFileSeq++}`,
+    label: pool.label,
+    path: pool.path,
+    unread: true,
+    view: { scroll: 0, mode: "source" },
+  };
+  galleryFileTabs.set([...current, tab]);
+  galleryFileSelected.set(tab.id);
+  return tab;
+};
+const updateGalleryFileView = (id: string, patch: Partial<GalleryFileTab["view"]>) => {
+  galleryFileTabs.set(
+    galleryFileTabs().map((tab) =>
+      tab.id === id ? { ...tab, view: { ...tab.view, ...patch } } : tab,
+    ),
+  );
+};
+const resetGalleryFiles = () => {
+  galleryFileSeq = 9;
+  galleryFileTabs.set(galleryFileInitial());
+  galleryFileSelected.set("f1");
+  galleryFileClosed.set([]);
+  galleryFileLog.set("RESET / 8 open tabs · 5 inline +3 overflow · file contents intact");
+};
 const commandLog = signal("COMMAND / idle");
 const toolRerunLog = signal("RERUN / idle");
 const treeLog = signal("TREE / idle");
@@ -2920,6 +2987,113 @@ function DisplayBasicDemo(props: { kind: string }) {
               </Progress>
             </StateCell>
           </View>
+          <MatrixPanel
+            title={`Budget / ${budgetUsed().toFixed(2)} of ${budgetLimit().toFixed(2)}`}
+            note="normal < 80% · warning ≥ 80% · exceeded > limit · no fake track without a limit"
+          >
+            <View class="w-full max-w-[620px] gap-3">
+              <Progress
+                used={budgetUsed()}
+                limit={budgetLimit()}
+                formatValue="${value}"
+                accessibilityLabel="Monthly budget"
+                action={
+                  <Button
+                    label="Set limit"
+                    size="xs"
+                    variant="outline"
+                    onPress={() => budgetLog.set("SET LIMIT / host opens budget settings")}
+                  />
+                }
+              />
+              <View class="flex-row flex-wrap items-center gap-2">
+                <Button
+                  label="-$2"
+                  size="xs"
+                  variant="outline"
+                  onPress={() => {
+                    budgetUsed.update((value) => Math.max(0, Number((value - 2).toFixed(2))));
+                    budgetLog.set(`BUDGET / ${budgetUsed().toFixed(2)}`);
+                  }}
+                />
+                <Button
+                  label="+$2"
+                  size="xs"
+                  variant="outline"
+                  onPress={() => {
+                    budgetUsed.update((value) => Number((value + 2).toFixed(2)));
+                    budgetLog.set(`BUDGET / ${budgetUsed().toFixed(2)}`);
+                  }}
+                />
+                <Button
+                  label="80% threshold"
+                  size="xs"
+                  variant="outline"
+                  onPress={() => {
+                    budgetUsed.set(16);
+                    budgetLog.set("BUDGET / 80% warning threshold");
+                  }}
+                />
+                <Button
+                  label="Exceeded"
+                  size="xs"
+                  variant="outline"
+                  onPress={() => {
+                    budgetUsed.set(20.6);
+                    budgetLog.set("BUDGET / exceeded by $0.60");
+                  }}
+                />
+                <Button
+                  label="Reset"
+                  size="xs"
+                  variant="ghost"
+                  onPress={() => {
+                    budgetUsed.set(12.4);
+                    budgetLimit.set(20);
+                    budgetLog.set("BUDGET / reset");
+                  }}
+                />
+              </View>
+              <Mono>{budgetLog()}</Mono>
+            </View>
+          </MatrixPanel>
+          <View class="w-full flex-col gap-4 md:flex-row">
+            <StateCell label="Normal" note="62% of $20.00">
+              <Progress used={12.4} limit={20} formatValue="${value}" accessibilityLabel="Normal budget" />
+            </StateCell>
+            <StateCell label="Warning" note="[~] at ≥ 80%">
+              <Progress used={16} limit={20} formatValue="${value}" accessibilityLabel="Warning budget" />
+            </StateCell>
+            <StateCell label="Exceeded" note="[!] over limit $0.60">
+              <Progress used={20.6} limit={20} formatValue="${value}" accessibilityLabel="Exceeded budget" />
+            </StateCell>
+          </View>
+          <View class="w-full flex-col gap-4 md:flex-row">
+            <StateCell label="No limit" note="Used only, no fake track">
+              <Progress used={12.4} formatValue="${value}" accessibilityLabel="Unlimited budget" />
+            </StateCell>
+            <StateCell label="Limit unknown" note="[i] Limit —">
+              <Progress
+                used={12.4}
+                limitKnown={false}
+                formatValue="${value}"
+                accessibilityLabel="Unknown budget limit"
+              />
+            </StateCell>
+            <StateCell label="Empty" note="0%">
+              <Progress used={0} limit={20} formatValue="${value}" accessibilityLabel="Empty budget" />
+            </StateCell>
+          </View>
+          <StateCell label="Disabled" note="Grey + reason, no action">
+            <Progress
+              used={12.4}
+              limit={20}
+              formatValue="${value}"
+              disabled
+              disabledReason="Budget tracking is paused for this workspace"
+              accessibilityLabel="Disabled budget"
+            />
+          </StateCell>
         </View>
       );
     case "AsciiMeter":
@@ -3254,6 +3428,100 @@ function ToggleDemo(props: { group: boolean }) {
               />
             </ToggleGroup>
             <Mono>{`MODE / ${segmentedMode().join(",") || "none"}`}</Mono>
+          </View>
+        </MatrixPanel>
+        <MatrixPanel
+          title="VerbositySwitch"
+          note="Three-step single select · caption below · ←→ keys"
+        >
+          <View class="w-full gap-4">
+            <View class="flex-row flex-wrap items-start gap-4">
+              <ToggleGroup
+                type="single"
+                variant="segmented"
+                size="sm"
+                showDescription
+                disabled={verbosityLocked()}
+                value={verbosity()}
+                onValueChange={(event) => {
+                  verbosity.set(event.value);
+                  verbosityLog.set(`VERBOSITY / ${event.value.join(",") || "none"}`);
+                }}
+              >
+                <ToggleGroupItem
+                  value="concise"
+                  label="Concise"
+                  description="Collapse tool output and thinking"
+                />
+                <ToggleGroupItem
+                  value="standard"
+                  label="Standard"
+                  description="Default tool output and thinking"
+                />
+                <ToggleGroupItem
+                  value="full"
+                  label="Full"
+                  description="Show all tool output and thinking"
+                />
+              </ToggleGroup>
+              <Button
+                label={verbosityLocked() ? "Unlock session" : "Lock session"}
+                size="xs"
+                variant="outline"
+                onPress={() => {
+                  const next = !verbosityLocked();
+                  verbosityLocked.set(next);
+                  verbosityLog.set(
+                    next
+                      ? "LOCK / current session is running · verbosity locked"
+                      : `UNLOCK / ${verbosity().join(",")}`,
+                  );
+                }}
+              />
+              <Mono>{verbosityLog()}</Mono>
+            </View>
+            {verbosityLocked() ? (
+              <Text class="font-mono text-[11px] text-muted-foreground">
+                [i] Current session is running — verbosity can change when the turn finishes.
+              </Text>
+            ) : null}
+            <View class="w-full flex-col gap-4 md:flex-row">
+              <StateCell label="Narrow wrap" note="No overflow at 200px">
+                <View class="w-full max-w-[200px] border border-border bg-background p-2">
+                  <ToggleGroup
+                    type="single"
+                    variant="segmented"
+                    size="sm"
+                    value={verbosity()}
+                    onValueChange={(event) => {
+                      verbosity.set(event.value);
+                      verbosityLog.set(`VERBOSITY / ${event.value.join(",") || "none"}`);
+                    }}
+                  >
+                    <ToggleGroupItem value="concise" label="Concise" />
+                    <ToggleGroupItem value="standard" label="Standard" />
+                    <ToggleGroupItem value="full" label="Full" />
+                  </ToggleGroup>
+                </View>
+              </StateCell>
+              <StateCell label="Disabled item" note="Greyed + reason">
+                <ToggleGroup
+                  type="single"
+                  variant="segmented"
+                  size="sm"
+                  defaultValue={["standard"]}
+                >
+                  <ToggleGroupItem value="concise" label="Concise" />
+                  <ToggleGroupItem value="standard" label="Standard" />
+                  <ToggleGroupItem
+                    value="full"
+                    label="Full"
+                    description="Current session is running"
+                    disabled
+                  />
+                </ToggleGroup>
+              </StateCell>
+            </View>
           </View>
         </MatrixPanel>
         <View class="w-full flex-col gap-4 md:flex-row">
@@ -5279,6 +5547,218 @@ function NavigationDemo(props: { kind: string }) {
               </View>
             </MatrixPanel>
             <MatrixPanel
+              title="File tab strip"
+              note="Close tab only · 5 inline + overflow · 12 max · drag or Alt+←→ reorder"
+            >
+              <View class="w-full gap-3">
+                <Tabs
+                  value={galleryFileSelected()}
+                  reorderable
+                  onValueChange={(event) => {
+                    const current = galleryFileTabs();
+                    const selectedTab = current.find((tab) => tab.id === event.value);
+                    galleryFileTabs.set(
+                      current.map((tab) =>
+                        tab.id === event.value ? { ...tab, unread: false } : tab,
+                      ),
+                    );
+                    galleryFileSelected.set(event.value);
+                    galleryFileLog.set(
+                      `SELECT / ${selectedTab?.label ?? event.value} · remembered ${
+                        selectedTab?.view.mode ?? "source"
+                      } @ ${selectedTab?.view.scroll ?? 0}px`,
+                    );
+                  }}
+                  onClose={(event) => {
+                    const closing = galleryFileTabs().find((tab) => tab.id === event.value);
+                    if (!closing) return;
+                    const remaining = galleryFileTabs().filter((tab) => tab.id !== event.value);
+                    galleryFileTabs.set(remaining);
+                    galleryFileClosed.set([closing, ...galleryFileClosed()]);
+                    if (galleryFileSelected() === event.value) {
+                      galleryFileSelected.set(remaining[0]?.id ?? "");
+                    }
+                    galleryFileLog.set(
+                      `CLOSE / ${closing.label} tab only · file untouched · ${remaining.length} open`,
+                    );
+                  }}
+                  onAdd={() => {
+                    const tab = addGalleryFile();
+                    galleryFileLog.set(
+                      tab
+                        ? `ADD / ${tab.label} · ${galleryFileTabs().length} open`
+                        : "[!] Max 12 tabs · close one before adding another",
+                    );
+                  }}
+                  onReorder={(event) => {
+                    const ordered = event.order
+                      .map((id) => galleryFileTabs().find((tab) => tab.id === id))
+                      .filter((tab): tab is GalleryFileTab => Boolean(tab));
+                    galleryFileTabs.set(ordered);
+                    galleryFileLog.set(`REORDER / ${event.order.join(" < ")}`);
+                  }}
+                >
+                  <TabsList
+                    accessibilityLabel="Preview file tabs"
+                    maxVisible={5}
+                    addable
+                    maxTabs={12}
+                  >
+                    {galleryFileTabs().map((tab) => (
+                      <TabsTrigger
+                        value={tab.id}
+                        label={tab.label}
+                        closable
+                        unread={tab.unread}
+                        running={tab.running}
+                      />
+                    ))}
+                  </TabsList>
+                  {galleryFileTabs().map((tab) => (
+                    <TabsContent value={tab.id}>
+                      <View class="w-full flex-col gap-2 border border-border bg-background p-3">
+                        <View class="flex-row flex-wrap items-center justify-between gap-2">
+                          <Text class="font-mono text-xs font-bold text-foreground">
+                            {tab.path}
+                          </Text>
+                          <Badge
+                            label={`${
+                              tab.view.mode === "source" ? "Source" : "Rendered"
+                            } · scroll ${tab.view.scroll}px`}
+                            variant="outline"
+                          />
+                        </View>
+                        <Text class="font-mono text-[11px] text-muted-foreground">
+                          Host remembers view per tab · closing only removes the tab, never the file
+                        </Text>
+                      </View>
+                    </TabsContent>
+                  ))}
+                </Tabs>
+                {galleryFileTabs().length === 0 ? (
+                  <Text class="font-mono text-[11px] text-muted-foreground">
+                    [i] No open tabs · use + or Reopen to restore a preview.
+                  </Text>
+                ) : null}
+                <View class="flex-row flex-wrap items-center gap-2">
+                  <Button
+                    label="Add file"
+                    size="xs"
+                    variant="outline"
+                    onPress={() => {
+                      const tab = addGalleryFile();
+                      galleryFileLog.set(
+                        tab
+                          ? `ADD / ${tab.label} · ${galleryFileTabs().length} open`
+                          : "[!] Max 12 tabs · close one before adding another",
+                      );
+                    }}
+                  />
+                  <Button
+                    label="Fill to 12"
+                    size="xs"
+                    variant="outline"
+                    onPress={() => {
+                      let added = 0;
+                      while (addGalleryFile()) added += 1;
+                      galleryFileLog.set(
+                        added > 0
+                          ? `FILL / +${added} tabs · ${galleryFileTabs().length}/12 open · + disabled`
+                          : "[!] Max 12 tabs already open",
+                      );
+                    }}
+                  />
+                  <Button
+                    label="Single tab"
+                    size="xs"
+                    variant="outline"
+                    onPress={() => {
+                      const first = galleryFileInitial()[0];
+                      galleryFileTabs.set([first]);
+                      galleryFileSelected.set(first.id);
+                      galleryFileLog.set("SINGLE / 1 open tab · no overflow");
+                    }}
+                  />
+                  <Button
+                    label="Reopen closed"
+                    size="xs"
+                    variant="outline"
+                    onPress={() => {
+                      const [last, ...rest] = galleryFileClosed();
+                      if (!last) {
+                        galleryFileLog.set("REOPEN / nothing closed");
+                        return;
+                      }
+                      if (galleryFileTabs().length >= 12) {
+                        galleryFileLog.set("[!] Max 12 tabs · close one before reopening");
+                        return;
+                      }
+                      galleryFileClosed.set(rest);
+                      galleryFileTabs.set([...galleryFileTabs(), last]);
+                      galleryFileSelected.set(last.id);
+                      galleryFileLog.set(
+                        `REOPEN / ${last.label} · view ${
+                          last.view.mode === "source" ? "Source" : "Rendered"
+                        } @ ${last.view.scroll}px`,
+                      );
+                    }}
+                  />
+                  <Button
+                    label="Scroll +40"
+                    size="xs"
+                    variant="ghost"
+                    onPress={() => {
+                      const current = galleryFileTabs().find(
+                        (tab) => tab.id === galleryFileSelected(),
+                      );
+                      if (!current) {
+                        galleryFileLog.set("[i] No selected tab");
+                        return;
+                      }
+                      const scroll = current.view.scroll + 40;
+                      updateGalleryFileView(current.id, { scroll });
+                      galleryFileLog.set(
+                        `SCROLL / ${current.label} remembered at ${scroll}px`,
+                      );
+                    }}
+                  />
+                  <Button
+                    label={
+                      galleryFileTabs().find((tab) => tab.id === galleryFileSelected())?.view.mode ===
+                      "source"
+                        ? "Switch to rendered"
+                        : "Switch to source"
+                    }
+                    size="xs"
+                    variant="ghost"
+                    onPress={() => {
+                      const current = galleryFileTabs().find(
+                        (tab) => tab.id === galleryFileSelected(),
+                      );
+                      if (!current) {
+                        galleryFileLog.set("[i] No selected tab");
+                        return;
+                      }
+                      const mode = current.view.mode === "source" ? "rendered" : "source";
+                      updateGalleryFileView(current.id, { mode });
+                      galleryFileLog.set(
+                        `VIEW / ${current.label} → ${
+                          mode === "source" ? "Source" : "Rendered"
+                        } · remembered`,
+                      );
+                    }}
+                  />
+                  <Button
+                    label="Reset tabs"
+                    size="xs"
+                    variant="ghost"
+                    onPress={resetGalleryFiles}
+                  />
+                </View>
+                <Mono>{galleryFileLog()}</Mono>
+              </View>
+            </MatrixPanel>
+            <MatrixPanel
               title="Order probe"
               note="Middle insert · 6 inline + overflow · Alt+←→ reorder"
             >
@@ -6723,6 +7203,15 @@ function renderDemo(name: string) {
     case "PermissionCard":
     case "CommandMeta":
       return <AgentP1Demo name={name} />;
+    case "HistorySearchPopover":
+    case "VoiceButton":
+    case "ChecksList":
+    case "LayoutSwitcher":
+    case "ShortcutRecorder":
+    case "DensitySwitch":
+    case "BrowserBar":
+    case "AnnotatedScreenshot":
+      return <AgentP2Demo name={name} />;
     case "CodeText":
       return <CodeTextDemo />;
     case "ToolCall":

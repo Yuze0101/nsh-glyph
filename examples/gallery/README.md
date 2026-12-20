@@ -24,7 +24,7 @@ runs the terminal-only tests; without the target they are skipped.
 The gallery is a TSX documentation site modeled on the `nsh-shadcn` site:
 
 - an introduction page with install snippets, feature cards and a component grid;
-- a searchable sidebar and command palette across all 123 component pages,
+- a searchable sidebar and command palette across all 131 component pages,
   each addressable at `/c/<component-name>`;
 - a component index with the reference gallery's family filters and page order:
   Actions, Basics, Forms, Overlays, Menus, Layout and Chat, followed by the

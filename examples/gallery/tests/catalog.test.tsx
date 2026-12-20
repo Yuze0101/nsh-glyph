@@ -21,11 +21,11 @@ test("every catalog entry has explicit usage and API metadata", () => {
 });
 
 test("the planned catalog is complete with no partial entries", () => {
-  expect(catalog.length).toBe(156);
-  expect(componentCount).toBe(156);
+  expect(catalog.length).toBe(164);
+  expect(componentCount).toBe(164);
   expect(componentCount).toBe(catalog.length);
-  expect(catalogPages.length).toBe(123);
-  expect(variantCount).toBe(133);
+  expect(catalogPages.length).toBe(131);
+  expect(variantCount).toBe(141);
   expect(catalog.filter((item) => item.partial)).toHaveLength(0);
 });
 

@@ -3,20 +3,26 @@
 use nsh_core::prelude::*;
 
 pub mod anchor_rail;
+pub mod annotated_screenshot;
 pub mod attachment_strip;
+pub mod browser_bar;
 pub mod change_summary;
 pub mod checklist;
+pub mod checks_list;
 pub mod command_meta;
 pub mod comment_thread;
 pub mod decision_card;
+pub mod density_switch;
 pub mod draft_chip;
 pub mod elapsed_timer;
 pub mod error_state;
 pub mod filter_bar;
 pub mod find_bar;
 pub mod hint_note;
+pub mod history_search_popover;
 pub mod image_attachment_card;
 pub mod key_value_list;
+pub mod layout_switcher;
 pub mod list_picker;
 pub mod notice_banner;
 pub mod paste_chip;
@@ -29,23 +35,35 @@ pub mod review_file_list;
 pub mod secret_field;
 pub mod settings_list;
 pub mod shimmer_label;
+pub mod shortcut_recorder;
 pub mod step_group;
 pub mod theme_swatches;
 pub mod view_toolbar;
+pub mod voice_button;
 
 pub use anchor_rail::{
     AnchorItem, AnchorRail, AnchorRailElement, AnchorRailEvent, AnchorRailPosition,
     AnchorRailProps, AnchorStatus,
 };
+pub use annotated_screenshot::{
+    AnnotatedScreenshot, AnnotatedScreenshotElement, AnnotatedScreenshotEvent,
+    AnnotatedScreenshotProps, ScreenshotAnnotation,
+};
 pub use attachment_strip::{
     AttachmentItem, AttachmentItemState, AttachmentKind, AttachmentStrip, AttachmentStripElement,
     AttachmentStripEvent, AttachmentStripProps, format_attachment_bytes,
+};
+pub use browser_bar::{
+    BrowserBar, BrowserBarElement, BrowserBarEvent, BrowserBarProps, PreviewWidth,
 };
 pub use change_summary::{
     ChangeSummary, ChangeSummaryElement, ChangeSummaryEvent, ChangeSummaryProps,
 };
 pub use checklist::{
     Checklist, ChecklistElement, ChecklistEvent, ChecklistItem, ChecklistProps, ChecklistStatus,
+};
+pub use checks_list::{
+    CheckItem, CheckStatus, ChecksList, ChecksListElement, ChecksListEvent, ChecksListProps,
 };
 pub use command_meta::{
     CommandMeta, CommandMetaElement, CommandMetaEvent, CommandMetaProps, CommandMetaStatus,
@@ -56,6 +74,9 @@ pub use comment_thread::{
 pub use decision_card::{
     DecisionCard, DecisionCardElement, DecisionCardEvent, DecisionCardProps, DecisionOption,
     DecisionOptionKind, DecisionStatus, DecisionTone,
+};
+pub use density_switch::{
+    DensityLevel, DensitySwitch, DensitySwitchElement, DensitySwitchEvent, DensitySwitchProps,
 };
 pub use draft_chip::{DraftChip, DraftChipElement, DraftChipEvent, DraftChipProps};
 pub use elapsed_timer::{ElapsedTimer, ElapsedTimerElement, ElapsedTimerProps};
@@ -70,6 +91,10 @@ pub use find_bar::{FindBar, FindBarElement, FindBarEvent, FindBarProps};
 pub use hint_note::{
     HintNote, HintNoteElement, HintNoteEvent, HintNoteProps, HintOption, HintOptionKind,
 };
+pub use history_search_popover::{
+    HistoryEntry, HistorySearchPopover, HistorySearchPopoverElement, HistorySearchPopoverEvent,
+    HistorySearchPopoverProps,
+};
 pub use image_attachment_card::{
     ImageAttachmentCard, ImageAttachmentCardElement, ImageAttachmentCardEvent,
     ImageAttachmentCardProps, ImageAttachmentStatus,
@@ -77,6 +102,9 @@ pub use image_attachment_card::{
 pub use key_value_list::{
     KeyValueGroup, KeyValueItem, KeyValueList, KeyValueListElement, KeyValueListEvent,
     KeyValueListProps,
+};
+pub use layout_switcher::{
+    LayoutMode, LayoutSwitcher, LayoutSwitcherElement, LayoutSwitcherEvent, LayoutSwitcherProps,
 };
 pub use list_picker::{
     ListPicker, ListPickerElement, ListPickerEvent, ListPickerItem, ListPickerProps,
@@ -111,6 +139,10 @@ pub use settings_list::{
     SettingsListEvent, SettingsListProps, SettingsOption, SettingsRow,
 };
 pub use shimmer_label::{ShimmerLabel, ShimmerLabelElement, ShimmerLabelProps, ShimmerState};
+pub use shortcut_recorder::{
+    ShortcutBinding, ShortcutPlatform, ShortcutRecorder, ShortcutRecorderElement,
+    ShortcutRecorderEvent, ShortcutRecorderProps,
+};
 pub use step_group::{
     StepGroup, StepGroupElement, StepGroupEvent, StepGroupProps, StepItem, StepStatus,
 };
@@ -120,6 +152,10 @@ pub use theme_swatches::{
 };
 pub use view_toolbar::{
     ViewFilter, ViewToolbar, ViewToolbarElement, ViewToolbarEvent, ViewToolbarProps,
+};
+pub use voice_button::{
+    VoiceActivation, VoiceButton, VoiceButtonElement, VoiceButtonEvent, VoiceButtonProps,
+    VoiceStatus,
 };
 
 /// A plain-text reference such as `@src/main.ts#20-45`.
@@ -197,6 +233,11 @@ pub fn hint_note(title: impl Into<SharedString>) -> HintNoteElement {
     hint_note::hint_note().title(Some(title.into()))
 }
 
+/// A reverse-search popover over composer input history.
+pub fn history_search_popover() -> HistorySearchPopoverElement {
+    history_search_popover::history_search_popover()
+}
+
 /// An inline pasted-text chip.
 pub fn paste_chip(id: impl Into<SharedString>) -> PasteChipElement {
     paste_chip::paste_chip().id(id.into())
@@ -220,6 +261,36 @@ pub fn step_group() -> StepGroupElement {
 /// A left-label, right-value list.
 pub fn key_value_list() -> KeyValueListElement {
     key_value_list::key_value_list()
+}
+
+/// A workspace layout switcher.
+pub fn layout_switcher() -> LayoutSwitcherElement {
+    layout_switcher::layout_switcher()
+}
+
+/// A screenshot annotation block.
+pub fn annotated_screenshot() -> AnnotatedScreenshotElement {
+    annotated_screenshot::annotated_screenshot()
+}
+
+/// A preview browser address bar.
+pub fn browser_bar() -> BrowserBarElement {
+    browser_bar::browser_bar()
+}
+
+/// Density and font-size controls.
+pub fn density_switch() -> DensitySwitchElement {
+    density_switch::density_switch()
+}
+
+/// A shortcut recorder row.
+pub fn shortcut_recorder() -> ShortcutRecorderElement {
+    shortcut_recorder::shortcut_recorder()
+}
+
+/// A list of checks with summary, failure logs and actions.
+pub fn checks_list() -> ChecksListElement {
+    checks_list::checks_list()
 }
 
 /// An anchored inline comment thread.
@@ -272,6 +343,11 @@ pub fn command_meta(command: impl Into<SharedString>) -> CommandMetaElement {
     command_meta::command_meta().command(command.into())
 }
 
+/// A square voice-input button.
+pub fn voice_button() -> VoiceButtonElement {
+    voice_button::voice_button()
+}
+
 #[cfg(test)]
 #[allow(
     dead_code,
@@ -279,20 +355,26 @@ pub fn command_meta(command: impl Into<SharedString>) -> CommandMetaElement {
 )]
 pub(crate) fn register(registry: &mut Registry) {
     anchor_rail::register(registry);
+    annotated_screenshot::register(registry);
     attachment_strip::register(registry);
+    browser_bar::register(registry);
     change_summary::register(registry);
+    checks_list::register(registry);
     checklist::register(registry);
     command_meta::register(registry);
     comment_thread::register(registry);
     decision_card::register(registry);
+    density_switch::register(registry);
     draft_chip::register(registry);
     elapsed_timer::register(registry);
     error_state::register(registry);
     filter_bar::register(registry);
     find_bar::register(registry);
     hint_note::register(registry);
+    history_search_popover::register(registry);
     image_attachment_card::register(registry);
     key_value_list::register(registry);
+    layout_switcher::register(registry);
     list_picker::register(registry);
     notice_banner::register(registry);
     paste_chip::register(registry);
@@ -304,8 +386,10 @@ pub(crate) fn register(registry: &mut Registry) {
     review_file_list::register(registry);
     secret_field::register(registry);
     settings_list::register(registry);
+    shortcut_recorder::register(registry);
     shimmer_label::register(registry);
     step_group::register(registry);
     theme_swatches::register(registry);
     view_toolbar::register(registry);
+    voice_button::register(registry);
 }

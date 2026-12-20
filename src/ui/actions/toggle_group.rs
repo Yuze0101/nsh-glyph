@@ -35,6 +35,8 @@ const SEGMENT_TERMINAL_OFF: &str = "text-muted-foreground hover:text-foreground"
 const DOT: &str = "shrink-0 font-mono text-[9px] text-primary";
 const DISABLED_REASON: &str =
     "ml-1 min-w-0 truncate font-mono text-[10px] font-normal text-muted-foreground";
+const DESCRIPTION_WRAP: &str = "flex w-fit max-w-full flex-col gap-1";
+const DESCRIPTION_LINE: &str = "font-mono text-[11px] leading-relaxed text-muted-foreground";
 
 /// Whether one or any number of items can be pressed.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, PropEnum)]
@@ -118,6 +120,7 @@ struct ToggleMember {
     index: usize,
     value: SharedString,
     disabled: Prop<bool>,
+    description: Prop<Option<SharedString>>,
     node: ElementRef,
 }
 
@@ -226,6 +229,10 @@ pub struct ToggleGroupProps {
     /// Space between items.
     #[prop(default)]
     pub spacing: Prop<ToggleGroupSpacing>,
+    /// Shows the selected item's description as a one-line caption below the
+    /// group.
+    #[prop(default)]
+    pub show_description: Prop<bool>,
     /// The items.
     pub children: Prop<Children>,
 }
@@ -286,7 +293,22 @@ pub fn ToggleGroup(props: ToggleGroupProps, cx: Scope<ToggleGroupEvent>) -> impl
         focused,
     };
     provide_context(context.clone());
-    view()
+    let description_context = context.clone();
+    let selected_description = computed(move || {
+        if !props.show_description.get() {
+            return None;
+        }
+        description_context.tick.get();
+        let values = description_context.value.get();
+        let list = description_context.members.borrow();
+        values.iter().find_map(|selected| {
+            list.iter()
+                .find(|member| &member.value == selected)
+                .and_then(|member| member.description.get())
+        })
+    });
+    let show_description = props.show_description.get_untracked();
+    let group = view()
         .role(AccessibilityRole::Toolbar)
         .accessibility_orientation(Some(props.orientation.get_untracked().axis()))
         .app_class(move || {
@@ -305,7 +327,21 @@ pub fn ToggleGroup(props: ToggleGroupProps, cx: Scope<ToggleGroupEvent>) -> impl
                 ]))
             }
         })
-        .child(props.children)
+        .child(props.children);
+    if show_description {
+        view()
+            .app_class(Some(SharedString::from(DESCRIPTION_WRAP)))
+            .child(group)
+            .child(dynamic(move || {
+                selected_description.get().map(|description| {
+                    text(description)
+                        .app_class(Some(SharedString::from(DESCRIPTION_LINE)))
+                        .into_element()
+                })
+            }))
+    } else {
+        group
+    }
 }
 
 /// Props for [`ToggleGroupItem`].
@@ -348,6 +384,7 @@ pub fn ToggleGroupItem(props: ToggleGroupItemProps, _cx: Scope<NoEvent>) -> impl
                     .find(|member| member.index == index)
                 {
                     member.value = value;
+                    member.description = props.description;
                 }
             }
             None => {
@@ -357,6 +394,7 @@ pub fn ToggleGroupItem(props: ToggleGroupItemProps, _cx: Scope<NoEvent>) -> impl
                     index,
                     value,
                     disabled: props.disabled,
+                    description: props.description,
                     node,
                 });
                 member_index.replace(Some(index));
@@ -641,7 +679,7 @@ mod tests {
             "{GROUP} {GROUP_HORIZONTAL} {GROUP_VERTICAL} {GROUP_SEGMENTED} \
              {GROUP_SEGMENTED_TERMINAL} {SEGMENT_BASE} {SEGMENT_ON} {SEGMENT_OFF} \
              {SEGMENT_TERMINAL_BASE} {SEGMENT_TERMINAL_ON} {SEGMENT_TERMINAL_OFF} {DOT} \
-             {DISABLED_REASON} \
+             {DISABLED_REASON} {DESCRIPTION_WRAP} {DESCRIPTION_LINE} \
              {} {}",
             ToggleGroupSpacing::Tight.classes(),
             ToggleGroupSpacing::Spaced.classes()

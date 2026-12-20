@@ -4,7 +4,7 @@ A glyph-drawn and dot-pixel component library for [NSH (Native Shell)](https://n
 with ASCII art as part of the visual and interaction language.
 
 Status: **planned catalog complete**. The Rust nshm and TSX web showcase cover
-all 156 catalog entries: 123 top-level pages (133 selectable variants) and 23
+all 164 catalog entries: 131 top-level pages (141 selectable variants) and 23
 composition-only parts. The API is still allowed to evolve.
 
 ## Direction
@@ -94,13 +94,21 @@ The showcase follows the reference `nsh-shadcn` families and page order:
   banner, error state, reconnect bar and review file list; the P1 agent surface
   adds hint note, paste chip, image attachment card, draft chip, step group,
   key-value list, comment thread, change summary, filter bar, view toolbar, find
-  bar, anchor rail, permission card and command metadata.
+  bar, anchor rail, permission card and command metadata; the P2 agent surface
+  adds history search popover, voice button, checks list, layout switcher,
+  shortcut recorder, density switch, browser bar and annotated screenshot.
 
 The P1 wave also enhances existing components in place: `Trace` grouping and
 timing metadata, `MessageScroller` unread jump state, `Toast` stacking and
 timer pause, `Composer` shell/waiting states, `QueueList` inserted corrections,
 `Progress` copy slots, closable/reorderable/overflowing `Tabs`, and long-path
 copyable `Breadcrumb`.
+
+The P2 wave enhances existing components in place: `Progress` gains budget
+`used`/`limit` semantics with normal, warning, exceeded, unlimited and unknown
+states; `ToggleGroup` gains a selected-description caption for the three-step
+`VerbositySwitch` composition; and `Tabs` gains an optional add control with a
+12-tab cap for file/preview tab strips.
 
 The runtime theme module ships three built-in palettes (ASCII Terminal,
 Amber Phosphor and Monochrome) and switches them with `selectTheme(id)`,
@@ -114,8 +122,8 @@ dither, dot matrix, cursor, pixel icons and LED frame motion).
 - Recipes: terminal windows, boot sequences, log viewers, process tables and
   status dashboards.
 
-The completion checklist contains **156 catalog entries**: 123 top-level pages
-(133 selectable variants) plus exported composition parts such as menu
+The completion checklist contains **164 catalog entries**: 131 top-level pages
+(141 selectable variants) plus exported composition parts such as menu
 checkbox rows, table captions, dialog bodies and the individual color-picker
 controls. The Plot catalog entry exposes the native NSH plot
 engine with line, area, bar, rule, dot, cell, grid, axis, label, pie, arc,
