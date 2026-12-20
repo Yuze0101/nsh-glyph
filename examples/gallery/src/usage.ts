@@ -130,6 +130,12 @@ const examples: Record<string, string> = {
 >
   <ToggleGroupItem value="grid" icon="grid-2x2-2" label="Grid" />
   <ToggleGroupItem value="ascii" icon="terminal" label="ASCII" />
+</ToggleGroup>
+
+<ToggleGroup type="single" variant="segmented" showDescription>
+  <ToggleGroupItem value="concise" label="Concise" description="Collapse tool output" />
+  <ToggleGroupItem value="standard" label="Standard" description="Default detail level" />
+  <ToggleGroupItem value="full" label="Full" description="Show all tool output" />
 </ToggleGroup>`,
   Alert: `import { Alert, AlertAction, AlertDescription, AlertTitle, Button } from "nsh-glyph";
 
@@ -247,7 +253,13 @@ const examples: Record<string, string> = {
   Progress: `import { Progress } from "nsh-glyph";
 
 <Progress value={64} accessibilityLabel="Build progress" />
-<Progress indeterminate accessibilityLabel="Connecting" />`,
+<Progress indeterminate accessibilityLabel="Connecting" />
+<Progress
+  used={12.4}
+  limit={20}
+  formatValue="\${value}"
+  accessibilityLabel="Monthly budget"
+/>`,
   AsciiMeter: `import { AsciiMeter } from "nsh-glyph";
 
 <AsciiMeter value={64} width={24} accessibilityLabel="Build progress" />`,
@@ -441,9 +453,9 @@ import { NavPage, NavStack, TitleBar } from "nsh-glyph";
   Tabs: `import { Tabs, TabsContent, TabsList, TabsTrigger } from "nsh-glyph";
 
 <Tabs defaultValue="tokens">
-  <TabsList accessibilityLabel="Sections">
-    <TabsTrigger value="tokens" label="Tokens" />
-    <TabsTrigger value="usage" label="Usage" />
+  <TabsList accessibilityLabel="Sections" maxVisible={6} addable maxTabs={12}>
+    <TabsTrigger value="tokens" label="Tokens" closable unread />
+    <TabsTrigger value="usage" label="Usage" closable />
   </TabsList>
   <TabsContent value="tokens">Semantic color tokens.</TabsContent>
   <TabsContent value="usage">Install and compose.</TabsContent>
@@ -1301,6 +1313,120 @@ import { Button, Composer } from "nsh-glyph";
   onBackground={() => moveToBackground()}
   onKill={() => killProcess()}
   onViewOutput={() => openBackgroundOutput()}
+/>`,
+  HistorySearchPopover: `import { HistorySearchPopover } from "nsh-glyph";
+
+<HistorySearchPopover
+  open={historyOpen()}
+  anchor={composerRef}
+  entries={history()}
+  original={draftBeforeOpen()}
+  project="nsh-glyph"
+  query={historyQuery()}
+  onQueryChange={(event) => historyQuery.set(event.query)}
+  onSelect={(event) => {
+    draft.set(event.text); // fills only, never sends
+    historyOpen.set(false);
+  }}
+  onRestore={(event) => {
+    draft.set(event.original);
+    historyOpen.set(false);
+  }}
+  onOpenChange={(event) => historyOpen.set(event.open)}
+/>`,
+  VoiceButton: `import { VoiceButton } from "nsh-glyph";
+
+<VoiceButton
+  status={voiceStatus()}
+  activation="toggle"
+  reason={voiceError()}
+  onStart={() => startRecording()}
+  onStop={() => transcribeAndFill()}
+  onCancel={() => voiceStatus.set("idle")}
+  onRetry={() => retryTranscription()}
+/>
+
+<VoiceButton status="unavailable" reason="No microphone detected" />`,
+  ChecksList: `import { ChecksList } from "nsh-glyph";
+
+<ChecksList
+  title="Checks"
+  checks={checks()}
+  onRerun={(event) => rerunCheck(event.id)}
+  onOpenLog={(event) => openLog(event.id)}
+/>
+
+// Check rows: { id, name, status: "passed" | "failed" | "waiting" | "skipped",
+//               duration, reason, log }`,
+  LayoutSwitcher: `import { LayoutSwitcher } from "nsh-glyph";
+
+<LayoutSwitcher
+  layout={layout()}
+  bottomPanel={bottomPanel()}
+  terminal={terminalOpen()}
+  fullAvailable={platform.idiom !== "terminal"}
+  onLayoutChange={(event) => layout.set(event.layout)}
+  onBottomPanelChange={(event) => bottomPanel.set(event.open)}
+  onTerminalChange={(event) => terminalOpen.set(event.open)}
+/>
+
+// The host binds Ctrl+J and Ctrl+\`.`,
+  ShortcutRecorder: `import { ShortcutRecorder } from "nsh-glyph";
+
+<ShortcutRecorder
+  id="palette"
+  action="Open command palette"
+  combo={shortcuts().palette}
+  defaultCombo="Mod+K"
+  platform="mac"
+  bindings={bindingList()}
+  onCapture={(event) => applyShortcut(event.id, event.combo, event.conflict)}
+  onReset={(event) => resetShortcut(event.id)}
+  onCancel={() => cancelRecording()}
+/>`,
+  DensitySwitch: `import { DensitySwitch } from "nsh-glyph";
+
+<DensitySwitch
+  density={density()}
+  fontSize={fontSize()}
+  minFontSize={12}
+  maxFontSize={18}
+  showReset
+  tuiNote="TUI cell 8x16"
+  onDensityChange={(event) => density.set(event.density)}
+  onFontSizeChange={(event) => fontSize.set(event.fontSize)}
+  onReset={() => {
+    density.set("cozy");
+    fontSize.set(14);
+  }}
+/>`,
+  BrowserBar: `import { BrowserBar } from "nsh-glyph";
+
+<BrowserBar
+  url={previewUrl()}
+  loading={loading()}
+  width={previewWidth()}
+  annotationAvailable
+  annotationActive={annotating()}
+  onUrlChange={(event) => previewUrl.set(event.url)}
+  onSubmit={(event) => previewUrl.set(event.url)}
+  onRefresh={() => reloadPreview()}
+  onWidthChange={(event) => previewWidth.set(event.width)}
+  onExternalOpen={(event) => openPreview(event.url)}
+  onAnnotationChange={(event) => annotating.set(event.active)}
+/>`,
+  AnnotatedScreenshot: `import { AnnotatedScreenshot } from "nsh-glyph";
+
+<AnnotatedScreenshot
+  src={screenshot()}
+  name="gallery-icon.png"
+  alt="Gallery icon"
+  annotations={annotations()}
+  onAnnotationsChange={(event) => annotations.set(event.annotations)}
+  onInsert={(event) => {
+    // event.image is the untouched source; event.annotations is the list.
+    insertIntoComposer(event.image, event.annotations);
+  }}
 />`,
 };
 

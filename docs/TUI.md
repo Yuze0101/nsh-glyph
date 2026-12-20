@@ -122,6 +122,30 @@ by the terminal painter rather than imitated.
 - `Breadcrumb` keeps middle truncation and `Copy`/`[OK]` receipt as text in
   the terminal trail.
 
+### P2 agent surface mappings
+
+| Component | GUI dialect | Terminal dialect |
+|---|---|---|
+| `HistorySearchPopover` | anchored 1px popover with highlighted matches, `›` selection and `1/N` count | same one-row search input and result list, `[match]` highlighting, `›` marker and key hints |
+| `VoiceButton` | square icon button, waveform bars, pulse, timer and status words | `[mic] Speak` / `[REC] Stop`, `[~] Recording 00:07`, `[OK]`/`[!]` status and the same disabled reasons |
+| `ChecksList` | no-frame rows with `[OK]`/`[ERR]`/`[~]`/`—`, durations, failure tail and text actions | same row marks, waiting word, numbered log tail, full-log scroll and Rerun/Open log text actions |
+| `LayoutSwitcher` | segmented `Edit`/`Split`/`Full` with icon labels, panel/terminal toggles and Kbd caps | `[Edit] Split Full` bracket segmented row, text toggles and key labels; unavailable Full is greyed with its reason |
+| `ShortcutRecorder` | 1px recording box, Kbd keycaps, pulse, platform modifiers and conflict text | `Ctrl+K` cell text, `[~] Waiting for keys...` recording row, Esc cancel and named conflict |
+| `DensitySwitch` | segmented `Compact`/`Cozy`/`Spacious`, `A− 14px A+` stepper and bound reasons | same bracket segmented row, `14px` readout, `[i] Min/Max` reasons and host TUI cell note |
+| `BrowserBar` | back/forward, mono address input, refresh/open, Desktop/Mobile segmented row and breakpoint readout | `←`/`→`, address input, `Refresh` / `↗ Open` text actions, `[Desktop] Mobile` segmented row and breakpoint |
+| `AnnotatedScreenshot` | image container with numbered square markers, editable rows and insert button | `[IMG] name · N annotations` header, numbered text rows, `×` delete and `↵ Insert` action |
+
+### P2 enhancement states
+
+- `Progress` keeps the terminal bar for budget states and renders the same
+  normal, warning, exceeded, unlimited, unknown and disabled copy in text,
+  with `[~]`/`[!]` marks and no track when the limit is absent or unknown.
+- `ToggleGroup` keeps its bracketed segmented row and renders the selected
+  description caption below the group; disabled items keep their `· reason`.
+- `Tabs` shows `+` for adding and `[i] Max 12 tabs` at the cap, keeps the
+  one-row `[label×]` close text and `+N` overflow menu, and preserves add/close
+  events in the terminal.
+
 ## Preview
 
 ```sh

@@ -467,6 +467,12 @@ export const apiByComponent: Record<string, ApiProp[]> = {
       "event": false
     },
     {
+      "name": "showDescription",
+      "type": "boolean",
+      "doc": "Shows the selected item's description as a one-line caption below the group.",
+      "event": false
+    },
+    {
       "name": "children",
       "type": "JSX.Element",
       "doc": "The items.",
@@ -950,6 +956,60 @@ export const apiByComponent: Record<string, ApiProp[]> = {
       "name": "children",
       "type": "JSX.Element",
       "doc": "Content after the bar, such as a status label.",
+      "event": false
+    },
+    {
+      "name": "used",
+      "type": "number | null",
+      "doc": "Amount used when the bar tracks a budget against a limit.",
+      "event": false
+    },
+    {
+      "name": "limit",
+      "type": "number | null",
+      "doc": "Budget limit; `None` means no limit unless `limit_known` is false.",
+      "event": false
+    },
+    {
+      "name": "limitKnown",
+      "type": "boolean",
+      "doc": "Whether the limit is known; false renders the unknown `—` state.",
+      "event": false
+    },
+    {
+      "name": "decimals",
+      "type": "number",
+      "doc": "Decimal places used by `format_value`.",
+      "event": false
+    },
+    {
+      "name": "formatValue",
+      "type": "string | null",
+      "doc": "Template or prefix for budget figures (`${value}` renders `$12.40`).",
+      "event": false
+    },
+    {
+      "name": "state",
+      "type": "BudgetState | null",
+      "doc": "Explicit budget state; omitted, it derives from `used` and `limit`.",
+      "event": false
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "doc": "Greys the control and its action slot.",
+      "event": false
+    },
+    {
+      "name": "disabledReason",
+      "type": "string | null",
+      "doc": "Why the control is disabled.",
+      "event": false
+    },
+    {
+      "name": "action",
+      "type": "JSX.Element",
+      "doc": "An optional action slot, such as a `Set limit` button.",
       "event": false
     }
   ],
@@ -2762,6 +2822,12 @@ export const apiByComponent: Record<string, ApiProp[]> = {
       "name": "onClose",
       "type": "(event: { value: string }) => void",
       "doc": "A closable tab asked to close.",
+      "event": true
+    },
+    {
+      "name": "onAdd",
+      "type": "() => void",
+      "doc": "The add control asked for a new tab; the app appends it.",
       "event": true
     },
     {
@@ -8937,6 +9003,694 @@ export const apiByComponent: Record<string, ApiProp[]> = {
       "name": "onViewOutput",
       "type": "() => void",
       "doc": "Open the background output view.",
+      "event": true
+    }
+  ],
+  "HistorySearchPopover": [
+    {
+      "name": "open",
+      "type": "boolean",
+      "doc": "Whether the host wants the popover open; with no entries it stays closed and takes no space.",
+      "event": false
+    },
+    {
+      "name": "entries",
+      "type": "(HistoryEntry)[]",
+      "doc": "History entries for the current project, newest first.",
+      "event": false
+    },
+    {
+      "name": "query",
+      "type": "string | null",
+      "doc": "Controlled search text.",
+      "event": false
+    },
+    {
+      "name": "defaultQuery",
+      "type": "string | null",
+      "doc": "Initial search text when uncontrolled.",
+      "event": false
+    },
+    {
+      "name": "original",
+      "type": "string | null",
+      "doc": "The composer text before opening; `Restore` returns it on Escape.",
+      "event": false
+    },
+    {
+      "name": "anchor",
+      "type": "ViewRef | null",
+      "doc": "The composer view the popup is placed against.",
+      "event": false
+    },
+    {
+      "name": "placement",
+      "type": "Placement",
+      "doc": "Preferred placement around the composer.",
+      "event": false
+    },
+    {
+      "name": "align",
+      "type": "Align",
+      "doc": "Alignment along that side.",
+      "event": false
+    },
+    {
+      "name": "project",
+      "type": "string | null",
+      "doc": "Project scope shown in the footer (`nsh-glyph`).",
+      "event": false
+    },
+    {
+      "name": "placeholder",
+      "type": "string | null",
+      "doc": "Search placeholder.",
+      "event": false
+    },
+    {
+      "name": "emptyLabel",
+      "type": "string | null",
+      "doc": "Empty-result copy.",
+      "event": false
+    },
+    {
+      "name": "maxVisible",
+      "type": "number",
+      "doc": "Rows shown before the list scrolls; defaults to eight.",
+      "event": false
+    },
+    {
+      "name": "accessibilityLabel",
+      "type": "string | null",
+      "doc": "Spoken label for the search field.",
+      "event": false
+    },
+    {
+      "name": "onQueryChange",
+      "type": "(event: { query: string }) => void",
+      "doc": "The search query changed.",
+      "event": true
+    },
+    {
+      "name": "onSelect",
+      "type": "(event: { text: string }) => void",
+      "doc": "The chosen entry should fill the composer input (never send it).",
+      "event": true
+    },
+    {
+      "name": "onRestore",
+      "type": "(event: { original: string }) => void",
+      "doc": "Escape closed the popover; restore this original composer text.",
+      "event": true
+    },
+    {
+      "name": "onOpenChange",
+      "type": "(event: { open: boolean }) => void",
+      "doc": "The popover opened or closed.",
+      "event": true
+    }
+  ],
+  "VoiceButton": [
+    {
+      "name": "status",
+      "type": "VoiceStatus",
+      "doc": "The voice lifecycle state.",
+      "event": false
+    },
+    {
+      "name": "activation",
+      "type": "VoiceActivation",
+      "doc": "Toggle or hold-to-talk behavior.",
+      "event": false
+    },
+    {
+      "name": "reason",
+      "type": "string | null",
+      "doc": "A concrete reason for `Error`, `Unavailable`, `Busy` or host disable.",
+      "event": false
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "doc": "Host-level disable; the reason is still shown.",
+      "event": false
+    },
+    {
+      "name": "disabledReason",
+      "type": "string | null",
+      "doc": "Why the host disabled the button.",
+      "event": false
+    },
+    {
+      "name": "levels",
+      "type": "(number)[]",
+      "doc": "Audio levels from 0 to 1, oldest first; empty uses a stepped mock wave.",
+      "event": false
+    },
+    {
+      "name": "elapsedMs",
+      "type": "number | null",
+      "doc": "Controlled elapsed recording time in milliseconds.",
+      "event": false
+    },
+    {
+      "name": "accessibilityLabel",
+      "type": "string | null",
+      "doc": "Spoken name for the control.",
+      "event": false
+    },
+    {
+      "name": "onStart",
+      "type": "() => void",
+      "doc": "Start recording; the host opens the microphone and sets `Recording`.",
+      "event": true
+    },
+    {
+      "name": "onStop",
+      "type": "() => void",
+      "doc": "Stop recording; the host transcribes and sets `Transcribing`.",
+      "event": true
+    },
+    {
+      "name": "onCancel",
+      "type": "() => void",
+      "doc": "Escape or Cancel stopped the flow with no transcript.",
+      "event": true
+    },
+    {
+      "name": "onRetry",
+      "type": "() => void",
+      "doc": "Retry after an error.",
+      "event": true
+    }
+  ],
+  "ChecksList": [
+    {
+      "name": "checks",
+      "type": "(CheckItem)[]",
+      "doc": "The checks, in display order.",
+      "event": false
+    },
+    {
+      "name": "title",
+      "type": "string | null",
+      "doc": "Optional small heading.",
+      "event": false
+    },
+    {
+      "name": "maxLogLines",
+      "type": "number",
+      "doc": "Lines shown in an auto-expanded failure tail; defaults to five.",
+      "event": false
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "doc": "Disables rerun and open-log actions.",
+      "event": false
+    },
+    {
+      "name": "disabledReason",
+      "type": "string | null",
+      "doc": "Why the actions are disabled.",
+      "event": false
+    },
+    {
+      "name": "accessibilityLabel",
+      "type": "string | null",
+      "doc": "Spoken list label.",
+      "event": false
+    },
+    {
+      "name": "onRerun",
+      "type": "(event: { id: string }) => void",
+      "doc": "Rerun the check with this id.",
+      "event": true
+    },
+    {
+      "name": "onOpenLog",
+      "type": "(event: { id: string }) => void",
+      "doc": "Open the full log for the check with this id.",
+      "event": true
+    }
+  ],
+  "LayoutSwitcher": [
+    {
+      "name": "layout",
+      "type": "LayoutMode",
+      "doc": "Controlled active layout.",
+      "event": false
+    },
+    {
+      "name": "bottomPanel",
+      "type": "boolean",
+      "doc": "Controlled bottom-panel visibility.",
+      "event": false
+    },
+    {
+      "name": "terminal",
+      "type": "boolean",
+      "doc": "Controlled terminal-drawer visibility.",
+      "event": false
+    },
+    {
+      "name": "fullAvailable",
+      "type": "boolean",
+      "doc": "Whether the Full layout can be selected; the host sets false on TUI.",
+      "event": false
+    },
+    {
+      "name": "fullUnavailableReason",
+      "type": "string | null",
+      "doc": "Why Full is unavailable.",
+      "event": false
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "doc": "Disables the whole bar.",
+      "event": false
+    },
+    {
+      "name": "disabledReason",
+      "type": "string | null",
+      "doc": "Why the whole bar is disabled.",
+      "event": false
+    },
+    {
+      "name": "panelShortcut",
+      "type": "string | null",
+      "doc": "Key label for the bottom-panel toggle; defaults to `Ctrl+J`.",
+      "event": false
+    },
+    {
+      "name": "terminalShortcut",
+      "type": "string | null",
+      "doc": "Key label for the terminal toggle; defaults to `` Ctrl+` ``.",
+      "event": false
+    },
+    {
+      "name": "accessibilityLabel",
+      "type": "string | null",
+      "doc": "Spoken bar label.",
+      "event": false
+    },
+    {
+      "name": "onLayoutChange",
+      "type": "(event: { layout: LayoutMode }) => void",
+      "doc": "One of the three layout modes was selected.",
+      "event": true
+    },
+    {
+      "name": "onBottomPanelChange",
+      "type": "(event: { open: boolean }) => void",
+      "doc": "The bottom panel was toggled.",
+      "event": true
+    },
+    {
+      "name": "onTerminalChange",
+      "type": "(event: { open: boolean }) => void",
+      "doc": "The terminal drawer was toggled.",
+      "event": true
+    }
+  ],
+  "ShortcutRecorder": [
+    {
+      "name": "id",
+      "type": "string",
+      "doc": "Stable row identifier reported by events.",
+      "event": false
+    },
+    {
+      "name": "action",
+      "type": "string",
+      "doc": "Action name shown on the row.",
+      "event": false
+    },
+    {
+      "name": "combo",
+      "type": "string | null",
+      "doc": "Controlled current combo.",
+      "event": false
+    },
+    {
+      "name": "defaultCombo",
+      "type": "string | null",
+      "doc": "Combo restored by the reset action.",
+      "event": false
+    },
+    {
+      "name": "platform",
+      "type": "ShortcutPlatform",
+      "doc": "Platform used for modifier display and normalization.",
+      "event": false
+    },
+    {
+      "name": "bindings",
+      "type": "(ShortcutBinding)[]",
+      "doc": "All bindings; the component names which action a new combo collides with.",
+      "event": false
+    },
+    {
+      "name": "conflict",
+      "type": "string | null",
+      "doc": "An explicit conflict action name from the host.",
+      "event": false
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "doc": "Blocks recording and resetting.",
+      "event": false
+    },
+    {
+      "name": "disabledReason",
+      "type": "string | null",
+      "doc": "Why the row is disabled.",
+      "event": false
+    },
+    {
+      "name": "accessibilityLabel",
+      "type": "string | null",
+      "doc": "Spoken name for the recorder.",
+      "event": false
+    },
+    {
+      "name": "onCapture",
+      "type": "(event: { id: string; combo: string; conflict: string | null }) => void",
+      "doc": "A combo was captured; `conflict` names the action that already uses it.",
+      "event": true
+    },
+    {
+      "name": "onReset",
+      "type": "(event: { id: string }) => void",
+      "doc": "Reset to `default_combo` was requested for the row.",
+      "event": true
+    },
+    {
+      "name": "onCancel",
+      "type": "(event: { id: string }) => void",
+      "doc": "Recording was cancelled with Escape or blur.",
+      "event": true
+    }
+  ],
+  "DensitySwitch": [
+    {
+      "name": "density",
+      "type": "DensityLevel",
+      "doc": "Controlled density tier.",
+      "event": false
+    },
+    {
+      "name": "fontSize",
+      "type": "number",
+      "doc": "Controlled font size in pixels.",
+      "event": false
+    },
+    {
+      "name": "defaultFontSize",
+      "type": "number",
+      "doc": "Font size restored by reset; defaults to 14.",
+      "event": false
+    },
+    {
+      "name": "minFontSize",
+      "type": "number",
+      "doc": "Lower font-size bound; defaults to 12.",
+      "event": false
+    },
+    {
+      "name": "maxFontSize",
+      "type": "number",
+      "doc": "Upper font-size bound; defaults to 18.",
+      "event": false
+    },
+    {
+      "name": "step",
+      "type": "number",
+      "doc": "Pixels added or removed per step; defaults to 1.",
+      "event": false
+    },
+    {
+      "name": "showReset",
+      "type": "boolean",
+      "doc": "Shows a reset action whenever a value differs from defaults.",
+      "event": false
+    },
+    {
+      "name": "tuiNote",
+      "type": "string | null",
+      "doc": "Host note about the matching TUI cell size.",
+      "event": false
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "doc": "Disables the whole control (for example a fixed TUI density).",
+      "event": false
+    },
+    {
+      "name": "disabledReason",
+      "type": "string | null",
+      "doc": "Why the control is disabled.",
+      "event": false
+    },
+    {
+      "name": "accessibilityLabel",
+      "type": "string | null",
+      "doc": "Spoken group label.",
+      "event": false
+    },
+    {
+      "name": "onDensityChange",
+      "type": "(event: { density: DensityLevel }) => void",
+      "doc": "A density tier was selected.",
+      "event": true
+    },
+    {
+      "name": "onFontSizeChange",
+      "type": "(event: { fontSize: number }) => void",
+      "doc": "The font size stepped to a new value.",
+      "event": true
+    },
+    {
+      "name": "onReset",
+      "type": "() => void",
+      "doc": "Density and font size were reset to defaults.",
+      "event": true
+    }
+  ],
+  "BrowserBar": [
+    {
+      "name": "url",
+      "type": "string | null",
+      "doc": "Controlled preview address.",
+      "event": false
+    },
+    {
+      "name": "defaultUrl",
+      "type": "string | null",
+      "doc": "Initial address when uncontrolled.",
+      "event": false
+    },
+    {
+      "name": "loading",
+      "type": "boolean",
+      "doc": "A refresh or navigation is in progress.",
+      "event": false
+    },
+    {
+      "name": "width",
+      "type": "PreviewWidth",
+      "doc": "Controlled viewport width.",
+      "event": false
+    },
+    {
+      "name": "desktopBreakpoint",
+      "type": "number",
+      "doc": "Desktop breakpoint shown beside the segmented control.",
+      "event": false
+    },
+    {
+      "name": "mobileBreakpoint",
+      "type": "number",
+      "doc": "Mobile breakpoint shown beside the segmented control.",
+      "event": false
+    },
+    {
+      "name": "annotationAvailable",
+      "type": "boolean",
+      "doc": "Whether the host can pick elements in the preview for annotations.",
+      "event": false
+    },
+    {
+      "name": "annotationActive",
+      "type": "boolean",
+      "doc": "Controlled annotation mode.",
+      "event": false
+    },
+    {
+      "name": "annotationUnavailableReason",
+      "type": "string | null",
+      "doc": "Why annotation mode is unavailable.",
+      "event": false
+    },
+    {
+      "name": "showNavigation",
+      "type": "boolean",
+      "doc": "Whether back and forward controls are shown.",
+      "event": false
+    },
+    {
+      "name": "canGoBack",
+      "type": "boolean",
+      "doc": "Back history is available.",
+      "event": false
+    },
+    {
+      "name": "canGoForward",
+      "type": "boolean",
+      "doc": "Forward history is available.",
+      "event": false
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "doc": "Disables the whole bar.",
+      "event": false
+    },
+    {
+      "name": "disabledReason",
+      "type": "string | null",
+      "doc": "Why the bar is disabled.",
+      "event": false
+    },
+    {
+      "name": "accessibilityLabel",
+      "type": "string | null",
+      "doc": "Spoken bar label.",
+      "event": false
+    },
+    {
+      "name": "onUrlChange",
+      "type": "(event: { url: string }) => void",
+      "doc": "The address text changed.",
+      "event": true
+    },
+    {
+      "name": "onSubmit",
+      "type": "(event: { url: string }) => void",
+      "doc": "Enter or a valid action requested navigation to this address.",
+      "event": true
+    },
+    {
+      "name": "onRefresh",
+      "type": "() => void",
+      "doc": "Refresh the current preview.",
+      "event": true
+    },
+    {
+      "name": "onBack",
+      "type": "() => void",
+      "doc": "Go back in preview history.",
+      "event": true
+    },
+    {
+      "name": "onForward",
+      "type": "() => void",
+      "doc": "Go forward in preview history.",
+      "event": true
+    },
+    {
+      "name": "onWidthChange",
+      "type": "(event: { width: PreviewWidth }) => void",
+      "doc": "The viewport width changed.",
+      "event": true
+    },
+    {
+      "name": "onExternalOpen",
+      "type": "(event: { url: string }) => void",
+      "doc": "Open the current address in an external browser.",
+      "event": true
+    },
+    {
+      "name": "onAnnotationChange",
+      "type": "(event: { active: boolean }) => void",
+      "doc": "Annotation mode was toggled.",
+      "event": true
+    }
+  ],
+  "AnnotatedScreenshot": [
+    {
+      "name": "src",
+      "type": "string | ImageAsset | null",
+      "doc": "The screenshot; `None` renders nothing and takes no space.",
+      "event": false
+    },
+    {
+      "name": "alt",
+      "type": "string | null",
+      "doc": "Spoken description of the image.",
+      "event": false
+    },
+    {
+      "name": "name",
+      "type": "string | null",
+      "doc": "Short image label used in the TUI header and placeholders.",
+      "event": false
+    },
+    {
+      "name": "annotations",
+      "type": "(ScreenshotAnnotation)[] | null",
+      "doc": "Controlled annotation list.",
+      "event": false
+    },
+    {
+      "name": "defaultAnnotations",
+      "type": "(ScreenshotAnnotation)[]",
+      "doc": "Initial annotations when uncontrolled.",
+      "event": false
+    },
+    {
+      "name": "readonly",
+      "type": "boolean",
+      "doc": "Keeps the screenshot and notes visible but hides editing controls.",
+      "event": false
+    },
+    {
+      "name": "error",
+      "type": "string | null",
+      "doc": "Why the image cannot be used (`Too large`, `Unsupported format`).",
+      "event": false
+    },
+    {
+      "name": "insertLabel",
+      "type": "string | null",
+      "doc": "Insert button copy.",
+      "event": false
+    },
+    {
+      "name": "addLabel",
+      "type": "string | null",
+      "doc": "Add button copy.",
+      "event": false
+    },
+    {
+      "name": "accessibilityLabel",
+      "type": "string | null",
+      "doc": "Spoken block label.",
+      "event": false
+    },
+    {
+      "name": "onAnnotationsChange",
+      "type": "(event: { annotations: (ScreenshotAnnotation)[] }) => void",
+      "doc": "The annotation list changed (add, edit, delete).",
+      "event": true
+    },
+    {
+      "name": "onInsert",
+      "type": "(event: { image: string | ImageAsset; annotations: (ScreenshotAnnotation)[] }) => void",
+      "doc": "Insert into input was pressed with the complete image and annotations.",
       "event": true
     }
   ],

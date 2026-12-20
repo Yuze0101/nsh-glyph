@@ -9,6 +9,7 @@ import {
   AlertDescription,
   AlertTitle,
   AnchorRail,
+  AnnotatedScreenshot,
   Area,
   AsciiFrame,
   AsciiRule,
@@ -18,6 +19,7 @@ import {
   Avatar,
   AvatarBadge,
   Badge,
+  BrowserBar,
   Breadcrumb,
   BreadcrumbItem,
   BreadcrumbLink,
@@ -35,6 +37,7 @@ import {
   CarouselNext,
   CarouselPrevious,
   Checkbox,
+  ChecksList,
   Checklist,
   ChangeSummary,
   CommandMeta,
@@ -54,6 +57,7 @@ import {
   DataTable,
   DatePicker,
   DecisionCard,
+  DensitySwitch,
   DiffView,
   DitherSurface,
   DraftChip,
@@ -70,6 +74,7 @@ import {
   FilterBar,
   FindBar,
   HintNote,
+  HistorySearchPopover,
   ImageAttachmentCard,
   Input,
   InputGroup,
@@ -80,6 +85,7 @@ import {
   Kbd,
   KeyValueList,
   Label,
+  LayoutSwitcher,
   Line,
   ListPicker,
   Marker,
@@ -119,6 +125,7 @@ import {
   SelectValue,
   Separator,
   SecretField,
+  ShortcutRecorder,
   Sidebar,
   SidebarContent,
   SidebarGroup,
@@ -162,7 +169,9 @@ import {
   ReviewFileList,
   ThemeSwatches,
   ViewToolbar,
+  VoiceButton,
 } from "nsh-glyph";
+import siteIcon from "../icon.png";
 import type { CatalogEntry, Family } from "./catalog";
 
 const FAMILY_GLYPH: Record<Family, string> = {
@@ -474,10 +483,18 @@ function PreviewBody(props: { name: string }): JSX.Element {
     case "Progress":
       return (
         <View class="w-full gap-3">
-          <Progress value={68} accessibilityLabel="Build progress">
-            <Text class="font-mono text-[11px] font-bold text-muted-foreground">68%</Text>
-          </Progress>
-          <Progress value={100} accessibilityLabel="Tests complete" />
+          <Progress
+            used={12.4}
+            limit={20}
+            formatValue="${value}"
+            accessibilityLabel="Budget"
+          />
+          <Progress
+            used={18.4}
+            limit={20}
+            formatValue="${value}"
+            accessibilityLabel="Budget near limit"
+          />
         </View>
       );
     case "Table":
@@ -853,9 +870,9 @@ function PreviewBody(props: { name: string }): JSX.Element {
     case "Tabs":
       return (
         <Tabs defaultValue="preview" class="w-full">
-          <TabsList accessibilityLabel="Preview tabs">
-            <TabsTrigger value="preview" label="Preview" />
-            <TabsTrigger value="api" label="API" />
+          <TabsList accessibilityLabel="Preview tabs" addable maxTabs={12}>
+            <TabsTrigger value="preview" label="Preview" closable unread />
+            <TabsTrigger value="api" label="API" closable />
           </TabsList>
           <TabsContent value="preview">
             <View class="pt-2">
@@ -1375,12 +1392,30 @@ function PreviewBody(props: { name: string }): JSX.Element {
     case "ToggleGroup":
       return (
         <View class="w-full items-center gap-2">
-          <ToggleGroup type="single" variant="segmented" defaultValue={["plan"]} size="sm">
-            <ToggleGroupItem value="plan" label="Plan" />
-            <ToggleGroupItem value="act" label="Act" />
-            <ToggleGroupItem value="goal" label="Goal" />
+          <ToggleGroup
+            type="single"
+            variant="segmented"
+            defaultValue={["standard"]}
+            size="sm"
+            showDescription
+          >
+            <ToggleGroupItem
+              value="concise"
+              label="Concise"
+              description="Collapse tool output and thinking"
+            />
+            <ToggleGroupItem
+              value="standard"
+              label="Standard"
+              description="Default detail level"
+            />
+            <ToggleGroupItem
+              value="full"
+              label="Full"
+              description="Show all tool output and thinking"
+            />
           </ToggleGroup>
-          <Caption>SEGMENTED / SINGLE</Caption>
+          <Caption>SEGMENTED / SELECTED DESCRIPTION</Caption>
         </View>
       );
     case "RefChip":
@@ -1746,6 +1781,96 @@ function PreviewBody(props: { name: string }): JSX.Element {
             cwd="~/code/nsh-glyph"
             duration="1m 04s"
             status="running"
+          />
+        </View>
+      );
+    case "HistorySearchPopover":
+      return (
+        <View class="w-full gap-1.5">
+          <View class="h-7 w-full flex-row items-center gap-1.5 border border-input bg-card px-2">
+            <Text class="font-mono text-[11px] text-muted-foreground">/ Search history...</Text>
+            <View class="flex-1" />
+            <Text class="font-mono text-[10px] font-bold tabular-nums text-muted-foreground">
+              1/3
+            </Text>
+          </View>
+          <Text class="font-mono text-[11px] font-bold text-foreground">› cargo test</Text>
+          <Text class="font-mono text-[11px] text-muted-foreground">  cargo fmt</Text>
+          <Caption>ENTER FILLS / ESC RESTORES</Caption>
+        </View>
+      );
+    case "VoiceButton":
+      return (
+        <View class="w-full gap-2">
+          <VoiceButton
+            status="recording"
+            elapsedMs={7000}
+            levels={[0.3, 0.7, 0.4, 0.9, 0.5, 0.8, 0.35, 0.65]}
+          />
+          <Caption>SIMULATED / NO MICROPHONE</Caption>
+        </View>
+      );
+    case "ChecksList":
+      return (
+        <View class="w-full overflow-hidden">
+          <ChecksList
+            checks={[
+              { id: "fmt", name: "fmt", status: "passed", duration: "0.4s" },
+              {
+                id: "test",
+                name: "test",
+                status: "failed",
+                duration: "7.1s",
+                reason: "2 tests failed",
+                log: ["assertion failed", "  left: 2", " right: 3"],
+              },
+            ]}
+            maxLogLines={2}
+          />
+        </View>
+      );
+    case "LayoutSwitcher":
+      return (
+        <View class="w-full">
+          <LayoutSwitcher layout="split" bottomPanel />
+        </View>
+      );
+    case "ShortcutRecorder":
+      return (
+        <View class="w-full">
+          <ShortcutRecorder
+            id="preview"
+            action="Command palette"
+            combo="Mod+K"
+            platform="mac"
+          />
+        </View>
+      );
+    case "DensitySwitch":
+      return (
+        <View class="w-full">
+          <DensitySwitch density="cozy" fontSize={14} />
+        </View>
+      );
+    case "BrowserBar":
+      return (
+        <View class="w-full">
+          <BrowserBar
+            defaultUrl="http://localhost:4173/"
+            annotationAvailable
+            showNavigation={false}
+          />
+        </View>
+      );
+    case "AnnotatedScreenshot":
+      return (
+        <View class="w-full overflow-hidden">
+          <AnnotatedScreenshot
+            src={siteIcon}
+            name="gallery-icon.png"
+            defaultAnnotations={[
+              { id: "p1", x: 0.5, y: 0.4, text: "Primary action" },
+            ]}
           />
         </View>
       );

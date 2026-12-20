@@ -54,8 +54,8 @@ pub use ui::navigation::*;
 pub use ui::overlays::modal::*;
 pub use ui::overlays::popup::*;
 pub use ui::progress::{
-    AsciiMeter, AsciiMeterElement, AsciiMeterProps, MeterStyle, Progress, ProgressElement,
-    ProgressProps,
+    AsciiMeter, AsciiMeterElement, AsciiMeterProps, BudgetState, MeterStyle, Progress,
+    ProgressElement, ProgressProps,
 };
 pub use ui::recipes::*;
 pub use ui::separator::{Separator, SeparatorElement, SeparatorOrientation, SeparatorProps};
@@ -145,6 +145,14 @@ fn native(registry: &mut Registry) {
     registry.register::<crate::ui::button::Button>();
     registry.register::<crate::ui::agent::attachment_strip::AttachmentStrip>();
     registry.register::<crate::ui::agent::hint_note::HintNote>();
+    registry.register::<crate::ui::agent::history_search_popover::HistorySearchPopover>();
+    registry.register::<crate::ui::agent::voice_button::VoiceButton>();
+    registry.register::<crate::ui::agent::checks_list::ChecksList>();
+    registry.register::<crate::ui::agent::layout_switcher::LayoutSwitcher>();
+    registry.register::<crate::ui::agent::shortcut_recorder::ShortcutRecorder>();
+    registry.register::<crate::ui::agent::density_switch::DensitySwitch>();
+    registry.register::<crate::ui::agent::browser_bar::BrowserBar>();
+    registry.register::<crate::ui::agent::annotated_screenshot::AnnotatedScreenshot>();
     registry.register::<crate::ui::agent::paste_chip::PasteChip>();
     registry.register::<crate::ui::agent::image_attachment_card::ImageAttachmentCard>();
     registry.register::<crate::ui::agent::draft_chip::DraftChip>();

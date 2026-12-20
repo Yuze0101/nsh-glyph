@@ -164,6 +164,26 @@ gallery and blocks examples, with no new L0/L1 snapshot gates.
   The `SettingsList`, `SettingsGroup`, `SettingsRow` and `ThemeSwatches`
   primitives it assembles are delivered in nsh-glyph.
 
+## Phase 5.9: P2 library wave (complete)
+
+The P2 library wave delivers 8 new agent-surface exports and 3 in-place
+enhancements. Component pages live at `/c/<component-name>` with state matrices
+and header theme switching (ASCII / Mono / Amber, light / dark). CI remains
+Rust formatting, clippy, tests and packaging plus `nsh check` for the gallery
+and blocks examples; no new L0/L1 snapshot gates are added.
+
+- **Wave P2 new components (done)**: `HistorySearchPopover`, `VoiceButton`,
+  `ChecksList`, `LayoutSwitcher`, `ShortcutRecorder`, `DensitySwitch`,
+  `BrowserBar` and `AnnotatedScreenshot`.
+- **Wave P2 enhancements (done)**: `Progress` budget `used`/`limit` states
+  (normal, warning >=80%, exceeded, unlimited, unknown, disabled), `ToggleGroup`
+  selected-description caption for the three-step `VerbositySwitch` usage, and
+  `Tabs` `addable` control with a 12-tab cap for file/preview tab strips.
+- **Gallery acceptance routes**: `/c/history-search-popover`, `/c/voice-button`,
+  `/c/checks-list`, `/c/layout-switcher`, `/c/shortcut-recorder`,
+  `/c/density-switch`, `/c/browser-bar`, `/c/annotated-screenshot`,
+  `/c/progress`, `/c/toggle-group` and `/c/tabs`.
+
 ## Phase 6: distribution and docs (planned)
 
 - Publish the Rust crate and verify `nsh add` installation.

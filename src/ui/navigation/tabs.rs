@@ -51,10 +51,12 @@ const STATUS_GLYPH: &str = "shrink-0 font-mono text-[10px] text-primary";
 const TAB_BADGE: &str = "shrink-0 border border-border px-1 font-mono text-[10px] \
     font-bold tabular-nums text-muted-foreground";
 const CLOSE: &str = "flex size-5 shrink-0 cursor-pointer items-center justify-center \
-    border-0 bg-transparent text-muted-foreground opacity-0 hover:bg-secondary \
-    hover:text-foreground group-hover:opacity-100 group-focus-within:opacity-100 \
-    focus-visible:opacity-100 \
+    border-0 bg-transparent text-muted-foreground hover:bg-secondary \
+    hover:text-foreground \
     focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
+const CLOSE_HIDDEN: &str = "opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 \
+    focus-visible:opacity-100";
+const CLOSE_SHOWN: &str = "opacity-100";
 const OVERFLOW_TRIGGER: &str = "inline-flex h-8 shrink-0 cursor-pointer items-center \
     gap-1 border border-border bg-card px-2 font-mono text-[11px] font-bold text-foreground \
     hover:border-foreground hover:bg-secondary hover:text-foreground \
@@ -64,6 +66,14 @@ const OVERFLOW_ITEM: &str = "flex w-full cursor-default flex-row items-center ga
     focus:bg-accent focus:text-accent-foreground";
 const OVERFLOW_POPUP: &str = "border border-border bg-popover font-mono text-popover-foreground";
 const DROP_BEFORE: &str = "border-l-2 border-l-primary";
+const ADD_WRAP: &str = "flex shrink-0 flex-row items-center gap-1";
+const ADD_TRIGGER: &str = "inline-flex size-8 shrink-0 cursor-pointer items-center justify-center \
+    border border-border bg-card text-foreground hover:border-foreground hover:bg-secondary \
+    hover:text-foreground focus-visible:outline-none focus-visible:ring-2 \
+    focus-visible:ring-ring";
+const ADD_AT_LIMIT: &str = "inline-flex size-8 shrink-0 items-center justify-center \
+    border border-border bg-card text-muted-foreground opacity-40";
+const ADD_REASON: &str = "shrink-0 font-mono text-[10px] text-muted-foreground";
 
 #[derive(Clone)]
 struct TabEntry {
@@ -222,6 +232,7 @@ struct TabsContext {
     phase: Signal<u32>,
     select: Rc<dyn Fn(SharedString)>,
     close: Rc<dyn Fn(SharedString)>,
+    add: Rc<dyn Fn()>,
     reorder: Rc<dyn Fn(Vec<SharedString>)>,
     registry: TabRegistry,
     reorderable: bool,
@@ -306,6 +317,8 @@ pub enum TabsEvent {
     /// A closable tab asked to close.
     #[args(value)]
     Close(SharedString),
+    /// The add control asked for a new tab; the app appends it.
+    Add,
     /// Tabs were reordered by drag or Alt+Arrow; the app applies the order.
     #[args(order)]
     Reorder(Vec<SharedString>),
@@ -335,6 +348,7 @@ pub fn Tabs(props: TabsProps, cx: Scope<TabsEvent>) -> impl IntoElement {
     let registry_store = stored(None::<TabRegistry>);
     let registry = registry_store.with(|slot| slot.get_or_insert_with(TabRegistry::new).clone());
     let close = Rc::new(move |value: SharedString| cx.emit(TabsEvent::Close(value)));
+    let add = Rc::new(move || cx.emit(TabsEvent::Add));
     let reorder = Rc::new(move |order: Vec<SharedString>| cx.emit(TabsEvent::Reorder(order)));
     provide_context(TabsContext {
         value,
@@ -345,6 +359,7 @@ pub fn Tabs(props: TabsProps, cx: Scope<TabsEvent>) -> impl IntoElement {
             cx.emit(TabsEvent::ValueChange(next));
         }),
         close,
+        add,
         reorder,
         registry,
         reorderable: props.reorderable.get_untracked(),
@@ -364,6 +379,12 @@ pub struct TabsListProps {
     /// Tabs shown inline before folding the rest into a `+N` menu.
     #[prop(default = DEFAULT_MAX_VISIBLE)]
     pub max_visible: Prop<u32>,
+    /// Shows a `+` control after the tabs for adding a tab.
+    #[prop(default)]
+    pub addable: Prop<bool>,
+    /// The largest number of tabs the list holds before `+` disables.
+    #[prop(default = 12)]
+    pub max_tabs: Prop<u32>,
     /// Spoken list label.
     pub accessibility_label: Prop<Option<SharedString>>,
     /// Tab triggers.
@@ -395,7 +416,8 @@ pub fn TabsList(props: TabsListProps, _cx: Scope<NoEvent>) -> impl IntoElement {
                 .index(Prop::bind(move || at.index() as u32))
                 .child(child)
         })
-        .child(overflow_control(tabs, max_visible))
+        .child(overflow_control(tabs.clone(), max_visible))
+        .child(add_control(tabs, props.addable, props.max_tabs))
 }
 
 /// Props for [`TabPosition`].
@@ -462,6 +484,61 @@ fn overflow_control(tabs: Option<TabsContext>, max_visible: Prop<u32>) -> AnyEle
         }
         menu = menu.child(rows);
         Some(menu.into_element())
+    })
+    .into_element()
+}
+
+fn add_control(tabs: Option<TabsContext>, addable: Prop<bool>, max_tabs: Prop<u32>) -> AnyElement {
+    let Some(tabs) = tabs else {
+        return view().into_element();
+    };
+    dynamic(move || {
+        if !addable.get() {
+            return None;
+        }
+        let _ = tabs.registry.version.get();
+        let count = tabs.registry.ordered().len();
+        let limit = max_tabs.get().max(1) as usize;
+        let at_limit = count >= limit;
+        let label = if at_limit {
+            format!("Add tab (maximum {limit} tabs)")
+        } else {
+            "Add tab".to_owned()
+        };
+        let add = tabs.add.clone();
+        let trigger = view()
+            .role(AccessibilityRole::Button)
+            .label(label)
+            .disabled(at_limit)
+            .focusable(!at_limit)
+            .accessibility_state(move || AccessibilityState {
+                disabled: at_limit,
+                ..AccessibilityState::default()
+            })
+            .app_class(Some(SharedString::from(if at_limit {
+                ADD_AT_LIMIT
+            } else {
+                ADD_TRIGGER
+            })))
+            .on_press(move |_: &()| {
+                if !at_limit {
+                    add();
+                }
+            })
+            .child(if Dialect::current().has_pixel() {
+                pixel_icon_inline("plus", PixelIconSize::Sm, PixelIconTone::Inherit)
+            } else {
+                text("+").into_element()
+            });
+        let mut row = view().app_class(Some(SharedString::from(ADD_WRAP)));
+        row = row.child(trigger);
+        if at_limit {
+            row = row.child(
+                text(format!("[i] Max {limit} tabs"))
+                    .app_class(Some(SharedString::from(ADD_REASON))),
+            );
+        }
+        Some(row.into_element())
     })
     .into_element()
 }
@@ -616,7 +693,13 @@ pub fn TabsTrigger(props: TabsTriggerProps, _cx: Scope<NoEvent>) -> impl IntoEle
             })
         }))
         .child(dynamic(move || {
-            label.get().map(|label| text(label).into_element())
+            let label = label.get()?;
+            let rendered = if props.closable.get() && !Dialect::current().has_pixel() {
+                SharedString::from(format!("{label}×"))
+            } else {
+                label
+            };
+            Some(text(rendered).into_element())
         }))
         .child(dynamic(move || {
             props.badge.get().map(|badge| {
@@ -706,6 +789,7 @@ pub fn TabsTrigger(props: TabsTriggerProps, _cx: Scope<NoEvent>) -> impl IntoEle
         })
         .child(tab);
     if let Some(context) = close_tabs {
+        let close_selected = selected;
         wrapper = wrapper.child(dynamic(move || {
             if !props.closable.get() || !Dialect::current().has_pixel() {
                 return None;
@@ -717,7 +801,14 @@ pub fn TabsTrigger(props: TabsTriggerProps, _cx: Scope<NoEvent>) -> impl IntoEle
                     .role(AccessibilityRole::Button)
                     .label(format!("Close {close_label}"))
                     .focusable(true)
-                    .app_class(Some(SharedString::from(CLOSE)))
+                    .app_class(Some(cn([
+                        CLOSE,
+                        if close_selected.get() {
+                            CLOSE_SHOWN
+                        } else {
+                            CLOSE_HIDDEN
+                        },
+                    ])))
                     .on_press(move |_: &()| {
                         if !untracked(|| props.disabled.get()) {
                             (close_context.close)(value.get_untracked());
@@ -841,10 +932,16 @@ mod tests {
             SharedString::from(STATUS_GLYPH),
             SharedString::from(TAB_BADGE),
             SharedString::from(CLOSE),
+            SharedString::from(CLOSE_HIDDEN),
+            SharedString::from(CLOSE_SHOWN),
             SharedString::from(OVERFLOW_TRIGGER),
             SharedString::from(OVERFLOW_ITEM),
             SharedString::from(OVERFLOW_POPUP),
             SharedString::from(DROP_BEFORE),
+            SharedString::from(ADD_WRAP),
+            SharedString::from(ADD_TRIGGER),
+            SharedString::from(ADD_AT_LIMIT),
+            SharedString::from(ADD_REASON),
             SharedString::from(
                 "flex w-fit flex-row items-center gap-2 border border-primary \
                  bg-background px-2 py-1 font-mono text-xs font-bold text-foreground",

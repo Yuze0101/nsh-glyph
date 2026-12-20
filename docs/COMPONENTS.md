@@ -47,7 +47,7 @@ sections below remain the component-by-component implementation checklist.
 | [x] | `Button` | Default, secondary, outline, ghost, destructive, link and ASCII; optional label truncation |
 | [x] | `ButtonGroup` | Joined action groups with collapsed interior borders |
 | [x] | `Toggle` | Pressed state with icon, label, outline and four sizes |
-| [x] | `ToggleGroup` | Single/multiple pressed group with inherited variant and size; segmented single mode, dot/description items, disabled reasons and focus-scoped arrow-key roving |
+| [x] | `ToggleGroup` | Single/multiple pressed group with inherited variant and size; segmented single mode, dot/description items, selected-description caption for verbosity switches, disabled reasons and focus-scoped arrow-key roving |
 | [x] | `Alert` | Info/success/warning/danger with `AlertTitle`, `AlertDescription` and `AlertAction` |
 | [x] | `AspectRatio` | Fixed-ratio media surface |
 | [x] | `Avatar` | Initials and tones |
@@ -60,7 +60,7 @@ sections below remain the component-by-component implementation checklist.
 | [x] | `Kbd` | Key cap |
 | [x] | `Label` | Standalone form label |
 | [x] | `Pagination` | Page navigation |
-| [x] | `Progress` | Solid bar; P1 label slot with screen-reader count, completion guidance and interruption copy |
+| [x] | `Progress` | Solid bar; P1 label slot with screen-reader count, completion guidance and interruption copy; P2 budget `used`/`limit` states for normal, warning (>=80%), exceeded, unlimited, unknown and disabled |
 | [x] | `AsciiMeter` | Text meter |
 | [x] | `Separator` | Divider |
 | [x] | `Skeleton` | Loading block |
@@ -101,7 +101,7 @@ sections below remain the component-by-component implementation checklist.
 | [x] | `Calendar` | Month/date selection |
 | [x] | `Carousel` | Previous/next content flow |
 | [x] | `Collapsible` | Single disclosure region |
-| [x] | `Tabs` | Tab family; P1 closable tabs, `+N` overflow menu, unread/running states, drag and Alt+Arrow reorder, Delete close |
+| [x] | `Tabs` | Tab family; P1 closable tabs, `+N` overflow menu, unread/running states, drag and Alt+Arrow reorder, Delete close; P2 `addable` control with a 12-tab cap and disabled reason |
 | [x] | `Stepper` | Process state |
 | [x] | `Toolbar` | Dense action group |
 | [x] | `Resizable` | Split panes with drag, keyboard steps, Home/End limits, double-click reset, remembered sizes, collapsible panels and narrow-stack layout |
@@ -235,6 +235,14 @@ reusable `WaterfallChart`, `FunnelChart`, `CandlestickChart`, `HeatmapChart` and
 | [x] | `AnchorRail` | Right-edge transcript rail with turn ticks, status glyphs, hover labels and keyboard jumps |
 | [x] | `PermissionCard` | Notification permission card with real triggers, request/test/disable/settings actions and unsupported reasons |
 | [x] | `CommandMeta` | Command row with cwd, duration, background and kill confirmation, output entry and exit codes |
+| [x] | `HistorySearchPopover` | Reverse history search over host `entries[]` with match highlighting, arrow selection, `1/N` count, Enter fill, Esc restore and per-project isolation |
+| [x] | `VoiceButton` | Square voice control with idle, recording (timer + waveform), transcribing, complete, error, unavailable and busy states plus toggle/hold activation |
+| [x] | `ChecksList` | No-frame check list with `[OK]`/`[ERR]`/`[~]`/`—` marks, durations, auto-expanded failure tail, full-log scroll, rerun and open-log events |
+| [x] | `LayoutSwitcher` | Edit/Split/Full segmented layout bar with bottom-panel and terminal toggles, Kbd shortcut labels, full-screen TUI reason and narrow wrapping |
+| [x] | `ShortcutRecorder` | Keybinding row capturing combos with modifier normalization, platform keycaps, named conflicts, reset default, Esc cancel and disabled reasons |
+| [x] | `DensitySwitch` | Compact/Cozy/Spacious segmented density plus bounded font-size stepper with min/max reasons, reset, TUI cell note and disabled state |
+| [x] | `BrowserBar` | Preview address bar with URL validation, navigation, refresh, desktop/mobile width switch, external open, annotation toggle and unavailable reasons |
+| [x] | `AnnotatedScreenshot` | Screenshot annotation block with numbered markers, editable rows, placement mode, readonly/error/empty states and insert-into-input callback |
 
 ### Themes
 
@@ -294,6 +302,11 @@ scrolling or a canvas.
    `AnchorRail`, `SettingsList`, `ThemeSwatches`, `PermissionCard`,
    `CommandMeta`) and 10 in-place enhancements to `Trace`, `MessageScroller`,
    `Toast`, `Composer`, `QueueList`, `Progress`, `Tabs` and `Breadcrumb`.
+9. **Wave 9 — P2 agent wave**: 8 new agent exports (`HistorySearchPopover`,
+   `VoiceButton`, `ChecksList`, `LayoutSwitcher`, `ShortcutRecorder`,
+   `DensitySwitch`, `BrowserBar`, `AnnotatedScreenshot`) and 3 in-place
+   enhancements to `Progress` (budget states), `ToggleGroup` (verbosity
+   description) and `Tabs` (add control with 12-tab cap).
 
 Overlays, menus and advanced controls delegate focus, dismissal, keyboard
 handling and accessibility to `nsh/base` whenever a counterpart exists.
@@ -301,6 +314,6 @@ The planned catalog has no remaining PARTIAL entries: wrappers preserve their
 upstream props, events and required ref methods, while app classes and styles
 are applied after the ASCII defaults.
 
-The catalog has **156 entries**: 123 top-level pages (133 selectable variants)
+The catalog has **164 entries**: 131 top-level pages (141 selectable variants)
 and 23 composition-only parts, each with usage and generated API metadata.
 
