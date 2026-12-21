@@ -1,4 +1,4 @@
-import { Scroll, signal, Text, View } from "nsh";
+import { platform, Scroll, signal, Text, View, windowSize } from "nsh";
 import {
   Alert,
   AsciiMeter,
@@ -45,7 +45,10 @@ import {
   TableRow,
 } from "nsh-glyph";
 
-const NAV_GROUPS = [
+const NAV_GROUPS: ReadonlyArray<{
+  label: string;
+  items: ReadonlyArray<{ label: string; icon: string }>;
+}> = [
   {
     label: "Workspace",
     items: [
@@ -63,6 +66,14 @@ const NAV_GROUPS = [
     ],
   },
 ] as const;
+
+const NAV_ITEMS = NAV_GROUPS.flatMap((group) => group.items);
+
+function terminalStatGroupClass(width: number) {
+  if (width >= 1200) return "grid w-full min-w-0 grid-cols-4 gap-3";
+  if (width >= 560) return "grid w-full min-w-0 grid-cols-2 gap-x-4 gap-y-1";
+  return "flex w-full min-w-0 flex-col gap-1";
+}
 
 const SECTION_COPY: Record<string, { title: string; description: string }> = {
   Overview: {
@@ -137,6 +148,9 @@ const ACTIVITY: Array<{
 export function SaasDashboard() {
   const section = signal("Overview");
   const projects = signal<Project[]>(INITIAL_PROJECTS);
+  const terminal = platform.idiom === "terminal";
+  const terminalWide = () => windowSize().width >= 1000;
+  const terminalSplit = () => windowSize().width >= 1200;
   const copy = () => SECTION_COPY[section()] ?? SECTION_COPY.Overview;
   const addProject = () => {
     const current = projects();
@@ -159,8 +173,54 @@ export function SaasDashboard() {
   };
 
   return (
-    <SidebarProvider class="h-[760px] w-full min-w-0 border border-border bg-background">
-      <Sidebar class="hidden w-60 md:flex">
+    <SidebarProvider
+      class={
+        terminal
+          ? "w-full min-w-0 flex-col border border-border bg-background"
+          : "h-[760px] w-full min-w-0 border border-border bg-background"
+      }
+    >
+      {terminal ? (
+        <View
+          role="navigation"
+          accessibilityLabel="Workspace sections"
+          class="flex-none flex-col gap-1.5 border-b border-border bg-card px-2 py-1.5"
+        >
+          <View class="flex-row flex-wrap items-center justify-between gap-2">
+            <View class="flex-row items-center gap-2">
+              <Avatar fallback="N" alt="Northstar" />
+              <View class="flex-row items-baseline gap-1.5">
+                <Text class="font-mono text-[11px] font-bold text-foreground">
+                  NORTHSTAR
+                </Text>
+                <Text class="font-mono text-[11px] text-muted-foreground">
+                  Pro workspace
+                </Text>
+              </View>
+              <Badge label="PRO" variant="accent" />
+            </View>
+            {terminalWide() ? (
+              <View class="flex-row items-center gap-2">
+                <Text class="font-mono text-[11px] text-muted-foreground">
+                  Avery Lin
+                </Text>
+                <Badge label="Owner" variant="outline" />
+              </View>
+            ) : null}
+          </View>
+          <View class="flex-row flex-wrap items-center gap-1">
+            {NAV_ITEMS.map((item) => (
+              <Button
+                label={item.label}
+                size="xs"
+                variant={section() === item.label ? "default" : "ghost"}
+                onPress={() => section.set(item.label)}
+              />
+            ))}
+          </View>
+        </View>
+      ) : (
+        <Sidebar class="hidden w-60 md:flex">
         <SidebarHeader>
           <View class="flex w-full flex-row items-center gap-2">
             <Avatar fallback="N" alt="Northstar" />
@@ -213,17 +273,38 @@ export function SaasDashboard() {
             <Badge label="Owner" variant="outline" />
           </View>
         </SidebarFooter>
-      </Sidebar>
+        </Sidebar>
+      )}
 
       <SidebarInset class="min-h-0 min-w-0 flex-1">
-        <Scroll class="min-h-0 flex-1">
-          <View class="flex w-full min-w-0 flex-col gap-5 bg-background p-4 md:p-6">
-            <View class="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
+        <Scroll class="min-w-0 flex-1" scrollbar={!terminal}>
+          <View
+            class={
+              terminal
+                ? "flex w-full min-w-0 flex-col gap-2 bg-background p-2"
+                : "flex w-full min-w-0 flex-col gap-5 bg-background p-4 md:p-6"
+            }
+          >
+            <View
+              class={
+                terminal
+                  ? "flex flex-col gap-1"
+                  : "flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between"
+              }
+            >
               <View class="flex min-w-0 flex-col gap-1.5">
                 <Text class="font-mono text-[11px] font-bold text-muted-foreground">
                   {`SaaS / ${section()}`}
                 </Text>
-                <Text class="font-display text-2xl font-bold tracking-tight text-foreground">
+                <Text
+                  role="header"
+                  accessibilityLevel={2}
+                  class={
+                    terminal
+                      ? "font-mono text-base font-bold text-foreground"
+                      : "font-display text-2xl font-bold tracking-tight text-foreground"
+                  }
+                >
                   {copy().title}
                 </Text>
                 <Text class="max-w-2xl font-mono text-xs leading-relaxed text-muted-foreground">
@@ -234,7 +315,7 @@ export function SaasDashboard() {
                 <Button
                   label="Export"
                   variant="outline"
-                  size="sm"
+                  size={terminal ? "xs" : "sm"}
                   icon="file-text"
                   onPress={() =>
                     showToast("Export queued", "The workspace snapshot is being prepared.", "info")
@@ -242,7 +323,7 @@ export function SaasDashboard() {
                 />
                 <Button
                   label="New project"
-                  size="sm"
+                  size={terminal ? "xs" : "sm"}
                   icon="plus"
                   disabled={projects().length >= MAX_PROJECTS}
                   onPress={addProject}
@@ -250,9 +331,13 @@ export function SaasDashboard() {
               </View>
             </View>
 
-            <Card class="w-full">
+            <Card class={terminal ? "w-full min-w-0" : "w-full"}>
               <CardContent>
-                <StatGroup>
+                <StatGroup
+                  class={
+                    terminal ? terminalStatGroupClass(windowSize().width) : undefined
+                  }
+                >
                   <Stat
                     label="MRR"
                     value="48.2K"
@@ -260,17 +345,20 @@ export function SaasDashboard() {
                     note="+18.4% vs last month"
                     tone="accent"
                     display="matrix"
+                    class={terminal ? "flex-none" : undefined}
                   />
                   <Stat
                     label="Active seats"
                     value="1,284"
                     note="+42 this week"
+                    class={terminal ? "flex-none" : undefined}
                   />
                   <Stat
                     label="Trial conversion"
                     value="6.8"
                     unit="%"
                     note="Goal 7.0%"
+                    class={terminal ? "flex-none" : undefined}
                   />
                   <Stat
                     label="Net retention"
@@ -278,13 +366,30 @@ export function SaasDashboard() {
                     unit="%"
                     note="Healthy"
                     tone="muted"
+                    class={terminal ? "flex-none" : undefined}
                   />
                 </StatGroup>
               </CardContent>
             </Card>
 
-            <View class="flex w-full min-w-0 flex-col gap-4 xl:flex-row">
-              <View class="flex min-w-0 flex-1 flex-col gap-4">
+            <View
+              class={
+                terminal
+                  ? terminalSplit()
+                    ? "flex w-full min-w-0 flex-row items-start gap-2"
+                    : "w-full min-w-0 flex-col gap-2"
+                  : "flex w-full min-w-0 flex-col gap-4 xl:flex-row"
+              }
+            >
+              <View
+                class={
+                  terminal
+                    ? terminalSplit()
+                      ? "flex min-w-0 flex-1 flex-col gap-2"
+                      : "w-full min-w-0 flex-col gap-2"
+                    : "flex min-w-0 flex-1 flex-col gap-4"
+                }
+              >
                 <Card class="w-full">
                   <CardHeader
                     action={
@@ -295,31 +400,55 @@ export function SaasDashboard() {
                     <CardDescription text="Seat expansion is leading this quarter's growth." />
                   </CardHeader>
                   <CardContent>
-                    <Table accessibilityLabel="Active projects">
-                      <TableHeader>
-                        <TableRow>
-                          <TableHead text="Project" />
-                          <TableHead text="Owner" />
-                          <TableHead text="State" />
-                          <TableHead text="Usage" />
-                        </TableRow>
-                      </TableHeader>
-                      <TableBody>
-                        {projects().map((project) => (
-                          <TableRow>
-                            <TableCell text={project.name} />
-                            <TableCell text={project.owner} />
-                            <TableCell>
+                    {terminal ? (
+                      <View class="w-full min-w-0 flex-col gap-1">
+                        <View
+                          class="flex-row flex-wrap items-center gap-1"
+                          accessibilityLabel="Active projects"
+                        >
+                          {projects().map((project) => (
+                            <View class="w-full min-w-0 flex-row flex-wrap items-center gap-1 border-b border-border py-0.5">
+                              <Text class="min-w-0 flex-1 font-mono text-xs font-bold text-foreground">
+                                {project.name}
+                              </Text>
                               <Badge label={project.state} variant={project.variant} />
-                            </TableCell>
-                            <TableCell text={project.usage} />
+                              <Text class="font-mono text-[11px] text-muted-foreground">
+                                {`${project.owner} · ${project.usage}`}
+                              </Text>
+                            </View>
+                          ))}
+                        </View>
+                        <Text class="font-mono text-[11px] text-muted-foreground">
+                          {`${projects().length} of ${MAX_PROJECTS} projects · synced 09:48`}
+                        </Text>
+                      </View>
+                    ) : (
+                      <Table accessibilityLabel="Active projects">
+                        <TableHeader>
+                          <TableRow>
+                            <TableHead text="Project" />
+                            <TableHead text="Owner" />
+                            <TableHead text="State" />
+                            <TableHead text="Usage" />
                           </TableRow>
-                        ))}
-                      </TableBody>
-                      <TableCaption>
-                        <Text>{`${projects().length} of ${MAX_PROJECTS} projects · synced 09:48`}</Text>
-                      </TableCaption>
-                    </Table>
+                        </TableHeader>
+                        <TableBody>
+                          {projects().map((project) => (
+                            <TableRow>
+                              <TableCell text={project.name} />
+                              <TableCell text={project.owner} />
+                              <TableCell>
+                                <Badge label={project.state} variant={project.variant} />
+                              </TableCell>
+                              <TableCell text={project.usage} />
+                            </TableRow>
+                          ))}
+                        </TableBody>
+                        <TableCaption>
+                          <Text>{`${projects().length} of ${MAX_PROJECTS} projects · synced 09:48`}</Text>
+                        </TableCaption>
+                      </Table>
+                    )}
                   </CardContent>
                 </Card>
 
@@ -332,7 +461,13 @@ export function SaasDashboard() {
                     <View class="flex w-full flex-col gap-4">
                       <View class="flex flex-row flex-wrap items-end justify-between gap-3">
                         <View class="flex flex-col gap-1">
-                          <Text class="font-display text-3xl font-bold leading-none tabular-nums text-foreground">
+                          <Text
+                            class={
+                              terminal
+                                ? "font-mono text-base font-bold tabular-nums text-foreground"
+                                : "font-display text-3xl font-bold leading-none tabular-nums text-foreground"
+                            }
+                          >
                             $284.6K
                           </Text>
                           <Text class="font-mono text-[11px] leading-relaxed text-muted-foreground">
@@ -361,7 +496,15 @@ export function SaasDashboard() {
                 </Card>
               </View>
 
-              <View class="flex w-full flex-col gap-4 xl:w-80">
+              <View
+                class={
+                  terminal
+                    ? terminalSplit()
+                      ? "flex w-80 min-w-0 flex-col gap-2"
+                      : "w-full min-w-0 flex-col gap-2"
+                    : "flex w-full flex-col gap-4 xl:w-80"
+                }
+              >
                 <Card class="w-full">
                   <CardHeader>
                     <CardTitle text="Plan and usage" />

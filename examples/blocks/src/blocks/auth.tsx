@@ -1,4 +1,4 @@
-import { signal, Text, View } from "nsh";
+import { platform, signal, Text, View, windowSize } from "nsh";
 import {
   Alert,
   Avatar,
@@ -56,11 +56,43 @@ function emailLooksValid(value: string) {
   return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(trimmed);
 }
 
+function authFrameClass(terminal: boolean) {
+  return terminal
+    ? "flex w-full flex-col bg-background p-2 font-mono text-foreground"
+    : "flex min-h-[760px] w-full items-center justify-center bg-background p-4 font-mono text-foreground md:p-8";
+}
+
+function authGridClass(terminal: boolean, split: boolean) {
+  if (!terminal) {
+    return "grid w-full max-w-5xl grid-cols-1 overflow-hidden border border-border bg-card lg:grid-cols-2";
+  }
+  return `grid w-full grid-cols-1 overflow-hidden border border-border bg-card ${
+    split ? "grid-cols-2" : ""
+  }`;
+}
+
+function authFormClass(terminal: boolean) {
+  return terminal
+    ? "flex flex-col gap-3 p-3"
+    : "flex flex-col gap-5 p-6 md:p-8";
+}
+
+function authContextClass(terminal: boolean, split: boolean) {
+  if (!terminal) {
+    return "flex flex-col justify-between gap-6 border-t border-border bg-muted p-6 text-foreground md:p-8 lg:border-l lg:border-t-0";
+  }
+  return `flex flex-col gap-3 bg-muted p-3 text-foreground ${
+    split ? "border-l border-border" : "border-t border-border"
+  }`;
+}
+
 export function LoginBlock(props: { onSwitch?: () => void }) {
   const email = signal("");
   const password = signal("");
   const remember = signal(true);
   const submitted = signal(false);
+  const terminal = platform.idiom === "terminal";
+  const split = () => terminal && windowSize().width >= 1200;
   const emailError = () => (submitted() && !emailLooksValid(email()) ? "Enter a valid work email." : null);
   const passwordError = () => (submitted() && !password() ? "Enter your password." : null);
 
@@ -74,15 +106,23 @@ export function LoginBlock(props: { onSwitch?: () => void }) {
   };
 
   return (
-    <View class="flex min-h-[760px] w-full items-center justify-center bg-background p-4 font-mono text-foreground md:p-8">
-      <View class="grid w-full max-w-5xl grid-cols-1 overflow-hidden border border-border bg-card lg:grid-cols-2">
-        <View class="flex flex-col gap-5 p-6 md:p-8">
+    <View class={authFrameClass(terminal)}>
+      <View class={authGridClass(terminal, split())}>
+        <View class={authFormClass(terminal)}>
           <BrandHeader />
           <View class="flex flex-col gap-1.5">
             <Text class="font-mono text-[11px] font-bold text-muted-foreground">
               AUTH / SIGN IN
             </Text>
-            <Text class="font-display text-2xl font-bold tracking-tight text-foreground">
+            <Text
+              role="header"
+              accessibilityLevel={1}
+              class={
+                terminal
+                  ? "font-mono text-base font-bold text-foreground"
+                  : "font-display text-2xl font-bold tracking-tight text-foreground"
+              }
+            >
               Welcome back
             </Text>
             <Text class="max-w-md font-mono text-xs leading-relaxed text-muted-foreground">
@@ -90,12 +130,19 @@ export function LoginBlock(props: { onSwitch?: () => void }) {
             </Text>
           </View>
 
-          <View class="grid w-full grid-cols-1 gap-2 sm:grid-cols-2">
+          <View
+            class={
+              terminal
+                ? "grid w-full grid-cols-1 gap-1"
+                : "grid w-full grid-cols-1 gap-2 sm:grid-cols-2"
+            }
+          >
             <Button
               label="Continue with GitHub"
               variant="outline"
               icon="code"
               class="w-full"
+              size={terminal ? "xs" : undefined}
               onPress={() => showToast("GitHub", "Continuing with your GitHub account.", "info")}
             />
             <Button
@@ -103,6 +150,7 @@ export function LoginBlock(props: { onSwitch?: () => void }) {
               variant="outline"
               icon="cloud"
               class="w-full"
+              size={terminal ? "xs" : undefined}
               onPress={() => showToast("Google", "Continuing with your Google account.", "info")}
             />
           </View>
@@ -152,7 +200,12 @@ export function LoginBlock(props: { onSwitch?: () => void }) {
             />
           </View>
 
-          <Button label="Sign in" class="w-full" onPress={submit} />
+          <Button
+            label="Sign in"
+            class="w-full"
+            size={terminal ? "sm" : undefined}
+            onPress={submit}
+          />
 
           <View class="flex w-full flex-row flex-wrap items-center justify-center gap-1">
             <Text class="font-mono text-xs text-muted-foreground">
@@ -171,10 +224,18 @@ export function LoginBlock(props: { onSwitch?: () => void }) {
           </View>
         </View>
 
-        <View class="flex flex-col justify-between gap-6 border-t border-border bg-muted p-6 text-foreground md:p-8 lg:border-l lg:border-t-0">
+        <View class={authContextClass(terminal, split())}>
           <View class="flex flex-col gap-3">
             <Badge label="Operations terminal" variant="outline" />
-            <Text class="font-display text-2xl font-bold tracking-tight text-foreground">
+            <Text
+              role="header"
+              accessibilityLevel={2}
+              class={
+                terminal
+                  ? "font-mono text-sm font-bold text-foreground"
+                  : "font-display text-2xl font-bold tracking-tight text-foreground"
+              }
+            >
               Run your SaaS from one command line.
             </Text>
             <Text class="max-w-md font-mono text-xs leading-relaxed text-muted-foreground">
@@ -237,6 +298,8 @@ export function SignupBlock(props: { onSwitch?: () => void }) {
   const password = signal("");
   const accepted = signal(false);
   const submitted = signal(false);
+  const terminal = platform.idiom === "terminal";
+  const split = () => terminal && windowSize().width >= 1200;
   const emailError = () => (submitted() && !emailLooksValid(email()) ? "Enter a valid work email." : null);
   const passwordError = () => {
     if (!submitted()) return null;
@@ -260,15 +323,23 @@ export function SignupBlock(props: { onSwitch?: () => void }) {
   };
 
   return (
-    <View class="flex min-h-[760px] w-full items-center justify-center bg-background p-4 font-mono text-foreground md:p-8">
-      <View class="grid w-full max-w-5xl grid-cols-1 overflow-hidden border border-border bg-card lg:grid-cols-2">
-        <View class="flex flex-col gap-5 p-6 md:p-8">
+    <View class={authFrameClass(terminal)}>
+      <View class={authGridClass(terminal, split())}>
+        <View class={authFormClass(terminal)}>
           <BrandHeader />
           <View class="flex flex-col gap-1.5">
             <Text class="font-mono text-[11px] font-bold text-muted-foreground">
               AUTH / CREATE ACCOUNT
             </Text>
-            <Text class="font-display text-2xl font-bold tracking-tight text-foreground">
+            <Text
+              role="header"
+              accessibilityLevel={1}
+              class={
+                terminal
+                  ? "font-mono text-base font-bold text-foreground"
+                  : "font-display text-2xl font-bold tracking-tight text-foreground"
+              }
+            >
               Create your workspace
             </Text>
             <Text class="max-w-md font-mono text-xs leading-relaxed text-muted-foreground">
@@ -276,12 +347,19 @@ export function SignupBlock(props: { onSwitch?: () => void }) {
             </Text>
           </View>
 
-          <View class="grid w-full grid-cols-1 gap-2 sm:grid-cols-2">
+          <View
+            class={
+              terminal
+                ? "grid w-full grid-cols-1 gap-1"
+                : "grid w-full grid-cols-1 gap-2 sm:grid-cols-2"
+            }
+          >
             <Button
               label="Continue with GitHub"
               variant="outline"
               icon="code"
               class="w-full"
+              size={terminal ? "xs" : undefined}
               onPress={() => showToast("GitHub", "Continuing with your GitHub account.", "info")}
             />
             <Button
@@ -289,6 +367,7 @@ export function SignupBlock(props: { onSwitch?: () => void }) {
               variant="outline"
               icon="cloud"
               class="w-full"
+              size={terminal ? "xs" : undefined}
               onPress={() => showToast("Google", "Continuing with your Google account.", "info")}
             />
           </View>
@@ -346,7 +425,12 @@ export function SignupBlock(props: { onSwitch?: () => void }) {
             ) : null}
           </View>
 
-          <Button label="Create account" class="w-full" onPress={submit} />
+          <Button
+            label="Create account"
+            class="w-full"
+            size={terminal ? "sm" : undefined}
+            onPress={submit}
+          />
 
           <View class="flex w-full flex-row flex-wrap items-center justify-center gap-1">
             <Text class="font-mono text-xs text-muted-foreground">
@@ -365,10 +449,18 @@ export function SignupBlock(props: { onSwitch?: () => void }) {
           </View>
         </View>
 
-        <View class="flex flex-col justify-between gap-6 border-t border-border bg-muted p-6 text-foreground md:p-8 lg:border-l lg:border-t-0">
+        <View class={authContextClass(terminal, split())}>
           <View class="flex flex-col gap-3">
             <Badge label="Onboarding / 02 of 03" variant="outline" />
-            <Text class="font-display text-2xl font-bold tracking-tight text-foreground">
+            <Text
+              role="header"
+              accessibilityLevel={2}
+              class={
+                terminal
+                  ? "font-mono text-sm font-bold text-foreground"
+                  : "font-display text-2xl font-bold tracking-tight text-foreground"
+              }
+            >
               From zero to production in minutes.
             </Text>
             <Text class="max-w-md font-mono text-xs leading-relaxed text-muted-foreground">
@@ -386,6 +478,7 @@ export function SignupBlock(props: { onSwitch?: () => void }) {
                 <Stepper
                   steps={["Workspace", "Invite team", "Connect data"]}
                   current={1}
+                  orientation={terminal ? "vertical" : "horizontal"}
                 />
                 <View class="flex flex-row flex-wrap items-center gap-2">
                   <Badge label="14-day trial" variant="accent" />

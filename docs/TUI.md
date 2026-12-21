@@ -155,13 +155,26 @@ by the terminal painter rather than imitated.
 nsh run --target tui
 ```
 
-In the terminal host the gallery's **Components** page switches to a
-single-column TUI catalog: every component has a live `TUI SPECIMEN` preview
-in the Cell dialect and opens its full live demo, usage and API page. The
-sidebar lists all component pages, and the command palette (`Cmd/Ctrl+K`)
-jumps to any component. Use the mouse or the terminal key scheme (Tab to move
-focus, Enter/Space to press, Esc to close or go back, arrows to move, scroll
-keys to read).
+The terminal host uses a shell designed for the Cell grid rather than a
+scaled-down desktop frame:
+
+- **80×24 compact**: text-only header, search, palette, GitHub and a `Menu`
+  dialog for navigation; no persistent sidebar. Component pages, Icons,
+  Motion and Blocks stack into one full-width column.
+- **100-column detail**: the text navigation bar (Home, Components, Icons,
+  Motion, Blocks) is visible while the sidebar stays hidden, so wrapped prose
+  and live specimens keep the full width.
+- **120×40 and wider**: the text nav, component sidebar and two-column catalog
+  or workbench layouts come together.
+
+Every component page has a live `TUI SPECIMEN` / Cell-dialect preview, plus
+`Preview`, `Usage` and `API` tabs, the `:: TUI CONTRACT` summary, and previous
+/ next navigation. The command palette (`Ctrl+K` in terminals, or `Cmd+K` in
+hosts that report the Command modifier) opens over a focused control as well
+as an unfocused one. Use the terminal key scheme (Tab to focus, Enter/Space
+to activate, arrows/Home/End to move within tabs and variants, Esc to close
+overlays, scroll keys to read); focus changes have text/background cues, not
+color alone.
 
 Automated coverage:
 
@@ -170,8 +183,9 @@ nsh test examples/gallery --target tui --filter "terminal"
 ```
 
 runs the terminal-only gallery tests: the TUI catalog, every component page
-smoke sweep, LED/Skeleton/control adapters and menu marks. Without
-`--target tui` the same tests are skipped.
+smoke sweep, LED/Skeleton/control adapters, menu marks, command-palette
+keyboard access and Cell-row text wrapping. Without `--target tui` the same
+tests are skipped.
 
 ## Known NSH terminal backend limits
 

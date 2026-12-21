@@ -1,5 +1,5 @@
 import type { JSX } from "nsh";
-import { horizontalSizeClass, Scroll, signal, Text, View } from "nsh";
+import { horizontalSizeClass, platform, Scroll, signal, Text, View, windowSize } from "nsh";
 import { createNavStack, NavPage, NavStack } from "nsh/base";
 import {
   Accordion,
@@ -560,33 +560,41 @@ let composerRef:
   | undefined;
 
 function StateCell(props: { label: string; note?: string; children: JSX.Element }) {
+  const terminal = platform.idiom === "terminal";
   return (
-    <View class="min-w-0 flex-1 gap-3 border border-border bg-card p-5">
+    <View
+      class={
+        terminal
+          ? "min-w-0 w-full gap-1.5 border border-border bg-card p-2"
+          : "min-w-0 flex-1 gap-3 border border-border bg-card p-5"
+      }
+    >
       <View class="flex-row items-baseline justify-between gap-2">
-        <Text class="font-mono text-xs font-medium text-muted-foreground">
+        <Text class={`font-mono ${terminal ? "text-[11px]" : "text-xs"} font-medium text-muted-foreground`}>
           {props.label}
         </Text>
         {props.note ? (
-          <Text class="font-mono text-xs text-muted-foreground">{props.note}</Text>
+          <Text class={`font-mono ${terminal ? "text-[11px]" : "text-xs"} text-muted-foreground`}>{props.note}</Text>
         ) : null}
       </View>
-      <View class="w-full gap-2">{props.children}</View>
+      <View class={`w-full ${terminal ? "gap-1.5" : "gap-2"}`}>{props.children}</View>
     </View>
   );
 }
 
 function MatrixPanel(props: { title: string; note: string; children: JSX.Element }) {
+  const terminal = platform.idiom === "terminal";
   return (
-    <View class="w-full gap-2.5">
+    <View class={terminal ? "w-full gap-1" : "w-full gap-2.5"}>
       <View class="flex-row flex-wrap items-baseline justify-between gap-2">
-        <Text class="font-mono text-xs font-semibold text-foreground">
+        <Text class={`font-mono ${terminal ? "text-[11px]" : "text-xs"} font-semibold text-foreground`}>
           {props.title}
         </Text>
-        <Text class="font-mono text-xs text-muted-foreground">
+        <Text class={`font-mono ${terminal ? "text-[11px]" : "text-xs"} text-muted-foreground`}>
           {props.note}
         </Text>
       </View>
-      <View class="w-full border border-border bg-card p-5 sm:p-6">
+      <View class={terminal ? "w-full border border-border bg-card p-2" : "w-full border border-border bg-card p-5 sm:p-6"}>
         {props.children}
       </View>
     </View>
@@ -886,8 +894,9 @@ function NewComponentDemo(props: { kind: string }) {
 
 function ButtonDemo() {
   const press = () => presses.update((value) => value + 1);
+  const terminal = platform.idiom === "terminal";
   return (
-    <View class="w-full gap-4">
+    <View class={terminal ? "w-full gap-3" : "w-full gap-4"}>
       <MatrixPanel title="Variants" note="Click to count">
         <View class="flex-row flex-wrap items-center gap-3">
           <Button label="Button" onPress={press} />
@@ -971,8 +980,9 @@ function ButtonDemo() {
 }
 
 function ComposerDemo() {
+  const terminal = platform.idiom === "terminal";
   return (
-    <View class="w-full gap-4">
+    <View class={terminal ? "w-full gap-3" : "w-full gap-4"}>
       <MatrixPanel title="Prompt composer" note={composerRunning() ? "RUNNING / STOP AVAILABLE" : "ENTER SENDS / SHIFT+ENTER ADDS A LINE"}>
         <View class="w-full max-w-[680px] gap-2">
           <Composer
@@ -1291,8 +1301,9 @@ function ComposerDemo() {
 
 function CodeTextDemo() {
   const expandedTabs = "fn compare(left: i32, right: i32) -> bool {\n\tlet delta = left - right;\n    if delta == 0 {\n        return true;\n    }\n    println!(\"delta={delta}\");\n    false\n}";
+  const terminal = platform.idiom === "terminal";
   return (
-    <View class="w-full gap-4">
+    <View class={terminal ? "w-full gap-3" : "w-full gap-4"}>
       <MatrixPanel title="Preserved indentation" note="Spaces and tab stops">
         <View class="w-full max-w-[640px] border border-border bg-card p-3">
           <CodeText
@@ -1350,8 +1361,9 @@ const toolCallChanges = [
 ];
 
 function ToolCallDemo() {
+  const terminal = platform.idiom === "terminal";
   return (
-    <View class="w-full gap-4">
+    <View class={terminal ? "w-full gap-3" : "w-full gap-4"}>
       <MatrixPanel title="Running command" note="preview / lazy chunks / open file">
         <View class="w-full max-w-[760px] gap-2">
           <ToolCall>
@@ -1538,6 +1550,35 @@ function NewFormDemo(props: { kind: string }) {
         </View>
       );
     case "ColorPicker":
+      if (platform.idiom === "terminal") {
+        const target = colorPreview() === "accent" ? "Accent" : "Surface";
+        const value = colorPreview() === "accent" ? accentColor() : "#22261c";
+        return (
+          <View class="w-full gap-3">
+            <MatrixPanel title="Hex editor" note="Switch target">
+              <View class="flex-row flex-wrap gap-2">
+                {(["accent", "surface"] as const).map((item) => (
+                  <Button
+                    label={item === "accent" ? "Accent" : "Surface"}
+                    size="xs"
+                    variant={colorPreview() === item ? "default" : "outline"}
+                    onPress={() => colorPreview.set(item)}
+                  />
+                ))}
+              </View>
+              <View class="gap-2 border border-border bg-background p-2">
+                <Text class="font-mono text-xs font-bold text-foreground">{`${target.toUpperCase()} / ${value.toUpperCase()}`}</Text>
+                <ColorPicker label={target} format="hex" value={value} onChange={(event) => {
+                  if (colorPreview() === "accent") accentColor.set(event.value);
+                }} />
+                <Text class="font-mono text-[11px] text-muted-foreground">
+                  {`swatches · hex · rgb · alpha · hue · copied ${value}`}
+                </Text>
+              </View>
+            </MatrixPanel>
+          </View>
+        );
+      }
       return (
         <View class="w-full gap-4">
           <MatrixPanel title="Hex editor" note="Switch target">
@@ -2234,6 +2275,8 @@ function EmptyDemo() {
 }
 
 function DisplayBasicDemo(props: { kind: string }) {
+  const terminal = platform.idiom === "terminal";
+  const terminalCompact = terminal && windowSize().width < 720;
   switch (props.kind) {
     case "Alert":
       return (
@@ -2285,6 +2328,23 @@ function DisplayBasicDemo(props: { kind: string }) {
         </View>
       );
     case "AspectRatio":
+      if (terminal) {
+        return (
+          <View class="w-full gap-3">
+            <MatrixPanel title="Ratio / fixed media frames" note="Width drives height">
+              <View class="w-full flex-row flex-wrap items-center gap-2">
+                <View class="min-w-0 flex-1 gap-1 border border-border bg-muted p-2">
+                  <Text class="font-mono text-[11px] font-bold text-accent-foreground">16:9</Text>
+                  <Text class="font-mono text-[11px] text-muted-foreground">Wide video / slide / preview frame</Text>
+                </View>
+                <View class="w-24 items-center justify-center border border-border bg-card p-2">
+                  <Text class="font-mono text-xs font-bold text-foreground">1:1</Text>
+                </View>
+              </View>
+            </MatrixPanel>
+          </View>
+        );
+      }
       return (
         <View class="w-full gap-4">
           <MatrixPanel title="Responsive ratio" note="Width drives height">
@@ -2308,6 +2368,26 @@ function DisplayBasicDemo(props: { kind: string }) {
         </View>
       );
     case "Avatar":
+      if (terminalCompact) {
+        return (
+          <View class="w-full gap-3">
+            <MatrixPanel title="Demo / fallback and sizes" note="Initials / group / badge">
+              <View class="flex-row flex-wrap items-center gap-2">
+                <Avatar fallback="AL" alt="Ada Lovelace" />
+                <Avatar fallback="CN" alt="@shadcn" />
+                <Avatar fallback="LR" alt="@maxleiter" size="sm" />
+                <AvatarGroup accessibilityLabel="Contributors">
+                  <Avatar fallback="ER" alt="@evilrabbit" />
+                </AvatarGroup>
+                <Avatar fallback="AY" alt="Avery" size="lg" />
+              </View>
+              <Text class="font-mono text-[11px] text-muted-foreground">
+                Image fallback · initials · group count · status badge · name label
+              </Text>
+            </MatrixPanel>
+          </View>
+        );
+      }
       return (
         <View class="w-full gap-4">
           <MatrixPanel title="Demo" note="Image / fallback / group">
@@ -3707,6 +3787,67 @@ function FormDemo(props: { kind: string }) {
         </View>
       );
     case "Input":
+      if (platform.idiom === "terminal") {
+        return (
+          <View class="w-full gap-3">
+            <MatrixPanel title="Default" note="Live value">
+              <View class="w-full gap-2">
+                <Input
+                  value={command()}
+                  placeholder="type a command"
+                  accessibilityLabel="Command"
+                  onChange={(event) => command.set(event.value)}
+                />
+                <Text class="font-mono text-[11px] text-muted-foreground">{`${command().length} chars / value ${command() || "empty"} · focus ring · native cursor`}</Text>
+              </View>
+            </MatrixPanel>
+            <MatrixPanel title="Validation" note="Submit empty to refuse">
+              <View class="w-full gap-2">
+                <Input
+                  value={validationTarget()}
+                  placeholder="deploy@prod"
+                  accessibilityLabel="Deploy target"
+                  invalid={validationInvalid()}
+                  onChange={(event) => {
+                    validationTarget.set(event.value);
+                    validationInvalid.set(false);
+                    validationAccepted.set(false);
+                  }}
+                />
+                <View class="flex-row flex-wrap items-center gap-2">
+                  <Button
+                    label="Submit"
+                    size="xs"
+                    onPress={() => {
+                      const empty = validationTarget().trim().length === 0;
+                      validationInvalid.set(empty);
+                      validationAccepted.set(!empty);
+                    }}
+                  />
+                  <Button
+                    label="Clear"
+                    size="xs"
+                    variant="outline"
+                    onPress={() => {
+                      validationTarget.set("");
+                      validationInvalid.set(false);
+                      validationAccepted.set(false);
+                    }}
+                  />
+                  <Text class="font-mono text-[11px] text-muted-foreground">{validationTarget() || "empty"}</Text>
+                </View>
+              </View>
+            </MatrixPanel>
+            <StateCell label="Field states" note="Disabled / invalid / read-only">
+              <View class="gap-2">
+                <Input defaultValue="locked" disabled accessibilityLabel="Disabled command" />
+                <Input defaultValue="bad@host" invalid accessibilityLabel="Invalid address" />
+                <Input defaultValue="read only" readonly accessibilityLabel="Read-only command" />
+              </View>
+            </StateCell>
+          </View>
+        );
+      }
       return (
         <View class="w-full gap-4">
           <MatrixPanel title="Default" note="Live value">
@@ -3806,6 +3947,81 @@ function FormDemo(props: { kind: string }) {
         </View>
       );
     case "InputGroup":
+      if (platform.idiom === "terminal") {
+        return (
+          <View class="w-full gap-3">
+            <MatrixPanel title="Search and URL groups" note="Addon / input / action">
+              <View class="w-full gap-2">
+                <InputGroup>
+                  <InputGroupAddon>
+                    <InputGroupText label="/" />
+                  </InputGroupAddon>
+                  <InputGroupInput placeholder="Search components..." accessibilityLabel="Search components" />
+                  <InputGroupAddon align="inlineEnd">
+                    <InputGroupText label="12 results" />
+                  </InputGroupAddon>
+                </InputGroup>
+                <InputGroup>
+                  <InputGroupAddon>
+                    <InputGroupText label="https://" />
+                  </InputGroupAddon>
+                  <InputGroupInput placeholder="nsh.dev" accessibilityLabel="Website URL" />
+                  <InputGroupAddon align="inlineEnd">
+                    <InputGroupButton label="Info" accessibilityLabel="URL information" />
+                  </InputGroupAddon>
+                </InputGroup>
+                <Text class="font-mono text-[11px] text-muted-foreground">
+                  Addons align inline start or end; URLs copy as one field.
+                </Text>
+              </View>
+            </MatrixPanel>
+            <MatrixPanel title="Text and actions" note="Units and buttons">
+              <View class="w-full gap-2">
+                <InputGroup>
+                  <InputGroupAddon>
+                    <InputGroupText label="$" />
+                  </InputGroupAddon>
+                  <InputGroupInput placeholder="0.00" accessibilityLabel="Amount" />
+                  <InputGroupAddon align="inlineEnd">
+                    <InputGroupText label="USD" />
+                  </InputGroupAddon>
+                </InputGroup>
+                <InputGroup>
+                  <InputGroupInput placeholder="Enter your username" accessibilityLabel="Username" />
+                  <InputGroupAddon align="inlineEnd">
+                    <InputGroupText label="@company.com" />
+                  </InputGroupAddon>
+                </InputGroup>
+                <InputGroup>
+                  <InputGroupInput defaultValue="https://nsh.dev" readonly accessibilityLabel="Documentation URL" />
+                  <InputGroupAddon align="inlineEnd">
+                    <InputGroupButton
+                      label="Copy"
+                      accessibilityLabel="Copy documentation URL"
+                      onPress={() => inputGroupCopied.update((count) => count + 1)}
+                    />
+                  </InputGroupAddon>
+                </InputGroup>
+                <Text class="font-mono text-[11px] text-muted-foreground">{`COPIED / ${inputGroupCopied()}`}</Text>
+              </View>
+            </MatrixPanel>
+            <MatrixPanel title="Multiline" note="Block addon + native textarea">
+              <InputGroup>
+                <InputGroupAddon align="blockStart">
+                  <InputGroupText label="PROMPT" />
+                </InputGroupAddon>
+                <InputGroupTextarea
+                  defaultValue={"Run the build.\n    Keep the log bounded."}
+                  placeholder="Write a multiline command..."
+                  submitBehavior="submit"
+                  autoCorrect={false}
+                  accessibilityLabel="Multiline command"
+                />
+              </InputGroup>
+            </MatrixPanel>
+          </View>
+        );
+      }
       return (
         <View class="w-full gap-4">
           <MatrixPanel title="Demo" note="Search / URL / confirm">
@@ -3930,6 +4146,29 @@ function FormDemo(props: { kind: string }) {
         </View>
       );
     case "InputOtp":
+      if (platform.idiom === "terminal") {
+        return (
+          <View class="w-full gap-3">
+            <MatrixPanel title="Demo" note={otp().length === 6 ? "Ready" : `${otp().length} / 6 CELLS`}>
+              <InputOtp length={6} groups={3} value={otp()} accessibilityLabel="Recovery code" onChange={(event) => otp.set(event.value)} />
+              <Text class="font-mono text-[11px] text-muted-foreground">
+                {`CODE / ${otp() || "______"} · six cells / three groups / paste ready`}
+              </Text>
+            </MatrixPanel>
+            <View class="w-full flex-row flex-wrap gap-2">
+              <StateCell label="Four" note="Single group">
+                <InputOtp length={4} groups={1} accessibilityLabel="Pin" />
+              </StateCell>
+              <StateCell label="Separators" note="Two groups">
+                <InputOtp length={8} groups={2} separators accessibilityLabel="Recovery groups" />
+              </StateCell>
+              <StateCell label="Compact" note="Eight cells">
+                <InputOtp length={8} groups={4} compact accessibilityLabel="Backup code" />
+              </StateCell>
+            </View>
+          </View>
+        );
+      }
       return (
         <View class="w-full gap-4">
           <MatrixPanel title="Demo" note={otp().length === 6 ? "Ready" : `${otp().length} / 6 CELLS`}>
@@ -4165,10 +4404,11 @@ function FormDemo(props: { kind: string }) {
 }
 
 function OverlayDemo(props: { kind: string }) {
+  const terminal = platform.idiom === "terminal";
   switch (props.kind) {
     case "Dialog":
       return (
-        <View class="w-full gap-4">
+        <View class={terminal ? "w-full gap-3" : "w-full gap-4"}>
           <MatrixPanel title="Edit profile" note="Form / focus containment">
             <Dialog>
               <DialogTrigger label="Open dialog" />
@@ -4247,7 +4487,7 @@ function OverlayDemo(props: { kind: string }) {
       );
     case "AlertDialog":
       return (
-        <View class="w-full gap-4">
+        <View class={terminal ? "w-full gap-3" : "w-full gap-4"}>
           <MatrixPanel title="Destructive confirmation" note="One clear choice">
             <AlertDialog trigger={<Button label="Show dialog" variant="destructive" />}>
               <AlertDialogContent>
@@ -4280,7 +4520,7 @@ function OverlayDemo(props: { kind: string }) {
       );
     case "Sheet":
       return (
-        <View class="w-full gap-4">
+        <View class={terminal ? "w-full gap-3" : "w-full gap-4"}>
           <MatrixPanel title="Edit profile" note="Right edge / form">
             <View class="flex-row flex-wrap gap-2">
               <Sheet trigger={<Button label="Open" variant="outline" />}>
@@ -4334,7 +4574,7 @@ function OverlayDemo(props: { kind: string }) {
       );
     case "Drawer":
       return (
-        <View class="w-full gap-4">
+        <View class={terminal ? "w-full gap-3" : "w-full gap-4"}>
           <MatrixPanel title="Move goal" note="Controlled value / bars">
             <Drawer trigger={<Button label="Open drawer" variant="outline" />}>
               <DrawerContent direction="bottom">
@@ -4385,7 +4625,7 @@ function OverlayDemo(props: { kind: string }) {
       );
     case "Popover":
       return (
-        <View class="w-full gap-4">
+        <View class={terminal ? "w-full gap-3" : "w-full gap-4"}>
           <MatrixPanel title="Dimensions" note="Anchored form / non-modal">
             <Popover>
               <PopoverTrigger label="Open popover" />
@@ -4438,7 +4678,7 @@ function OverlayDemo(props: { kind: string }) {
       );
     case "Tooltip":
       return (
-        <View class="w-full gap-4">
+        <View class={terminal ? "w-full gap-3" : "w-full gap-4"}>
           <MatrixPanel title="Hover + focus" note="Short hint">
             <Tooltip trigger={<Button label="Hover tooltip" variant="ghost" />}>
               <TooltipContent text="Short native hint" />
@@ -4453,7 +4693,7 @@ function OverlayDemo(props: { kind: string }) {
       );
     case "HoverCard":
       return (
-        <View class="w-full gap-4">
+        <View class={terminal ? "w-full gap-3" : "w-full gap-4"}>
           <MatrixPanel title="Profile preview" note="Hover or focus">
             <HoverCard trigger={<Button label="@nextjs" variant="link" />}>
               <HoverCardContent>
@@ -7362,5 +7602,6 @@ function renderDemo(name: string) {
 }
 
 export function ComponentDemo(props: { name: () => string }) {
-  return <View class="gap-5">{() => renderDemo(props.name())}</View>;
+  const terminal = platform.idiom === "terminal";
+  return <View class={terminal ? "gap-3" : "gap-5"}>{() => renderDemo(props.name())}</View>;
 }

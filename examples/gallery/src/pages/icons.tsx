@@ -1,4 +1,4 @@
-import { Clipboard, signal, Text, View } from "nsh";
+import { Clipboard, platform, signal, Text, View } from "nsh";
 import { Badge, Button, Input, PixelIcon } from "nsh-glyph";
 import {
   ICON_CATEGORIES,
@@ -16,6 +16,7 @@ const TONES: ToneOption[] = ["default", "muted", "primary", "danger"];
 const INITIAL_LIMIT = 96;
 
 export function IconsPage() {
+  const terminal = platform.idiom === "terminal";
   const query = signal("");
   const category = signal<IconCategory>("All");
   const size = signal<SizeOption>("lg");
@@ -45,6 +46,131 @@ export function IconsPage() {
     const snippet = `<PixelIcon name="${name}" size="${size()}" tone="${tone()}" />`;
     void Clipboard.writeText(snippet).then(() => copied.set(name));
   };
+
+  if (terminal) {
+    return (
+      <View class="gap-3">
+        <View class="gap-1">
+          <View class="flex-row flex-wrap items-center gap-2">
+            <Text
+              role="header"
+              accessibilityLevel={1}
+              class="font-mono text-sm font-bold tracking-[0.18em] text-foreground"
+            >
+              :: PIXEL ICONS
+            </Text>
+            <Badge label={`${PIXEL_ICON_CATALOG.length} ICONS`} variant="accent" />
+            <Badge label={ICON_SOURCE.license} variant="outline" />
+          </View>
+          <Text class="font-mono text-[11px] leading-relaxed text-muted-foreground">
+            {`24×24 pixel icons as inline SVG · ${ICON_SOURCE.name} / ${ICON_SOURCE.author}`}
+          </Text>
+        </View>
+
+        <View class="gap-2 border border-border bg-card p-2">
+          <Input
+            placeholder={`Search ${PIXEL_ICON_CATALOG.length} pixel icons...`}
+            value={query()}
+            accessibilityLabel="Search pixel icons"
+            onChange={(event) => {
+              query.set(event.value);
+            }}
+          />
+          <View class="flex-row flex-wrap items-center gap-2">
+            <View class="flex-row flex-wrap items-center gap-1">
+              {SIZES.map((s) => (
+                <Button
+                  label={s === "xs" ? "XS" : s === "sm" ? "SM" : s === "md" ? "MD" : s === "lg" ? "LG" : "XL"}
+                  size="xs"
+                  variant={size() === s ? "default" : "outline"}
+                  onPress={() => size.set(s)}
+                />
+              ))}
+            </View>
+            <View class="flex-row flex-wrap items-center gap-1">
+              {TONES.map((t) => (
+                <Button
+                  label={t}
+                  size="xs"
+                  variant={tone() === t ? "default" : "outline"}
+                  onPress={() => tone.set(t)}
+                />
+              ))}
+            </View>
+          </View>
+          <View class="flex-row flex-wrap items-center gap-1">
+            {ICON_CATEGORIES.map((cat) => (
+              <Button
+                label={cat}
+                size="xs"
+                variant={category() === cat ? "default" : "outline"}
+                onPress={() => category.set(cat)}
+              />
+            ))}
+          </View>
+        </View>
+
+        <View class="flex-row flex-wrap items-center justify-between gap-2">
+          <Text class="font-mono text-[11px] text-muted-foreground">
+            {`${visible().length}/${filtered().length} icons · press a tile to copy JSX`}
+          </Text>
+          {copied() ? (
+            <Text class="font-mono text-[11px] font-bold text-primary">
+              {`Copied ${copied()}`}
+            </Text>
+          ) : (
+            <Text class="font-mono text-[11px] text-muted-foreground">
+              {`${ICON_SOURCE.name} · ${ICON_SOURCE.license}`}
+            </Text>
+          )}
+        </View>
+
+        {visible().length === 0 ? (
+          <View class="items-center justify-center gap-1 border border-border bg-card p-4">
+            <Text class="font-mono text-xs font-bold text-foreground">No matching icons</Text>
+            <Text class="font-mono text-[11px] text-muted-foreground">
+              Try a shorter keyword or switch back to the All category.
+            </Text>
+          </View>
+        ) : (
+          <View class="flex-row flex-wrap gap-1">
+            {visible().map((entry) => {
+              const isCopied = () => copied() === entry.name;
+              return (
+                <View
+                  role="button"
+                  accessibilityLabel={`Copy ${entry.name} icon`}
+                  focusable
+                  onPress={() => copyUsage(entry.name)}
+                  class={`w-[96px] cursor-pointer focus:bg-muted focus:text-foreground flex-col items-center justify-center gap-1 border p-1 ${
+                    isCopied()
+                      ? "border-primary bg-secondary"
+                      : "border-border bg-card"
+                  }`}
+                >
+                  <PixelIcon name={entry.name} size={size()} tone={tone()} />
+                  <Text class="w-full truncate text-center font-mono text-[11px] text-muted-foreground">
+                    {entry.name}
+                  </Text>
+                </View>
+              );
+            })}
+          </View>
+        )}
+
+        {!showAll() && query().trim().length === 0 && category() === "All" && filtered().length > INITIAL_LIMIT ? (
+          <View class="items-center">
+            <Button
+              label={`Show all ${filtered().length} icons`}
+              size="xs"
+              variant="outline"
+              onPress={() => showAll.set(true)}
+            />
+          </View>
+        ) : null}
+      </View>
+    );
+  }
 
   return (
     <View class="gap-8">

@@ -15,10 +15,14 @@ nsh test --target tui --filter "terminal"
 runtime's `rust-lld` needs.
 
 `preview-tui.sh` opens the gallery on NSH's terminal host (`nsh run --target
-tui`). In the terminal, **Components** switches to a single-column TUI catalog:
-every component shows a live `TUI SPECIMEN` in the Cell dialect and opens its
-full live demo, usage and API page. The sidebar and `Cmd/Ctrl+K` command
-palette navigate all component pages. `nsh test --target tui --filter "terminal"`
+tui`). The terminal shell adapts to the Cell grid: 80×24 has a text header
+with search, palette, GitHub and a `Menu` navigation dialog; 100-column pages
+keep the text nav without a sidebar so prose and specimens stay full width;
+120×40 and wider add the component sidebar and two-column catalogs. Every
+component shows a live `TUI SPECIMEN` in the Cell dialect and opens its full
+live demo, usage and API page. Use `Ctrl+K` (or `Cmd+K` where reported) to
+open the command palette from anywhere, Tab/Enter to focus and activate, and
+arrow keys for tab/variant movement. `nsh test --target tui --filter "terminal"`
 runs the terminal-only tests; without the target they are skipped.
 
 The gallery is a TSX documentation site modeled on the `nsh-shadcn` site:
@@ -49,9 +53,10 @@ Monochrome and Amber palette cycling, controlled inputs and checkboxes, overlay
 interactions, menus, the full Plot scenario set, reusable Rust chart recipes,
 document/workspace surfaces and chat surfaces.
 
-The same showcase runs in the terminal with `--target tui`: the Components
-index uses a terminal layout with live per-component TUI previews, and every
-detail page renders in the Cell dialect. See [../../docs/TUI.md](../../docs/TUI.md)
-for the dialect contract and mappings.
+The same showcase runs in the terminal with `--target tui`: the header, Intro,
+Components index, component detail pages, Icons, Motion and Blocks use
+terminal-native layout and focus behavior, with live per-component TUI
+previews. See [../../docs/TUI.md](../../docs/TUI.md) for the dialect contract,
+responsive shell and mappings.
 
 
