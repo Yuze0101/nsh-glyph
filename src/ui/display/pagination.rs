@@ -4,7 +4,6 @@ use nsh_base::{PaginationItemKind, PaginationItemState};
 use nsh_core::prelude::*;
 
 use crate::cn::cn;
-use crate::ui::foundation::dialect::Dialect;
 use crate::ui::foundation::pixel_icon::{PixelIconSize, PixelIconTone, pixel_icon_inline};
 
 const ROOT: &str = "flex flex-row flex-wrap items-center gap-2 font-mono";
@@ -53,35 +52,18 @@ fn item_classes() -> SharedString {
     SharedString::from(ITEM)
 }
 
-fn pagination_glyph(
-    name: &'static str,
-    glyph: &'static str,
-    size: PixelIconSize,
-    tone: PixelIconTone,
-) -> AnyElement {
-    if Dialect::current().has_pixel() {
-        pixel_icon_inline(name, size, tone)
-    } else {
-        text(glyph)
-            .accessibility_elements_hidden(true)
-            .into_element()
-    }
+fn pagination_glyph(name: &'static str, size: PixelIconSize, tone: PixelIconTone) -> AnyElement {
+    pixel_icon_inline(name, size, tone)
 }
 
 fn render_pagination_item(item: &PaginationItemState) -> AnyElement {
     match item.kind {
-        PaginationItemKind::Previous => pagination_glyph(
-            "chevron-left",
-            "‹",
-            PixelIconSize::Sm,
-            PixelIconTone::Inherit,
-        ),
-        PaginationItemKind::Next => pagination_glyph(
-            "chevron-right",
-            "›",
-            PixelIconSize::Sm,
-            PixelIconTone::Inherit,
-        ),
+        PaginationItemKind::Previous => {
+            pagination_glyph("chevron-left", PixelIconSize::Sm, PixelIconTone::Inherit)
+        }
+        PaginationItemKind::Next => {
+            pagination_glyph("chevron-right", PixelIconSize::Sm, PixelIconTone::Inherit)
+        }
         PaginationItemKind::Page => text(item.page.to_string()).into_element(),
         PaginationItemKind::Ellipsis => text("…").into_element(),
     }
@@ -189,7 +171,6 @@ pub fn PaginationPrevious(props: PaginationLinkProps, _cx: Scope<NoEvent>) -> im
         .gap_1()
         .child(pagination_glyph(
             "chevron-left",
-            "‹",
             PixelIconSize::Xs,
             PixelIconTone::Inherit,
         ))
@@ -215,7 +196,6 @@ pub fn PaginationNext(props: PaginationLinkProps, _cx: Scope<NoEvent>) -> impl I
         }))
         .child(pagination_glyph(
             "chevron-right",
-            "›",
             PixelIconSize::Xs,
             PixelIconTone::Inherit,
         ))
@@ -230,7 +210,6 @@ pub fn PaginationEllipsis(_props: PaginationPartProps, _cx: Scope<NoEvent>) -> i
         .app_class(Some(SharedString::from(ELLIPSIS)))
         .child(pagination_glyph(
             "more-horizontal",
-            "…",
             PixelIconSize::Sm,
             PixelIconTone::Muted,
         ))

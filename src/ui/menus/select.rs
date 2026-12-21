@@ -11,6 +11,7 @@ use nsh_base::{
 use nsh_core::prelude::*;
 
 use crate::cn::cn;
+use crate::ui::foundation::dialect::Dialect;
 use crate::ui::foundation::matrix::matrix_radio_well;
 use crate::ui::foundation::motion::Refusal;
 use crate::ui::foundation::pixel_icon::{PixelIconSize, PixelIconTone, pixel_icon_inline};
@@ -395,11 +396,13 @@ pub fn SelectContent(
                 })
                 .app_class(Some(SharedString::from("truncate"))),
             )
-            .child(pixel_icon_inline(
-                "chevron-down",
-                PixelIconSize::Sm,
-                PixelIconTone::Muted,
-            ))
+            .when(Dialect::current().has_pixel(), |v| {
+                v.child(pixel_icon_inline(
+                    "chevron-down",
+                    PixelIconSize::Sm,
+                    PixelIconTone::Muted,
+                ))
+            })
     };
 
     let registry = context.registry.clone();

@@ -254,3 +254,155 @@ test(
   },
   180000,
 );
+
+test(
+  "terminal: pixel icons render as one-cell text glyphs instead of Braille SVGs",
+  async () => {
+    const app = await openGallery();
+    if (!app) return;
+    const braille = /[\u2800-\u28FF]/;
+    const pageText = async () => (await screen(app)).rows.join("\n");
+
+    await openComponent(
+      app,
+      "Pixel Icon",
+      "704 open-source 24x24 pixel icons from Pixelarticons (MIT) with currentColor theme tinting.",
+    );
+    let content = await pageText();
+    expect(content).not.toMatch(braille);
+    for (const glyph of ["H", ">", "/", "~", "▣", "≡", "!", "▸", "☼", "◐", "✓"]) {
+      expect(content).toContain(glyph);
+    }
+
+    await app.press("Components >> nth=0");
+    await app.waitFor("TUI component previews");
+    await openComponent(
+      app,
+      "Button",
+      "Seven treatments, eight sizes, truncating labels and visible press feedback.",
+    );
+    content = await pageText();
+    for (const glyph of ["+", "▣", "→", "✓", "↑"]) {
+      expect(content).toContain(glyph);
+    }
+
+    await app.press("Components >> nth=0");
+    await app.waitFor("TUI component previews");
+    await openComponent(
+      app,
+      "Empty",
+      "A composable empty view with media, title, description and actions.",
+    );
+    content = await pageText();
+    expect(content).not.toMatch(braille);
+    expect(content).toContain("▰");
+    expect(content).toContain("○");
+
+    await app.press("Components >> nth=0");
+    await app.waitFor("TUI component previews");
+    await openComponent(
+      app,
+      "Avatar",
+      "Images, initials, badges and overlapping groups in one avatar family.",
+    );
+    content = await pageText();
+    expect(content).not.toMatch(braille);
+    expect(content).toContain("+");
+
+    await app.press("Components >> nth=0");
+    await app.waitFor("TUI component previews");
+    await openComponent(
+      app,
+      "Toggle",
+      "A two-state action with icon, label, variants and four sizes.",
+    );
+    content = await pageText();
+    expect(content).not.toMatch(braille);
+    for (const glyph of ["☆", "*", "★", "▣"]) {
+      expect(content).toContain(glyph);
+    }
+
+    await app.press("Components >> nth=0");
+    await app.waitFor("TUI component previews");
+    await openComponent(
+      app,
+      "Pagination",
+      "One-based page navigation with current and ellipsis states.",
+    );
+    content = await pageText();
+    expect(content).not.toMatch(braille);
+    for (const glyph of ["‹", "›", "…"]) {
+      expect(content).toContain(glyph);
+    }
+
+    await app.press("Components >> nth=0");
+    await app.waitFor("TUI component previews");
+    await openComponent(
+      app,
+      "Marker",
+      "A system note, status row or labeled separator.",
+    );
+    content = await pageText();
+    expect(content).not.toMatch(braille);
+    for (const glyph of ["├", "◌", "/", "▤", "↶"]) {
+      expect(content).toContain(glyph);
+    }
+
+    await app.press("Components >> nth=0");
+    await app.waitFor("TUI component previews");
+    await openComponent(
+      app,
+      "Native Select",
+      "A native selector styled as part of the system.",
+    );
+    content = await pageText();
+    expect(content).not.toMatch(braille);
+    expect(content).toContain("▾");
+
+    await app.press("Components >> nth=0");
+    await app.waitFor("TUI component previews");
+    await openComponent(
+      app,
+      "Select",
+      "A compact option list with a controlled value.",
+    );
+    content = await pageText();
+    expect(content).not.toMatch(braille);
+    expect(content).toContain("▾");
+
+    await app.press("Components >> nth=0");
+    await app.waitFor("TUI component previews");
+    await openComponent(
+      app,
+      "Accordion",
+      "Stacked disclosure headings with native expanded state.",
+    );
+    const accordion = (await screen(app)).rows;
+    content = accordion.join("\n");
+    expect(content).not.toMatch(braille);
+    const productRow = accordion.find((row) => row.includes("Product information"));
+    expect(productRow).toBeDefined();
+    if (productRow) {
+      expect(productRow).toContain("▾");
+      expect(productRow).not.toContain("▾▾");
+    }
+    const shippingRow = accordion.find((row) => row.includes("Shipping details"));
+    expect(shippingRow).toBeDefined();
+    if (shippingRow) {
+      expect(shippingRow).toContain("▸");
+      expect(shippingRow).not.toContain("▸▸");
+    }
+
+    await app.press("Components >> nth=0");
+    await app.waitFor("TUI component previews");
+    await openComponent(
+      app,
+      "Date Picker",
+      "A calendar picker for dates, ranges and optional time.",
+    );
+    content = await pageText();
+    expect(content).not.toMatch(braille);
+    expect(content).toContain("▾");
+  },
+  180000,
+);

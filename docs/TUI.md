@@ -33,7 +33,7 @@ by the terminal painter rather than imitated.
 | `DotDigits` (`Braille` / `Unicode`) | Braille / block text | unchanged |
 | `PixelMotion` | 5×5 LED views | 3×2 Braille cells (`braille_5x5`) |
 | `Spinner` (`Matrix` / `Dots` / `Led`) | LED views | single-cell Braille frames; `Ascii` stays `\|/-\`; `accessibilityLabel` is spoken only |
-| `RefreshIndicator` | LED orbit chip | single-cell Braille frame, `v` while pulling |
+| `RefreshIndicator` | LED orbit chip | single-cell Braille frame, `↓` while pulling |
 | `Skeleton` | 18 × 8pt dither rows | rows from the app's height / Cell height, absolute fill so the explicit height applies |
 | `Progress` | segmented LED view bar | `nsh/base` terminal bar (`━` / `─`) |
 | `Switch` / `Checkbox` | 3×7 dot-matrix track with 3×3 thumb / 3×3 pixel well | `nsh/base` terminal marks (`[✓]` / `[ ]` / `[-]`) |
@@ -45,7 +45,7 @@ by the terminal painter rather than imitated.
 | `DropdownMenu` / `ContextMenu` / `Menubar` checkable items | 3×3 pixel well | `nsh/base` menu mark at the row's end (`✓` / `●`) |
 | `Select` / `Combobox` rows | pixel well / render item | `nsh/base` listbox terminal row and mark |
 | `ResizablePanelGroup` | grip dots, collapsible rail, double-click reset | `nsh/base` terminal divider line; Ctrl/Cmd+Arrow steps and Home/End limits use the same geometry |
-| `PixelIcon` | 24×24 SVG | rasterized by the terminal image renderer, or its accessibility label where the terminal cannot draw it |
+| `PixelIcon` | 24×24 SVG | one-cell Unicode/ASCII glyph from `terminal_icon_glyph`, keeping `accessibilityLabel` |
 | `AsciiRule` / `DitherSurface` / `PixelGrid` / `AsciiFrame` / `Cursor` / status chrome | glyph text | unchanged |
 | `AsciiRule` (`stretch`) | fills measured width | fills measured Cell width; label and gaps reserved |
 | `Textarea` / `Composer` | native multiline input | native terminal multiline input; Return submits in `Composer`, Shift+Return adds a line; `cancelling` disables Stop, `fieldTestID` names the native input, and `trailing`/`footer` slots and the focus ref match desktop |
@@ -192,7 +192,7 @@ tests are skipped.
 These are `nsh-platform-tui` limits, not nsh-glyph styles: the native
 `nsh_base::Terminal` VT emulator view is not drawn by the terminal host (its
 frame stays an empty box), and the gallery's `Terminal` page still previews
-its frame and status chrome. Small SVG `PixelIcon`s rasterize to Braille or
+its frame and status chrome. Other SVG pictures rasterize to Braille or
 half-block cells; on 16-colour terminals pictures fall back to their label.
 Focus rings, outlines, shadows, opacity, gradients and non-translation
 transforms are intentionally left out by the terminal painter.

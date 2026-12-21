@@ -3,6 +3,7 @@
 use nsh_base::{OpenChangeReason, SubmenuEvent as BaseSubmenuEvent, submenu as base_submenu};
 use nsh_core::prelude::*;
 
+use crate::ui::foundation::dialect::Dialect;
 use crate::ui::foundation::pixel_icon::{PixelIconSize, PixelIconTone, pixel_icon_inline};
 
 use super::common::{self, MenuItemVariant};
@@ -62,11 +63,13 @@ pub(crate) fn submenu_element(
                     .or_else(|| Some(SharedString::from("More")))
                     .map(|label| text(label).into_element())
             }))
-            .child(pixel_icon_inline(
-                "chevron-right",
-                PixelIconSize::Xs,
-                PixelIconTone::Muted,
-            ))
+            .when(Dialect::current().has_pixel(), |v| {
+                v.child(pixel_icon_inline(
+                    "chevron-right",
+                    PixelIconSize::Xs,
+                    PixelIconTone::Muted,
+                ))
+            })
             .into_element()
     };
     let mut submenu = base_submenu()

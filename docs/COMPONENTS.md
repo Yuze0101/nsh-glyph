@@ -38,7 +38,7 @@ sections below remain the component-by-component implementation checklist.
 | [x] | `DotDigits` | 5x7 matrix-dot numerals and telemetry readouts |
 | [x] | `PixelMotion` | 5x5 LED frame motion: orbit, scan, wave, flip, dither and blink |
 | [x] | `Cursor` | Blink/static terminal cursor |
-| [x] | `PixelIcon` | Pixelarticons 24×24 pixel icons |
+| [x] | `PixelIcon` | Pixelarticons 24×24 pixel icons with one-cell terminal fallbacks |
 
 ### Actions and basics
 
