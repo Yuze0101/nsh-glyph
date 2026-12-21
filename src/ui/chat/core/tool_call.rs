@@ -11,21 +11,21 @@ use crate::ui::foundation::pixel_icon::{PixelIconSize, PixelIconTone, pixel_icon
 use crate::ui::progress::{MeterStyle, ascii_meter};
 
 const CARD: &str = "flex w-full min-w-0 flex-col overflow-hidden rounded-none \
-    bg-card font-mono text-xs text-foreground";
-const HEADER: &str = "flex min-w-0 flex-row flex-wrap items-center gap-x-2 gap-y-1 \
-    bg-background px-3 py-2";
+    bg-card font-mono text-[13px] text-foreground";
+const HEADER: &str = "flex min-w-0 flex-row flex-wrap items-center gap-x-2 gap-y-1 px-3 py-2";
 const STATUS_ROW: &str = "flex shrink-0 flex-row items-center gap-1";
 const STATUS: &str = "shrink-0 font-mono text-[11px] font-bold";
+const STATUS_ACCENT: &str = "text-accent-foreground";
 const STATUS_ERROR: &str = "text-destructive";
 const STATUS_MUTED: &str = "text-muted-foreground";
-const BG_BADGE: &str = "shrink-0 border border-primary px-1 py-0.5 font-mono text-[9px] \
-    font-bold text-primary";
-const NAME: &str = "min-w-0 flex-1 truncate font-mono text-xs font-bold text-foreground";
+const BG_BADGE: &str = "shrink-0 border border-primary px-1 py-0.5 font-mono text-[11px] \
+    font-bold text-accent-foreground";
+const NAME: &str = "min-w-0 flex-1 truncate font-mono text-[13px] font-bold text-foreground";
 const META: &str = "shrink-0 font-mono text-[11px] tabular-nums text-muted-foreground";
-const COMMAND: &str = "flex min-w-0 flex-row items-start gap-2 bg-background px-3 py-2";
-const PROMPT: &str = "shrink-0 select-none font-mono text-xs font-bold text-muted-foreground";
+const COMMAND: &str = "flex min-w-0 flex-row items-start gap-2 px-3 py-2";
+const PROMPT: &str = "shrink-0 select-none font-mono text-[13px] font-bold text-muted-foreground";
 const COMMAND_TEXT: &str = "min-w-0 flex-1";
-const SECTION_HEAD: &str = "flex min-w-0 flex-row items-center gap-2 bg-background px-3 py-1.5 \
+const SECTION_HEAD: &str = "flex min-w-0 flex-row items-center gap-2 px-3 py-1.5 \
     font-mono text-[11px] font-bold text-muted-foreground";
 const SECTION_TITLE: &str = "shrink-0 font-mono text-[11px] font-bold";
 const SECTION_DETAIL: &str = "min-w-0 flex-1 truncate font-mono text-[11px] \
@@ -34,20 +34,20 @@ const CHANGES: &str = "flex min-w-0 flex-col border-b border-border";
 const CHANGE_ROW: &str = "flex min-w-0 flex-row items-center gap-2 border-b border-border \
     px-3 py-1.5 last:border-b-0";
 const CHANGE_STATUS: &str = "w-24 shrink-0 font-mono text-[11px] font-bold text-foreground";
-const CHANGE_PATH: &str = "min-w-0 flex-1 truncate font-mono text-xs text-foreground";
+const CHANGE_PATH: &str = "min-w-0 flex-1 truncate font-mono text-[13px] text-foreground";
 const CHANGE_COUNTS: &str = "shrink-0 font-mono text-[11px] tabular-nums text-muted-foreground";
 const CHANGE_FOOTER: &str = "flex flex-row flex-wrap items-center gap-2 px-3 py-2";
 const OUTPUT: &str = "flex min-w-0 flex-col";
 const OUTPUT_BODY: &str = "min-w-0 bg-card px-3 py-2";
 const OUTPUT_SCROLL: &str = "max-h-64 w-full";
-const OUTPUT_EMPTY: &str = "font-mono text-xs text-muted-foreground";
-const OUTPUT_ERROR: &str = "font-mono text-xs font-bold text-destructive";
+const OUTPUT_EMPTY: &str = "font-mono text-[13px] text-muted-foreground";
+const OUTPUT_ERROR: &str = "font-mono text-[13px] font-bold text-destructive";
 const OUTPUT_ERROR_BLOCK: &str = "min-w-0 border-l-2 border-destructive bg-background px-3 py-2";
-const OUTPUT_PREVIEW_NOTE: &str = "border-t border-border bg-background px-3 py-1.5 \
+const OUTPUT_PREVIEW_NOTE: &str = "border-t border-border px-3 py-1.5 \
     font-mono text-[11px] text-muted-foreground";
-const OUTPUT_TRUNCATED: &str = "font-mono text-[11px] text-primary";
+const OUTPUT_TRUNCATED: &str = "font-mono text-[11px] text-accent-foreground";
 const OUTPUT_FOOTER: &str = "flex min-w-0 flex-row flex-wrap items-center justify-between \
-    gap-2 border-t border-border bg-background px-3 py-2";
+    gap-2 border-t border-border px-3 py-2";
 const OUTPUT_STATUS: &str = "flex min-w-0 flex-1 flex-row items-center gap-2 \
     font-mono text-[11px] text-muted-foreground";
 const OUTPUT_READOUT: &str = "min-w-0 truncate";
@@ -77,7 +77,7 @@ impl ToolCallStatus {
             ToolCallStatus::Queued => "[ ]",
             ToolCallStatus::Running => "[~]",
             ToolCallStatus::Ok => "[OK]",
-            ToolCallStatus::Error => "[ERR]",
+            ToolCallStatus::Error => "[!]",
             ToolCallStatus::Cancelled => "[-]",
         }
     }
@@ -93,10 +93,14 @@ impl ToolCallStatus {
     }
 
     fn classes(self) -> &'static str {
+        self.ink()
+    }
+
+    fn ink(self) -> &'static str {
         match self {
             ToolCallStatus::Error => STATUS_ERROR,
             ToolCallStatus::Queued | ToolCallStatus::Cancelled => STATUS_MUTED,
-            ToolCallStatus::Running | ToolCallStatus::Ok => "",
+            ToolCallStatus::Running | ToolCallStatus::Ok => STATUS_ACCENT,
         }
     }
 
@@ -566,23 +570,19 @@ pub fn ToolCallHeader(
                 .child(dynamic(move || {
                     let status = props.status.get();
                     let gui = Dialect::current().has_pixel();
-                    let marker = if gui {
-                        status.word().to_owned()
-                    } else {
-                        format!("{} {}", status.marker(), status.word())
-                    };
-                    let (icon, tone) = match status {
-                        ToolCallStatus::Queued => ("clock", PixelIconTone::Muted),
-                        ToolCallStatus::Running => ("loader", PixelIconTone::Primary),
-                        ToolCallStatus::Ok => ("check", PixelIconTone::Primary),
-                        ToolCallStatus::Error => ("square-alert", PixelIconTone::Danger),
-                        ToolCallStatus::Cancelled => ("close", PixelIconTone::Muted),
+                    let marker = format!("{} {}", status.marker(), status.word());
+                    let icon = match status {
+                        ToolCallStatus::Queued => "clock",
+                        ToolCallStatus::Running => "loader",
+                        ToolCallStatus::Ok => "check",
+                        ToolCallStatus::Error => "square-alert",
+                        ToolCallStatus::Cancelled => "close",
                     };
                     Some(
                         view()
-                            .app_class(Some(SharedString::from(STATUS_ROW)))
+                            .app_class(Some(cn([STATUS_ROW, status.ink()])))
                             .child(if gui {
-                                pixel_icon_inline(icon, PixelIconSize::Xs, tone)
+                                pixel_icon_inline(icon, PixelIconSize::Xs, PixelIconTone::Inherit)
                             } else {
                                 view().into_element()
                             })
@@ -1112,6 +1112,7 @@ mod tests {
             HEADER,
             STATUS_ROW,
             STATUS,
+            STATUS_ACCENT,
             STATUS_ERROR,
             STATUS_MUTED,
             BG_BADGE,
@@ -1205,5 +1206,8 @@ mod tests {
         assert!(!ToolCallStatus::Cancelled.classes().contains("destructive"));
         assert_eq!(ToolCallStatus::Cancelled.word(), "CANCELLED");
         assert_eq!(ToolCallStatus::Error.word(), "ERROR");
+        assert_eq!(ToolCallStatus::Ok.marker(), "[OK]");
+        assert_eq!(ToolCallStatus::Running.marker(), "[~]");
+        assert_eq!(ToolCallStatus::Error.marker(), "[!]");
     }
 }

@@ -91,11 +91,11 @@ impl OpenContext {
 
 /// The square, bordered face of a modal trigger part.
 pub(crate) const TRIGGER: &str = "inline-flex cursor-pointer items-center justify-center gap-2 \
-    rounded-none border border-border bg-card px-3 py-2 font-mono text-xs \
+    rounded-none border border-border bg-card px-3 py-2 font-mono text-[13px] \
     font-bold text-foreground hover:border-foreground \
     hover:bg-secondary hover:text-foreground active:translate-y-px focus-visible:outline-none \
     focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none \
-    disabled:opacity-50";
+    disabled:border-border disabled:bg-muted disabled:text-muted-foreground";
 
 /// The pressable a `DialogTrigger`, `AlertDialogTrigger`, `SheetTrigger` or
 /// `DrawerTrigger` part draws: it toggles the shared open state and reports

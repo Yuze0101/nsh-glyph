@@ -8,28 +8,28 @@ use crate::ui::foundation::pixel_icon::{PixelIconSize, PixelIconTone, pixel_icon
 
 const ROOT: &str = "flex w-full min-w-0 flex-col bg-card font-mono text-foreground";
 const HEADER: &str = "flex min-h-7 min-w-0 flex-row items-center gap-2 border-t border-border \
-    px-2 py-1 font-mono text-xs focus-visible:outline-none focus-visible:ring-2 \
+    px-2 py-1 font-mono text-[13px] focus-visible:outline-none focus-visible:ring-2 \
     focus-visible:ring-ring";
-const CHEVRON: &str = "shrink-0 font-mono text-xs text-muted-foreground";
-const SUMMARY: &str = "min-w-0 flex-1 truncate font-mono text-xs font-bold text-foreground";
+const CHEVRON: &str = "shrink-0 font-mono text-[13px] text-muted-foreground";
+const SUMMARY: &str = "min-w-0 flex-1 truncate font-mono text-[13px] font-bold text-foreground";
 const META: &str = "shrink-0 font-mono text-[11px] tabular-nums text-muted-foreground";
-const MARK_RUNNING: &str = "shrink-0 font-mono text-[11px] text-primary";
-const MARK_DONE: &str = "shrink-0 font-mono text-[11px] text-primary";
+const MARK_RUNNING: &str = "shrink-0 font-mono text-[11px] text-accent-foreground";
+const MARK_DONE: &str = "shrink-0 font-mono text-[11px] text-accent-foreground";
 const MARK_ERROR: &str = "shrink-0 font-mono text-[11px] font-bold text-destructive";
 const MARK_PENDING: &str = "shrink-0 font-mono text-[11px] text-muted-foreground";
 const LIST: &str = "flex min-w-0 flex-col";
 const STEP: &str = "flex min-h-7 min-w-0 cursor-pointer flex-row items-center gap-2 \
-    border-0 bg-transparent px-2 py-1.5 text-left font-mono text-xs \
+    border-0 bg-transparent px-2 py-1.5 text-left font-mono text-[13px] \
     hover:bg-secondary hover:text-foreground focus-visible:outline-none focus-visible:ring-2 \
     focus-visible:ring-ring";
-const PREFIX: &str = "shrink-0 font-mono text-xs text-muted-foreground";
-const TITLE: &str = "min-w-0 shrink truncate font-mono text-xs text-foreground";
+const PREFIX: &str = "shrink-0 font-mono text-[13px] text-muted-foreground";
+const TITLE: &str = "min-w-0 shrink truncate font-mono text-[13px] text-foreground";
 const RESULT: &str = "min-w-0 flex-1 truncate font-mono text-[11px] text-muted-foreground";
 const RESULT_ERROR: &str = "min-w-0 flex-1 truncate font-mono text-[11px] font-bold \
     text-destructive";
 const DURATION: &str = "shrink-0 font-mono text-[11px] tabular-nums text-muted-foreground";
 const SHOW_ALL: &str = "cursor-pointer border-0 bg-transparent p-1 text-left font-mono \
-    text-[11px] font-bold text-primary hover:text-foreground \
+    text-[11px] font-bold text-accent-foreground hover:text-foreground \
     focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
 
 /// Lifecycle state of one [`StepItem`].
@@ -241,7 +241,8 @@ pub fn StepGroup(props: StepGroupProps, cx: Scope<StepGroupEvent>) -> impl IntoE
             let failed = steps.iter().any(|step| step.status == StepStatus::Failed);
             let running = steps.iter().any(|step| step.status == StepStatus::Running);
             let all_done = steps.iter().all(|step| step.status == StepStatus::Done);
-            let summary = props.summary.get().unwrap_or_else(|| {
+            let custom_summary = props.summary.get();
+            let summary = custom_summary.clone().unwrap_or_else(|| {
                 SharedString::from(format!(
                     "{} {}",
                     steps.len(),
@@ -297,11 +298,13 @@ pub fn StepGroup(props: StepGroupProps, cx: Scope<StepGroupEvent>) -> impl IntoE
                         .accessibility_elements_hidden(true)
                         .app_class(Some(SharedString::from(CHEVRON))),
                 )
-                .child(text(summary).app_class(Some(SharedString::from(SUMMARY))))
-                .child(
+                .child(text(summary).app_class(Some(SharedString::from(SUMMARY))));
+            if custom_summary.is_some() {
+                header = header.child(
                     text(format!("{} steps", steps.len()))
                         .app_class(Some(SharedString::from(META))),
                 );
+            }
             if total_ms > 0 {
                 header = header.child(
                     text(format_duration_ms(total_ms)).app_class(Some(SharedString::from(META))),

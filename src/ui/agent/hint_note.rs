@@ -10,23 +10,23 @@ use crate::ui::kbd::kbd;
 const ROOT: &str = "flex w-full min-w-0 flex-col border-l-2 border-l-primary bg-card \
     font-mono text-foreground";
 const HEADER: &str = "flex min-w-0 flex-row items-center gap-2 px-3 pt-2.5";
-const INFO: &str = "shrink-0 font-mono text-xs font-bold text-foreground";
-const TITLE: &str = "min-w-0 flex-1 truncate font-mono text-xs font-bold text-foreground";
-const COUNT: &str = "shrink-0 font-mono text-[11px] tabular-nums text-muted-foreground";
+const INFO: &str = "shrink-0 font-mono text-[13px] font-bold text-foreground";
+const TITLE: &str = "min-w-0 flex-1 truncate font-mono text-[13px] font-bold text-foreground";
 const CLOSE: &str = "flex size-6 shrink-0 cursor-pointer items-center justify-center border-0 \
-    bg-transparent font-mono text-xs text-muted-foreground hover:bg-secondary hover:text-foreground \
+    bg-transparent font-mono text-[13px] text-muted-foreground hover:bg-secondary hover:text-foreground \
     focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
 const BODY_WRAP: &str = "flex min-w-0 flex-col px-3 pt-1.5";
 const BODY: &str = "font-mono text-[13px] leading-relaxed text-muted-foreground";
 const BODY_TOGGLE: &str = "cursor-pointer border-0 bg-transparent p-0 font-mono text-[11px] \
-    font-bold text-primary hover:text-foreground focus-visible:outline-none \
+    font-bold text-accent-foreground hover:text-foreground focus-visible:outline-none \
     focus-visible:ring-2 focus-visible:ring-ring";
 const DETAILS: &str = "ml-3 border-l border-border pb-2 pl-3 font-mono text-[13px] \
     leading-relaxed text-muted-foreground";
 const OPTIONS: &str = "flex min-w-0 flex-row flex-wrap items-center gap-2 px-3 py-2.5";
 const OPTION: &str = "flex h-7 shrink-0 cursor-pointer flex-row items-center gap-1.5 border px-2 \
     font-mono text-[11px] font-bold focus-visible:outline-none focus-visible:ring-2 \
-    focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-40";
+    focus-visible:ring-ring disabled:pointer-events-none disabled:border-border \
+    disabled:bg-muted disabled:text-muted-foreground";
 const OPTION_PRIMARY: &str = "border-foreground bg-foreground text-background \
     hover:border-primary hover:bg-primary hover:text-primary-foreground";
 const OPTION_OUTLINE: &str = "border-border bg-card text-foreground hover:bg-secondary \
@@ -34,7 +34,7 @@ const OPTION_OUTLINE: &str = "border-border bg-card text-foreground hover:bg-sec
 const OPTION_GHOST: &str = "border-transparent bg-transparent text-muted-foreground \
     hover:border-border hover:bg-secondary hover:text-foreground";
 const COLLAPSED: &str = "flex min-h-8 w-full cursor-pointer flex-row items-center gap-2 \
-    border-0 bg-transparent px-3 py-2 font-mono text-xs font-bold text-primary \
+    border-0 bg-transparent px-3 py-2 font-mono text-[13px] font-bold text-accent-foreground \
     hover:bg-secondary hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
 const READ_ACTION: &str = "cursor-pointer border-0 bg-transparent p-0 font-mono text-[11px] \
     font-bold text-muted-foreground hover:text-foreground focus-visible:outline-none \
@@ -242,8 +242,7 @@ pub fn HintNote(props: HintNoteProps, cx: Scope<HintNoteEvent>) -> impl IntoElem
                         .app_class(Some(SharedString::from(INFO)))
                         .child(text("[i]")),
                 )
-                .child(text(title).app_class(Some(SharedString::from(TITLE))))
-                .child(text("1/1").app_class(Some(SharedString::from(COUNT))));
+                .child(text(title).app_class(Some(SharedString::from(TITLE))));
             if read.get() {
                 header = header.child(
                     view()
@@ -343,7 +342,6 @@ mod tests {
             HEADER,
             INFO,
             TITLE,
-            COUNT,
             CLOSE,
             BODY_WRAP,
             BODY,

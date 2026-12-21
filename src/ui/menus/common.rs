@@ -4,20 +4,21 @@ use nsh_base::{MenuItemElement, MenuSeparatorElement, menu_item, menu_separator}
 use nsh_core::prelude::*;
 
 use crate::cn::cn;
+use crate::ui::foundation::dialect::Dialect;
+use crate::ui::foundation::matrix::{matrix_check_well, matrix_radio_well};
 
 pub(crate) const CONTENT: &str =
     "border border-border bg-popover font-mono text-popover-foreground";
 pub(crate) const ITEMS: &str = "flex flex-col p-1";
 const ITEM: &str = "flex w-full cursor-default flex-row items-center gap-2 rounded-none px-2 py-1.5 \
-    font-mono text-xs font-bold hover:bg-accent hover:text-accent-foreground \
-    focus:bg-accent focus:text-accent-foreground disabled:pointer-events-none disabled:opacity-40";
-const DESTRUCTIVE: &str = "text-destructive hover:bg-destructive hover:text-white \
-    focus:bg-destructive focus:text-white dark:hover:bg-destructive/60 dark:hover:text-white \
-    dark:focus:bg-destructive/60 dark:focus:text-white";
+    font-mono text-[13px] font-bold hover:bg-accent hover:text-accent-foreground \
+    focus:bg-accent focus:text-accent-foreground disabled:pointer-events-none \
+    disabled:text-muted-foreground";
+const DESTRUCTIVE: &str = "text-destructive hover:bg-destructive hover:text-background \
+    focus:bg-destructive focus:text-background";
 const INSET: &str = "pl-6";
 const SEPARATOR: &str = "my-1 h-px bg-border";
-const SHORTCUT: &str =
-    "ml-auto font-mono text-[11px] font-bold tracking-wider text-muted-foreground";
+const SHORTCUT: &str = "ml-auto font-mono text-[11px] font-bold text-muted-foreground";
 
 /// How a menu action looks.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, PropEnum)]
@@ -68,6 +69,20 @@ pub(crate) fn menu_separator_line() -> MenuSeparatorElement {
 
 pub(crate) fn menu_shortcut(keys: impl IntoReactive<SharedString>) -> Text {
     text(keys).app_class(Some(SharedString::from(SHORTCUT)))
+}
+
+pub(crate) fn check_indicator(checked: bool) -> AnyElement {
+    if !Dialect::current().has_pixel() {
+        return text(if checked { "[✓]" } else { "[ ]" }).into_element();
+    }
+    matrix_check_well(checked, false)
+}
+
+pub(crate) fn radio_indicator(selected: bool) -> AnyElement {
+    if !Dialect::current().has_pixel() {
+        return text(if selected { "[●]" } else { "[ ]" }).into_element();
+    }
+    matrix_radio_well(selected)
 }
 
 #[cfg(test)]

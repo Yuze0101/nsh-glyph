@@ -16,13 +16,13 @@ use crate::cn::cn;
 use crate::ui::button::{ButtonSize, ButtonVariant, button};
 use crate::ui::foundation::dialect::Dialect;
 
-const ROOT: &str = "relative flex w-full min-w-0 flex-col overflow-hidden \
+const ROOT: &str = "relative flex w-full min-w-0 flex-col overflow-hidden border border-border \
     rounded-none bg-card font-mono text-foreground";
 const ROOT_INVALID: &str = "border-destructive";
 const VIEW: &str = "min-h-0 w-full flex-auto";
 const ERROR: &str = "flex min-h-0 w-full min-w-0 flex-col gap-2 p-3";
-const ERROR_TITLE: &str = "font-mono text-xs font-bold text-destructive";
-const ERROR_BODY: &str = "font-mono text-xs leading-relaxed text-foreground";
+const ERROR_TITLE: &str = "font-mono text-[13px] font-bold text-destructive";
+const ERROR_BODY: &str = "font-mono text-[13px] leading-relaxed text-foreground";
 
 const TOOLBAR: &str = "flex min-w-0 flex-row flex-wrap items-center gap-1.5 border-b \
     border-border bg-background px-2 py-1.5";
@@ -37,32 +37,33 @@ const REVIEW_COUNT: &str = "ml-auto shrink-0 font-mono text-[11px] tabular-nums 
 const CONFLICT: &str = "flex min-w-0 flex-row items-center gap-2 border-b border-border \
     border-l-2 border-l-destructive bg-background px-3 py-1.5 font-mono text-[11px] \
     font-bold text-destructive";
-const HEADER: &str = "flex h-5 min-w-0 flex-row items-center gap-0 border-b border-border \
+const HEADER: &str = "flex h-6 min-w-0 flex-row items-center gap-0 border-b border-border \
     bg-secondary";
-const HEADER_MAIN: &str = "flex h-5 min-w-0 flex-1 cursor-pointer flex-row items-center gap-2 \
+const HEADER_MAIN: &str = "flex h-6 min-w-0 flex-1 cursor-pointer flex-row items-center gap-2 \
     border-0 bg-transparent px-2 text-left font-mono text-[11px] text-foreground \
     hover:bg-accent hover:text-accent-foreground \
     focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
 const HEADER_TWIST: &str = "w-3 shrink-0 font-mono text-[11px] font-bold text-muted-foreground";
 const HEADER_PATH: &str = "min-w-0 flex-1 truncate font-mono text-[11px] font-bold \
     text-foreground";
-const HEADER_STATUS: &str = "shrink-0 font-mono text-[10px] font-bold text-primary";
-const HEADER_ADDED: &str = "shrink-0 font-mono text-[10px] font-bold tabular-nums text-primary";
-const HEADER_REMOVED: &str = "shrink-0 font-mono text-[10px] font-bold tabular-nums \
+const HEADER_STATUS: &str = "shrink-0 font-mono text-[11px] font-bold text-accent-foreground";
+const HEADER_ADDED: &str =
+    "shrink-0 font-mono text-[11px] font-bold tabular-nums text-accent-foreground";
+const HEADER_REMOVED: &str = "shrink-0 font-mono text-[11px] font-bold tabular-nums \
     text-destructive";
-const REVIEW: &str = "flex h-5 shrink-0 cursor-pointer items-center justify-center \
-    border-0 border-l border-border bg-card px-2 font-mono text-[10px] font-bold \
+const REVIEW: &str = "flex h-6 shrink-0 cursor-pointer items-center justify-center \
+    border-0 border-l border-border bg-card px-2 font-mono text-[11px] font-bold \
     text-muted-foreground hover:bg-accent hover:text-accent-foreground \
     focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring \
-    disabled:pointer-events-none disabled:opacity-40";
-const REVIEW_ON: &str = "flex h-5 shrink-0 cursor-pointer items-center justify-center \
-    border-0 border-l border-border bg-secondary px-2 font-mono text-[10px] font-bold \
-    text-primary hover:bg-accent hover:text-accent-foreground \
+    disabled:pointer-events-none disabled:bg-muted disabled:text-muted-foreground";
+const REVIEW_ON: &str = "flex h-6 shrink-0 cursor-pointer items-center justify-center \
+    border-0 border-l border-border bg-secondary px-2 font-mono text-[11px] font-bold \
+    text-accent-foreground hover:bg-accent hover:text-accent-foreground \
     focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring \
-    disabled:pointer-events-none disabled:opacity-40";
+    disabled:pointer-events-none disabled:bg-muted disabled:text-muted-foreground";
 const HUNK_ACTIONS: &str = "flex shrink-0 flex-row items-center gap-1 border-l border-border \
     bg-background px-1";
-const HUNK_BUTTON: &str = "h-5 px-1.5 text-[10px]";
+const HUNK_BUTTON: &str = "h-6 px-1.5 text-[11px]";
 const SEPARATOR: &str = "flex h-full min-w-0 flex-row items-center bg-muted px-2 font-mono \
     text-[11px] text-muted-foreground";
 const SEPARATOR_ACTION: &str = "flex h-full min-w-0 cursor-pointer flex-row items-center \

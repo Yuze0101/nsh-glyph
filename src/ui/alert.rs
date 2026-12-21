@@ -4,12 +4,12 @@ use nsh_core::prelude::*;
 
 use crate::cn::cn;
 use crate::ui::foundation::motion::{Glow, Rung, motion_active};
-use crate::ui::foundation::pixel_icon::{PixelIconSize, PixelIconTone, pixel_icon_inline};
+use crate::ui::foundation::pixel_icon::PixelIconTone;
 
 const BASE: &str =
-    "flex flex-col gap-1.5 rounded-none border border-border border-l-2 bg-card p-3.5 font-mono";
-const TITLE_BASE: &str = "flex flex-row items-center gap-2 text-xs font-semibold";
-const DESCRIPTION: &str = "flex flex-col gap-1 text-sm leading-relaxed text-muted-foreground";
+    "flex flex-col gap-1.5 rounded-none border border-border border-l-2 bg-card p-3 font-mono";
+const TITLE_BASE: &str = "flex flex-row items-center gap-2 text-[13px] font-semibold";
+const DESCRIPTION: &str = "flex flex-col gap-1 text-[13px] leading-relaxed text-muted-foreground";
 const ACTIONS: &str = "flex flex-row flex-wrap items-center gap-2 border-t border-border pt-2";
 
 /// The semantic tone of an [`Alert`].
@@ -28,6 +28,15 @@ pub enum AlertTone {
 }
 
 impl AlertTone {
+    fn prefix(self) -> &'static str {
+        match self {
+            AlertTone::Info => "[i]",
+            AlertTone::Success => "[OK]",
+            AlertTone::Warning => "[~]",
+            AlertTone::Danger => "[!]",
+        }
+    }
+
     fn classes(self) -> (&'static str, &'static str, &'static str, PixelIconTone) {
         match self {
             AlertTone::Info => (
@@ -38,13 +47,13 @@ impl AlertTone {
             ),
             AlertTone::Success => (
                 "border-l-primary",
-                "text-foreground",
+                "text-accent-foreground",
                 "check",
                 PixelIconTone::Primary,
             ),
             AlertTone::Warning => (
                 "border-l-primary",
-                "text-foreground",
+                "text-accent-foreground",
                 "warning-diamond",
                 PixelIconTone::Primary,
             ),
@@ -134,11 +143,11 @@ pub fn Alert(props: AlertProps, _cx: Scope<NoEvent>) -> impl IntoElement {
         })
         .child(props.icon.place(|slot| slot))
         .child(dynamic(move || {
-            let (_, color, icon_name, icon_tone) = props.tone.get().classes();
+            let (_, color, _, _) = props.tone.get().classes();
             title.get().map(|title| {
                 view()
                     .app_class(Some(cn([TITLE_BASE, color])))
-                    .child(pixel_icon_inline(icon_name, PixelIconSize::Sm, icon_tone))
+                    .child(text(props.tone.get().prefix()))
                     .child(text(title))
                     .into_element()
             })

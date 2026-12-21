@@ -20,8 +20,9 @@ pub enum MarkerVariant {
 }
 
 const MARKER: &str = "group/marker relative flex min-h-4 w-full items-center gap-2 text-left \
-    font-mono text-sm text-muted-foreground";
+    font-mono text-[13px] text-muted-foreground";
 const LINK: &str = "underline underline-offset-3 hover:text-foreground";
+const FOCUS: &str = "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
 const RULE_BEFORE: &str = "mr-1 h-px min-w-0 flex-1 bg-border";
 const RULE_AFTER: &str = "ml-1 h-px min-w-0 flex-1 bg-border";
 const ICON: &str = "size-4 shrink-0";
@@ -37,8 +38,13 @@ impl MarkerVariant {
     }
 }
 
-fn marker_classes(variant: MarkerVariant, link: bool) -> SharedString {
-    cn([MARKER, variant.classes(), if link { LINK } else { "" }])
+fn marker_classes(variant: MarkerVariant, link: bool, pressable: bool) -> SharedString {
+    cn([
+        MARKER,
+        variant.classes(),
+        if link { LINK } else { "" },
+        if pressable { FOCUS } else { "" },
+    ])
 }
 
 /// The props of [`Marker`].
@@ -77,7 +83,7 @@ pub fn Marker(props: MarkerProps, cx: Scope<MarkerEvent>) -> impl IntoElement {
     let separator = move || props.variant.get() == MarkerVariant::Separator;
     let marker = view()
         .group_named("marker")
-        .app_class(move || Some(marker_classes(props.variant.get(), link)))
+        .app_class(move || Some(marker_classes(props.variant.get(), link, pressable)))
         .project_data("variant-separator", separator)
         .child(when(separator, || {
             view().app_class(Some(SharedString::from(RULE_BEFORE)))
@@ -96,6 +102,7 @@ pub fn Marker(props: MarkerProps, cx: Scope<MarkerEvent>) -> impl IntoElement {
             AccessibilityRole::Button
         })
         .optional_label(move || props.accessibility_label.get())
+        .focusable(true)
         .cursor_pointer()
         .on_press(move || cx.emit(MarkerEvent::Press))
 }
@@ -185,7 +192,9 @@ mod tests {
             MarkerVariant::Border,
         ] {
             for link in [false, true] {
-                all.push(marker_classes(variant, link));
+                for pressable in [false, true] {
+                    all.push(marker_classes(variant, link, pressable));
+                }
             }
         }
         for classes in all {

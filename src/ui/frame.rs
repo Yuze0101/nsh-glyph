@@ -10,7 +10,7 @@ const BRACKETS_BASE: &str = "flex flex-col overflow-hidden rounded-none border b
     bg-card font-mono text-foreground";
 const HEADER_BASE: &str = "border-b px-3 py-2 font-mono text-[11px] font-bold";
 const BRACKETS_BAR: &str = "flex flex-row items-center justify-between px-2 py-1 font-mono \
-    text-xs font-bold leading-none";
+    text-[11px] font-bold leading-none";
 const BRACKETS_TITLE: &str = "font-mono text-[11px] font-bold";
 
 /// The semantic tone of a frame.
@@ -56,16 +56,14 @@ impl AsciiFrameTone {
         match self {
             AsciiFrameTone::Default => "border-border bg-secondary text-foreground",
             AsciiFrameTone::Accent => "border-b-2 border-primary bg-card text-foreground",
-            AsciiFrameTone::Danger => {
-                "border-destructive bg-destructive text-white dark:bg-destructive/60 dark:text-white"
-            }
+            AsciiFrameTone::Danger => "border-destructive bg-destructive text-background",
         }
     }
 
     fn corner_class(self) -> &'static str {
         match self {
             AsciiFrameTone::Default => "text-foreground",
-            AsciiFrameTone::Accent => "text-primary",
+            AsciiFrameTone::Accent => "text-accent-foreground",
             AsciiFrameTone::Danger => "text-destructive",
         }
     }
@@ -73,7 +71,7 @@ impl AsciiFrameTone {
 
 fn frame_classes(tone: AsciiFrameTone, style: AsciiFrameStyle) -> SharedString {
     match style {
-        AsciiFrameStyle::Brackets => SharedString::from(BRACKETS_BASE),
+        AsciiFrameStyle::Brackets => cn([BRACKETS_BASE, tone.frame()]),
         AsciiFrameStyle::Solid | AsciiFrameStyle::Double => cn([BASE, tone.frame()]),
     }
 }

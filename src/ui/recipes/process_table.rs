@@ -47,11 +47,11 @@ impl ProcessState {
 
     fn label(self) -> &'static str {
         match self {
-            ProcessState::Running => "running",
-            ProcessState::Ready => "ready",
-            ProcessState::Queued => "queued",
-            ProcessState::Review => "review",
-            ProcessState::Error => "error",
+            ProcessState::Running => "RUNNING",
+            ProcessState::Ready => "READY",
+            ProcessState::Queued => "QUEUED",
+            ProcessState::Review => "REVIEW",
+            ProcessState::Error => "ERROR",
         }
     }
 

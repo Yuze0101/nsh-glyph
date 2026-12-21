@@ -17,18 +17,21 @@ use crate::ui::foundation::pixel_icon::{PixelIconSize, PixelIconTone, pixel_icon
 use crate::ui::overlays::modal::OpenContext;
 
 const TRIGGER: &str = "flex w-full items-center justify-between gap-2 border \
-    border-input bg-card px-3 font-mono text-xs font-bold \
+    border-input bg-card px-3 font-mono text-[13px] font-bold \
     text-foreground outline-none focus-visible:border-ring focus-visible:ring-2 \
-    focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50";
+    focus-visible:ring-ring disabled:pointer-events-none disabled:border-border \
+    disabled:bg-muted disabled:text-muted-foreground";
 const INVALID: &str = "border-destructive focus-visible:ring-destructive";
-const INVALID_INK: &str = "border-primary focus-visible:border-primary focus-visible:ring-primary";
+const INVALID_INK: &str =
+    "border-destructive focus-visible:border-destructive focus-visible:ring-destructive";
 const PLACEHOLDER: &str = "text-muted-foreground";
-const CONTENT: &str = "border border-border bg-popover font-mono text-popover-foreground";
+const CONTENT: &str = "border border-border bg-popover font-mono text-[13px] \
+    text-popover-foreground";
 const LIST: &str = "p-1";
 const ITEM: &str = "flex w-full cursor-default flex-row items-center gap-2 px-2 py-1.5 \
-    font-mono text-xs font-bold hover:bg-accent hover:text-accent-foreground \
-    focus:bg-accent focus:text-accent-foreground \
-    disabled:pointer-events-none disabled:opacity-50";
+    font-mono text-[13px] font-bold hover:bg-accent hover:text-accent-foreground \
+    focus:bg-accent focus:text-accent-foreground disabled:pointer-events-none \
+    disabled:text-muted-foreground";
 const GROUP: &str = "px-2 py-1.5 font-mono text-[11px] font-bold \
     text-muted-foreground";
 

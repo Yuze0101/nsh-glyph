@@ -13,18 +13,18 @@ use super::view::{CalendarCaptionLayout, item_classes, render_entry};
 
 const ROOT: &str = "flex w-fit flex-row items-stretch font-mono text-foreground";
 const TRIGGER: &str = "inline-flex h-9 min-w-44 cursor-pointer items-center justify-between gap-3 \
-    border border-input bg-card px-3 font-mono text-xs font-bold \
+    border border-input bg-card px-3 font-mono text-[13px] font-bold \
     text-foreground hover:border-foreground hover:bg-secondary hover:text-foreground \
     focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring \
-    focus-visible:ring-offset-2 focus-visible:ring-offset-background \
-    disabled:pointer-events-none disabled:opacity-50";
+    disabled:pointer-events-none disabled:bg-muted disabled:text-muted-foreground \
+    disabled:border-border";
 const TRIGGER_META: &str = "text-[11px] text-muted-foreground";
 const POPUP: &str = "border border-border bg-popover p-2 font-mono text-popover-foreground";
 const CONTENT: &str = "flex flex-col gap-2";
-const PRESETS: &str = "flex flex-col gap-1";
-const PRESET: &str = "flex min-h-8 items-center border border-border bg-card px-2 py-1 \
-    text-left font-mono text-xs font-bold text-foreground \
-    hover:border-foreground hover:bg-secondary hover:text-foreground focus-visible:outline-none \
+const PRESETS: &str = "flex flex-col";
+const PRESET: &str = "flex min-h-8 items-center border-b border-border px-2 py-1 \
+    text-left font-mono text-[13px] font-bold text-foreground last:border-b-0 \
+    hover:bg-accent hover:text-accent-foreground focus-visible:outline-none \
     focus-visible:ring-2 focus-visible:ring-ring";
 const PRESET_DESCRIPTION: &str = "font-mono text-[11px] text-muted-foreground";
 const CALENDAR: &str = "border-t border-border pt-2";
@@ -33,14 +33,13 @@ const MONTH: &str = "flex min-w-0 flex-1 flex-col gap-1";
 const TIME: &str = "flex flex-row items-center justify-between gap-3 border-t border-border pt-2";
 const TIME_LABEL: &str = "font-mono text-[11px] font-bold \
     text-muted-foreground";
-const TIME_FIELD: &str = "flex flex-row items-center border border-border bg-background px-2 py-1";
-const SEGMENT: &str = "font-mono text-xs text-foreground focus:bg-primary \
-    focus:text-primary-foreground disabled:opacity-50";
-const SEPARATOR: &str = "px-0.5 font-mono text-xs text-muted-foreground";
+const TIME_FIELD: &str = "flex flex-row items-center border border-input bg-background px-2 py-1";
+const SEGMENT: &str = "font-mono text-[13px] text-foreground focus:bg-primary \
+    focus:text-primary-foreground disabled:bg-muted disabled:text-muted-foreground";
+const SEPARATOR: &str = "px-0.5 font-mono text-[13px] text-muted-foreground";
 const CLEAR: &str = "inline-flex h-9 w-9 items-center justify-center border border-l-0 \
-    border-input bg-card font-mono text-xs font-bold text-foreground \
-    hover:border-destructive hover:bg-destructive hover:text-white \
-    dark:hover:bg-destructive/60 dark:hover:text-white \
+    border-input bg-card font-mono text-[13px] font-bold text-foreground \
+    hover:border-destructive hover:bg-destructive hover:text-background \
     focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
 
 /// The visible value on a date picker's trigger.

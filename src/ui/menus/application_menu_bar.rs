@@ -4,15 +4,17 @@ use nsh_core::prelude::*;
 
 use crate::cn::cn;
 
-const TITLE: &str = "px-3 py-1.5 font-mono text-xs font-bold \
-    text-foreground hover:bg-secondary hover:text-foreground aria-expanded:bg-secondary \
-    aria-expanded:text-foreground";
-const POPUP: &str = "border border-border bg-popover font-mono text-popover-foreground";
+const TITLE: &str = "px-3 py-1.5 font-mono text-[13px] font-bold text-foreground \
+    hover:bg-accent hover:text-accent-foreground \
+    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring \
+    focus-visible:bg-accent focus-visible:text-accent-foreground \
+    aria-expanded:bg-accent aria-expanded:text-accent-foreground";
+const POPUP: &str = "border border-border bg-popover p-1 font-mono text-popover-foreground";
 const ITEM: &str = "flex w-full cursor-default flex-row items-center gap-2 px-2 py-1.5 pl-6 \
-    font-mono text-xs font-bold hover:bg-secondary hover:text-foreground \
-    focus:bg-secondary focus:text-foreground disabled:pointer-events-none disabled:opacity-40";
-const SHORTCUT: &str =
-    "ml-auto font-mono text-[11px] font-bold tracking-wider text-muted-foreground";
+    font-mono text-[13px] font-bold hover:bg-accent hover:text-accent-foreground \
+    focus:bg-accent focus:text-accent-foreground disabled:pointer-events-none \
+    disabled:text-muted-foreground";
+const SHORTCUT: &str = "ml-auto font-mono text-[11px] font-bold text-muted-foreground";
 const CHECK: &str = "w-5 shrink-0 whitespace-nowrap";
 const SEPARATOR: &str = "my-1 h-px bg-border";
 

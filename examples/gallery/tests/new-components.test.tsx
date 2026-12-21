@@ -47,7 +47,7 @@ test("new component demos keep their documented interactions", async () => {
   await app.press("text:Release");
   await app.waitFor("December");
   const calendarTexts = app.texts();
-  expect(calendarTexts).toContain("Su");
+  expect(calendarTexts).toContain("SU");
   await app.keyboard.press("escape");
 
   await openComponent(app, "number input", "NUMBER INPUT");

@@ -8,13 +8,13 @@ use super::open::{OpenContext, close, trigger, trigger_button};
 use super::sheet::panel;
 use crate::cn::cn;
 
-const CONTENT: &str = "fixed z-50 flex h-auto flex-col border border-border \
-    bg-card p-4 font-mono text-foreground";
+const CONTENT: &str = "fixed z-50 flex h-auto flex-col rounded-none border border-border \
+    bg-background p-4 font-mono text-foreground";
 const HANDLE: &str = "mx-auto mb-2 h-1 w-16 bg-muted-foreground";
 const HEADER: &str = "flex flex-col gap-1";
 const FOOTER: &str = "mt-auto flex flex-row flex-wrap items-center justify-end gap-2 pt-2";
 const TITLE: &str = "font-[family-name:Doto,monospace] text-lg font-bold tracking-tight";
-const DESCRIPTION: &str = "text-sm leading-relaxed text-muted-foreground";
+const DESCRIPTION: &str = "text-[13px] leading-relaxed text-muted-foreground";
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, PropEnum)]
 #[non_exhaustive]

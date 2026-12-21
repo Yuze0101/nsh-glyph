@@ -1,5 +1,5 @@
 import type { JSX } from "nsh";
-import { Text, View } from "nsh";
+import { platform, Text, View } from "nsh";
 import {
   Accordion,
   AccordionContent,
@@ -305,6 +305,7 @@ function Caption(props: { children: string }) {
 }
 
 function PreviewBody(props: { name: string }): JSX.Element {
+  const terminal = platform.idiom === "terminal";
   switch (props.name) {
     case "Button":
       return (
@@ -735,14 +736,16 @@ function PreviewBody(props: { name: string }): JSX.Element {
       );
     case "ImageViewer":
       return (
-        <View class="h-[84px] w-full flex-row overflow-hidden border border-border bg-muted">
-          <View class="h-full w-[96px] items-center justify-center bg-card">
+        <View class={`${terminal ? "w-full gap-1 border border-border bg-card p-2" : "h-[84px] w-full flex-row overflow-hidden border border-border bg-muted"}`}>
+          <View class={`${terminal ? "hidden" : "h-full w-[96px] items-center justify-center bg-card"}`}>
             <PixelIcon name="image" size="xl" tone="muted" />
           </View>
-          <View class="min-w-0 flex-1 gap-1 p-2">
-            <Text class="font-mono text-[11px] font-bold">COVER.PNG</Text>
-            <Text class="font-mono text-[11px] text-muted-foreground">1200 x 800</Text>
-            <Badge label="1 / 3" variant="outline" />
+          <View class={`min-w-0 flex-1 gap-1 ${terminal ? "" : "p-2"}`}>
+            <View class="flex-row items-center justify-between gap-2">
+              <Text class="font-mono text-[11px] font-bold">{terminal ? "[IMG] COVER.PNG" : "COVER.PNG"}</Text>
+              <Badge label="1 / 3" variant="outline" />
+            </View>
+            <Text class="font-mono text-[11px] text-muted-foreground">{terminal ? "1200x800 · asset:/cover.png · fit contain · Esc closes" : "1200 x 800"}</Text>
           </View>
         </View>
       );
@@ -1235,6 +1238,27 @@ function PreviewBody(props: { name: string }): JSX.Element {
         </View>
       );
     case "DataTable":
+      if (terminal) {
+        return (
+          <View class="w-full gap-1 border border-border bg-card p-2">
+            <View class="flex-row items-center gap-2 border-b border-border pb-1">
+              <Text class="font-mono text-[11px] font-bold text-muted-foreground">NAME</Text>
+              <View class="flex-1" />
+              <Text class="font-mono text-[11px] font-bold text-muted-foreground">STATE</Text>
+            </View>
+            <View class="flex-row items-center gap-2">
+              <Text class="font-mono text-[11px] font-bold">Button</Text>
+              <View class="flex-1" />
+              <Text class="font-mono text-[11px] text-muted-foreground">ready</Text>
+            </View>
+            <View class="flex-row items-center gap-2">
+              <Text class="font-mono text-[11px] font-bold">Dialog</Text>
+              <View class="flex-1" />
+              <Text class="font-mono text-[11px] text-muted-foreground">ready</Text>
+            </View>
+          </View>
+        );
+      }
       return (
         <DataTable
           columns={[
@@ -1927,14 +1951,14 @@ export function ComponentPreview(props: { item: CatalogEntry; index: number }) {
 export function ComponentPreviewTerminal(props: { item: CatalogEntry; index: number }) {
   const number = String(props.index + 1).padStart(3, "0");
   return (
-    <View class="w-full gap-2 border-b border-border bg-muted/40 p-3">
-      <View class="flex-row items-center gap-2">
+    <View class="w-full gap-1.5 border-b border-border bg-muted/40 px-2 py-1.5">
+      <View class="flex-row items-center gap-1.5">
         <View class="h-1.5 w-1.5 bg-primary" />
         <Text class="font-mono text-[11px] font-bold tracking-[0.18em] text-muted-foreground">
           {`TUI SPECIMEN ${number}`}
         </Text>
       </View>
-      <View class="w-full items-start justify-center overflow-hidden border border-border bg-background p-3">
+      <View class="pointer-events-none w-full items-start justify-center overflow-hidden border border-border bg-background p-2">
         <PreviewBody name={props.item.name} />
       </View>
     </View>

@@ -67,19 +67,19 @@ pub type Axis = PlotAxis;
 pub type Label = PlotLabel;
 
 const PLOT_ROOT: &str = "relative w-full min-h-40 rounded-none border border-border \
-     bg-card font-mono text-foreground";
+     bg-card font-mono text-[13px] text-foreground";
 const AXIS_TEXT: &str = MICRO_LABEL;
 const MARK_TEXT: &str = MICRO_MARK;
 const LINE: &str = "fill-none stroke-2";
-const AREA: &str = "stroke-2 opacity-20";
+const AREA: &str = "stroke-2";
 const BAR_OR_DOT: &str = "stroke-none";
 const GRID: &str = "stroke-border stroke-1";
 const RULE_MARK: &str = "stroke-2";
 const RADIAL_LINE: &str = "fill-none stroke-foreground stroke-2";
 const RADIAL_GRID: &str = "stroke-border stroke-1";
-const PIE: &str = "stroke-background stroke-2 font-mono text-[11px] font-bold";
+const PIE: &str = "stroke-background stroke-1 font-mono text-[11px] font-bold";
 const ARC: &str = "stroke-background stroke-2";
-const TREEMAP: &str = "stroke-background stroke-2 font-mono text-[11px] font-bold";
+const TREEMAP: &str = "stroke-background stroke-1 font-mono text-[11px] font-bold";
 const SANKEY: &str = "stroke-background font-mono text-[11px] font-bold";
 
 /// A plot with the terminal-paper surface and square default marks.

@@ -2,13 +2,15 @@
 
 use nsh_core::prelude::*;
 
+use crate::cn::cn;
+use crate::ui::foundation::dialect::Dialect;
 use crate::ui::foundation::matrix::{BLOOM_TICKS, LedTone, checkbox_well, pixel_well_3x3};
 use crate::ui::foundation::motion::{TickRun, motion_active};
 
 const ROOT: &str = "flex flex-row cursor-pointer items-center gap-2.5 border-0 bg-transparent p-0 \
-    font-mono text-sm font-bold text-foreground \
+    font-mono text-[13px] font-medium text-foreground \
     focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring \
-    disabled:pointer-events-none disabled:opacity-50";
+    disabled:pointer-events-none disabled:text-muted-foreground";
 const INDICATOR: &str =
     "flex size-5 shrink-0 items-center justify-center border border-input bg-secondary";
 const INDICATOR_LIT: &str =
@@ -88,34 +90,51 @@ pub fn Checkbox(props: CheckboxProps, cx: Scope<CheckboxEvent>) -> impl IntoElem
             })
             .app_class(Some(SharedString::from(ROOT)))
             .indicator_class(move || {
-                Some(SharedString::from(
-                    if shown.get() || props.indeterminate.get() {
-                        INDICATOR_LIT
+                let base = if shown.get() || props.indeterminate.get() {
+                    INDICATOR_LIT
+                } else {
+                    INDICATOR
+                };
+                Some(cn([
+                    base,
+                    if props.disabled.get() {
+                        "border-border bg-muted text-muted-foreground"
                     } else {
-                        INDICATOR
+                        ""
                     },
-                ))
+                    if props.invalid.get() {
+                        "border-destructive"
+                    } else {
+                        ""
+                    },
+                ]))
             })
             .indicator(dynamic(move || {
+                if !Dialect::current().has_pixel() {
+                    return None;
+                }
                 let checked = shown.get();
                 let step = phase.get();
-                if props.indeterminate.get() {
-                    pixel_well_3x3(
-                        [false, false, false, true, true, true, false, false, false],
-                        LedTone::Primary,
-                    )
-                } else if step < BLOOM_TICKS {
-                    pixel_well_3x3(checkbox_well(checked, step), LedTone::Primary)
-                } else {
-                    pixel_well_3x3(
-                        checkbox_well(checked, BLOOM_TICKS),
-                        if checked {
-                            LedTone::Primary
-                        } else {
-                            LedTone::Foreground
-                        },
-                    )
-                }
+                Some(
+                    if props.indeterminate.get() {
+                        pixel_well_3x3(
+                            [false, false, false, true, true, true, false, false, false],
+                            LedTone::Primary,
+                        )
+                    } else if step < BLOOM_TICKS {
+                        pixel_well_3x3(checkbox_well(checked, step), LedTone::Primary)
+                    } else {
+                        pixel_well_3x3(
+                            checkbox_well(checked, BLOOM_TICKS),
+                            if checked {
+                                LedTone::Primary
+                            } else {
+                                LedTone::Foreground
+                            },
+                        )
+                    }
+                    .into_element(),
+                )
             }))
             .child(dynamic(move || {
                 label.get().map(|label| text(label).into_element())

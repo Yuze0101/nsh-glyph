@@ -13,11 +13,11 @@ const ANCHOR: &str = "font-mono text-[11px] font-bold text-foreground";
 const EXCERPT: &str = "min-w-0 flex-1 truncate font-mono text-[11px] text-muted-foreground";
 const COMMENT: &str = "flex min-w-0 flex-col gap-1";
 const COMMENT_HEADER: &str = "flex min-w-0 flex-row flex-wrap items-center gap-2";
-const AUTHOR: &str = "font-mono text-xs font-bold text-foreground";
+const AUTHOR: &str = "font-mono text-[13px] font-bold text-foreground";
 const TIME: &str = "font-mono text-[11px] tabular-nums text-muted-foreground";
-const PENDING: &str = "font-mono text-[11px] font-bold text-primary";
+const PENDING: &str = "font-mono text-[11px] font-bold text-accent-foreground";
 const RESOLVED: &str = "font-mono text-[11px] font-bold text-muted-foreground";
-const DRIFT: &str = "font-mono text-[11px] text-primary";
+const DRIFT: &str = "font-mono text-[11px] text-accent-foreground";
 const BODY: &str = "font-mono text-[13px] leading-relaxed text-foreground";
 const ACTIONS: &str = "flex flex-row flex-wrap items-center gap-2";
 const ACTION: &str = "inline-flex h-6 shrink-0 cursor-pointer flex-row items-center gap-1 \
@@ -25,10 +25,10 @@ const ACTION: &str = "inline-flex h-6 shrink-0 cursor-pointer flex-row items-cen
     hover:bg-secondary hover:text-foreground focus-visible:outline-none \
     focus-visible:ring-2 focus-visible:ring-ring";
 const INPUT_ROW: &str = "flex min-w-0 flex-row items-center gap-2 border-b border-border py-1";
-const PLUS: &str = "shrink-0 font-mono text-xs font-bold text-muted-foreground";
+const PLUS: &str = "shrink-0 font-mono text-[13px] font-bold text-muted-foreground";
 const INPUT: &str = "h-8 min-w-0 flex-1 border-0 bg-transparent px-1 font-mono text-[13px] \
     text-foreground outline-none placeholder:text-muted-foreground \
-    focus-visible:ring-1 focus-visible:ring-ring";
+    focus-visible:ring-2 focus-visible:ring-ring";
 const READONLY: &str = "font-mono text-[11px] text-muted-foreground";
 
 /// One comment anchored to a line or file range.

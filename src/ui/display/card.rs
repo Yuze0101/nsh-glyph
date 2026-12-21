@@ -10,10 +10,10 @@ const PARTS_HEADER: &str =
     "flex flex-row items-start gap-3 border-b border-border bg-card px-5 py-4";
 const EYEBROW: &str = "font-mono text-[11px] font-medium text-muted-foreground";
 const TITLE: &str = "text-base font-semibold leading-none";
-const DESCRIPTION: &str = "text-sm leading-relaxed text-muted-foreground";
+const DESCRIPTION: &str = "text-[13px] leading-relaxed text-muted-foreground";
 const ACTION: &str = "ml-auto shrink-0";
 const CONTENT: &str = "flex flex-col gap-3 p-5";
-const FOOTER: &str = "flex flex-wrap items-center gap-2 border-t border-border px-5 py-3.5";
+const FOOTER: &str = "flex flex-wrap items-center gap-2 border-t border-border px-5 py-3";
 
 /// Props for [`Card`].
 #[derive(Debug, Clone, PartialEq, Props)]
@@ -88,7 +88,11 @@ pub fn Card(props: CardProps, _cx: Scope<NoEvent>) -> impl IntoElement {
                     .into_element(),
             )
         }))
-        .child(view().p_4().child(props.children))
+        .child(
+            view()
+                .app_class(Some(SharedString::from("p-5")))
+                .child(props.children),
+        )
 }
 
 /// A card's header row, with an optional trailing action.

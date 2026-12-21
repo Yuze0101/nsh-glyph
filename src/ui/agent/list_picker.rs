@@ -12,49 +12,53 @@ const ROOT: &str = "flex w-full min-w-0 flex-col border border-border bg-popover
 const SEARCH_ROW: &str = "flex h-9 min-w-0 flex-row items-center gap-2 border-b border-border \
     bg-background px-2.5";
 const SEARCH_PREFIX: &str = "shrink-0 font-mono text-[11px] font-bold text-muted-foreground";
-const SEARCH: &str = "h-8 min-w-0 flex-1 border-0 bg-transparent p-0 font-mono text-xs \
+const SEARCH: &str = "h-8 min-w-0 flex-1 border-0 bg-transparent p-0 font-mono text-[13px] \
     text-foreground outline-none placeholder:text-muted-foreground focus-visible:ring-0";
 const CLEAR: &str = "flex h-6 shrink-0 cursor-pointer items-center justify-center border \
-    border-border bg-card px-1.5 font-mono text-[10px] font-bold text-muted-foreground \
+    border-border bg-card px-1.5 font-mono text-[11px] font-bold text-muted-foreground \
     hover:border-foreground hover:text-foreground \
-    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
+    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring \
+    disabled:pointer-events-none disabled:bg-muted disabled:text-muted-foreground \
+    disabled:border-border";
 const LIST: &str = "flex min-w-0 flex-col p-1";
 const GROUP_HEADER: &str = "flex min-h-6 items-center border-b border-border bg-background \
-    px-2 font-mono text-[10px] font-bold tracking-wide text-muted-foreground";
-const GROUP_HEADER_OFF: &str = "flex min-h-6 items-center border-b border-border bg-background \
-    px-2 font-mono text-[10px] font-bold tracking-wide text-muted-foreground opacity-60";
+    px-2 font-mono text-[11px] font-bold text-muted-foreground";
+const GROUP_HEADER_OFF: &str = "flex min-h-6 items-center border-b border-border bg-muted \
+    px-2 font-mono text-[11px] font-bold text-muted-foreground";
 const ROW_WRAP: &str = "flex min-h-7 min-w-0 flex-row items-stretch border-b border-transparent \
     last:border-b-0";
 const ROW_WRAP_SELECTED: &str = "border-l-2 border-l-primary bg-secondary";
 const ROW_MAIN: &str = "flex min-h-7 min-w-0 flex-1 cursor-pointer flex-row items-center gap-2 \
-    border-0 bg-transparent px-1.5 py-1 text-left font-mono text-xs text-foreground \
+    border-0 bg-transparent px-1.5 py-1 text-left font-mono text-[13px] text-foreground \
     hover:bg-accent hover:text-accent-foreground \
     focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring \
-    disabled:pointer-events-none disabled:opacity-60";
-const MARKER: &str = "w-3 shrink-0 font-mono text-[11px] font-bold text-primary";
+    disabled:pointer-events-none disabled:bg-muted disabled:text-muted-foreground";
+const MARKER: &str = "w-3 shrink-0 font-mono text-[11px] font-bold text-accent-foreground";
 const MARKER_OFF: &str = "w-3 shrink-0 font-mono text-[11px] font-bold text-muted-foreground";
-const LABEL: &str = "min-w-0 shrink truncate font-mono text-xs font-bold text-foreground";
+const LABEL: &str = "min-w-0 shrink truncate font-mono text-[13px] font-bold text-foreground";
 const DESC: &str = "min-w-0 flex-1 truncate font-mono text-[11px] text-muted-foreground";
-const META: &str = "shrink-0 font-mono text-[10px] tabular-nums text-muted-foreground";
-const BADGE: &str = "shrink-0 border border-border px-1 py-0.5 font-mono text-[9px] font-bold \
+const META: &str = "shrink-0 font-mono text-[11px] tabular-nums text-muted-foreground";
+const BADGE: &str = "shrink-0 border border-border px-1 py-0.5 font-mono text-[11px] font-bold \
     text-muted-foreground";
-const REASON: &str = "shrink-0 max-w-[38%] truncate font-mono text-[10px] font-bold \
+const REASON: &str = "shrink-0 max-w-[38%] truncate font-mono text-[11px] font-bold \
     text-destructive";
 const STAR: &str = "flex w-7 shrink-0 cursor-pointer items-center justify-center border-0 \
-    border-l border-border bg-transparent font-mono text-xs text-muted-foreground \
+    border-l border-border bg-transparent font-mono text-[13px] text-muted-foreground \
     hover:bg-secondary hover:text-foreground \
     focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring \
-    disabled:pointer-events-none disabled:opacity-40";
+    disabled:pointer-events-none disabled:bg-muted disabled:text-muted-foreground";
 const STAR_ON: &str = "flex w-7 shrink-0 cursor-pointer items-center justify-center border-0 \
-    border-l border-border bg-secondary font-mono text-xs text-primary \
+    border-l border-border bg-secondary font-mono text-[13px] text-accent-foreground \
     hover:bg-accent hover:text-accent-foreground \
     focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring \
-    disabled:pointer-events-none disabled:opacity-40";
+    disabled:pointer-events-none disabled:bg-muted disabled:text-muted-foreground";
 const EMPTY: &str = "flex min-h-16 flex-col items-center justify-center gap-2 px-3 py-4 \
     font-mono text-[11px] text-muted-foreground";
 const EMPTY_ACTION: &str = "cursor-pointer border border-border bg-card px-2 py-1 font-mono \
-    text-[10px] font-bold text-foreground hover:bg-secondary hover:text-foreground \
-    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
+    text-[11px] font-bold text-foreground hover:bg-secondary hover:text-foreground \
+    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring \
+    disabled:pointer-events-none disabled:bg-muted disabled:text-muted-foreground \
+    disabled:border-border";
 const SKELETON: &str = "flex min-h-7 items-center gap-2 border-b border-border px-2.5 \
     last:border-b-0";
 const SKELETON_BLOCK: &str = "h-2 min-w-0 flex-1 bg-muted";
@@ -62,8 +66,8 @@ const SKELETON_SHORT: &str = "h-2 w-10 shrink-0 bg-muted";
 const SKELETON_TERMINAL: &str = "flex h-5 items-center px-2 font-mono text-[11px] \
     text-muted-foreground";
 const FOOTER: &str = "flex min-w-0 flex-row flex-wrap items-center gap-2 border-t border-border \
-    bg-background px-2.5 py-1.5 font-mono text-[10px] text-muted-foreground";
-const KEY: &str = "border border-border px-1 font-mono text-[10px] font-bold \
+    bg-background px-2.5 py-1.5 font-mono text-[11px] text-muted-foreground";
+const KEY: &str = "border border-border px-1 font-mono text-[11px] font-bold \
     text-muted-foreground";
 
 /// One row of a [`ListPicker`].

@@ -5,13 +5,13 @@ use nsh_core::prelude::*;
 use crate::ui::foundation::pixel_icon::{PixelIconSize, PixelIconTone, pixel_icon_inline};
 
 const ROOT: &str = "flex flex-col gap-2";
-const LABEL: &str = "flex flex-row items-center gap-1 font-mono text-xs font-bold \
+const LABEL: &str = "flex flex-row items-center gap-1 font-mono text-[13px] font-bold \
     text-foreground";
-const DESCRIPTION: &str = "font-mono text-xs leading-relaxed text-muted-foreground";
-const ERROR: &str = "font-mono text-xs font-bold text-destructive";
-const REQUIRED: &str = "text-destructive";
+const DESCRIPTION: &str = "font-mono text-[13px] leading-relaxed text-muted-foreground";
+const ERROR: &str = "font-mono text-[13px] font-bold text-destructive";
+const REQUIRED: &str = "text-muted-foreground";
 const ROW: &str = "flex w-full flex-row items-start gap-3";
-const COLUMN: &str = "flex w-full flex-col gap-2";
+const COLUMN: &str = "flex min-w-0 flex-1 flex-col gap-2";
 
 /// Props for [`Field`].
 #[derive(Debug, Clone, PartialEq, Props)]
@@ -79,7 +79,7 @@ pub fn FieldSet(props: FieldGroupProps, _cx: Scope<NoEvent>) -> impl IntoElement
 pub fn FieldLegend(props: FieldTextProps, _cx: Scope<NoEvent>) -> impl IntoElement {
     let label = props.text;
     view()
-        .app_class(Some(SharedString::from("font-mono text-sm font-bold")))
+        .app_class(Some(SharedString::from("font-mono text-[13px] font-bold")))
         .child(dynamic(move || {
             label.get().map(|value| text(value).into_element())
         }))
@@ -121,7 +121,7 @@ pub fn FieldLabel(props: FieldTextProps, _cx: Scope<NoEvent>) -> impl IntoElemen
 pub fn FieldTitle(props: FieldTextProps, _cx: Scope<NoEvent>) -> impl IntoElement {
     let label = props.text;
     view()
-        .app_class(Some(SharedString::from("font-mono text-xs font-bold")))
+        .app_class(Some(SharedString::from("font-mono text-[13px] font-bold")))
         .child(dynamic(move || {
             label.get().map(|value| text(value).into_element())
         }))
@@ -179,53 +179,54 @@ pub fn Field(props: FieldProps, _cx: Scope<NoEvent>) -> impl IntoElement {
     let description = props.description;
     let error = props.error;
     let horizontal = move || props.orientation.get() == FieldOrientation::Horizontal;
+    let label_view = dynamic(move || {
+        label.get().map(|label| {
+            view()
+                .app_class(Some(SharedString::from(LABEL)))
+                .child(text(label))
+                .child(dynamic(move || {
+                    props.required.get().then(|| {
+                        text("*")
+                            .app_class(Some(SharedString::from(REQUIRED)))
+                            .into_element()
+                    })
+                }))
+                .into_element()
+        })
+    });
+    let description_view = dynamic(move || {
+        description.get().map(|description| {
+            text(description)
+                .app_class(Some(SharedString::from(DESCRIPTION)))
+                .into_element()
+        })
+    });
+    let error_view = dynamic(move || {
+        error.get().map(|error| {
+            view()
+                .app_class(Some(SharedString::from(ERROR)))
+                .flex_row()
+                .items_center()
+                .gap_1()
+                .child(pixel_icon_inline(
+                    "warning-diamond",
+                    PixelIconSize::Xs,
+                    PixelIconTone::Danger,
+                ))
+                .child(text(error))
+                .into_element()
+        })
+    });
     view()
         .app_class(move || Some(SharedString::from(if horizontal() { ROW } else { ROOT })))
-        .child(dynamic(move || {
-            label.get().map(|label| {
-                view()
-                    .app_class(Some(SharedString::from(LABEL)))
-                    .child(text(label))
-                    .child(dynamic(move || {
-                        props.required.get().then(|| {
-                            text("*")
-                                .app_class(Some(SharedString::from(REQUIRED)))
-                                .into_element()
-                        })
-                    }))
-                    .into_element()
-            })
-        }))
+        .child(label_view)
         .child(
             view()
-                .app_class(move || {
-                    Some(SharedString::from(if horizontal() { COLUMN } else { ROOT }))
-                })
-                .child(props.children),
+                .app_class(Some(SharedString::from(COLUMN)))
+                .child(props.children)
+                .child(description_view)
+                .child(error_view),
         )
-        .child(dynamic(move || {
-            description.get().map(|description| {
-                text(description)
-                    .app_class(Some(SharedString::from(DESCRIPTION)))
-                    .into_element()
-            })
-        }))
-        .child(dynamic(move || {
-            error.get().map(|error| {
-                view()
-                    .app_class(Some(SharedString::from(ERROR)))
-                    .flex_row()
-                    .items_center()
-                    .gap_1()
-                    .child(pixel_icon_inline(
-                        "warning-diamond",
-                        PixelIconSize::Xs,
-                        PixelIconTone::Danger,
-                    ))
-                    .child(text(error))
-                    .into_element()
-            })
-        }))
 }
 
 #[cfg(test)]
@@ -252,7 +253,7 @@ mod tests {
 
     #[test]
     fn every_class_is_known_to_nsh() {
-        let all = format!("{ROOT} {LABEL} {DESCRIPTION} {ERROR} {REQUIRED}");
+        let all = format!("{ROOT} {LABEL} {DESCRIPTION} {ERROR} {REQUIRED} {ROW} {COLUMN}");
         let unknown = crate::cn::unknown_classes(&all);
         assert!(unknown.is_empty(), "classes NSH does not know: {unknown:?}");
     }

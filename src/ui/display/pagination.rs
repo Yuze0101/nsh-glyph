@@ -4,17 +4,18 @@ use nsh_base::{PaginationItemKind, PaginationItemState};
 use nsh_core::prelude::*;
 
 use crate::cn::cn;
+use crate::ui::foundation::dialect::Dialect;
 use crate::ui::foundation::pixel_icon::{PixelIconSize, PixelIconTone, pixel_icon_inline};
 
 const ROOT: &str = "flex flex-row flex-wrap items-center gap-2 font-mono";
 const ITEM: &str = "inline-flex h-8 min-w-8 shrink-0 cursor-pointer items-center justify-center \
-    rounded-none border border-border bg-card px-2 font-mono text-xs font-bold \
+    rounded-none border border-border bg-card px-2 font-mono text-[13px] font-bold \
     text-foreground hover:border-foreground hover:bg-secondary \
-    hover:text-foreground selected:border-primary selected:bg-primary selected:text-primary-foreground \
-    disabled:pointer-events-none disabled:opacity-40 \
-    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
+    hover:text-foreground disabled:pointer-events-none disabled:border-border disabled:bg-muted \
+    disabled:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 \
+    focus-visible:ring-ring";
 const LINK_ACTIVE: &str = "border-primary bg-primary text-primary-foreground";
-const ELLIPSIS: &str = "font-mono text-xs text-muted-foreground";
+const ELLIPSIS: &str = "font-mono text-[11px] text-muted-foreground";
 
 /// Props for [`Pagination`].
 #[derive(Debug, Clone, PartialEq, Props)]
@@ -52,14 +53,35 @@ fn item_classes() -> SharedString {
     SharedString::from(ITEM)
 }
 
+fn pagination_glyph(
+    name: &'static str,
+    glyph: &'static str,
+    size: PixelIconSize,
+    tone: PixelIconTone,
+) -> AnyElement {
+    if Dialect::current().has_pixel() {
+        pixel_icon_inline(name, size, tone)
+    } else {
+        text(glyph)
+            .accessibility_elements_hidden(true)
+            .into_element()
+    }
+}
+
 fn render_pagination_item(item: &PaginationItemState) -> AnyElement {
     match item.kind {
-        PaginationItemKind::Previous => {
-            pixel_icon_inline("chevron-left", PixelIconSize::Sm, PixelIconTone::Inherit)
-        }
-        PaginationItemKind::Next => {
-            pixel_icon_inline("chevron-right", PixelIconSize::Sm, PixelIconTone::Inherit)
-        }
+        PaginationItemKind::Previous => pagination_glyph(
+            "chevron-left",
+            "‹",
+            PixelIconSize::Sm,
+            PixelIconTone::Inherit,
+        ),
+        PaginationItemKind::Next => pagination_glyph(
+            "chevron-right",
+            "›",
+            PixelIconSize::Sm,
+            PixelIconTone::Inherit,
+        ),
         PaginationItemKind::Page => text(item.page.to_string()).into_element(),
         PaginationItemKind::Ellipsis => text("…").into_element(),
     }
@@ -138,6 +160,7 @@ pub fn PaginationLink(
     view()
         .role(AccessibilityRole::Button)
         .disabled(props.disabled)
+        .focusable(move || !props.disabled.get())
         .cursor_pointer()
         .label(move || label.get().unwrap_or_default())
         .app_class(move || {
@@ -160,11 +183,13 @@ pub fn PaginationPrevious(props: PaginationLinkProps, _cx: Scope<NoEvent>) -> im
     view()
         .role(AccessibilityRole::Button)
         .disabled(props.disabled)
+        .focusable(move || !props.disabled.get())
         .app_class(Some(item_classes()))
         .flex_row()
         .gap_1()
-        .child(pixel_icon_inline(
+        .child(pagination_glyph(
             "chevron-left",
+            "‹",
             PixelIconSize::Xs,
             PixelIconTone::Inherit,
         ))
@@ -181,14 +206,16 @@ pub fn PaginationNext(props: PaginationLinkProps, _cx: Scope<NoEvent>) -> impl I
     view()
         .role(AccessibilityRole::Button)
         .disabled(props.disabled)
+        .focusable(move || !props.disabled.get())
         .app_class(Some(item_classes()))
         .flex_row()
         .gap_1()
         .child(text(move || {
             label.get().unwrap_or_else(|| SharedString::from("Next"))
         }))
-        .child(pixel_icon_inline(
+        .child(pagination_glyph(
             "chevron-right",
+            "›",
             PixelIconSize::Xs,
             PixelIconTone::Inherit,
         ))
@@ -201,8 +228,9 @@ pub fn PaginationEllipsis(_props: PaginationPartProps, _cx: Scope<NoEvent>) -> i
     view()
         .accessibility_elements_hidden(true)
         .app_class(Some(SharedString::from(ELLIPSIS)))
-        .child(pixel_icon_inline(
+        .child(pagination_glyph(
             "more-horizontal",
+            "…",
             PixelIconSize::Sm,
             PixelIconTone::Muted,
         ))

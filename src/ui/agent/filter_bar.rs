@@ -17,10 +17,10 @@ const LABEL: &str = "shrink-0 font-mono text-[11px] font-bold text-muted-foregro
 const SEARCH_WRAP: &str = "relative flex min-w-[180px] flex-1 flex-row items-center";
 const SEARCH_ICON: &str = "pointer-events-none absolute left-2 z-10 flex items-center";
 const INPUT: &str = "h-8 w-full min-w-0 border border-input bg-card px-2 pl-7 font-mono \
-    text-xs text-foreground outline-none placeholder:text-muted-foreground \
-    focus-visible:border-primary focus-visible:ring-1 focus-visible:ring-ring";
+    text-[13px] text-foreground outline-none placeholder:text-muted-foreground \
+    focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-ring";
 const COUNT_BADGE: &str = "inline-flex h-5 min-w-5 items-center justify-center border \
-    border-border bg-card px-1 font-mono text-[10px] font-bold tabular-nums \
+    border-border bg-card px-1 font-mono text-[11px] font-bold tabular-nums \
     text-muted-foreground";
 const EMPTY: &str = "flex min-w-0 flex-row flex-wrap items-center gap-2 px-1 py-1 \
     font-mono text-[11px] text-muted-foreground";

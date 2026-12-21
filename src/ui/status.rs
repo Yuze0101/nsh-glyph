@@ -27,7 +27,7 @@ impl StatusTone {
         match self {
             StatusTone::Active => "bg-foreground",
             StatusTone::Success => "bg-primary",
-            StatusTone::Warning => "border border-foreground bg-background",
+            StatusTone::Warning => "border border-primary bg-background",
             StatusTone::Danger => "bg-destructive",
             StatusTone::Muted => "bg-muted-foreground",
         }
@@ -42,8 +42,8 @@ impl StatusTone {
 
     fn ink(self) -> &'static str {
         match self {
-            StatusTone::Active | StatusTone::Warning => "text-foreground",
-            StatusTone::Success => "text-primary",
+            StatusTone::Active => "text-foreground",
+            StatusTone::Success | StatusTone::Warning => "text-accent-foreground",
             StatusTone::Danger => "text-destructive",
             StatusTone::Muted => "text-muted-foreground",
         }
@@ -116,7 +116,7 @@ pub fn StatusLine(props: StatusLineProps, _cx: Scope<NoEvent>) -> impl IntoEleme
                 .child(dynamic(move || {
                     label.get().map(|label| {
                         text(label)
-                            .text_xs()
+                            .app_class(Some(SharedString::from("text-[11px]")))
                             .font_weight(FontWeight::BOLD)
                             .text_color(move || nsh_base::theme().muted_foreground)
                             .into_element()
@@ -126,7 +126,7 @@ pub fn StatusLine(props: StatusLineProps, _cx: Scope<NoEvent>) -> impl IntoEleme
         .child(dynamic(move || {
             value.get().map(|value| {
                 text(value)
-                    .text_xs()
+                    .app_class(Some(SharedString::from("text-[13px]")))
                     .font_weight(FontWeight::BOLD)
                     .into_element()
             })
@@ -188,7 +188,7 @@ mod tests {
     #[test]
     fn warning_is_a_hollow_dot_instead_of_a_third_hue() {
         let dot = StatusTone::Warning.dot();
-        for required in ["border", "border-foreground", "bg-background"] {
+        for required in ["border", "border-primary", "bg-background"] {
             assert!(
                 dot.split_whitespace().any(|class| class == required),
                 "a warning dot keeps {required}: {dot}"

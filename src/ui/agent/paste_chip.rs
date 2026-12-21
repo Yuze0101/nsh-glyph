@@ -5,10 +5,10 @@ use nsh_core::prelude::*;
 use crate::ui::foundation::pixel_icon::{PixelIconSize, PixelIconTone, pixel_icon_inline};
 
 const ROOT: &str = "flex w-full min-w-0 flex-col items-start gap-1 font-mono text-foreground";
-const CHIP_ROW: &str = "inline-flex max-w-full min-w-0 flex-row items-center border \
-    border-border bg-card text-xs";
+const CHIP_ROW: &str =
+    "inline-flex max-w-full min-w-0 flex-row items-center bg-secondary text-[13px]";
 const MAIN: &str = "flex min-w-0 cursor-pointer flex-row items-center gap-1.5 border-0 \
-    bg-transparent px-2 py-1 text-left font-mono text-xs text-foreground \
+    bg-transparent px-2 py-1 text-left font-mono text-[13px] text-foreground \
     focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
 const HEADING: &str = "min-w-0 truncate";
 const CHEVRON: &str = "shrink-0 font-mono text-[11px] text-muted-foreground";
@@ -19,7 +19,7 @@ const REMOVE: &str = "flex h-6 w-6 shrink-0 cursor-pointer items-center justify-
 const RAW: &str = "flex w-full min-w-0 flex-col bg-secondary";
 const RAW_HEADER: &str = "flex flex-row items-center justify-between gap-2 px-2 py-1";
 const COLLAPSE: &str = "cursor-pointer border-0 bg-transparent p-0 font-mono text-[11px] \
-    font-bold text-primary hover:text-foreground focus-visible:outline-none \
+    font-bold text-accent-foreground hover:text-foreground focus-visible:outline-none \
     focus-visible:ring-2 focus-visible:ring-ring";
 const RAW_COUNT: &str = "font-mono text-[11px] tabular-nums text-muted-foreground";
 const RAW_SCROLL: &str = "max-h-64 w-full";
@@ -27,7 +27,7 @@ const RAW_LINES: &str = "flex w-full min-w-0 flex-col px-2 py-1";
 const LINE: &str = "flex min-h-4 w-full min-w-0 flex-row items-baseline gap-3";
 const LINE_NO: &str = "w-8 shrink-0 select-none text-right font-mono text-[11px] \
     tabular-nums text-muted-foreground";
-const LINE_TEXT: &str = "min-w-0 flex-1 font-mono text-xs leading-relaxed text-foreground";
+const LINE_TEXT: &str = "min-w-0 flex-1 font-mono text-[13px] leading-relaxed text-foreground";
 
 /// Props for [`PasteChip`].
 #[derive(Debug, Clone, PartialEq, Props)]

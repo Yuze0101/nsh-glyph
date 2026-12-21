@@ -7,15 +7,17 @@ pub use nsh_base::{HourCycle, TimeFieldSegmentEntry, TimeOfDay, TimePrecision, T
 use crate::cn::cn;
 
 const ROOT: &str = "flex h-9 w-fit items-center gap-2 rounded-none border border-input \
-    bg-card px-3 font-mono text-sm text-foreground focus-within:border-ring \
-    focus-within:ring-2 focus-within:ring-ring disabled:opacity-40";
-const LABEL: &str = "shrink-0 font-mono text-xs font-bold \
+    bg-card px-3 font-mono text-[13px] text-foreground focus-within:border-ring \
+    focus-within:ring-2 focus-within:ring-ring disabled:border-border disabled:bg-muted \
+    disabled:text-muted-foreground";
+const LABEL: &str = "shrink-0 font-mono text-[11px] font-bold \
     text-muted-foreground";
-const FIELD: &str = "flex flex-row items-center font-mono text-sm text-foreground";
-const SEGMENT: &str = "flex h-6 items-center justify-center rounded-none border border-border \
-    bg-background px-1 font-mono text-sm font-bold text-foreground focus:border-primary \
-    focus:bg-primary focus:text-primary-foreground disabled:opacity-50";
-const SEPARATOR: &str = "px-1 font-mono text-sm font-bold text-muted-foreground";
+const FIELD: &str = "flex flex-row items-center font-mono text-[13px] text-foreground";
+const SEGMENT: &str = "flex h-6 items-center justify-center rounded-none border border-input \
+    bg-background px-1 font-mono text-[13px] font-bold text-foreground focus:border-primary \
+    focus:bg-primary focus:text-primary-foreground disabled:border-border disabled:bg-muted \
+    disabled:text-muted-foreground";
+const SEPARATOR: &str = "px-1 font-mono text-[13px] font-bold text-muted-foreground";
 const DEFAULT_LABEL: &str = "Time";
 const DEFAULT_ACCESSIBILITY_LABEL: &str = "Time";
 

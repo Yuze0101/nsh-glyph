@@ -3,7 +3,6 @@
 
 use nsh_core::{Checked, prelude::*};
 
-use crate::cn::cn;
 use crate::ui::actions::{ToggleGroupType, toggle_group, toggle_group_item};
 use crate::ui::button::{ButtonSize, ButtonVariant, button};
 use crate::ui::forms_ext::toggle::{ToggleSize, ToggleVariant};
@@ -12,33 +11,34 @@ use crate::ui::foundation::pixel_icon::{PixelIconSize, PixelIconTone, pixel_icon
 
 const ROOT: &str = "flex w-full min-w-0 flex-col border-y border-border bg-background \
     font-mono text-foreground";
-const ROOT_OFF: &str = "opacity-40";
+const ROOT_OFF: &str = "flex w-full min-w-0 flex-col border-y border-border bg-background \
+    font-mono text-muted-foreground";
 const ROW: &str = "flex min-w-0 flex-row flex-wrap items-center gap-2 px-2 py-1.5";
 const INPUT: &str = "h-8 min-w-[160px] flex-1 border border-input bg-card px-2 font-mono \
-    text-xs text-foreground outline-none placeholder:text-muted-foreground \
-    focus-visible:border-primary focus-visible:ring-1 focus-visible:ring-ring";
+    text-[13px] text-foreground outline-none placeholder:text-muted-foreground \
+    focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-ring";
 const INPUT_BAD: &str = "h-8 min-w-[160px] flex-1 border border-destructive bg-card px-2 \
-    font-mono text-xs text-foreground outline-none placeholder:text-muted-foreground \
-    focus-visible:border-destructive focus-visible:ring-1 focus-visible:ring-destructive";
+    font-mono text-[13px] text-foreground outline-none placeholder:text-muted-foreground \
+    focus-visible:border-destructive focus-visible:ring-2 focus-visible:ring-destructive";
 const NAV_BUTTON: &str = "inline-flex size-8 shrink-0 cursor-pointer items-center justify-center \
-    border border-border bg-card font-mono text-xs font-bold text-foreground \
+    border border-border bg-card font-mono text-[13px] font-bold text-foreground \
     hover:border-foreground hover:bg-secondary hover:text-foreground \
     focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
 const NAV_OFF: &str = "inline-flex size-8 shrink-0 items-center justify-center border \
-    border-border bg-card font-mono text-xs font-bold text-muted-foreground opacity-40";
-const BREAKPOINT: &str = "shrink-0 border border-border bg-card px-1.5 py-0.5 font-mono \
-    text-[10px] font-bold tabular-nums text-muted-foreground";
-const LOADING: &str = "shrink-0 font-mono text-[11px] font-bold text-primary";
+    border-border bg-card font-mono text-[13px] font-bold text-muted-foreground";
+const BREAKPOINT: &str = "shrink-0 px-1.5 py-0.5 font-mono text-[11px] font-bold \
+    tabular-nums text-muted-foreground";
+const LOADING: &str = "shrink-0 font-mono text-[11px] font-bold text-accent-foreground";
 const ANNOTATE: &str = "inline-flex h-8 shrink-0 cursor-pointer flex-row items-center gap-1.5 \
     border border-border bg-card px-2 font-mono text-[11px] font-bold text-foreground \
     hover:border-foreground hover:bg-secondary hover:text-foreground \
     focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
 const ANNOTATE_ON: &str = "inline-flex h-8 shrink-0 cursor-pointer flex-row items-center gap-1.5 \
     border border-border border-l-2 border-l-primary bg-secondary px-2 font-mono text-[11px] \
-    font-bold text-primary hover:border-foreground focus-visible:outline-none \
+    font-bold text-accent-foreground hover:border-foreground focus-visible:outline-none \
     focus-visible:ring-2 focus-visible:ring-ring";
 const ANNOTATE_OFF: &str = "inline-flex h-8 shrink-0 items-center gap-1.5 border border-border \
-    bg-card px-2 font-mono text-[11px] font-bold text-muted-foreground opacity-40";
+    bg-card px-2 font-mono text-[11px] font-bold text-muted-foreground";
 const ERROR: &str = "flex min-w-0 flex-row items-center gap-1 px-2 pb-1.5 font-mono text-[11px] \
     font-bold text-destructive";
 const REASON: &str = "flex min-w-0 flex-row items-center gap-1 px-2 pb-1.5 font-mono \
@@ -193,11 +193,11 @@ pub fn BrowserBar(props: BrowserBarProps, cx: Scope<BrowserBarEvent>) -> impl In
                 .unwrap_or_else(|| SharedString::from("Preview browser bar"))
         })
         .app_class(move || {
-            Some(if props.disabled.get() {
-                cn([ROOT, ROOT_OFF])
+            Some(SharedString::from(if props.disabled.get() {
+                ROOT_OFF
             } else {
-                SharedString::from(ROOT)
-            })
+                ROOT
+            }))
         })
         .child(dynamic(move || {
             let url = current_url.get();
@@ -310,20 +310,19 @@ pub fn BrowserBar(props: BrowserBarProps, cx: Scope<BrowserBarEvent>) -> impl In
                         Some(SharedString::from("refresh"))
                     })
                     .variant(ButtonVariant::Ghost)
-                    .size(ButtonSize::Xs)
-                    .loading(loading)
+                    .size(ButtonSize::Sm)
                     .disabled(disabled || loading || !valid)
                     .accessibility_label(Some(SharedString::from("Refresh preview")))
                     .on_press(move || cx_refresh.emit(BrowserBarEvent::Refresh)),
             );
             if loading {
-                row = row.child(text("[~] Loading").app_class(Some(SharedString::from(LOADING))));
+                row = row.child(text("[i] Loading").app_class(Some(SharedString::from(LOADING))));
             }
             let cx_width = cx;
             let width_group = toggle_group(vec![])
                 .r#type(ToggleGroupType::Single)
                 .variant(ToggleVariant::Segmented)
-                .size(ToggleSize::Xs)
+                .size(ToggleSize::Sm)
                 .disabled(disabled)
                 .value(Some(vec![SharedString::from(width.id())]))
                 .on_value_change(move |values: &Vec<SharedString>| {
@@ -356,7 +355,7 @@ pub fn BrowserBar(props: BrowserBarProps, cx: Scope<BrowserBarEvent>) -> impl In
                         Some(SharedString::from("external-link"))
                     })
                     .variant(ButtonVariant::Ghost)
-                    .size(ButtonSize::Xs)
+                    .size(ButtonSize::Sm)
                     .disabled(disabled || !valid)
                     .accessibility_label(Some(SharedString::from(
                         "Open address in external browser",
@@ -398,7 +397,7 @@ pub fn BrowserBar(props: BrowserBarProps, cx: Scope<BrowserBarEvent>) -> impl In
                 }
                 if terminal {
                     annotate = annotate.child(text(if annotation_active {
-                        "[~] Annotate"
+                        "[✓] Annotate"
                     } else {
                         "Annotate"
                     }));
@@ -410,7 +409,7 @@ pub fn BrowserBar(props: BrowserBarProps, cx: Scope<BrowserBarEvent>) -> impl In
                             PixelIconTone::Inherit,
                         ))
                         .child(text(if annotation_active {
-                            "[~] Annotate"
+                            "[✓] Annotate"
                         } else {
                             "Annotate"
                         }));
@@ -444,26 +443,34 @@ pub fn BrowserBar(props: BrowserBarProps, cx: Scope<BrowserBarEvent>) -> impl In
                         .child(text("[!] Address is invalid or empty")),
                 );
             }
+            let mut reasons: Vec<SharedString> = Vec::new();
             if !annotation_available {
-                let reason = props
-                    .annotation_unavailable_reason
-                    .get()
-                    .unwrap_or_else(|| SharedString::from("Host does not provide element picking"));
-                root = root.child(
-                    view().app_class(Some(SharedString::from(REASON))).child(
-                        text(format!("[!] {reason}"))
-                            .app_class(Some(SharedString::from(INLINE_REASON))),
-                    ),
+                reasons.push(
+                    props
+                        .annotation_unavailable_reason
+                        .get()
+                        .unwrap_or_else(|| {
+                            SharedString::from("Host does not provide element picking")
+                        }),
                 );
             }
             if disabled {
-                let reason = props
-                    .disabled_reason
-                    .get()
-                    .unwrap_or_else(|| SharedString::from("Preview bar is disabled"));
+                reasons.push(
+                    props
+                        .disabled_reason
+                        .get()
+                        .unwrap_or_else(|| SharedString::from("Preview bar is disabled")),
+                );
+            }
+            if !reasons.is_empty() {
+                let reason = reasons
+                    .iter()
+                    .map(|reason| reason.as_str())
+                    .collect::<Vec<_>>()
+                    .join(" · ");
                 root = root.child(
                     view().app_class(Some(SharedString::from(REASON))).child(
-                        text(format!("[!] {reason}"))
+                        text(format!("[i] {reason}"))
                             .app_class(Some(SharedString::from(INLINE_REASON))),
                     ),
                 );
@@ -484,6 +491,7 @@ pub(crate) fn register(registry: &mut Registry) {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::cn::cn;
 
     #[test]
     fn every_class_is_known_to_nsh() {

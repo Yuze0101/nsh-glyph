@@ -169,12 +169,16 @@ examples/gallery/tools/serve-web.sh
 The library targets NSH 0.10.x. `serve-web.sh` builds and serves the static web
 showcase at `http://127.0.0.1:4173/`. `preview-tui.sh` (or
 `nsh run examples/gallery --target tui`) opens the gallery in the terminal:
-its Components page becomes a single-column TUI catalog with a live
-cell-dialect specimen for every component, and each detail page opens the full
-TUI demo plus usage and API. `nsh test examples/gallery --target tui --filter
-"terminal"` runs the terminal-only gallery tests (the TUI catalog, every
-component page, LED/Skeleton/control adapters and menu marks). The blocks
-showcase runs on the web with `nsh run examples/blocks --target web`.
+the shell adapts from an 80×24 compact header and `Menu` dialog through a
+100-column no-sidebar detail layout to 120×40 with text nav, component
+sidebar and two-column catalogs. Components, Icons, Motion and Blocks all use
+terminal-native layouts with live Cell-dialect specimens; `Ctrl+K` opens the
+command palette over focused controls, and component pages expose Preview,
+Usage and API tabs plus previous/next navigation. `nsh test examples/gallery
+--target tui --filter "terminal"` runs the terminal-only gallery tests (TUI
+shell, catalog, every component page, LED/Skeleton/control adapters, menu
+marks, palette access and wrapping). The blocks showcase runs on the web with
+`nsh run examples/blocks --target web`.
 
 Continuous integration in [.github/workflows/ci.yml](.github/workflows/ci.yml)
 runs Rust formatting, linting, tests and package verification plus

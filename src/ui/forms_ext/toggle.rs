@@ -10,7 +10,8 @@ const BASE: &str = "inline-flex w-fit shrink-0 cursor-pointer select-none items-
     whitespace-nowrap rounded-none border font-mono font-bold \
     active:translate-y-px \
     focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring \
-    disabled:pointer-events-none disabled:opacity-40 aria-pressed:border-foreground \
+    disabled:pointer-events-none disabled:border-border disabled:bg-muted \
+    disabled:text-muted-foreground aria-pressed:border-foreground \
     aria-pressed:bg-foreground aria-pressed:text-background";
 
 /// Props for [`Toggle`].
@@ -44,7 +45,7 @@ pub struct ToggleProps {
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, PropEnum)]
 #[non_exhaustive]
 pub enum ToggleVariant {
-    /// A borderless control that reads as part of the surface.
+    /// A quiet dashed control that reads as part of the surface.
     #[default]
     Default,
     /// A bordered control on the page surface.
@@ -57,8 +58,8 @@ impl ToggleVariant {
     fn classes(self) -> &'static str {
         match self {
             ToggleVariant::Default => {
-                "border-transparent bg-transparent text-foreground \
-                 hover:bg-secondary hover:text-foreground"
+                "border-dashed border-border bg-transparent text-foreground \
+                 hover:border-foreground hover:bg-secondary hover:text-foreground"
             }
             ToggleVariant::Outline => {
                 "border-border bg-card text-foreground hover:border-foreground \
@@ -95,10 +96,10 @@ impl ToggleSize {
             (ToggleSize::Xs, false) => "h-6 min-w-6 gap-1 px-1 text-[11px]",
             (ToggleSize::Sm, true) => "h-8 min-w-8 gap-1.5 px-2.5 text-[11px]",
             (ToggleSize::Sm, false) => "h-8 min-w-8 gap-1.5 px-1.5 text-[11px]",
-            (ToggleSize::Md, true) => "h-9 min-w-9 gap-2 px-3 text-xs",
-            (ToggleSize::Md, false) => "h-9 min-w-9 gap-2 px-2 text-xs",
-            (ToggleSize::Lg, true) => "h-10 min-w-10 gap-2 px-4 text-sm",
-            (ToggleSize::Lg, false) => "h-10 min-w-10 gap-2 px-2.5 text-sm",
+            (ToggleSize::Md, true) => "h-9 min-w-9 gap-2 px-3 text-[13px]",
+            (ToggleSize::Md, false) => "h-9 min-w-9 gap-2 px-2 text-[13px]",
+            (ToggleSize::Lg, true) => "h-10 min-w-10 gap-2 px-4 text-[13px]",
+            (ToggleSize::Lg, false) => "h-10 min-w-10 gap-2 px-2.5 text-[13px]",
         }
     }
 

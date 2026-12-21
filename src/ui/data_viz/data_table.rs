@@ -45,27 +45,27 @@ const HEADER_DRAGGING: &str = "border-dashed border-primary bg-secondary text-fo
 const HEADER_SORTED: &str = "bg-accent text-accent-foreground";
 const HEADER_SELECTED: &str = "bg-primary text-primary-foreground";
 const SORT_INDICATOR: &str = "shrink-0 font-mono text-[11px] font-bold";
-const SORT_ASCENDING: &str = "text-primary";
-const SORT_DESCENDING: &str = "text-primary";
+const SORT_ASCENDING: &str = "text-accent-foreground";
+const SORT_DESCENDING: &str = "text-accent-foreground";
 const RESIZE_HANDLE: &str = "bg-border";
 const MOVE_INDICATOR: &str = "bg-primary";
 const ROW: &str = "border-b border-border";
-const ROW_ODD: &str = "bg-muted/30";
-const ROW_HOVER: &str = "bg-muted/50";
+const ROW_ODD: &str = "bg-muted";
+const ROW_HOVER: &str = "bg-secondary";
 const ROW_SELECTED: &str = "bg-accent text-accent-foreground";
 const ROW_ACTIVE: &str = "outline outline-1 outline-primary";
-const CELL: &str = "border-r border-border px-2 py-1 text-xs";
+const CELL: &str = "border-b border-border px-2 py-1 text-[13px]";
 const CELL_SELECTED: &str = "bg-primary text-primary-foreground";
 const CELL_ACTIVE: &str = "outline outline-1 outline-primary";
-const CELL_COLUMN_SELECTED: &str = "bg-accent/30";
+const CELL_COLUMN_SELECTED: &str = "bg-accent";
 const ROW_HEADER: &str =
-    "border-r border-b border-border bg-muted px-2 text-xs text-muted-foreground";
+    "border-r border-b border-border bg-muted px-2 text-[13px] text-muted-foreground";
 const ROW_HEADER_HIGHLIGHTED: &str = "bg-accent text-accent-foreground";
 const ROW_HEADER_CORNER: &str = "border-r border-b border-border bg-muted";
 const FIXED_EDGE: &str = "border-r border-border";
-const SELECTION_FILL: &str = "bg-accent/40";
+const SELECTION_FILL: &str = "bg-accent";
 const SELECTION_OUTLINE: &str = "border border-primary";
-const EMPTY: &str = "p-8 text-center text-sm text-muted-foreground";
+const EMPTY: &str = "p-8 text-center text-[13px] text-muted-foreground";
 
 fn table_min_height(rows: usize) -> f32 {
     (HEADER_HEIGHT + TABLE_BORDER + rows as f32 * ROW_HEIGHT).clamp(MIN_HEIGHT, MAX_HEIGHT)

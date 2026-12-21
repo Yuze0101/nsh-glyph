@@ -6,6 +6,7 @@ use nsh_core::prelude::*;
 use nsh_core::element::ReadSignal;
 
 use crate::cn::cn;
+use crate::ui::foundation::dialect::Dialect;
 use crate::ui::foundation::motion::{Blink, Glow, Rung, motion_active};
 use crate::ui::foundation::pixel_icon::{PixelIconSize, PixelIconTone, pixel_icon_inline};
 use crate::ui::layout_adv::resizable::matrix_grip;
@@ -14,15 +15,15 @@ use super::{SORTABLE_KIND, accepts, drag_payload, payload_id};
 
 const ROOT: &str = "flex w-full flex-col border border-border bg-card font-mono text-foreground";
 const ROW: &str = "relative flex flex-row items-center gap-3 border-b border-border \
-    px-3 py-2 font-mono text-xs last:border-b-0 \
+    px-3 py-2 font-mono text-[13px] last:border-b-0 \
     data-dragging:border-dashed data-dragging:border-primary \
     data-dragging:bg-secondary data-dragging:text-foreground";
 const ROW_REST: &str = "bg-background text-foreground hover:bg-accent hover:text-accent-foreground";
-const ROW_DISABLED: &str = "opacity-50";
+const ROW_DISABLED: &str = "bg-muted text-muted-foreground";
 const INDEX: &str = "w-6 shrink-0 font-mono text-[11px] font-bold";
 const GRIP: &str = "flex shrink-0 items-center";
 const CONTENT: &str = "flex min-w-0 flex-1 flex-col gap-0.5";
-const LABEL: &str = "truncate font-mono text-xs font-bold";
+const LABEL: &str = "truncate font-mono text-[13px] font-bold";
 const DETAIL: &str = "truncate font-mono text-[11px]";
 const ACTIONS: &str = "flex shrink-0 flex-row items-center gap-0.5";
 const MOVE: &str = "flex size-6 shrink-0 cursor-pointer items-center justify-center \
@@ -30,12 +31,12 @@ const MOVE: &str = "flex size-6 shrink-0 cursor-pointer items-center justify-cen
     hover:border-border hover:bg-card hover:text-foreground \
     focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
 const MOVE_OFF: &str = "flex size-6 shrink-0 items-center justify-center \
-    border border-transparent opacity-30";
+    border border-transparent text-muted-foreground";
 const LINE_TOP: &str = "pointer-events-none absolute left-0 right-0 top-0 h-[2px] bg-primary";
 const LINE_BOTTOM: &str = "pointer-events-none absolute left-0 right-0 bottom-0 h-[2px] bg-primary";
 const LINE_OFF: &str = "pointer-events-none absolute left-0 right-0 top-0 h-[2px] bg-transparent";
 const PREVIEW: &str = "flex w-fit flex-row items-center gap-2 border border-primary \
-    bg-background px-2.5 py-1.5 font-mono text-xs font-bold text-foreground";
+    bg-background px-2.5 py-1.5 font-mono text-[13px] font-bold text-foreground";
 const PREVIEW_INDEX: &str = "font-mono text-[11px] font-bold text-muted-foreground";
 const EMPTY: &str = "flex min-h-16 w-full items-center justify-center p-4 \
     font-mono text-[11px] font-bold text-muted-foreground";
@@ -124,6 +125,16 @@ fn next_order(ids: &[SharedString], from: usize, to: usize) -> Vec<SharedString>
     let moved = order.remove(from);
     order.insert(to, moved);
     order
+}
+
+fn move_glyph(name: &'static str, glyph: &'static str) -> AnyElement {
+    if Dialect::current().has_pixel() {
+        pixel_icon_inline(name, PixelIconSize::Xs, PixelIconTone::Inherit)
+    } else {
+        text(glyph)
+            .accessibility_elements_hidden(true)
+            .into_element()
+    }
 }
 
 /// The insertion line on this row when it is the drop target. It blinks on
@@ -220,6 +231,9 @@ pub fn SortableList(props: SortableListProps, cx: Scope<SortableListEvent>) -> i
                 };
 
                 let row_rung = move || {
+                    if disabled.get() {
+                        return Rung::Rest;
+                    }
                     let id = entry.get().id;
                     if landed.get().as_deref() == Some(id.as_str()) {
                         glow.rung()
@@ -244,7 +258,11 @@ pub fn SortableList(props: SortableListProps, cx: Scope<SortableListEvent>) -> i
                 let mut row = view()
                     .role(AccessibilityRole::Group)
                     .app_class(move || {
-                        let state = row_state(row_rung());
+                        let state = if disabled.get() {
+                            SharedString::new_static(ROW_DISABLED)
+                        } else {
+                            row_state(row_rung())
+                        };
                         Some(SharedString::from(format!("{ROW} {state}")))
                     })
                     .can_drop(CanDrop::new(move |value: &DragValue| {
@@ -300,7 +318,12 @@ pub fn SortableList(props: SortableListProps, cx: Scope<SortableListEvent>) -> i
                         view()
                             .app_class(Some(SharedString::from(CONTENT)))
                             .child(text(label()).app_class(move || {
-                                Some(cn([LABEL, ink(row_rung(), "text-foreground")]))
+                                let quiet = if disabled.get() {
+                                    "text-muted-foreground"
+                                } else {
+                                    "text-foreground"
+                                };
+                                Some(cn([LABEL, ink(row_rung(), quiet)]))
                             }))
                             .child(dynamic(move || {
                                 entry.get().detail.map(|detail| {
@@ -330,11 +353,7 @@ pub fn SortableList(props: SortableListProps, cx: Scope<SortableListEvent>) -> i
                                             ink(row_rung(), "text-muted-foreground"),
                                         ]))
                                     })
-                                    .child(pixel_icon_inline(
-                                        "chevron-up",
-                                        PixelIconSize::Xs,
-                                        PixelIconTone::Inherit,
-                                    ));
+                                    .child(move_glyph("chevron-up", "↑"));
                                 if !row_disabled && index.get_untracked() > 0 {
                                     button = button.on_press(move |_: &()| {
                                         if disabled.get_untracked() {
@@ -362,11 +381,7 @@ pub fn SortableList(props: SortableListProps, cx: Scope<SortableListEvent>) -> i
                                             ink(row_rung(), "text-muted-foreground"),
                                         ]))
                                     })
-                                    .child(pixel_icon_inline(
-                                        "chevron-down",
-                                        PixelIconSize::Xs,
-                                        PixelIconTone::Inherit,
-                                    ));
+                                    .child(move_glyph("chevron-down", "↓"));
                                 if !row_disabled && can_down() {
                                     button = button.on_press(move |_: &()| {
                                         if disabled.get_untracked() {
@@ -447,6 +462,17 @@ mod tests {
         }
         let unknown = crate::cn::unknown_classes(&all);
         assert!(unknown.is_empty(), "classes NSH does not know: {unknown:?}");
+    }
+
+    #[test]
+    fn disabled_rows_and_move_buttons_use_readable_muted_tokens() {
+        assert!(!super::ROW_DISABLED.contains("opacity"));
+        assert!(super::ROW_DISABLED.contains("bg-muted"));
+        assert!(super::ROW_DISABLED.contains("text-muted-foreground"));
+        assert!(!super::MOVE_OFF.contains("opacity"));
+        assert!(super::MOVE_OFF.contains("text-muted-foreground"));
+        assert!(super::LINE_TOP.contains("bg-primary"));
+        assert!(super::LINE_BOTTOM.contains("bg-primary"));
     }
 
     #[test]

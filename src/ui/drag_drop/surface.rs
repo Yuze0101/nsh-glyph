@@ -13,18 +13,18 @@ const SOURCE: &str = "flex flex-col";
 const DRAGGABLE: &str = "cursor-grab data-dragging:cursor-grabbing \
     data-dragging:border-dashed data-dragging:border-primary \
     data-dragging:bg-secondary data-dragging:text-foreground";
-const DISABLED: &str = "opacity-50";
+const DISABLED: &str = "bg-muted text-muted-foreground";
 const PREVIEW: &str = "flex w-fit flex-row items-center gap-2 border border-primary \
-    bg-background px-2 py-1 font-mono text-xs font-bold text-foreground";
-const PREVIEW_GRIP: &str = "font-mono text-xs text-muted-foreground";
+    bg-background px-2 py-1 font-mono text-[13px] font-bold text-foreground";
+const PREVIEW_GRIP: &str = "font-mono text-[13px] text-muted-foreground";
 const ZONE: &str = "relative flex min-h-24 w-full flex-col items-center justify-center gap-2 \
-    border border-dashed p-4 font-mono text-foreground \
+    border border-dashed p-4 font-mono \
     data-drag-over:border-primary data-drag-over:bg-secondary data-drag-over:text-foreground";
-const IDLE: &str = "border-border bg-card";
-const OVER: &str = "border-primary bg-secondary";
+const IDLE: &str = "border-border bg-card text-foreground";
+const OVER: &str = "border-primary bg-secondary text-foreground";
 const HINT: &str = "font-mono text-[11px] font-bold text-muted-foreground";
 const RELEASE: &str = "pointer-events-none absolute right-2 top-2 font-mono text-[11px] \
-    font-bold text-primary";
+    font-bold text-accent-foreground";
 
 /// Props for [`DragDrop`].
 #[derive(Debug, Clone, PartialEq, Props)]
@@ -87,8 +87,13 @@ pub fn DragDrop(props: DragDropProps, cx: Scope<DragDropEvent>) -> impl IntoElem
         if is_drop {
             Some(cn([
                 ZONE,
-                if over.get() { OVER } else { IDLE },
-                if disabled { DISABLED } else { "" },
+                if disabled {
+                    DISABLED
+                } else if over.get() {
+                    OVER
+                } else {
+                    IDLE
+                },
             ]))
         } else {
             Some(cn([
@@ -177,5 +182,13 @@ mod tests {
         .join(" ");
         let unknown = crate::cn::unknown_classes(&all);
         assert!(unknown.is_empty(), "classes NSH does not know: {unknown:?}");
+    }
+
+    #[test]
+    fn disabled_and_release_use_readable_tokens() {
+        assert!(!super::DISABLED.contains("opacity"));
+        assert!(super::DISABLED.contains("text-muted-foreground"));
+        assert!(super::RELEASE.contains("text-accent-foreground"));
+        assert!(!super::RELEASE.contains("text-primary"));
     }
 }

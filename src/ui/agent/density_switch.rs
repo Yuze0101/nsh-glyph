@@ -6,15 +6,16 @@ use nsh_core::prelude::*;
 use crate::ui::actions::{ToggleGroupType, toggle_group, toggle_group_item};
 use crate::ui::button::{ButtonSize, ButtonVariant, button};
 use crate::ui::forms_ext::toggle::{ToggleSize, ToggleVariant};
+use crate::ui::foundation::dialect::Dialect;
 
-const ROOT: &str = "flex w-full min-w-0 flex-col gap-2 border-y border-border bg-background \
-    px-2 py-2 font-mono text-foreground";
+const ROOT: &str = "flex w-full min-w-0 flex-col gap-2 px-2 py-2 font-mono text-foreground";
+const ROOT_OFF: &str =
+    "flex w-full min-w-0 flex-col gap-2 px-2 py-2 font-mono text-muted-foreground";
 const ROW: &str = "flex min-w-0 flex-row flex-wrap items-center gap-2";
 const LABEL: &str = "shrink-0 font-mono text-[11px] font-bold text-muted-foreground";
 const STEPPER: &str = "inline-flex shrink-0 flex-row items-center gap-1";
-const READOUT: &str = "inline-flex h-6 min-w-[48px] shrink-0 items-center justify-center \
-    border border-border bg-card px-1.5 font-mono text-xs font-bold tabular-nums \
-    text-foreground";
+const READOUT: &str = "inline-flex h-8 min-w-[48px] shrink-0 items-center justify-center \
+    px-1.5 font-mono text-[13px] font-bold tabular-nums text-foreground";
 const DESCRIPTION: &str = "font-mono text-[11px] text-muted-foreground";
 const BOUND: &str = "shrink-0 font-mono text-[11px] text-muted-foreground";
 const HINT: &str = "font-mono text-[11px] text-muted-foreground";
@@ -48,14 +49,6 @@ impl DensityLevel {
             "cozy" => Some(DensityLevel::Cozy),
             "spacious" => Some(DensityLevel::Spacious),
             _ => None,
-        }
-    }
-
-    fn label(self) -> &'static str {
-        match self {
-            DensityLevel::Compact => "Compact",
-            DensityLevel::Cozy => "Cozy",
-            DensityLevel::Spacious => "Spacious",
         }
     }
 
@@ -127,13 +120,7 @@ pub fn DensitySwitch(props: DensitySwitchProps, cx: Scope<DensitySwitchEvent>) -
                 .get()
                 .unwrap_or_else(|| SharedString::from("Density and font size"))
         })
-        .app_class(move || {
-            Some(if props.disabled.get() {
-                SharedString::from("flex w-full min-w-0 opacity-40")
-            } else {
-                SharedString::from("flex w-full min-w-0")
-            })
-        })
+        .app_class(Some(SharedString::from("flex w-full min-w-0")))
         .child(dynamic(move || {
             let density = props.density.get();
             let font_size = props.font_size.get();
@@ -163,7 +150,7 @@ pub fn DensitySwitch(props: DensitySwitchProps, cx: Scope<DensitySwitchEvent>) -
             let minus = button()
                 .label(Some(SharedString::from("A−")))
                 .variant(ButtonVariant::Outline)
-                .size(ButtonSize::Xs)
+                .size(ButtonSize::Sm)
                 .disabled(disabled || at_min)
                 .accessibility_label(Some(SharedString::from("Decrease font size")))
                 .accessibility_hint(Some(SharedString::from(if at_min {
@@ -181,7 +168,7 @@ pub fn DensitySwitch(props: DensitySwitchProps, cx: Scope<DensitySwitchEvent>) -
             let plus = button()
                 .label(Some(SharedString::from("A+")))
                 .variant(ButtonVariant::Outline)
-                .size(ButtonSize::Xs)
+                .size(ButtonSize::Sm)
                 .disabled(disabled || at_max)
                 .accessibility_label(Some(SharedString::from("Increase font size")))
                 .accessibility_hint(Some(SharedString::from(if at_max {
@@ -225,9 +212,13 @@ pub fn DensitySwitch(props: DensitySwitchProps, cx: Scope<DensitySwitchEvent>) -
                 stepper_row = stepper_row.child(
                     button()
                         .label(Some(SharedString::from("Reset")))
-                        .icon(Some(SharedString::from("undo")))
+                        .icon(if Dialect::current().has_pixel() {
+                            Some(SharedString::from("undo"))
+                        } else {
+                            None
+                        })
                         .variant(ButtonVariant::Ghost)
-                        .size(ButtonSize::Xs)
+                        .size(ButtonSize::Sm)
                         .accessibility_label(Some(SharedString::from(
                             "Reset density and font size",
                         )))
@@ -239,7 +230,11 @@ pub fn DensitySwitch(props: DensitySwitchProps, cx: Scope<DensitySwitchEvent>) -
                 .get()
                 .unwrap_or_else(|| SharedString::from("Ties density to the TUI cell size"));
             let mut root = view()
-                .app_class(Some(SharedString::from(ROOT)))
+                .app_class(Some(SharedString::from(if disabled {
+                    ROOT_OFF
+                } else {
+                    ROOT
+                })))
                 .child(
                     view()
                         .app_class(Some(SharedString::from(ROW)))
@@ -247,19 +242,15 @@ pub fn DensitySwitch(props: DensitySwitchProps, cx: Scope<DensitySwitchEvent>) -
                         .child(group),
                 )
                 .child(
-                    text(format!(
-                        ":: {} · {}",
-                        density.label(),
-                        density.description()
-                    ))
-                    .app_class(Some(SharedString::from(DESCRIPTION))),
+                    text(format!(":: {}", density.description()))
+                        .app_class(Some(SharedString::from(DESCRIPTION))),
                 )
                 .child(stepper_row)
                 .child(text(format!(":: {note}")).app_class(Some(SharedString::from(HINT))));
             if disabled {
                 root = root.child(
                     text(format!(
-                        "[!] {}",
+                        "[i] {}",
                         props
                             .disabled_reason
                             .get()
@@ -290,6 +281,7 @@ mod tests {
     fn every_class_is_known_to_nsh() {
         let unknown = crate::cn::unknown_classes(&cn([
             ROOT,
+            ROOT_OFF,
             ROW,
             LABEL,
             STEPPER,

@@ -2,7 +2,6 @@
 
 use nsh_core::prelude::*;
 
-use crate::ui::badge::{BadgeVariant, badge};
 use crate::ui::display::card::card;
 use crate::ui::progress::progress;
 use crate::ui::status::{StatusTone, status_line};
@@ -10,8 +9,6 @@ use crate::ui::status::{StatusTone, status_line};
 const METRICS: &str = "flex flex-col gap-2";
 const FOOTER: &str = "flex flex-row items-center justify-between gap-3 border-t \
     border-border pt-3";
-const FOOTER_TEXT: &str = "font-mono text-[11px] font-bold \
-    text-muted-foreground";
 
 /// The tone of a dashboard metric.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, PropEnum)]
@@ -102,20 +99,14 @@ pub fn StatusDashboard(props: StatusDashboardProps, _cx: Scope<NoEvent>) -> impl
                             .into_element()
                     })
                 }))
-                .child(
-                    view()
-                        .app_class(Some(SharedString::from(FOOTER)))
-                        .child(
-                            text("System / summary")
-                                .app_class(Some(SharedString::from(FOOTER_TEXT))),
-                        )
-                        .child(
-                            badge()
-                                .label(Some(SharedString::from("live")))
-                                .variant(BadgeVariant::Accent),
-                        ),
-                )
-                .child(props.children),
+                .child(when(
+                    move || !props.children.get().is_empty(),
+                    move || {
+                        view()
+                            .app_class(Some(SharedString::from(FOOTER)))
+                            .child(props.children)
+                    },
+                )),
         )
 }
 
@@ -132,7 +123,7 @@ pub(crate) fn register(registry: &mut Registry) {
 mod tests {
     #[test]
     fn every_class_is_known_to_nsh() {
-        let all = [super::METRICS, super::FOOTER, super::FOOTER_TEXT, "w-full"].join(" ");
+        let all = [super::METRICS, super::FOOTER, "w-full"].join(" ");
         let unknown = crate::cn::unknown_classes(&all);
         assert!(unknown.is_empty(), "classes NSH does not know: {unknown:?}");
     }

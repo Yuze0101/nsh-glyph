@@ -12,7 +12,7 @@ pub use nsh_base::{
 };
 
 const ROOT: &str = "flex h-[360px] w-full flex-col overflow-hidden border border-border \
-    bg-card font-mono text-foreground";
+    bg-popover font-mono text-popover-foreground";
 
 /// An emoji picker with a square terminal frame.
 pub fn emoji_picker_view() -> EmojiPickerElement {

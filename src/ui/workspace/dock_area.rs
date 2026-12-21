@@ -26,11 +26,12 @@ const TAB: &str = "relative flex h-8 shrink-0 cursor-pointer items-center gap-2 
     text-muted-foreground \
     hover:bg-accent hover:text-accent-foreground \
     focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring \
-    selected:border-border selected:bg-accent selected:text-accent-foreground";
+    selected:border-b-2 selected:border-b-primary selected:bg-accent \
+    selected:text-accent-foreground";
 const CONTENT: &str = "relative min-h-0 w-full flex-1 overflow-hidden bg-card";
 const HANDLE: &str = "flex items-center justify-center bg-border \
     group-hover:bg-primary group-active:bg-primary";
-const DROP_INDICATOR: &str = "border-2 border-primary bg-accent/60";
+const DROP_INDICATOR: &str = "border-2 border-primary bg-accent";
 const DRAWER: &str = "border border-border bg-card";
 const SHEET: &str = "border-t border-border bg-card";
 const BACKDROP: &str = "bg-background/70";
@@ -119,5 +120,14 @@ mod tests {
         ]);
         let unknown = crate::cn::unknown_classes(all.as_ref());
         assert!(unknown.is_empty(), "classes NSH does not know: {unknown:?}");
+    }
+
+    #[test]
+    fn selected_tab_keeps_a_rule_and_the_drop_indicator_is_solid() {
+        assert!(TAB.contains("selected:border-b-2"));
+        assert!(TAB.contains("selected:border-b-primary"));
+        assert!(TAB.contains("selected:bg-accent"));
+        assert!(DROP_INDICATOR.contains("bg-accent"));
+        assert!(!DROP_INDICATOR.contains("bg-accent/60"));
     }
 }

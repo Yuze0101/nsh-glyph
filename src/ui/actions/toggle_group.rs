@@ -23,18 +23,19 @@ const GROUP_SEGMENTED_TERMINAL: &str = "inline-flex w-fit max-w-full flex-wrap i
 const SEGMENT_BASE: &str = "inline-flex shrink-0 cursor-pointer select-none items-center gap-1 \
     justify-center whitespace-nowrap rounded-none border-0 border-r border-border font-mono \
     font-bold last:border-r-0 focus-visible:outline-none focus-visible:ring-2 \
-    focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-40";
+    focus-visible:ring-ring disabled:pointer-events-none disabled:bg-muted \
+    disabled:text-muted-foreground";
 const SEGMENT_ON: &str = "bg-foreground text-background";
 const SEGMENT_OFF: &str = "bg-transparent text-foreground hover:bg-secondary hover:text-foreground";
 const SEGMENT_TERMINAL_BASE: &str = "inline-flex h-5 shrink-0 cursor-pointer select-none gap-1 \
     items-center justify-center whitespace-nowrap rounded-none border-0 bg-transparent px-1 \
-    font-mono text-[11px] focus-visible:outline-none focus-visible:ring-1 \
-    focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-40";
+    font-mono text-[11px] focus-visible:outline-none focus-visible:ring-2 \
+    focus-visible:ring-ring disabled:pointer-events-none disabled:text-muted-foreground";
 const SEGMENT_TERMINAL_ON: &str = "font-bold text-foreground";
 const SEGMENT_TERMINAL_OFF: &str = "text-muted-foreground hover:text-foreground";
-const DOT: &str = "shrink-0 font-mono text-[9px] text-primary";
+const DOT: &str = "shrink-0 font-mono text-[11px] text-accent-foreground";
 const DISABLED_REASON: &str =
-    "ml-1 min-w-0 truncate font-mono text-[10px] font-normal text-muted-foreground";
+    "ml-1 min-w-0 truncate font-mono text-[11px] font-normal text-muted-foreground";
 const DESCRIPTION_WRAP: &str = "flex w-fit max-w-full flex-col gap-1";
 const DESCRIPTION_LINE: &str = "font-mono text-[11px] leading-relaxed text-muted-foreground";
 
@@ -102,10 +103,10 @@ fn segmented_size(size: ToggleSize, has_label: bool) -> &'static str {
         (ToggleSize::Xs, false) => "h-6 min-w-6 gap-1 px-1 text-[11px]",
         (ToggleSize::Sm, true) => "h-8 min-w-8 gap-1.5 px-2.5 text-[11px]",
         (ToggleSize::Sm, false) => "h-8 min-w-8 gap-1.5 px-1.5 text-[11px]",
-        (ToggleSize::Md, true) => "h-9 min-w-9 gap-2 px-3 text-xs",
-        (ToggleSize::Md, false) => "h-9 min-w-9 gap-2 px-2 text-xs",
-        (ToggleSize::Lg, true) => "h-10 min-w-10 gap-2 px-4 text-sm",
-        (ToggleSize::Lg, false) => "h-10 min-w-10 gap-2 px-2.5 text-sm",
+        (ToggleSize::Md, true) => "h-9 min-w-9 gap-2 px-3 text-[13px]",
+        (ToggleSize::Md, false) => "h-9 min-w-9 gap-2 px-2 text-[13px]",
+        (ToggleSize::Lg, true) => "h-10 min-w-10 gap-2 px-4 text-[13px]",
+        (ToggleSize::Lg, false) => "h-10 min-w-10 gap-2 px-2.5 text-[13px]",
     }
 }
 

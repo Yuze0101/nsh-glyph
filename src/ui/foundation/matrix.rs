@@ -28,7 +28,7 @@ const WELL_BOX_LIT: &str =
 const WELL_3X3: &str = "inline-flex shrink-0 flex-col items-center justify-center gap-0.5";
 const WELL_ROW: &str = "flex flex-row gap-0.5";
 const WELL_PX: &str = "size-0.5 shrink-0";
-const WELL_DIM: &str = "bg-muted-foreground opacity-25";
+const WELL_DIM: &str = "bg-border";
 
 /// Ticks a control's 3×3 well takes to bloom to its new state.
 pub(crate) const BLOOM_TICKS: u32 = 2;

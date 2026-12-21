@@ -20,23 +20,26 @@ const ROOT: &str = "flex w-72 flex-col gap-2 border border-border bg-popover p-3
 const HEADER: &str = "flex flex-row items-center justify-between gap-3 border-b \
     border-border pb-2";
 const LABEL: &str = "font-mono text-[11px] font-bold text-muted-foreground";
-const VALUE: &str = "font-mono text-xs font-bold text-foreground";
-const AREA: &str = "h-24 w-full border border-border";
+const VALUE: &str = "font-mono text-[13px] font-bold text-foreground";
+const AREA: &str = "h-24 w-full border border-input";
 const AREA_PANEL: &str = "absolute inset-0";
-const AREA_THUMB: &str = "size-3 border border-border bg-card";
+const AREA_THUMB: &str = "size-3 border border-foreground bg-card";
 const ROW: &str = "flex flex-row items-center gap-2";
 const CHANNEL: &str = "w-12 shrink-0 whitespace-nowrap font-mono text-[11px] font-bold \
     text-muted-foreground";
 const SLIDER: &str = "relative flex h-6 flex-1 flex-row items-center px-2";
-const TRACK: &str = "h-2 w-full border border-border";
-const THUMB: &str = "size-3 border border-border bg-card";
-const FIELD: &str = "h-8 w-full border border-input bg-background px-2 font-mono text-xs \
+const TRACK: &str = "h-2 w-full border border-input";
+const THUMB: &str = "size-3 border border-foreground bg-card";
+const FIELD: &str = "h-9 w-full border border-input bg-background px-2 font-mono text-[13px] \
     text-foreground focus-visible:outline-none focus-visible:ring-2 \
     focus-visible:ring-ring";
 const SWATCH: &str = "size-8 shrink-0 border border-border bg-card";
 const EYEDROPPER: &str = "inline-flex h-8 w-8 items-center justify-center border \
-    border-border bg-card font-mono text-xs font-bold text-foreground \
-    hover:border-foreground hover:bg-secondary hover:text-foreground disabled:opacity-40";
+    border-border bg-card font-mono text-[13px] font-bold text-foreground \
+    hover:border-foreground hover:bg-secondary hover:text-foreground \
+    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring \
+    disabled:pointer-events-none disabled:border-border disabled:bg-muted \
+    disabled:text-muted-foreground";
 
 fn color_value_text(color: Hsla) -> SharedString {
     SharedString::from(color.to_hex())

@@ -14,6 +14,7 @@ import {
   Text,
   UrlScheme,
   View,
+  windowSize,
 } from "nsh";
 import { Window } from "nsh/desktop";
 import brandIcon from "./icon.png";
@@ -44,6 +45,27 @@ const galleryTheme = signal<GalleryTheme>("ascii");
 
 function galleryThemeLabel(theme: GalleryTheme) {
   return theme === "ascii" ? "ASCII" : theme === "monochrome" ? "Mono" : "Amber";
+}
+
+function modKeyLabel() {
+  return platform.idiom === "terminal" || platform.os !== "macos" ? "CTRL" : "CMD";
+}
+
+function isTerminal() {
+  return platform.idiom === "terminal";
+}
+
+// In the TUI, `windowSize().width` is in points: the in-memory terminal and
+// the desktop host both measure a Cell as 8 points wide by default. 90
+// columns is 720pt and 120 columns is 960pt. Keep the navigation bar at 90
+// columns, but show the sidebar only at 120 columns so 100-column detail
+// pages keep the full width for wrapped prose and live previews.
+function terminalWide() {
+  return windowSize().width >= 720;
+}
+
+function terminalSidebar() {
+  return windowSize().width >= 960;
 }
 import {
   catalog,
@@ -147,9 +169,10 @@ function CodeBlock(props: {
   language?: CodeLanguage;
 }) {
   const copied = signal(false);
+  const terminal = isTerminal();
   return (
     <View class="w-full overflow-hidden border border-border bg-card">
-      <View class="h-8 flex-row items-center justify-between border-b border-border bg-muted px-3">
+      <View class={`${terminal ? "h-7" : "h-8"} flex-row items-center justify-between border-b border-border bg-muted px-3`}>
         <Text class="font-mono text-[11px] font-bold tracking-[0.18em] text-muted-foreground">
           {props.label}
         </Text>
@@ -162,7 +185,7 @@ function CodeBlock(props: {
           }}
         />
       </View>
-      <View class="p-4">
+      <View class={terminal ? "p-2" : "p-4"}>
         <CodeLines code={props.children} language={props.language} />
       </View>
     </View>
@@ -170,13 +193,18 @@ function CodeBlock(props: {
 }
 
 function Feature(props: { glyph: string; title: string; children: string }) {
+  const terminal = isTerminal();
   return (
-    <View class="min-w-[220px] flex-1 gap-3 border border-border bg-card p-5">
-      <View class="h-9 w-9 items-center justify-center border border-border bg-card">
+    <View class={`${terminal ? "w-full gap-1 border border-border bg-card p-2" : "min-w-[220px] flex-1 gap-3 border border-border bg-card p-5"}`}>
+      <View class={`${terminal ? "h-6 w-6" : "h-9 w-9"} items-center justify-center border border-border bg-card`}>
         <Text class="font-mono text-xs font-bold text-foreground">{props.glyph}</Text>
       </View>
       <Text class="font-mono text-sm font-bold">{props.title}</Text>
-      <Muted>{props.children}</Muted>
+      {terminal ? (
+        <Text class="font-mono text-[11px] leading-relaxed text-muted-foreground">{props.children}</Text>
+      ) : (
+        <Muted>{props.children}</Muted>
+      )}
     </View>
   );
 }
@@ -194,24 +222,24 @@ function ComponentCard(props: {
           props.hidden ? "hidden" : ""
         }`}
       >
-        <View class="flex-row items-center justify-between gap-3 border-b border-border px-3 py-2">
+        <View class="flex-row items-center justify-between gap-2 border-b border-border px-2 py-1.5">
           <View
             class="flex-row items-center gap-2 cursor-pointer"
             role="button"
             accessibilityLabel={`Open ${props.item.title}`}
             onPress={props.onOpen}
           >
-            <Text class="font-display text-base font-bold tracking-tight text-foreground">
+            <Text class="font-mono text-sm font-bold tracking-tight text-foreground">
               {props.item.title}
             </Text>
             <Text class="font-mono text-[11px] font-bold tracking-[0.16em] text-muted-foreground">
-              {props.item.family}
+              {props.item.family.toUpperCase()}
             </Text>
           </View>
           <Button label="Open" size="sm" variant="ascii" onPress={props.onOpen} />
         </View>
         <ComponentPreviewTerminal item={props.item} index={props.index} />
-        <View class="p-3">
+        <View class="px-2 py-1.5">
           <Muted class="text-xs leading-relaxed">{props.item.description}</Muted>
         </View>
       </View>
@@ -259,7 +287,7 @@ function SideItem(props: {
   });
   return (
     <View
-      class={`cursor-pointer flex-row items-center px-3 py-1.5 ${
+      class={`cursor-pointer focus:bg-muted focus:text-foreground flex-row items-center px-3 py-1.5 ${
         props.active
           ? "border-l border-primary bg-sidebar-accent text-foreground"
           : "border-l border-transparent text-muted-foreground hover:text-foreground"
@@ -267,6 +295,7 @@ function SideItem(props: {
       role="button"
       accessibilityLabel={props.label}
       accessibilityState={{ selected: props.active }}
+      focusable
       ref={(view) => {
         node.current = view;
       }}
@@ -289,18 +318,22 @@ function Sidebar(props: {
   mobile?: boolean;
 }) {
   const isRoute = (route: Route) => props.route() === route;
+  const terminal = isTerminal();
+  const visibility = props.mobile
+    ? "flex h-[480px] w-full min-h-0"
+    : terminal
+      ? terminalSidebar()
+        ? "flex w-[200px] flex-none border-r"
+        : "hidden"
+      : "hidden xl:flex w-[228px] flex-none border-r";
   return (
     <View
-      class={`${
-        props.mobile
-          ? "flex h-[480px] w-full min-h-0"
-          : "hidden xl:flex w-[228px] flex-none border-r"
-      } flex-col border-sidebar-border bg-sidebar text-sidebar-foreground ${
+      class={`${visibility} flex-col border-sidebar-border bg-sidebar text-sidebar-foreground ${
         props.mobile ? "bg-popover text-popover-foreground" : ""
       }`}
     >
       <Scroll class="flex-1">
-        <View class="gap-6 px-3 py-5">
+        <View class={`${terminal ? "gap-3 px-2 py-2" : "gap-6 px-3 py-5"}`}>
           <View class="gap-0.5">
             <SideItem label="Home" active={isRoute("intro")} onChange={props.onIntro} />
             <SideItem label="All components" active={isRoute("components")} onChange={props.onComponents} />
@@ -309,7 +342,9 @@ function Sidebar(props: {
 
           {families.map((family) => (
             <View class="gap-0.5">
-              <Text class="px-3 pb-1.5 font-mono text-[10px] font-bold tracking-[0.2em] text-muted-foreground">
+              <Text
+                class={`${terminal ? "px-2 pb-0.5 text-[10px]" : "px-3 pb-1.5"} font-mono font-bold tracking-[0.2em] text-muted-foreground`}
+              >
                 {family}
               </Text>
               {shownPages
@@ -329,6 +364,38 @@ function Sidebar(props: {
   );
 }
 
+function HeaderLink(props: {
+  label: string;
+  selected: boolean;
+  terminal: boolean;
+  onPress: () => void;
+}) {
+  return (
+    <View
+      class={`cursor-pointer focus:bg-muted focus:text-foreground ${
+        props.terminal ? "px-1.5 py-1" : "px-3 py-2"
+      } ${
+        props.selected
+          ? "border-b border-primary text-foreground"
+          : "text-muted-foreground hover:text-foreground"
+      }`}
+      role="button"
+      accessibilityLabel={props.label}
+      accessibilityState={{ selected: props.selected }}
+      focusable
+      onPress={props.onPress}
+    >
+      <Text class={`font-mono ${props.terminal ? "text-[11px]" : "text-xs"} font-bold`}>
+        {props.label}
+      </Text>
+    </View>
+  );
+}
+
+function variantCountLabel(count: number) {
+  return count === 1 ? "1 variant" : `${count} variants`;
+}
+
 function Header(props: {
   route: () => Route;
   onIntro: () => void;
@@ -342,6 +409,86 @@ function Header(props: {
   onPalette: () => void;
 }) {
   const inComponents = () => props.route() === "components" || props.route() === "component";
+
+  if (isTerminal()) {
+    const wide = terminalWide();
+    const nav = (
+      <View class="flex-row items-center">
+        <HeaderLink label="Home" selected={props.route() === "intro"} terminal onPress={props.onIntro} />
+        <HeaderLink label="Components" selected={inComponents()} terminal onPress={props.onComponents} />
+        <HeaderLink label="Icons" selected={props.route() === "icons"} terminal onPress={props.onIcons} />
+        <HeaderLink label="Motion" selected={props.route() === "motion"} terminal onPress={props.onMotion} />
+        <HeaderLink label="Blocks" selected={props.route() === "blocks"} terminal onPress={props.onBlocks} />
+      </View>
+    );
+    return (
+      <View class="h-5 flex-none flex-row items-center gap-1.5 border-b border-border bg-background px-2">
+        <View
+          class="flex-row items-center gap-1.5 cursor-pointer focus:bg-muted focus:text-foreground"
+          role="button"
+          accessibilityLabel="NSH Glyph home"
+          focusable
+          onPress={props.onIntro}
+        >
+          <Text class="font-mono text-sm font-bold text-primary" accessibilityElementsHidden>▚</Text>
+          <Text class="font-mono text-xs font-bold tracking-tight">NSH</Text>
+          <Text class="font-mono text-[11px] font-bold tracking-[0.18em] text-muted-foreground">ASCII</Text>
+        </View>
+
+        {wide ? nav : null}
+
+        <View class="flex-1" />
+
+        <View
+          class={`${
+            wide ? "flex h-4 w-[196px]" : "flex h-4 max-w-[196px] flex-1 justify-center"
+          } cursor-pointer flex-row items-center gap-1.5 border border-border bg-card px-1.5 focus:border-primary focus:bg-muted hover:border-foreground`}
+          role="button"
+          accessibilityLabel="Search components"
+          focusable
+          onPress={props.onSearch}
+        >
+          <Text class="font-mono text-[11px] text-muted-foreground">/</Text>
+          {wide ? (
+            <>
+              <Text class="font-mono text-[11px] text-muted-foreground">Search...</Text>
+              <View class="flex-1" />
+              <Text class="font-mono text-[11px] font-bold text-foreground">
+                {`${modKeyLabel()}+K`}
+              </Text>
+            </>
+          ) : (
+            <Text class="font-mono text-[11px] text-muted-foreground">{`${modKeyLabel()}+K`}</Text>
+          )}
+        </View>
+
+        <View
+          class="h-4 cursor-pointer flex-row items-center justify-center gap-1 border border-border bg-card px-1.5 focus:border-primary focus:bg-muted hover:border-foreground"
+          role="button"
+          accessibilityLabel="GitHub repository"
+          focusable
+          onPress={() => {
+            void openUrl(REPO_URL);
+          }}
+        >
+          <Text class="font-mono text-[11px] font-medium">{wide ? "GitHub" : "GH"}</Text>
+        </View>
+
+        <Button
+          label={galleryThemeLabel(galleryTheme())}
+          accessibilityLabel="Cycle theme palette"
+          size="xs"
+          variant="ghost"
+          onPress={props.onPalette}
+        />
+        {wide ? (
+          <Button label={isDark() ? "Light" : "Dark"} size="xs" variant="outline" onPress={props.onTheme} />
+        ) : null}
+        {!wide ? <Button label="Menu" size="xs" variant="outline" onPress={props.onMenu} /> : null}
+      </View>
+    );
+  }
+
   return (
     <View class="h-14 flex-none flex-row items-center gap-2 border-b border-border bg-background px-3 sm:gap-4 sm:px-6">
       <View
@@ -426,7 +573,7 @@ function Header(props: {
         <PixelIcon name="search" size="xs" tone="muted" />
         <Text class="font-mono text-[11px] text-muted-foreground">Search...</Text>
         <View class="flex-1" />
-        <Kbd label="CMD" />
+        <Kbd label={modKeyLabel()} />
         <Kbd label="K" />
       </View>
       <View
@@ -547,6 +694,191 @@ function IntroPage(props: {
     "folder",
     "check",
   ];
+
+  if (isTerminal()) {
+    const wide = terminalWide();
+    const twoCol = wide ? "grid grid-cols-2 gap-3" : "flex-col gap-3";
+    return (
+      <DraftingSheet maxWidth="">
+        <View class="gap-1.5 border-b border-border px-3 py-2">
+          <View class="flex-row flex-wrap items-baseline justify-between gap-2">
+            <Text class="font-mono text-xs font-bold tracking-[0.18em] text-primary">
+              :: NSH GLYPH
+            </Text>
+            <Text class="font-mono text-[11px] text-muted-foreground">
+              {`${catalog.length} components · ${PIXEL_ICON_CATALOG.length} icons`}
+            </Text>
+          </View>
+          <Text
+            role="header"
+            accessibilityLevel={1}
+            class="font-mono text-base font-bold tracking-tight text-foreground"
+          >
+            Native UI components for Rust and TSX.
+          </Text>
+          <Text class="font-mono text-[11px] leading-relaxed text-muted-foreground">
+            {`${catalog.length} square-edged components and ${PIXEL_ICON_CATALOG.length} pixel icons built on NSH 0.10. Write once in Rust, then use from Rust or TSX with generated types.`}
+          </Text>
+          <View class="flex-row flex-wrap items-center gap-2 pt-1">
+            <Button label="Browse components" size="sm" onPress={props.onComponents} />
+            <Button
+              label={`Browse ${PIXEL_ICON_CATALOG.length} icons`}
+              size="sm"
+              variant="outline"
+              onPress={props.onIcons}
+            />
+          </View>
+        </View>
+
+        <View class="gap-2 px-3 py-2">
+          <View class="flex-row flex-wrap items-center justify-between gap-2">
+            <View class="gap-0.5">
+              <Text class="font-mono text-xs font-bold tracking-[0.14em] text-foreground">
+                :: INTERACTIVE EXAMPLES
+              </Text>
+              <Text class="font-mono text-[11px] text-muted-foreground">
+                Real components rendered by the Rust module. Try them directly.
+              </Text>
+            </View>
+            <Button label="All components" size="sm" variant="outline" onPress={props.onComponents} />
+          </View>
+
+          <View class={twoCol}>
+            <View class="w-full justify-between gap-2 border border-border bg-card p-2">
+              <View class="flex-row items-center justify-between gap-2">
+                <Text class="font-mono text-xs font-bold text-foreground">Audio mixer</Text>
+                <Badge label={outputOn() ? "Active" : "Muted"} variant={outputOn() ? "accent" : "outline"} />
+              </View>
+
+              <View class="gap-2">
+                <View class="flex-row items-end justify-between gap-2">
+                  <DotDigits value={`${String(Math.round(volume())).padStart(2, "0")}%`} />
+                  <Text class="font-mono text-[11px] text-muted-foreground">Output</Text>
+                </View>
+                <AsciiMeter
+                  value={Math.round(volume())}
+                  width={wide ? 24 : 16}
+                  accessibilityLabel="Output level"
+                />
+                <Slider
+                  value={volume()}
+                  min={0}
+                  max={100}
+                  accessibilityLabel="Output volume"
+                  onChange={(event) => {
+                    const next = Array.isArray(event.value) ? event.value[0] : event.value;
+                    volume.set(next);
+                  }}
+                />
+              </View>
+
+              <View class="gap-2 border-t border-border pt-2">
+                <View class="flex-row items-center justify-between gap-2">
+                  <Text class="font-mono text-xs font-medium">Main output</Text>
+                  <Switch
+                    checked={outputOn()}
+                    accessibilityLabel="Main output"
+                    onCheckedChange={(event) => outputOn.set(event.checked)}
+                  />
+                </View>
+                <View class="flex-row items-center justify-between gap-2">
+                  <Text class="font-mono text-xs font-medium">Direct monitor</Text>
+                  <Switch
+                    checked={monitorOn()}
+                    accessibilityLabel="Direct monitor"
+                    onCheckedChange={(event) => monitorOn.set(event.checked)}
+                  />
+                </View>
+              </View>
+            </View>
+
+            <View class="w-full justify-between gap-2 border border-border bg-card p-2">
+              <Text class="font-mono text-xs font-bold text-foreground">Sign in</Text>
+
+              <View class="gap-2">
+                <View class="gap-1">
+                  <Text class="font-mono text-[11px] text-muted-foreground">Email</Text>
+                  <Input
+                    value={email()}
+                    placeholder="you@example.com"
+                    accessibilityLabel="Email"
+                    onChange={(event) => email.set(event.value)}
+                  />
+                </View>
+                <View class="gap-1">
+                  <Text class="font-mono text-[11px] text-muted-foreground">Password</Text>
+                  <Input defaultValue="correct-horse" masked accessibilityLabel="Password" />
+                </View>
+                <Checkbox
+                  checked={rememberMe()}
+                  label="Keep me signed in"
+                  onCheckedChange={(event) => rememberMe.set(event.checked)}
+                />
+              </View>
+
+              <Button
+                label="Continue"
+                class="w-full"
+                onPress={() => showToast("Signed in", `Welcome back, ${email() || "guest"}.`, "success")}
+              />
+            </View>
+
+            <View class="w-full justify-between gap-2 border border-border bg-card p-2">
+              <View class="gap-1">
+                <View class="flex-row items-center justify-between gap-2">
+                  <Text class="font-mono text-xs font-bold text-foreground">Pixel icons</Text>
+                  <Text class="font-mono text-[11px] text-muted-foreground">
+                    {String(PIXEL_ICON_CATALOG.length)}
+                  </Text>
+                </View>
+                <Text class="font-mono text-[11px] leading-relaxed text-muted-foreground">
+                  Bundled Pixelarticons SVGs rendered natively with theme-aware tones.
+                </Text>
+              </View>
+
+              <View class="gap-2">
+                <View class="flex-row flex-wrap gap-1.5">
+                  {homeIcons.map((name) => (
+                    <View class="h-6 w-6 items-center justify-center border border-border bg-background">
+                      <PixelIcon name={name} size="sm" />
+                    </View>
+                  ))}
+                </View>
+                <View class="flex-row flex-wrap gap-2">
+                  <Button label="Open icon catalog" size="sm" variant="outline" onPress={props.onIcons} />
+                </View>
+              </View>
+            </View>
+
+            <View class="w-full gap-2 border border-border bg-card p-2">
+              <Text class="font-mono text-xs font-bold tracking-[0.14em] text-foreground">
+                :: QUICKSTART
+              </Text>
+              <Text class="font-mono text-[11px] text-muted-foreground">
+                Add the crate to a Rust project or an NSH TSX app.
+              </Text>
+              <View class={twoCol}>
+                <View class="w-full">
+                  <CodeBlock label="Rust" language="rust">{`cargo add nsh-glyph
+
+use nsh_glyph as ui;
+
+ui::button("Save changes")`}</CodeBlock>
+                </View>
+                <View class="w-full">
+                  <CodeBlock label="TSX" language="tsx">{`nsh add nsh-glyph
+
+import { Button } from "nsh-glyph";
+
+<Button label="Save changes" />`}</CodeBlock>
+                </View>
+              </View>
+            </View>
+          </View>
+        </View>
+      </DraftingSheet>
+    );
+  }
 
   return (
     <DraftingSheet maxWidth="max-w-[1120px]">
@@ -721,57 +1053,103 @@ function ComponentsPage(props: {
   onComponent: (item: CatalogEntry) => void;
   onIntro: () => void;
 }) {
+  const terminal = platform.idiom === "terminal";
+  const familyCount = (family: string) =>
+    family === "All"
+      ? catalog.length
+      : catalog.filter((item) => item.family === family).length;
   return (
-    <DraftingSheet maxWidth="max-w-[1120px]">
-      <View class="gap-8 px-6 py-8 sm:px-8 lg:px-10 lg:py-10">
-        <View class="gap-3">
-          <Text role="header" accessibilityLevel={1} class="font-display text-3xl font-bold tracking-tight sm:text-4xl">
-            Components
-          </Text>
-          <Muted class="max-w-[640px]">
-            {platform.idiom === "terminal"
-              ? `${catalog.length} Rust-first components across ${families.length} families, rendered live in the terminal's Cell dialect. Open any component for its full demo and API.`
-              : `${catalog.length} Rust-first components across ${families.length} families. Select any component to inspect its live demo and API.`}
-          </Muted>
-          {platform.idiom === "terminal" ? (
+    <DraftingSheet maxWidth={terminal ? "" : "max-w-[1120px]"}>
+      {terminal ? (
+        <View class="gap-1.5 border-b border-border px-3 py-2">
+          <View class="flex-row flex-wrap items-center justify-between gap-2">
+            <View class="flex-row items-baseline gap-2">
+              <Text
+                role="header"
+                accessibilityLevel={1}
+                class="font-mono text-sm font-bold tracking-[0.18em] text-foreground"
+              >
+                :: COMPONENTS
+              </Text>
+              <Text class="font-mono text-[11px] text-muted-foreground">
+                {`${props.filter() === "All" ? catalog.length : familyCount(props.filter())} / ${catalog.length} · ${families.length} families`}
+              </Text>
+            </View>
             <Text
               role="header"
               accessibilityLevel={2}
-              class="font-mono text-xs font-bold text-primary"
+              class="font-mono text-[11px] font-bold tracking-[0.16em] text-primary"
               testID="tui-preview-heading"
             >
               TUI component previews
             </Text>
-          ) : null}
+          </View>
+          <Text class="font-mono text-[11px] text-muted-foreground">
+            {`${catalog.length} Rust-first components across ${families.length} families, rendered live in the terminal's Cell dialect. Open any component for its full demo and API.`}
+          </Text>
         </View>
+      ) : (
+        <View class="gap-8 px-6 py-8 sm:px-8 lg:px-10 lg:py-10">
+          <View class="gap-3">
+            <Text role="header" accessibilityLevel={1} class="font-display text-3xl font-bold tracking-tight sm:text-4xl">
+              Components
+            </Text>
+            <Muted class="max-w-[640px]">
+              {`${catalog.length} Rust-first components across ${families.length} families. Select any component to inspect its live demo and API.`}
+            </Muted>
+          </View>
 
-        <View class="flex-row flex-wrap gap-1.5 border-y border-border py-3">
+          <View class="flex-row flex-wrap gap-1.5 border-y border-border py-3">
+            {["All", ...families].map((family) => (
+              <View
+                class={`cursor-pointer px-2.5 py-1.5 ${
+                  props.filter() === family
+                    ? "border border-primary bg-primary text-primary-foreground"
+                    : "border border-border bg-card text-muted-foreground hover:text-foreground"
+                }`}
+                role="button"
+                accessibilityLabel={`Filter ${family}`}
+                accessibilityState={{ selected: props.filter() === family }}
+                onPress={() => props.onFilter(family)}
+              >
+                <Text class="font-mono text-xs font-medium">
+                  {family === "All" ? `All (${catalog.length})` : family}
+                </Text>
+              </View>
+            ))}
+          </View>
+        </View>
+      )}
+
+      {terminal ? (
+        <View class="flex-row flex-wrap gap-1.5 border-b border-border px-3 py-2">
           {["All", ...families].map((family) => (
             <View
-              class={`cursor-pointer px-2.5 py-1.5 ${
+              class={`cursor-pointer px-2 py-1 focus:bg-muted focus:text-foreground ${
                 props.filter() === family
                   ? "border border-primary bg-primary text-primary-foreground"
-                  : "border border-border bg-card text-muted-foreground hover:text-foreground"
+                  : "border border-border bg-card text-muted-foreground"
               }`}
               role="button"
               accessibilityLabel={`Filter ${family}`}
               accessibilityState={{ selected: props.filter() === family }}
+              focusable
               onPress={() => props.onFilter(family)}
             >
-              <Text class="font-mono text-xs font-medium">
-                {family === "All" ? `All (${catalog.length})` : family}
+              <Text class="font-mono text-[11px] font-medium">
+                {`${family === "All" ? "All" : family.toUpperCase()} ${familyCount(family)}`}
               </Text>
             </View>
           ))}
         </View>
-      </View>
+      ) : null}
 
       <DraftingBand />
 
       <View
         class={
-          platform.idiom === "terminal"
-            ? "flex-col gap-4 px-6 py-8 sm:px-8 lg:px-10"
+          terminal
+            ? "grid grid-cols-1 gap-2 px-2 py-2 xl:grid-cols-2"
             : "flex-row flex-wrap gap-4 px-6 py-8 sm:px-8 lg:px-10"
         }
       >
@@ -792,46 +1170,76 @@ function ApiPanel(props: { name: string }) {
   const propsAndEvents = apiByComponent[props.name] ?? [];
   const properties = propsAndEvents.filter((entry) => !entry.event);
   const events = propsAndEvents.filter((entry) => entry.event);
+  const terminal = isTerminal();
   const list = (entries: typeof propsAndEvents, empty: string) =>
     entries.length ? (
       entries.map((entry) => (
-        <View class="gap-1 border-t border-border p-3">
+        <View class={`gap-1 border-t border-border ${terminal ? "px-2 py-1.5" : "p-3"}`}>
           <View class="flex-row flex-wrap items-center justify-between gap-2">
             <Text class="font-mono text-xs font-bold">{entry.name}</Text>
             <Badge label={entry.event ? "event" : "prop"} variant="outline" />
           </View>
           <Text class="font-mono text-[11px] text-muted-foreground">{entry.type}</Text>
-          {entry.doc ? <Muted>{entry.doc}</Muted> : null}
+          {entry.doc ? (
+            terminal ? (
+              <Text class="font-mono text-[11px] leading-relaxed text-muted-foreground">{entry.doc}</Text>
+            ) : (
+              <Muted>{entry.doc}</Muted>
+            )
+          ) : null}
         </View>
       ))
     ) : (
-      <Muted class="p-3">{empty}</Muted>
+      terminal ? (
+        <Text class="px-2 py-1.5 font-mono text-[11px] text-muted-foreground">{empty}</Text>
+      ) : (
+        <Muted class="p-3">{empty}</Muted>
+      )
     );
 
   return (
-    <View class="flex-row flex-wrap gap-5">
-      <View class="min-w-0 flex-[2] basis-full border border-border bg-card lg:basis-[340px]">
-        <View class="flex-row items-center justify-between gap-2 bg-muted p-3">
+    <View class={terminal ? "flex-col gap-3" : "flex-row flex-wrap gap-5"}>
+      <View
+        class={
+          terminal
+            ? "w-full border border-border bg-card"
+            : "min-w-0 flex-[2] basis-full border border-border bg-card lg:basis-[340px]"
+        }
+      >
+        <View class={`flex-row items-center justify-between gap-2 bg-muted ${terminal ? "px-2 py-1.5" : "p-3"}`}>
           <Text class="font-mono text-xs font-bold">PROPS</Text>
           <Badge label={String(properties.length)} variant="outline" />
         </View>
         {list(properties, "No component-specific props in the generated declarations.")}
       </View>
 
-      <View class="min-w-0 flex-1 basis-full gap-3 lg:basis-[260px]">
+      <View
+        class={
+          terminal
+            ? "w-full gap-3"
+            : "min-w-0 flex-1 basis-full gap-3 lg:basis-[260px]"
+        }
+      >
         <View class="border border-border bg-card">
-          <View class="flex-row items-center justify-between gap-2 bg-muted p-3">
+          <View class={`flex-row items-center justify-between gap-2 bg-muted ${terminal ? "px-2 py-1.5" : "p-3"}`}>
             <Text class="font-mono text-xs font-bold">EVENTS</Text>
             <Badge label={String(events.length)} variant="outline" />
           </View>
           {list(events, "No component-specific events in the generated declarations.")}
         </View>
-        <View class="border border-border bg-card p-4">
+        <View class={`border border-border bg-card ${terminal ? "p-2" : "p-4"}`}>
           <Text class="font-mono text-xs font-bold">Accessibility</Text>
-          <Muted class="mt-2">
-            Roles, names, focus and keyboard behavior come from NSH. Decorative ASCII stays out of
-            the reading order, and every interactive state also has a text or glyph signal.
-          </Muted>
+          {terminal ? (
+            <Text class="mt-1 font-mono text-[11px] leading-relaxed text-muted-foreground">
+              Roles, names, focus and keyboard behavior come from NSH. Decorative ASCII stays out of
+              the reading order, and every interactive state also has a text or glyph signal.
+            </Text>
+          ) : (
+            <Muted class="mt-2">
+              Roles, names, focus and keyboard behavior come from NSH. Decorative ASCII stays out of
+              the reading order, and every interactive state also has a text or glyph signal.
+            </Muted>
+          )}
         </View>
       </View>
     </View>
@@ -859,6 +1267,200 @@ function ComponentPage(props: {
   };
   const variants = () => familyMembers(family());
   const activeVariant = () => item().id;
+  const terminal = isTerminal();
+
+  if (terminal) {
+    return (
+      <DraftingSheet maxWidth="">
+        <View class="gap-2 px-3 py-2">
+          <View class="gap-1.5">
+            <View class="flex-row flex-wrap items-baseline justify-between gap-2">
+              <Text
+                class="w-fit cursor-pointer font-mono text-[11px] text-muted-foreground focus:bg-muted focus:text-foreground hover:text-foreground"
+                testID="component-breadcrumb-link"
+                role="button"
+                accessibilityLabel="Components"
+                focusable
+                onPress={props.onComponents}
+              >
+                {`:: Components / ${item().family}`}
+              </Text>
+              <Text class="font-mono text-[11px] text-muted-foreground">
+                {`${item().family} · ${family().title}`}
+              </Text>
+            </View>
+            <Text
+              role="header"
+              accessibilityLevel={1}
+              class="font-mono text-sm font-bold tracking-[0.14em] text-foreground"
+            >
+              {family().title}
+            </Text>
+            <Text class="font-mono text-[11px] leading-relaxed text-muted-foreground">
+              {item().id === family().id
+                ? item().description
+                : `${item().title} — ${item().description}`}
+            </Text>
+
+            {variants().length > 1 ? (
+              <View
+                role="tablist"
+                accessibilityLabel="Component variants"
+                class="flex-row flex-wrap gap-1 pt-1"
+              >
+                {variants().map((variant) => {
+                  const active = variant.id === activeVariant();
+                  return (
+                    <View
+                      role="tab"
+                      accessibilityLabel={`Variant ${variant.title}`}
+                      accessibilityState={{ selected: active }}
+                      class={`cursor-pointer px-1.5 py-0.5 font-mono text-[11px] ${
+                        active
+                          ? "border border-primary bg-primary font-bold text-primary-foreground"
+                          : "border border-border bg-card text-muted-foreground hover:text-foreground"
+                      }`}
+                      onPress={() => props.onComponent(variant)}
+                      captureKeys="all"
+                      onKeyDown={(event) => {
+                        if (!active) return;
+                        const up = event.key === "ArrowUp" || event.key === "ArrowLeft";
+                        const down = event.key === "ArrowDown" || event.key === "ArrowRight";
+                        if (!up && !down) return;
+                        const current = variants().findIndex((entry) => entry.id === activeVariant());
+                        const delta = up ? -1 : 1;
+                        const nextVariant = variants()[(current + delta + variants().length) % variants().length];
+                        if (nextVariant) props.onComponent(nextVariant);
+                      }}
+                    >
+                      <Text class="font-mono text-[11px] font-medium">
+                        {variant.title}
+                      </Text>
+                    </View>
+                  );
+                })}
+              </View>
+            ) : null}
+          </View>
+
+          <View
+            class="flex-row items-center gap-4 border-b border-border"
+            role="tablist"
+            accessibilityLabel="Component documentation"
+          >
+            {(["preview", "usage", "api"] as DetailTab[]).map((tab) => (
+              <View
+                role="tab"
+                class={`cursor-pointer pb-1.5 ${
+                  props.tab() === tab
+                    ? "border-b-2 border-primary text-foreground"
+                    : "border-b-2 border-transparent text-muted-foreground hover:text-foreground"
+                }`}
+                accessibilityLabel={`${tab === "preview" ? "Preview" : tab === "usage" ? "Usage" : "API"} tab`}
+                accessibilityState={{ selected: props.tab() === tab }}
+                onPress={() => props.onTab(tab)}
+                captureKeys="all"
+                onKeyDown={(event) => {
+                  if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
+                  const tabs: DetailTab[] = ["preview", "usage", "api"];
+                  const current = tabs.indexOf(props.tab());
+                  const nextTab =
+                    event.key === "Home"
+                      ? tabs[0]
+                      : event.key === "End"
+                        ? tabs[tabs.length - 1]
+                        : tabs[(current + (event.key === "ArrowLeft" ? -1 : 1) + tabs.length) % tabs.length];
+                  props.onTab(nextTab);
+                }}
+              >
+                <Text class="font-mono text-xs font-bold">
+                  {`[${props.tab() === tab ? "x" : " "}] ${tab === "preview" ? "Preview" : tab === "usage" ? "Usage" : "API"}`}
+                </Text>
+              </View>
+            ))}
+          </View>
+
+          <View class="flex-row flex-wrap items-center gap-x-4 gap-y-1 border border-border bg-card px-2 py-1.5">
+            <Text class="font-mono text-[11px] font-bold tracking-[0.14em] text-primary">
+              :: TUI CONTRACT
+            </Text>
+            <Text class="font-mono text-[11px] text-muted-foreground">
+              {`${family().title} · ${variantCountLabel(variants().length)}`}
+            </Text>
+          </View>
+          <View class="flex-row flex-wrap items-center gap-x-4 gap-y-1 px-1">
+            <Text class="font-mono text-[11px] text-muted-foreground">Cells 8×16 · keyboard-first focus & Enter</Text>
+            <Text class="font-mono text-[11px] text-muted-foreground">semantic tokens · reduced-motion resting frame</Text>
+          </View>
+
+          {props.tab() === "preview" ? (
+            <View class="min-h-[260px] w-full gap-3" testID="component-preview">
+              <ComponentDemo name={() => item().name} />
+            </View>
+          ) : props.tab() === "usage" ? (
+            <View class="gap-3">
+              <CodeBlock label={`${item().name}.tsx`} language="tsx">
+                {usageFor(item().name)}
+              </CodeBlock>
+              <CodeBlock label="Install" language="shell">{`cargo add nsh-glyph\n\nnsh add nsh-glyph`}</CodeBlock>
+            </View>
+          ) : (
+            <ApiPanel name={item().name} />
+          )}
+          <View class="flex-row flex-wrap items-center gap-x-3 gap-y-1 border-t border-border px-1 pt-1.5">
+            <Text class="font-mono text-[11px] text-muted-foreground">
+              {`${item().name} · ${family().title} · ${item().id === family().id ? "primary variant" : "variant of " + family().title}`}
+            </Text>
+            <Text class="font-mono text-[11px] text-muted-foreground">
+              {`${props.tab() === "preview" ? "Live example in Cells · " : props.tab() === "usage" ? "Usage source · " : "Generated API · "}Tab focus · Enter open · ${modKeyLabel()}+K search`}
+            </Text>
+          </View>
+        </View>
+
+        <View class="flex-row items-center justify-between gap-3 border-t border-border px-3 py-2">
+          {previous() ? (
+            <View
+              class="cursor-pointer gap-0.5 py-0.5 focus:bg-muted focus:text-foreground"
+              role="button"
+              accessibilityLabel={`Previous ${previous()!.title}`}
+              focusable
+              onPress={() => {
+                const target = previous();
+                if (target) props.onComponent(target);
+              }}
+            >
+              <Text class="font-mono text-[11px] text-muted-foreground">
+                {"← Previous"}
+              </Text>
+              <Text class="font-mono text-xs font-bold text-foreground">{previous()!.title}</Text>
+            </View>
+          ) : (
+            <View />
+          )}
+          {next() ? (
+            <View
+              class="cursor-pointer items-end gap-0.5 py-0.5 focus:bg-muted focus:text-foreground"
+              role="button"
+              accessibilityLabel={`Next ${next()!.title}`}
+              focusable
+              onPress={() => {
+                const target = next();
+                if (target) props.onComponent(target);
+              }}
+            >
+              <Text class="font-mono text-[11px] text-muted-foreground">
+                {"Next →"}
+              </Text>
+              <Text class="font-mono text-xs font-bold text-foreground">{next()!.title}</Text>
+            </View>
+          ) : (
+            <View />
+          )}
+        </View>
+      </DraftingSheet>
+    );
+  }
+
   return (
     <DraftingSheet maxWidth="max-w-[1080px]">
       <View class="gap-8 px-6 py-8 sm:px-8 lg:px-10 lg:py-10">
@@ -1028,6 +1630,65 @@ function ComponentPage(props: {
 }
 
 function Footer(props: { onIntro: () => void; onComponents: () => void; onIcons: () => void }) {
+  if (isTerminal()) {
+    const showDescription = terminalWide();
+    return (
+      <View class="w-full border-t border-border bg-card px-3 py-1.5">
+        <View class="flex-row flex-wrap items-center justify-between gap-2">
+          <View class="flex-row items-center gap-2">
+            <Text class="font-mono text-[11px] font-bold text-foreground">NSH GLYPH</Text>
+            {showDescription ? (
+              <Text class="font-mono text-[11px] text-muted-foreground">
+                Native UI components for Rust and TSX on NSH 0.10.
+              </Text>
+            ) : null}
+          </View>
+          <View class="flex-row items-center gap-3">
+            <Text
+              class="cursor-pointer font-mono text-[11px] text-muted-foreground focus:bg-muted focus:text-foreground hover:text-foreground"
+              role="button"
+              accessibilityLabel="Home"
+              focusable
+              onPress={props.onIntro}
+            >
+              Home
+            </Text>
+            <Text
+              class="cursor-pointer font-mono text-[11px] text-muted-foreground focus:bg-muted focus:text-foreground hover:text-foreground"
+              role="button"
+              accessibilityLabel="Components"
+              focusable
+              onPress={props.onComponents}
+            >
+              Components
+            </Text>
+            <Text
+              class="cursor-pointer font-mono text-[11px] text-muted-foreground focus:bg-muted focus:text-foreground hover:text-foreground"
+              role="button"
+              accessibilityLabel="Pixel Icons"
+              focusable
+              onPress={props.onIcons}
+            >
+              Pixel Icons
+            </Text>
+            <View
+              class="cursor-pointer flex-row items-center gap-1 text-muted-foreground"
+              role="button"
+              accessibilityLabel="GitHub repository"
+              focusable
+              onPress={() => {
+                void openUrl(REPO_URL);
+              }}
+            >
+              <Text class="font-mono text-[11px]">GitHub</Text>
+            </View>
+            <Text class="font-mono text-[11px] text-muted-foreground">MIT</Text>
+          </View>
+        </View>
+      </View>
+    );
+  }
+
   return (
     <View class="w-full border-t border-border bg-card">
       <View class="mx-auto w-full max-w-[1080px] gap-8 px-6 py-10 sm:px-10">
@@ -1130,7 +1791,14 @@ function App() {
   const mainScroll: {
     node: null | { scrollTo(options: { x?: number; y?: number; animated?: boolean }): void };
   } = { node: null };
-  keymap.bind("mod+k", () => searchOpen.update((open) => !open));
+  const toggleSearch = () => searchOpen.update((open) => !open);
+  const focusSearch = () => searchOpen.set(true);
+  keymap.bind("mod+k", toggleSearch, { overFocused: true });
+  if (platform.idiom === "terminal") {
+    // Terminals without the kitty keyboard protocol report Ctrl+K instead of
+    // Cmd+K on macOS, and a focused control can otherwise consume the key.
+    keymap.bind("ctrl+k", focusSearch, { overFocused: true });
+  }
 
   const resetScroll = () => {
     mainScroll.node?.scrollTo({ y: 0, animated: false });
@@ -1237,13 +1905,40 @@ function App() {
         );
       case "icons":
         return (
-          <DraftingSheet maxWidth="max-w-[1120px]">
-            <View class="px-6 py-8 sm:px-8 lg:px-10">
+          <DraftingSheet maxWidth={isTerminal() ? "" : "max-w-[1120px]"}>
+            <View class={isTerminal() ? "px-0 py-0" : "px-6 py-8 sm:px-8 lg:px-10"}>
               <IconsPage />
             </View>
           </DraftingSheet>
         );
       case "motion":
+        if (isTerminal()) {
+          return (
+            <DraftingSheet maxWidth="">
+              <View class="gap-1.5 border-b border-border px-2 py-2">
+                <View class="flex-row flex-wrap items-baseline justify-between gap-2">
+                  <Text
+                    role="header"
+                    accessibilityLevel={1}
+                    class="font-mono text-sm font-bold tracking-[0.16em] text-foreground"
+                  >
+                    :: MOTION LAB
+                  </Text>
+                  <Text class="font-mono text-[11px] text-muted-foreground">
+                    MOTION / INSTRUMENT LAB
+                  </Text>
+                </View>
+                <Text class="font-mono text-[11px] text-muted-foreground">
+                  Dot-field motion: one wave function, five laws, no opacity.
+                </Text>
+              </View>
+              <DraftingBand label="00 / live workbench" />
+              <View class="w-full min-w-0 px-2 py-2">
+                <Motion />
+              </View>
+            </DraftingSheet>
+          );
+        }
         return (
           <DraftingSheet maxWidth="max-w-[1120px]">
             <View class="gap-6 px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
@@ -1270,6 +1965,58 @@ function App() {
         );
       case "blocks": {
         const block = () => GALLERY_BLOCKS.find((item) => item.id === activeBlock()) ?? GALLERY_BLOCKS[0];
+        if (isTerminal()) {
+          return (
+            <DraftingSheet maxWidth="">
+              <View class="gap-1.5 border-b border-border px-2 py-2">
+                <View class="gap-1">
+                  <View class="flex-row flex-wrap items-baseline justify-between gap-2">
+                    <Text
+                      role="header"
+                      accessibilityLevel={1}
+                      class="font-mono text-sm font-bold tracking-[0.16em] text-foreground"
+                    >
+                      :: BLOCKS
+                    </Text>
+                    <Text class="font-mono text-[11px] text-muted-foreground">
+                      FULL-PAGE COMPOSITIONS
+                    </Text>
+                  </View>
+                  <Text class="font-mono text-[11px] text-muted-foreground">
+                    {block().description}
+                  </Text>
+                </View>
+                <View class="flex-row flex-wrap gap-1.5">
+                  {GALLERY_BLOCKS.map((item) => (
+                    <View
+                      class={`cursor-pointer border px-2 py-1 focus:bg-muted focus:text-foreground ${
+                        item.id === activeBlock()
+                          ? "border-primary bg-primary text-primary-foreground"
+                          : "border-border bg-card text-muted-foreground hover:text-foreground"
+                      }`}
+                      role="button"
+                      accessibilityLabel={`Block ${item.label}`}
+                      accessibilityState={{ selected: item.id === activeBlock() }}
+                      focusable
+                      onPress={() => showBlock(item.id)}
+                    >
+                      <Text class="font-mono text-[11px] font-bold">
+                        {`${item.id === activeBlock() ? "[x]" : "[ ]"} ${item.label}`}
+                      </Text>
+                    </View>
+                  ))}
+                </View>
+              </View>
+              <DraftingBand label={`${block().title} / Live block`} />
+              <View class="w-full min-w-0 bg-background">
+                {activeBlock() === "saas" ? <SaasDashboard /> : null}
+                {activeBlock() === "ai-agent" ? <AiAgentWorkspace /> : null}
+                {activeBlock() === "login" ? <LoginBlock onSwitch={() => showBlock("signup")} /> : null}
+                {activeBlock() === "signup" ? <SignupBlock onSwitch={() => showBlock("login")} /> : null}
+              </View>
+            </DraftingSheet>
+          );
+        }
         return (
           <DraftingSheet maxWidth="max-w-[1280px]">
             <View class="gap-6 px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
@@ -1320,6 +2067,24 @@ function App() {
     }
   };
 
+  const terminalStatus = () => {
+    switch (route()) {
+      case "intro":
+        return "TUI · HOME";
+      case "components":
+        return `TUI INDEX · ${catalog.length}`;
+      case "component":
+        return `TUI SPECIMEN · ${selected().title}`;
+      case "icons":
+        return "TUI · PIXEL ICONS";
+      case "motion":
+        return "TUI · MOTION LAB";
+      case "blocks":
+        return "TUI · BLOCKS";
+    }
+    return "TUI";
+  };
+
   return (
     <Window id="main" title="NSH Glyph">
       <View
@@ -1356,18 +2121,37 @@ function App() {
           ) : null}
           <Scroll
             class="min-w-0 flex-1 bg-background"
+            contentOffset={{ y: 0 }}
             ref={(node) => {
               mainScroll.node = node;
             }}
           >
             <View class="min-h-full flex-col justify-between">
-              <View class="flex-1 px-0 sm:px-4 lg:px-6" style={draftingGridStyle()}>
+              <View
+                class={isTerminal() ? "flex-1 px-0" : "flex-1 px-0 sm:px-4 lg:px-6"}
+                style={draftingGridStyle()}
+              >
                 {content}
               </View>
-              <Footer onIntro={showIntro} onComponents={showComponents} onIcons={showIcons} />
+              {!isTerminal() || route() === "intro" ? (
+                <Footer onIntro={showIntro} onComponents={showComponents} onIcons={showIcons} />
+              ) : null}
             </View>
           </Scroll>
         </View>
+        {platform.idiom === "terminal" ? (
+          <View
+            testID="tui-hint-bar"
+            class="h-8 flex-none flex-row items-center justify-between gap-2 border-t border-border bg-card px-3"
+          >
+            <Text class="font-mono text-[11px] font-bold tracking-[0.14em] text-primary">
+              {terminalStatus()}
+            </Text>
+            <Text class="font-mono text-[11px] text-muted-foreground">
+              {`Tab focus · Enter open · ${modKeyLabel()}+K search`}
+            </Text>
+          </View>
+        ) : null}
         <Toaster position="bottomRight" visibleToasts={3} />
         <Dialog open={navOpen()} onOpenChange={(event) => navOpen.set(event.open)}>
           <DialogContent>

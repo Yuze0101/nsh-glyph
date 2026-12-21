@@ -6,15 +6,15 @@ use nsh_core::prelude::*;
 
 use crate::ui::foundation::pixel_icon::{PixelIconSize, PixelIconTone, pixel_icon_inline};
 
-const ROOT: &str = "inline-flex max-w-full min-w-0 flex-row items-center gap-2 border \
-    border-border bg-card px-2 py-1 font-mono text-xs text-foreground";
-const LABEL: &str = "shrink-0 font-mono text-xs font-bold text-foreground";
+const ROOT: &str = "inline-flex max-w-full min-w-0 flex-row items-center gap-2 \
+    bg-secondary px-2 py-1 font-mono text-[13px] text-foreground";
+const LABEL: &str = "shrink-0 font-mono text-[13px] font-bold text-foreground";
 const SAVED: &str = "shrink-0 font-mono text-[11px] tabular-nums text-muted-foreground";
 const ACTION: &str = "inline-flex h-6 shrink-0 cursor-pointer flex-row items-center gap-1 \
     border-0 bg-transparent px-1 font-mono text-[11px] font-bold text-foreground \
     hover:bg-secondary hover:text-foreground focus-visible:outline-none \
-    focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-40";
-const STATUS: &str = "font-mono text-[11px] font-bold text-primary";
+    focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:text-muted-foreground";
+const STATUS: &str = "font-mono text-[11px] font-bold text-accent-foreground";
 const DISMISS: &str = "flex size-6 shrink-0 cursor-pointer items-center justify-center border-0 \
     bg-transparent text-muted-foreground hover:bg-secondary hover:text-foreground \
     focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";

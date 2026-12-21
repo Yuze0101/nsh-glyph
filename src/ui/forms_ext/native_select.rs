@@ -9,14 +9,19 @@ use crate::ui::foundation::pixel_icon::{PixelIconSize, PixelIconTone, pixel_icon
 
 const ROOT: &str = "relative inline-flex w-full min-w-40 items-center";
 const TRIGGER: &str = "flex h-9 w-full items-center justify-between border border-input \
-    bg-card px-3 font-mono text-xs font-bold text-foreground \
-    focus-within:border-ring focus-within:ring-2 focus-within:ring-ring disabled:opacity-40";
-const INVALID: &str = "border-destructive focus-within:ring-destructive";
-const INVALID_INK: &str = "border-primary focus-within:border-primary focus-within:ring-primary";
-const POPUP: &str = "min-w-48 border border-border bg-popover p-1 font-mono text-xs \
+    bg-card px-3 font-mono text-[13px] font-bold text-foreground \
+    focus-within:border-ring focus-within:ring-2 focus-within:ring-ring \
+    disabled:pointer-events-none disabled:border-border disabled:bg-muted \
+    disabled:text-muted-foreground";
+const INVALID: &str =
+    "border-destructive focus-within:border-destructive focus-within:ring-destructive";
+const INVALID_INK: &str =
+    "border-destructive focus-within:border-destructive focus-within:ring-destructive";
+const POPUP: &str = "min-w-48 border border-border bg-popover p-1 font-mono text-[13px] \
     text-popover-foreground";
-const OPTION: &str = "flex w-full items-center px-2 py-1.5 text-xs \
-    focus:bg-accent focus:text-accent-foreground disabled:opacity-40";
+const OPTION: &str = "flex w-full items-center px-2 py-1.5 text-[13px] \
+    focus:bg-accent focus:text-accent-foreground disabled:pointer-events-none \
+    disabled:bg-muted disabled:text-muted-foreground";
 const GROUP: &str = "px-2 py-1 text-[11px] font-bold \
     text-muted-foreground";
 

@@ -17,7 +17,7 @@ const EDGE_DENIED: &str = "border-l-destructive";
 const EDGE_IDLE: &str = "border-l-muted-foreground";
 const HEADER: &str = "flex min-w-0 flex-row flex-wrap items-center gap-2";
 const TITLE: &str = "min-w-0 flex-1 font-mono text-[13px] font-bold text-foreground";
-const STATUS_OK: &str = "shrink-0 font-mono text-[11px] font-bold text-primary";
+const STATUS_OK: &str = "shrink-0 font-mono text-[11px] font-bold text-accent-foreground";
 const STATUS_BAD: &str = "shrink-0 font-mono text-[11px] font-bold text-destructive";
 const STATUS_IDLE: &str = "shrink-0 font-mono text-[11px] text-muted-foreground";
 const DESCRIPTION: &str = "font-mono text-[13px] leading-relaxed text-muted-foreground";
@@ -30,7 +30,7 @@ const EVENT_NOTE: &str = "min-w-0 flex-1 text-muted-foreground";
 const ACTIONS: &str = "flex min-w-0 flex-row flex-wrap items-center gap-2 pt-0.5";
 const TEST_STATE: &str = "flex min-w-0 flex-row items-center gap-1.5 font-mono text-[11px] \
     text-muted-foreground";
-const TEST_OK: &str = "font-mono text-[11px] font-bold text-primary";
+const TEST_OK: &str = "font-mono text-[11px] font-bold text-accent-foreground";
 
 /// The notification permission state supplied by the host.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, PropEnum)]
@@ -153,10 +153,10 @@ fn status_mark(
         return ("[!]", "Not supported", STATUS_BAD);
     }
     match status {
-        PermissionStatus::NotAsked => ("[~]", "Not asked", STATUS_IDLE),
+        PermissionStatus::NotAsked => ("[i]", "Not asked", STATUS_IDLE),
         PermissionStatus::Granted => ("[OK]", "Allowed", STATUS_OK),
         PermissionStatus::Denied => ("[!]", "Denied", STATUS_BAD),
-        PermissionStatus::Disabled => ("[~]", "Off", STATUS_IDLE),
+        PermissionStatus::Disabled => ("[i]", "Off", STATUS_IDLE),
     }
 }
 
@@ -414,7 +414,7 @@ mod tests {
     fn marks_pair_with_words_not_color_alone() {
         assert_eq!(status_mark(PermissionStatus::Granted, true).0, "[OK]");
         assert_eq!(status_mark(PermissionStatus::Denied, true).0, "[!]");
-        assert_eq!(status_mark(PermissionStatus::NotAsked, true).0, "[~]");
+        assert_eq!(status_mark(PermissionStatus::NotAsked, true).0, "[i]");
         assert_eq!(status_mark(PermissionStatus::Granted, false).0, "[!]");
     }
 

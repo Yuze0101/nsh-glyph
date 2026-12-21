@@ -30,43 +30,44 @@ impl ResizableOrientation {
     }
 }
 
-const GROUP: &str = "group flex h-full min-h-0 min-w-0 w-full overflow-hidden border \
-    border-border bg-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
+const GROUP: &str = "flex h-full min-h-0 min-w-0 w-full overflow-hidden bg-background \
+    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
 const PANEL: &str = "min-h-0 min-w-0 overflow-hidden";
-const HANDLE: &str = "flex items-center justify-center bg-border group-hover:bg-primary \
-    group-hover:text-primary-foreground group-active:bg-primary \
-    group-active:text-primary-foreground";
+const HANDLE: &str = "flex items-center justify-center bg-border hover:bg-primary \
+    hover:text-primary-foreground active:bg-primary active:text-primary-foreground \
+    focus-visible:bg-primary focus-visible:text-primary-foreground";
 const THUMB: &str = "h-7 w-2 border border-border bg-card \
-    group-hover:border-primary group-hover:bg-primary group-hover:text-primary-foreground \
-    group-active:border-primary group-active:bg-primary group-active:text-primary-foreground";
-const GRIP_FRAME_VERTICAL: &str = "flex h-7 w-3.5 items-center justify-center border \
-    border-border bg-card group-hover:border-primary group-active:border-primary";
-const GRIP_FRAME_HORIZONTAL: &str = "flex h-3.5 w-7 items-center justify-center border \
-    border-border bg-card group-hover:border-primary group-active:border-primary";
+    hover:border-primary hover:bg-primary hover:text-primary-foreground \
+    focus-visible:border-primary active:border-primary active:bg-primary \
+    active:text-primary-foreground";
+const GRIP_FRAME_VERTICAL: &str = "group flex h-7 w-3.5 items-center justify-center";
+const GRIP_FRAME_HORIZONTAL: &str = "group flex h-3.5 w-7 items-center justify-center";
 const GRIP_GRID: &str = "flex flex-col gap-0.5";
 const GRIP_ROW: &str = "flex flex-row gap-0.5";
 const GRIP_DOT: &str = "size-0.5 shrink-0 bg-muted-foreground \
     group-hover:bg-primary group-hover:text-primary-foreground \
     group-active:bg-primary group-active:text-primary-foreground";
 const READOUT: &str = "whitespace-nowrap border border-primary bg-background px-1 \
-    font-mono text-[10px] font-bold tabular-nums text-primary";
+    font-mono text-[11px] font-bold tabular-nums text-accent-foreground";
 const COLLAPSE_BAR: &str = "flex min-h-7 shrink-0 flex-row items-center justify-between gap-2 \
     border-b border-border bg-background px-2 py-1 font-mono text-[11px] text-muted-foreground";
 const COLLAPSE_BAR_RAIL: &str = "flex h-full w-full shrink-0 flex-col items-center \
-    justify-start border-b border-border bg-background px-0 py-1 font-mono text-[11px] \
+    justify-start bg-background px-0 py-1 font-mono text-[11px] \
     text-muted-foreground";
-const COLLAPSE_TITLE: &str = "min-w-0 flex-1 truncate font-mono text-[10px] font-bold \
+const COLLAPSE_TITLE: &str = "min-w-0 flex-1 truncate font-mono text-[11px] font-bold \
     text-muted-foreground";
 const COLLAPSE_BUTTON: &str = "flex h-5 shrink-0 cursor-pointer items-center justify-center \
-    border border-border bg-card px-1.5 font-mono text-[10px] font-bold text-foreground \
+    border border-border bg-card px-1.5 font-mono text-[11px] font-bold text-foreground \
     hover:border-foreground hover:bg-secondary hover:text-foreground \
     focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring \
-    disabled:pointer-events-none disabled:opacity-40";
+    disabled:pointer-events-none disabled:bg-muted disabled:text-muted-foreground \
+    disabled:border-border";
 const COLLAPSE_RAIL_BUTTON: &str = "flex h-5 w-5 shrink-0 cursor-pointer items-center \
-    justify-center border border-border bg-card font-mono text-[10px] font-bold \
+    justify-center border border-border bg-card font-mono text-[11px] font-bold \
     text-foreground hover:border-foreground hover:bg-secondary hover:text-foreground \
     focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring \
-    disabled:pointer-events-none disabled:opacity-40";
+    disabled:pointer-events-none disabled:bg-muted disabled:text-muted-foreground \
+    disabled:border-border";
 const PANEL_BODY: &str = "flex h-full min-h-0 min-w-0 flex-1 flex-col overflow-hidden";
 const PANEL_CONTENT: &str = "min-h-0 min-w-0 flex-1 overflow-hidden";
 

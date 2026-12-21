@@ -6,7 +6,7 @@ use nsh_core::prelude::*;
 use crate::cn::cn;
 use crate::ui::foundation::motion::{BLINK_INTERVAL, motion_active};
 
-const BASE: &str = "inline-flex shrink-0 items-center justify-center font-mono text-sm \
+const BASE: &str = "inline-flex shrink-0 items-center justify-center font-mono text-[13px] \
     font-bold leading-none text-foreground";
 /// The cursor shape.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, PropEnum)]

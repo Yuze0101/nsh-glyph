@@ -1,4 +1,4 @@
-import { cleanup, reduceMotion, signal, Text, View, windowSize } from "nsh";
+import { cleanup, platform, reduceMotion, signal, Text, View, windowSize } from "nsh";
 import { Badge, Button, DotDigits } from "nsh-glyph";
 import { Card, CodeLabel, Muted, Panel, Section } from "../ui";
 
@@ -17,12 +17,143 @@ import { Card, CodeLabel, Muted, Panel, Section } from "../ui";
 const TICK = 45;
 /** How long a receipt is held before it is cut away. */
 const BLINK = 530;
+/** Terminal cells are 8x16pt by default; motion labs draw one glyph per cell. */
+const CELL_W = 8;
+const CELL_H = 16;
 
 /** Cell fills, from quiet to loud. */
 const OFF = "bg-border";
 const COOL = "bg-muted-foreground";
 const LIT = "bg-foreground";
 const HOT = "bg-primary";
+
+const isTerminal = () => platform.idiom === "terminal";
+
+/** Ink and glyph for one lattice state in the terminal dialect. */
+const CELL_SHADE: Record<string, string> = {
+  [HOT]: "█",
+  [LIT]: "▓",
+  [COOL]: "▒",
+  [OFF]: "·",
+};
+
+function cellInk(fill: string): string {
+  if (fill === HOT) return "text-primary";
+  if (fill === LIT) return "text-foreground";
+  if (fill === COOL) return "text-muted-foreground";
+  return "text-muted-foreground";
+}
+
+function cellShade(fill: string): string {
+  return CELL_SHADE[fill] ?? "·";
+}
+
+/** Renders a row of lattice cells as a single line of terminal glyphs. */
+function shadeRow(fills: string[]) {
+  const runs: { ink: string; glyph: string; length: number }[] = [];
+  for (const fill of fills) {
+    const ink = cellInk(fill);
+    const glyph = cellShade(fill);
+    const last = runs[runs.length - 1];
+    if (last && last.ink === ink && last.glyph === glyph) last.length += 1;
+    else runs.push({ ink, glyph, length: 1 });
+  }
+  return (
+    <Text class="font-mono text-xs leading-none tracking-normal">
+      {runs.map((run) => (
+        <Text class={run.ink}>{run.glyph.repeat(run.length)}</Text>
+      ))}
+    </Text>
+  );
+}
+
+function shadeBlock(
+  fills: string[][],
+  extraClass?: string,
+) {
+  return (
+    <View class={`flex-col ${extraClass ?? ""}`} accessibilityElementsHidden>
+      {fills.map((row) => shadeRow(row))}
+    </View>
+  );
+}
+
+type InkCell = { ch: string; ink: string };
+
+function inkRow(cells: InkCell[]) {
+  const runs: { ink: string; text: string }[] = [];
+  for (const cell of cells) {
+    const last = runs[runs.length - 1];
+    if (last && last.ink === cell.ink) last.text += cell.ch;
+    else runs.push({ ink: cell.ink, text: cell.ch });
+  }
+  return (
+    <Text class="font-mono text-xs leading-none tracking-normal">
+      {runs.map((run) => (
+        <Text class={run.ink}>{run.text}</Text>
+      ))}
+    </Text>
+  );
+}
+
+function borderGlyph(fill: string, horizontal: boolean, corner?: string): string {
+  if (corner) return corner;
+  if (fill === HOT) return horizontal ? "═" : "┃";
+  if (fill === LIT) return horizontal ? "─" : "│";
+  if (fill === COOL) return horizontal ? "╌" : "╎";
+  if (fill === "bg-destructive") return horizontal ? "═" : "║";
+  return horizontal ? "┄" : "┊";
+}
+
+function edgeInk(fill: string): string {
+  if (fill === HOT) return "text-primary";
+  if (fill === LIT) return "text-foreground";
+  if (fill === COOL) return "text-muted-foreground";
+  if (fill === "bg-destructive") return "text-destructive";
+  return "text-muted-foreground";
+}
+
+/** A terminal border ring, one glyph per Cell, with an optional centered label. */
+function edgeRows(classAt: (index: number) => string, center?: string, centerInk = "text-foreground") {
+  const rows: InkCell[][] = [];
+  const top: InkCell[] = [];
+  for (let col = 0; col < EDGE_TOP; col += 1) {
+    const fill = classAt(col);
+    const corner = col === 0 ? "┌" : col === EDGE_TOP - 1 ? "┐" : undefined;
+    top.push({ ch: borderGlyph(fill, true, corner), ink: edgeInk(fill) });
+  }
+  rows.push(top);
+  const innerWidth = EDGE_TOP - 2;
+  for (let row = 0; row < EDGE_SIDE; row += 1) {
+    const leftFill = classAt(2 * EDGE_TOP + EDGE_SIDE + (EDGE_SIDE - 1 - row));
+    const rightFill = classAt(EDGE_TOP + row);
+    const cells: InkCell[] = [
+      { ch: borderGlyph(leftFill, false), ink: edgeInk(leftFill) },
+    ];
+    const label = row === 1 && center ? center : "";
+    const pad = Math.max(0, Math.floor((innerWidth - label.length) / 2));
+    for (let col = 0; col < innerWidth; col += 1) {
+      const at = col - pad;
+      const ch = label && at >= 0 && at < label.length ? label[at] : " ";
+      cells.push({ ch, ink: ch === " " ? "text-foreground" : centerInk });
+    }
+    cells.push({ ch: borderGlyph(rightFill, false), ink: edgeInk(rightFill) });
+    rows.push(cells);
+  }
+  const bottom: InkCell[] = [];
+  for (let col = 0; col < EDGE_TOP; col += 1) {
+    const fill = classAt(2 * EDGE_TOP + EDGE_SIDE + (EDGE_TOP - 1 - col));
+    const corner = col === 0 ? "└" : col === EDGE_TOP - 1 ? "┘" : undefined;
+    bottom.push({ ch: borderGlyph(fill, true, corner), ink: edgeInk(fill) });
+  }
+  rows.push(bottom);
+  return rows;
+}
+
+/** Two-column pair on wide terminals, stacked at 80 columns. */
+function pairClass() {
+  return isTerminal() ? "flex-col gap-3 xl:flex-row xl:gap-4" : "flex-row flex-wrap gap-4";
+}
 
 type Timer = ReturnType<typeof setInterval>;
 type Wave = { x: number; y: number; t0: number; speed: number; life: number };
@@ -95,8 +226,9 @@ const LAWS: [string, string, string][] = [
 ];
 
 function Manifesto() {
+  const terminal = isTerminal();
   return (
-    <Card class="gap-4">
+    <Card class={terminal ? "gap-2 p-2" : "gap-4"}>
       <View class="flex-row flex-wrap items-center justify-between gap-2">
         <CodeLabel>Dot-field motion / one function</CodeLabel>
         <View class="max-w-full min-w-0 flex-row flex-wrap items-center gap-2">
@@ -122,7 +254,7 @@ function Manifesto() {
         things: each lab answers within the tick and settles on its own.
       </Muted>
       {LAWS.map(([index, title, body]) => (
-        <View class="flex-row items-start gap-3 border-t border-border pt-3">
+        <View class={`flex-row items-start border-t border-border ${terminal ? "gap-2 pt-2" : "gap-3 pt-3"}`}>
           <Text class="font-mono text-[11px] font-bold text-primary">{index}</Text>
           <View class="min-w-0 flex-1 gap-1">
             <Text class="font-mono text-xs font-bold text-foreground">{title}</Text>
@@ -143,10 +275,15 @@ const POND_PITCH = 12;
 const POND_RAMP = 5;
 
 function Pond() {
+  const terminal = isTerminal();
   const tick = signal(0);
   const speed = signal(2);
   const waves = signal<Wave[]>([]);
-  const mark = signal<{ x: number; y: number } | null>(null);
+  const mark = signal<{ x: number; y: number } | null>(
+    terminal
+      ? { x: Math.floor(POND_COLS / 2), y: Math.floor(POND_ROWS / 2) }
+      : null,
+  );
   const cols = () => (windowSize().width >= 900 ? POND_WIDE : POND_COLS);
   let timer: Timer | null = null;
 
@@ -182,7 +319,7 @@ function Pond() {
   });
 
   const cellClass = (x: number, y: number) => {
-    if (reduceMotion()) {
+    if (reduceMotion() || (terminal && waves().length === 0)) {
       const origin = mark();
       if (!origin) return OFF;
       const distance = Math.max(Math.abs(x - origin.x), Math.abs(y - origin.y));
@@ -193,10 +330,16 @@ function Pond() {
 
   return (
     <Panel title="Pond">
-      <View class="gap-4">
-        <View class="items-center justify-center border border-border bg-background p-4">
+      <View class={terminal ? "gap-2" : "gap-4"}>
+        <View
+          class={
+            terminal
+              ? "items-start justify-center border border-border bg-background p-2"
+              : "items-center justify-center border border-border bg-background p-4"
+          }
+        >
           <View
-            class="flex-col gap-[2px]"
+            class={terminal ? "flex-col" : "flex-col gap-[2px]"}
             role="button"
             accessibilityLabel="Dot field: press a cell to drop a wave"
             onPress={(event) => {
@@ -204,35 +347,48 @@ function Pond() {
                 drop(Math.floor(cols() / 2), Math.floor(POND_ROWS / 2));
                 return;
               }
-              drop(
-                clamp(Math.floor(event.position.x / POND_PITCH), 0, cols() - 1),
-                clamp(Math.floor(event.position.y / POND_PITCH), 0, POND_ROWS - 1),
-              );
+              if (terminal) {
+                drop(
+                  clamp(Math.floor(event.position.x / CELL_W), 0, cols() - 1),
+                  clamp(Math.floor(event.position.y / CELL_H), 0, POND_ROWS - 1),
+                );
+              } else {
+                drop(
+                  clamp(Math.floor(event.position.x / POND_PITCH), 0, cols() - 1),
+                  clamp(Math.floor(event.position.y / POND_PITCH), 0, POND_ROWS - 1),
+                );
+              }
             }}
           >
-            {Array.from({ length: POND_ROWS }, (_, y) => (
-              <View class="flex-row gap-[2px]">
-                {Array.from({ length: cols() }, (_, x) => (
-                  <View class={`size-[10px] ${cellClass(x, y)}`} />
+            {terminal
+              ? shadeBlock(
+                  Array.from({ length: POND_ROWS }, (_, y) =>
+                    Array.from({ length: cols() }, (_, x) => cellClass(x, y)),
+                  ),
+                )
+              : Array.from({ length: POND_ROWS }, (_, y) => (
+                  <View class="flex-row gap-[2px]">
+                    {Array.from({ length: cols() }, (_, x) => (
+                      <View class={`size-[10px] ${cellClass(x, y)}`} />
+                    ))}
+                  </View>
                 ))}
-              </View>
-            ))}
           </View>
         </View>
-        <View class="flex-row flex-wrap items-center justify-between gap-3">
-          <Text class="min-w-[220px] flex-1 font-mono text-[11px] text-muted-foreground">
+        <View class={terminal ? "flex-col gap-2" : "flex-row flex-wrap items-center justify-between gap-3"}>
+          <Text class={terminal ? "font-mono text-[11px] text-muted-foreground" : "min-w-[220px] flex-1 font-mono text-[11px] text-muted-foreground"}>
             {`Chebyshev distance · ${speed()} cell${speed() > 1 ? "s" : ""} per tick · front, ink, shade, rest`}
           </Text>
-          <View class="max-w-full min-w-0 flex-row flex-wrap items-center gap-2">
+          <View class="max-w-full min-w-0 flex-row flex-wrap items-center gap-1">
             {[1, 2, 4].map((value) => (
               <Button
                 label={`${value} cell/tick`}
-                size="sm"
+                size={terminal ? "xs" : "sm"}
                 variant={speed() === value ? "default" : "outline"}
                 onPress={() => speed.set(value)}
               />
             ))}
-            <Button label="Rain" size="sm" variant="outline" onPress={rain} />
+            <Button label="Rain" size={terminal ? "xs" : "sm"} variant="outline" onPress={rain} />
           </View>
         </View>
       </View>
@@ -265,6 +421,7 @@ function ledgerClass(age: number): string {
 }
 
 function Afterglow() {
+  const terminal = isTerminal();
   const tick = signal(0);
   const rows = signal<LedgerCell[][]>(
     LEDGER_SEED.map((row) => row.map((v) => ({ v, t: -99 }))),
@@ -338,9 +495,9 @@ function Afterglow() {
 
   return (
     <Panel title="Afterglow">
-      <View class="gap-4">
+      <View class={terminal ? "gap-2" : "gap-4"}>
         <View class="border border-border bg-background">
-          <View class="h-7 flex-row items-center border-b border-border px-3">
+          <View class={`${terminal ? "h-6 px-2" : "h-7 px-3"} flex-row items-center border-b border-border`}>
             <Text class="w-20 font-mono text-[11px] font-bold text-muted-foreground">STEP</Text>
             {LEDGER_COLUMNS.map((column) => (
               <Text class="w-16 font-mono text-[11px] font-bold text-muted-foreground">
@@ -350,7 +507,7 @@ function Afterglow() {
           </View>
           {rows().map((cells, row) => (
             <View
-              class={`h-8 flex-row items-center border-b border-border px-3 ${
+              class={`${terminal ? "h-6 px-2" : "h-8 px-3"} flex-row items-center border-b border-border ${
                 scan() === row ? "bg-secondary" : ""
               }`}
             >
@@ -364,7 +521,7 @@ function Afterglow() {
               {cells.map((cell) => (
                 <View class="w-16">
                   <View
-                    class={`h-5 w-14 items-center justify-center ${ledgerClass(tick() - cell.t)}`}
+                    class={`${terminal ? "h-4 w-14" : "h-5 w-14"} items-center justify-center ${ledgerClass(tick() - cell.t)}`}
                   >
                     <Text class="font-mono text-xs tabular-nums">{cell.v}</Text>
                   </View>
@@ -373,8 +530,8 @@ function Afterglow() {
             </View>
           ))}
         </View>
-        <View class="flex-row flex-wrap items-center justify-between gap-3">
-          <View class="min-w-[220px] flex-1 flex-row flex-wrap items-center gap-3">
+        <View class={terminal ? "flex-col gap-2" : "flex-row flex-wrap items-center justify-between gap-3"}>
+          <View class={terminal ? "flex-row flex-wrap items-center gap-2" : "min-w-[220px] flex-1 flex-row flex-wrap items-center gap-3"}>
             {(
               [
                 ["bg-transparent", "rest"],
@@ -392,9 +549,9 @@ function Afterglow() {
               {`0 → ${LEDGER_RAMP} ticks`}
             </Text>
           </View>
-          <View class="flex-row flex-wrap items-center gap-2">
-            <Button label="Mutate" size="sm" variant="outline" onPress={mutate} />
-            <Button label="Agent pass" size="sm" onPress={pass} />
+          <View class="flex-row flex-wrap items-center gap-1">
+            <Button label="Mutate" size={terminal ? "xs" : "sm"} variant="outline" onPress={mutate} />
+            <Button label="Agent pass" size={terminal ? "xs" : "sm"} onPress={pass} />
           </View>
         </View>
       </View>
@@ -413,9 +570,33 @@ const TAB_CELLS = 6;
 
 type Tone = "hot" | "ink";
 
+/** Encodes a 3x3 dot mask into two Braille cells for the terminal. */
+function braille3x3(pattern: number[]): string {
+  let left = 0;
+  let right = 0;
+  for (let y = 0; y < 3; y += 1) {
+    if (pattern[y * 3]) left |= 1 << y;
+    if (pattern[y * 3 + 1]) left |= 1 << (y + 3);
+    if (pattern[y * 3 + 2]) right |= 1 << y;
+  }
+  return `${String.fromCodePoint(0x2800 | left)}${String.fromCodePoint(0x2800 | right)}`;
+}
+
 /** A 3x3 pixel well. Plain function on purpose: the caller owns the reactive reads. */
 function well(pattern: number[], tone: Tone, px: string, gap: string) {
   const on = tone === "hot" ? HOT : LIT;
+  if (isTerminal()) {
+    return (
+      <Text
+        class={`font-mono text-xs leading-none tracking-normal ${
+          tone === "hot" ? "text-primary" : "text-foreground"
+        }`}
+        accessibilityElementsHidden
+      >
+        {braille3x3(pattern)}
+      </Text>
+    );
+  }
   return (
     <View class={`flex-col ${gap}`}>
       {[0, 1, 2].map((y) => (
@@ -431,11 +612,12 @@ function well(pattern: number[], tone: Tone, px: string, gap: string) {
 
 /** The frames of a bloom, drawn small, as a static legend. */
 function bloomStrip(frames: [number[], Tone, string][]) {
+  const terminal = isTerminal();
   return (
-    <View class="flex-row items-end gap-3">
+    <View class={terminal ? "flex-row flex-wrap items-end gap-2" : "flex-row items-end gap-3"}>
       {frames.map(([pattern, tone, caption]) => (
         <View class="items-center gap-1">
-          {well(pattern, tone, "size-[3px]", "gap-[1px]")}
+          {well(pattern, tone, "size-[5px]", "gap-[2px]")}
           <Text class="font-mono text-[11px] text-muted-foreground">{caption}</Text>
         </View>
       ))}
@@ -445,23 +627,36 @@ function bloomStrip(frames: [number[], Tone, string][]) {
 
 /** The thumb of a switch at four positions, drawn small, as a static legend. */
 function thumbStrip(frames: [number, Tone, string][]) {
+  const terminal = isTerminal();
   return (
-    <View class="flex-row flex-wrap items-end gap-3">
+    <View class={terminal ? "flex-row flex-wrap items-end gap-2" : "flex-row flex-wrap items-end gap-3"}>
       {frames.map(([position, tone, caption]) => (
         <View class="items-center gap-1">
-          <View class="flex-row gap-[1px]">
-            {Array.from({ length: 7 }, (_, index) => (
-              <View
-                class={`size-[3px] ${
-                  index >= position && index < position + 3
-                    ? tone === "hot"
-                      ? HOT
-                      : LIT
-                    : OFF
-                }`}
-              />
-            ))}
-          </View>
+          {terminal ? (
+            shadeRow(
+              Array.from({ length: 7 }, (_, index) =>
+                index >= position && index < position + 3
+                  ? tone === "hot"
+                    ? HOT
+                    : LIT
+                  : OFF,
+              ),
+            )
+          ) : (
+            <View class="flex-row gap-[1px]">
+              {Array.from({ length: 7 }, (_, index) => (
+                <View
+                  class={`size-[3px] ${
+                    index >= position && index < position + 3
+                      ? tone === "hot"
+                        ? HOT
+                        : LIT
+                      : OFF
+                  }`}
+                />
+              ))}
+            </View>
+          )}
           <Text class="font-mono text-[11px] text-muted-foreground">{caption}</Text>
         </View>
       ))}
@@ -470,6 +665,7 @@ function thumbStrip(frames: [number, Tone, string][]) {
 }
 
 function Bloom() {
+  const terminal = isTerminal();
   const checked = signal(false);
   const checkPhase = signal(99);
   const radio = signal(0);
@@ -583,8 +779,8 @@ function Bloom() {
 
   return (
     <Panel title="Bloom">
-      <View class="flex-row flex-wrap gap-3">
-        <View class="min-w-[200px] flex-1 gap-3 border border-border bg-background p-3">
+      <View class={terminal ? "grid grid-cols-1 gap-2 xl:grid-cols-2" : "flex-row flex-wrap gap-3"}>
+        <View class={terminal ? "gap-2 border border-border bg-background p-2" : "min-w-[200px] flex-1 gap-3 border border-border bg-background p-3"}>
           <View
             class="flex-row items-center gap-2.5"
             role="checkbox"
@@ -592,7 +788,7 @@ function Bloom() {
             accessibilityState={{ checked: checked() }}
             onPress={toggleCheck}
           >
-            <View class="size-7 items-center justify-center border border-border bg-card">
+            <View class={terminal ? "items-center justify-center border border-border bg-card px-1" : "size-7 items-center justify-center border border-border bg-card"}>
               {well(checkPattern(), checkPhase() < 2 ? "hot" : "ink", "size-[5px]", "gap-[2px]")}
             </View>
             <Text class="font-mono text-xs text-foreground">Verify build</Text>
@@ -605,7 +801,7 @@ function Bloom() {
           ])}
         </View>
 
-        <View class="min-w-[200px] flex-1 gap-3 border border-border bg-background p-3">
+        <View class={terminal ? "gap-2 border border-border bg-background p-2" : "min-w-[200px] flex-1 gap-3 border border-border bg-background p-3"}>
           <View class="gap-2">
             {["Auto", "Manual"].map((label, index) => (
               <View
@@ -615,7 +811,7 @@ function Bloom() {
                 accessibilityState={{ checked: radio() === index }}
                 onPress={() => pickRadio(index)}
               >
-                <View class="size-7 items-center justify-center border border-border bg-card">
+                <View class={terminal ? "items-center justify-center border border-border bg-card px-1" : "size-7 items-center justify-center border border-border bg-card"}>
                   {well(
                     radioPattern(index),
                     radio() === index && radioPhase() === 0 ? "hot" : "ink",
@@ -634,7 +830,7 @@ function Bloom() {
           ])}
         </View>
 
-        <View class="min-w-[200px] flex-1 gap-3 border border-border bg-background p-3">
+        <View class={terminal ? "gap-2 border border-border bg-background p-2" : "min-w-[200px] flex-1 gap-3 border border-border bg-background p-3"}>
           <View
             class="flex-row items-center gap-2.5"
             role="switch"
@@ -642,17 +838,29 @@ function Bloom() {
             accessibilityState={{ checked: on() }}
             onPress={toggleSwitch}
           >
-            <View class="h-7 flex-row items-center gap-[2px] border border-border bg-card px-1.5">
-              {Array.from({ length: 7 }, (_, index) => {
-                const position = switchPosition();
-                const thumb = index >= position && index < position + 3;
-                return (
-                  <View
-                    class={`size-[5px] ${thumb ? (switchPhase() < 2 ? HOT : LIT) : OFF}`}
-                  />
-                );
-              })}
-            </View>
+            {terminal ? (
+              <View class="flex-row items-center border border-border bg-card px-1">
+                {shadeRow(
+                  Array.from({ length: 7 }, (_, index) => {
+                    const position = switchPosition();
+                    const thumb = index >= position && index < position + 3;
+                    return thumb ? (switchPhase() < 2 ? HOT : LIT) : OFF;
+                  }),
+                )}
+              </View>
+            ) : (
+              <View class="h-7 flex-row items-center gap-[2px] border border-border bg-card px-1.5">
+                {Array.from({ length: 7 }, (_, index) => {
+                  const position = switchPosition();
+                  const thumb = index >= position && index < position + 3;
+                  return (
+                    <View
+                      class={`size-[5px] ${thumb ? (switchPhase() < 2 ? HOT : LIT) : OFF}`}
+                    />
+                  );
+                })}
+              </View>
+            )}
             <Text class="font-mono text-xs text-foreground">Live telemetry</Text>
           </View>
           {thumbStrip([
@@ -666,7 +874,7 @@ function Bloom() {
           </Text>
         </View>
 
-        <View class="min-w-[200px] flex-1 gap-3 border border-border bg-background p-3">
+        <View class={terminal ? "gap-2 border border-border bg-background p-2" : "min-w-[200px] flex-1 gap-3 border border-border bg-background p-3"}>
           <View class="flex-row gap-2">
             {BLOOM_TABS.map((label, index) => (
               <View
@@ -685,7 +893,7 @@ function Bloom() {
                 </Text>
                 <View class="flex-row gap-[2px]">
                   {Array.from({ length: TAB_CELLS }, (_, cell) => (
-                    <View class={`h-[5px] flex-1 ${tabCell(index, cell)}`} />
+                    <View class={`${terminal ? "h-1" : "h-[5px]"} flex-1 ${tabCell(index, cell)}`} />
                   ))}
                 </View>
               </View>
@@ -731,6 +939,7 @@ function wordCells(word: string): Set<string> {
 const KEY_WORDS: Record<string, Set<string>> = { RUN: wordCells("RUN"), DONE: wordCells("DONE") };
 
 function RippleKey() {
+  const terminal = isTerminal();
   const tick = signal(0);
   const waves = signal<Wave[]>([]);
   const word = signal("RUN");
@@ -778,11 +987,17 @@ function RippleKey() {
   };
 
   return (
-    <Panel title="Ripple key" class="min-w-[280px] flex-1">
-      <View class="gap-4">
-        <View class="items-center justify-center border border-border bg-background p-4">
+    <Panel title="Ripple key" class={terminal ? "flex-1" : "min-w-[280px] flex-1"}>
+      <View class={terminal ? "gap-2" : "gap-4"}>
+        <View
+          class={
+            terminal
+              ? "items-start justify-center border border-border bg-background p-2"
+              : "items-center justify-center border border-border bg-background p-4"
+          }
+        >
           <View
-            class="flex-col gap-[2px]"
+            class={terminal ? "flex-col" : "flex-col gap-[2px]"}
             role="button"
             accessibilityLabel="Run key: press to ripple from the press point"
             onPress={(event) => {
@@ -790,19 +1005,32 @@ function RippleKey() {
                 press(Math.floor(KEY_COLS / 2), Math.floor(KEY_ROWS / 2));
                 return;
               }
-              press(
-                clamp(Math.floor(event.position.x / KEY_PITCH), 0, KEY_COLS - 1),
-                clamp(Math.floor(event.position.y / KEY_PITCH), 0, KEY_ROWS - 1),
-              );
+              if (terminal) {
+                press(
+                  clamp(Math.floor(event.position.x / CELL_W), 0, KEY_COLS - 1),
+                  clamp(Math.floor(event.position.y / CELL_H), 0, KEY_ROWS - 1),
+                );
+              } else {
+                press(
+                  clamp(Math.floor(event.position.x / KEY_PITCH), 0, KEY_COLS - 1),
+                  clamp(Math.floor(event.position.y / KEY_PITCH), 0, KEY_ROWS - 1),
+                );
+              }
             }}
           >
-            {Array.from({ length: KEY_ROWS }, (_, y) => (
-              <View class="flex-row gap-[2px]">
-                {Array.from({ length: KEY_COLS }, (_, x) => (
-                  <View class={`size-[10px] ${cellClass(x, y)}`} />
+            {terminal
+              ? shadeBlock(
+                  Array.from({ length: KEY_ROWS }, (_, y) =>
+                    Array.from({ length: KEY_COLS }, (_, x) => cellClass(x, y)),
+                  ),
+                )
+              : Array.from({ length: KEY_ROWS }, (_, y) => (
+                  <View class="flex-row gap-[2px]">
+                    {Array.from({ length: KEY_COLS }, (_, x) => (
+                      <View class={`size-[10px] ${cellClass(x, y)}`} />
+                    ))}
+                  </View>
                 ))}
-              </View>
-            ))}
           </View>
         </View>
         <Text class="font-mono text-[11px] text-muted-foreground">
@@ -820,23 +1048,34 @@ const EDGE_STEP = EDGE_TOTAL / 3;
 
 /** A border of cells in perimeter order: top, right, bottom, left. */
 function edgeRing(classAt: (index: number) => string) {
+  const terminal = isTerminal();
+  const cellSize = terminal ? "h-4 w-2" : "";
   const cell = (index: number, horizontal: boolean) => (
-    <View class={`${horizontal ? "h-[2px] w-[6px]" : "h-[6px] w-[2px]"} ${classAt(index)}`} />
+    <View
+      class={`${
+        terminal
+          ? cellSize
+          : horizontal
+            ? "h-[2px] w-[6px]"
+            : "h-[6px] w-[2px]"
+      } ${classAt(index)}`}
+    />
   );
+  const gap = terminal ? "gap-0" : "gap-[2px]";
   return (
     <View class="pointer-events-none absolute left-0 top-0 h-full w-full">
-      <View class="absolute left-0 top-0 flex-row gap-[2px]">
+      <View class={`absolute left-0 top-0 flex-row ${gap}`}>
         {Array.from({ length: EDGE_TOP }, (_, index) => cell(index, true))}
       </View>
-      <View class="absolute right-0 top-[6px] flex-col gap-[2px]">
+      <View class={`absolute right-0 ${terminal ? "top-4" : "top-[6px]"} flex-col ${gap}`}>
         {Array.from({ length: EDGE_SIDE }, (_, index) => cell(EDGE_TOP + index, false))}
       </View>
-      <View class="absolute bottom-0 left-0 flex-row gap-[2px]">
+      <View class={`absolute bottom-0 left-0 flex-row ${gap}`}>
         {Array.from({ length: EDGE_TOP }, (_, index) =>
           cell(EDGE_TOP + EDGE_SIDE + (EDGE_TOP - 1 - index), true),
         )}
       </View>
-      <View class="absolute left-0 top-[6px] flex-col gap-[2px]">
+      <View class={`absolute left-0 ${terminal ? "top-4" : "top-[6px]"} flex-col ${gap}`}>
         {Array.from({ length: EDGE_SIDE }, (_, index) =>
           cell(2 * EDGE_TOP + EDGE_SIDE + (EDGE_SIDE - 1 - index), false),
         )}
@@ -846,6 +1085,7 @@ function edgeRing(classAt: (index: number) => string) {
 }
 
 function EdgeTrace() {
+  const terminal = isTerminal();
   const phase = signal(99);
   let timer: Timer | null = null;
 
@@ -874,17 +1114,35 @@ function EdgeTrace() {
   };
 
   return (
-    <Panel title="Edge trace" class="min-w-[280px] flex-1">
-      <View class="gap-4">
-        <View class="items-center justify-center border border-border bg-background p-4">
+    <Panel title="Edge trace" class={terminal ? "flex-1" : "min-w-[280px] flex-1"}>
+      <View class={terminal ? "gap-3" : "gap-4"}>
+        <View
+          class={
+            terminal
+              ? "items-center justify-center border border-border bg-background p-2"
+              : "items-center justify-center border border-border bg-background p-4"
+          }
+        >
           <View
-            class="relative h-[42px] w-[174px] items-center justify-center"
+            class={
+              terminal
+                ? "relative h-[96px] w-[176px] items-center justify-center"
+                : "relative h-[42px] w-[174px] items-center justify-center"
+            }
             role="button"
             accessibilityLabel="Edge key: press to ink the border"
             onPress={press}
           >
-            {edgeRing(cellClass)}
-            <Text class="font-mono text-xs font-bold text-foreground">RUN</Text>
+            {terminal ? (
+              <View class="flex-col" accessibilityElementsHidden>
+                {edgeRows(cellClass, "RUN").map((row) => inkRow(row))}
+              </View>
+            ) : (
+              <>
+                {edgeRing(cellClass)}
+                <Text class="font-mono text-xs font-bold text-foreground">RUN</Text>
+              </>
+            )}
           </View>
         </View>
         <Text class="font-mono text-[11px] text-muted-foreground">
@@ -914,6 +1172,7 @@ const FONT: Record<string, number[]> = {
 const METER_CELLS = 24;
 
 function ScrambleLock() {
+  const terminal = isTerminal();
   const value = signal("042.7");
   const previous = signal("042.7");
   const head = signal(99);
@@ -962,6 +1221,9 @@ function ScrambleLock() {
     return { char: now[index] ?? " ", tone: HOT };
   };
 
+  const readout = () =>
+    Array.from({ length: value().length }, (_, index) => column(index));
+
   const glyph = (char: string, tone: string) => (
     <View class="flex-col gap-[2px]">
       {(FONT[char] ?? FONT[" "]).map((bits) => (
@@ -986,19 +1248,35 @@ function ScrambleLock() {
 
   return (
     <Panel title="Scramble lock">
-      <View class="gap-5">
-        <View class="flex-row flex-wrap items-end justify-between gap-4 border border-border bg-background p-4">
+      <View class={terminal ? "gap-2" : "gap-5"}>
+        <View
+          class={
+            terminal
+              ? "flex-row flex-wrap items-end justify-between gap-2 border border-border bg-background p-2"
+              : "flex-row flex-wrap items-end justify-between gap-4 border border-border bg-background p-4"
+          }
+        >
           <View class="gap-2">
             <Text class="font-mono text-[11px] font-bold tracking-[0.22em] text-muted-foreground">
               THROUGHPUT
             </Text>
             <View class="flex-row items-end gap-3">
-              <View class="flex-row items-end gap-3" accessibilityElementsHidden>
-                {Array.from(value()).map((_, index) => {
-                  const cell = column(index);
-                  return glyph(cell.char, cell.tone);
-                })}
-              </View>
+              {terminal ? (
+                <Text class="font-mono text-sm font-bold leading-none tabular-nums" accessibilityElementsHidden>
+                  {readout().map((cell) => (
+                    <Text class={cell.tone === HOT ? "text-primary" : "text-foreground"}>
+                      {cell.char}
+                    </Text>
+                  ))}
+                </Text>
+              ) : (
+                <View class="flex-row items-end gap-3" accessibilityElementsHidden>
+                  {Array.from(value()).map((_, index) => {
+                    const cell = column(index);
+                    return glyph(cell.char, cell.tone);
+                  })}
+                </View>
+              )}
               <View
                 class={`h-5 items-center justify-center px-1.5 ${
                   idle() ? "bg-transparent" : "bg-primary"
@@ -1018,20 +1296,24 @@ function ScrambleLock() {
             {`head ${idle() ? "settled" : `${Math.min(head() + 1, value().length)} / ${value().length}`}`}
           </Text>
         </View>
+        {terminal ? (
+          shadeRow(Array.from({ length: METER_CELLS }, (_, index) => meterCell(index)))
+        ) : (
         <View class="flex-row items-stretch gap-[2px]">
           {Array.from({ length: METER_CELLS }, (_, index) => (
             <View class={`h-3 flex-1 ${meterCell(index)}`} />
           ))}
         </View>
-        <View class="flex-row flex-wrap items-center justify-between gap-3">
-          <Text class="min-w-[220px] flex-1 font-mono text-[11px] text-muted-foreground">
+        )}
+        <View class={terminal ? "flex-col gap-2" : "flex-row flex-wrap items-center justify-between gap-3"}>
+          <Text class={terminal ? "font-mono text-[11px] text-muted-foreground" : "min-w-[220px] flex-1 font-mono text-[11px] text-muted-foreground"}>
             {`A three-column write head crosses at one column per tick; the meter keeps the old level as shade until the head is through.`}
           </Text>
-          <View class="flex-row flex-wrap items-center gap-2">
-            <Button label="Pulse" size="sm" variant="outline" onPress={pulse} />
+          <View class="flex-row flex-wrap items-center gap-1">
+            <Button label="Pulse" size={terminal ? "xs" : "sm"} variant="outline" onPress={pulse} />
             <Button
               label={streaming() ? "Stop stream" : "Stream"}
-              size="sm"
+              size={terminal ? "xs" : "sm"}
               variant={streaming() ? "default" : "outline"}
               onPress={() => streaming.update((value) => !value)}
             />
@@ -1075,6 +1357,7 @@ function frameSide(row: number, left: boolean, revealed: number): string {
 }
 
 function PrintFrame() {
+  const terminal = isTerminal();
   const phase = signal(-1);
   const untrace = signal(-1);
   let timer: Timer | null = null;
@@ -1130,11 +1413,17 @@ function PrintFrame() {
   };
 
   return (
-    <Panel title="Print" class="min-w-[280px] flex-1">
-      <View class="gap-4">
-        <View class="h-[190px] items-center justify-center border border-border bg-background p-3">
+    <Panel title="Print" class={terminal ? "flex-1" : "min-w-[280px] flex-1"}>
+      <View class={terminal ? "gap-2" : "gap-4"}>
+        <View
+          class={
+            terminal
+              ? "h-[176px] items-center justify-center border border-border bg-background p-2"
+              : "h-[190px] items-center justify-center border border-border bg-background p-3"
+          }
+        >
           {phase() < 0 && untrace() < 0 ? (
-            <Button label="Open dialog" size="sm" onPress={open} />
+            <Button label="Open dialog" size={terminal ? "xs" : "sm"} onPress={open} />
           ) : (
             <View class="flex-col self-start">
               <Text class="h-4 font-mono text-[11px] leading-4 text-foreground">
@@ -1172,14 +1461,14 @@ function PrintFrame() {
             </View>
           )}
         </View>
-        <View class="flex-row flex-wrap items-center justify-between gap-3">
-          <Text class="min-w-[220px] flex-1 font-mono text-[11px] text-muted-foreground">
+        <View class={terminal ? "flex-col gap-2" : "flex-row flex-wrap items-center justify-between gap-3"}>
+          <Text class={terminal ? "font-mono text-[11px] text-muted-foreground" : "min-w-[220px] flex-1 font-mono text-[11px] text-muted-foreground"}>
             {`Perimeter in three ticks, then one row per tick; closing is two ticks.`}
           </Text>
-          <View class="flex-row items-center gap-2">
+          <View class="flex-row items-center gap-1">
             <Button
               label="Close dialog"
-              size="sm"
+              size={terminal ? "xs" : "sm"}
               variant="outline"
               disabled={phase() < 0}
               onPress={close}
@@ -1197,6 +1486,7 @@ const ACCORDION = [
 ] as const;
 
 function PrintRows() {
+  const terminal = isTerminal();
   const open = signal(0);
   const shown = signal(99);
   let timer: Timer | null = null;
@@ -1224,13 +1514,13 @@ function PrintRows() {
   });
 
   return (
-    <Panel title="Print rows" class="min-w-[280px] flex-1">
-      <View class="gap-3">
+    <Panel title="Print rows" class={terminal ? "flex-1" : "min-w-[280px] flex-1"}>
+      <View class={terminal ? "gap-2" : "gap-3"}>
         <View class="border border-border bg-background">
           {ACCORDION.map(([title, rows], index) => (
             <View class="border-b border-border">
               <View
-                class="h-9 flex-row items-center gap-2 px-3"
+                class={`${terminal ? "h-6 px-2" : "h-9 px-3"} flex-row items-center gap-2`}
                 role="button"
                 accessibilityLabel={`${title} section`}
                 accessibilityState={{ expanded: open() === index }}
@@ -1241,7 +1531,7 @@ function PrintRows() {
               </View>
               {open() === index
                 ? rows.map((row, position) => (
-                    <View class="h-7 flex-row items-center gap-2 px-3">
+                    <View class={`${terminal ? "h-5 px-2" : "h-7 px-3"} flex-row items-center gap-2`}>
                       <Text class="font-mono text-xs text-muted-foreground">
                         {position < shown() ? row : position === shown() ? "▓▓▓▓▓▓▓▓" : ""}
                       </Text>
@@ -1284,6 +1574,7 @@ function lineFor(phase: number): number[] {
 }
 
 function PlotLab() {
+  const terminal = isTerminal();
   const tick = signal(0);
   const bars = signal<Bar[]>(BAR_SEED.map((h) => ({ from: 0, h, t: 0 })));
   const line = signal<number[]>(lineFor(0.6));
@@ -1359,45 +1650,67 @@ function PlotLab() {
 
   return (
     <Panel title="Plot">
-      <View class="gap-4">
-        <View class="flex-row flex-wrap items-end justify-around gap-6 border border-border bg-background p-4">
+      <View class={terminal ? "gap-2" : "gap-4"}>
+        <View
+          class={
+            terminal
+              ? "flex-row flex-wrap items-end justify-around gap-4 border border-border bg-background p-2"
+              : "flex-row flex-wrap items-end justify-around gap-6 border border-border bg-background p-4"
+          }
+        >
           <View class="gap-2">
-            <View class="flex-row items-end gap-[3px]" accessibilityElementsHidden>
-              {bars().map((bar) => (
-                <View class="flex-col-reverse gap-[2px]">
-                  {Array.from({ length: LEVELS }, (_, level) => (
-                    <View class={`size-[10px] ${barCell(bar, level)}`} />
-                  ))}
-                </View>
-              ))}
-            </View>
+            {terminal ? (
+              shadeBlock(
+                Array.from({ length: LEVELS }, (_, level) =>
+                  bars().map((bar) => barCell(bar, LEVELS - 1 - level)),
+                ),
+              )
+            ) : (
+              <View class="flex-row items-end gap-[3px]" accessibilityElementsHidden>
+                {bars().map((bar) => (
+                  <View class="flex-col-reverse gap-[2px]">
+                    {Array.from({ length: LEVELS }, (_, level) => (
+                      <View class={`size-[10px] ${barCell(bar, level)}`} />
+                    ))}
+                  </View>
+                ))}
+              </View>
+            )}
             <Text class="font-mono text-[11px] text-muted-foreground">
               {`bars · one cell per tick${reduceMotion() ? "" : " · front in accent"}`}
             </Text>
           </View>
           <View class="gap-2">
-            <View class="flex-col gap-[1px]" accessibilityElementsHidden>
-              {Array.from({ length: LINE_ROWS }, (_, row) => (
-                <View class="flex-row gap-[1px]">
-                  {Array.from({ length: LINE_COLS }, (_, col) => (
-                    <View class={`size-[6px] ${lineCell(col, row)}`} />
-                  ))}
-                </View>
-              ))}
-            </View>
+            {terminal ? (
+              shadeBlock(
+                Array.from({ length: LINE_ROWS }, (_, row) =>
+                  Array.from({ length: LINE_COLS }, (_, col) => lineCell(col, row)),
+                ),
+              )
+            ) : (
+              <View class="flex-col gap-[1px]" accessibilityElementsHidden>
+                {Array.from({ length: LINE_ROWS }, (_, row) => (
+                  <View class="flex-row gap-[1px]">
+                    {Array.from({ length: LINE_COLS }, (_, col) => (
+                      <View class={`size-[6px] ${lineCell(col, row)}`} />
+                    ))}
+                  </View>
+                ))}
+              </View>
+            )}
             <Text class="font-mono text-[11px] text-muted-foreground">
               {`line · ${LINE_SPEED} columns per tick`}
             </Text>
           </View>
         </View>
-        <View class="flex-row flex-wrap items-center justify-between gap-3">
-          <Text class="min-w-[220px] flex-1 font-mono text-[11px] text-muted-foreground">
+        <View class={terminal ? "flex-col gap-2" : "flex-row flex-wrap items-center justify-between gap-3"}>
+          <Text class={terminal ? "font-mono text-[11px] text-muted-foreground" : "min-w-[220px] flex-1 font-mono text-[11px] text-muted-foreground"}>
             A falling bar leaves its old level as shade for five ticks: the previous value is
             readable while the new one arrives.
           </Text>
-          <View class="flex-row flex-wrap items-center gap-2">
-            <Button label="Replay" size="sm" variant="outline" onPress={replay} />
-            <Button label="Resample" size="sm" onPress={resample} />
+          <View class="flex-row flex-wrap items-center gap-1">
+            <Button label="Replay" size={terminal ? "xs" : "sm"} variant="outline" onPress={replay} />
+            <Button label="Resample" size={terminal ? "xs" : "sm"} onPress={resample} />
           </View>
         </View>
       </View>
@@ -1415,10 +1728,13 @@ const BAYER = [
 ];
 const COVER_COLS = 40;
 const COVER_ROWS = 12;
+const COVER_TERM_COLS = 20;
+const COVER_TERM_ROWS = 8;
 const DISSOLVE_AT = 12;
 const DISSOLVE_LEVELS = [16, 12, 8, 4];
 
 function Dissolve() {
+  const terminal = isTerminal();
   const phase = signal(99);
   let timer: Timer | null = null;
 
@@ -1460,33 +1776,54 @@ function Dissolve() {
   };
 
   return (
-    <Panel title="Dissolve" class="min-w-[280px] flex-1">
-      <View class="gap-4">
-        <View class="items-center justify-center border border-border bg-card p-4">
-          <View class="relative h-[72px] w-[240px] overflow-hidden bg-card">
+    <Panel title="Dissolve" class={terminal ? "flex-1" : "min-w-[280px] flex-1"}>
+      <View class={terminal ? "gap-2" : "gap-4"}>
+        <View
+          class={
+            terminal
+              ? "items-center justify-center border border-border bg-card p-2"
+              : "items-center justify-center border border-border bg-card p-4"
+          }
+        >
+          <View
+            class={
+              terminal
+                ? "relative h-[112px] w-[160px] overflow-hidden bg-card"
+                : "relative h-[72px] w-[240px] overflow-hidden bg-card"
+            }
+          >
             <View class="absolute left-0 top-0 h-full w-full justify-center gap-1 px-2">
               <Text class="font-mono text-xs font-bold text-foreground">:: RELEASE 0412</Text>
               <Text class="font-mono text-xs text-muted-foreground">12 files · 3 migrations</Text>
               <Text class="font-mono text-xs text-muted-foreground">Signed by CI</Text>
             </View>
             {phase() < DISSOLVE_AT + DISSOLVE_LEVELS.length ? (
-              <View class="absolute left-0 top-0 flex-col" accessibilityElementsHidden>
-                {Array.from({ length: COVER_ROWS }, (_, y) => (
-                  <View class="flex-row">
-                    {Array.from({ length: COVER_COLS }, (_, x) => (
-                      <View class={`size-[6px] ${coverCell(x, y)}`} />
-                    ))}
-                  </View>
-                ))}
-              </View>
+              terminal ? (
+                shadeBlock(
+                  Array.from({ length: COVER_TERM_ROWS }, (_, y) =>
+                    Array.from({ length: COVER_TERM_COLS }, (_, x) => coverCell(x, y)),
+                  ),
+                  "absolute left-0 top-0",
+                )
+              ) : (
+                <View class="absolute left-0 top-0 flex-col" accessibilityElementsHidden>
+                  {Array.from({ length: COVER_ROWS }, (_, y) => (
+                    <View class="flex-row">
+                      {Array.from({ length: COVER_COLS }, (_, x) => (
+                        <View class={`size-[6px] ${coverCell(x, y)}`} />
+                      ))}
+                    </View>
+                  ))}
+                </View>
+              )
             ) : null}
           </View>
         </View>
-        <View class="flex-row flex-wrap items-center justify-between gap-3">
-          <Text class="min-w-[220px] flex-1 font-mono text-[11px] text-muted-foreground">
+        <View class={terminal ? "flex-col gap-2" : "flex-row flex-wrap items-center justify-between gap-3"}>
+          <Text class={terminal ? "font-mono text-[11px] text-muted-foreground" : "min-w-[220px] flex-1 font-mono text-[11px] text-muted-foreground"}>
             {`${status()} · a scanline looks for content, then the cover thins: full, ¾, ½, ¼`}
           </Text>
-          <Button label="Reload" size="sm" variant="outline" onPress={reload} />
+          <Button label="Reload" size={terminal ? "xs" : "sm"} variant="outline" onPress={reload} />
         </View>
       </View>
     </Panel>
@@ -1503,6 +1840,7 @@ const SCRIM_STEPS = [
 ] as const;
 
 function Scrim() {
+  const terminal = isTerminal();
   const level = signal(2);
   const target = signal(2);
   let timer: Timer | null = null;
@@ -1532,25 +1870,54 @@ function Scrim() {
   );
 
   return (
-    <Panel title="Scrim" class="min-w-[280px] flex-1">
-      <View class="gap-4">
-        <View class="items-center justify-center border border-border bg-background p-4">
-          <View class="relative h-[96px] w-[240px] overflow-hidden">
+    <Panel title="Scrim" class={terminal ? "flex-1" : "min-w-[280px] flex-1"}>
+      <View class={terminal ? "gap-2" : "gap-4"}>
+        <View
+          class={
+            terminal
+              ? "items-center justify-center border border-border bg-background p-2"
+              : "items-center justify-center border border-border bg-background p-4"
+          }
+        >
+          <View
+            class={
+              terminal
+                ? "relative h-[112px] w-[160px] overflow-hidden"
+                : "relative h-[96px] w-[240px] overflow-hidden"
+            }
+          >
             <View class="absolute left-0 top-0 h-full w-full justify-center gap-1 px-2">
               <Text class="font-mono text-xs text-foreground">Page content</Text>
               <Text class="font-mono text-xs text-muted-foreground">Runs 0410, 0411, 0412</Text>
               <Text class="font-mono text-xs text-muted-foreground">3 environments</Text>
             </View>
             {level() > 0 ? (
-              <View class="absolute left-0 top-0 flex-col" accessibilityElementsHidden>
-                {Array.from({ length: SCRIM_ROWS }, (_, y) => (
-                  <View class="flex-row">
-                    {Array.from({ length: SCRIM_COLS }, (_, x) => dot(x, y))}
-                  </View>
-                ))}
-              </View>
+              terminal ? (
+                shadeBlock(
+                  Array.from({ length: COVER_TERM_ROWS }, (_, y) =>
+                    Array.from({ length: COVER_TERM_COLS }, (_, x) =>
+                      BAYER[y % 4][x % 4] < level() * 4 ? COOL : "bg-transparent",
+                    ),
+                  ),
+                  "absolute left-0 top-0",
+                )
+              ) : (
+                <View class="absolute left-0 top-0 flex-col" accessibilityElementsHidden>
+                  {Array.from({ length: SCRIM_ROWS }, (_, y) => (
+                    <View class="flex-row">
+                      {Array.from({ length: SCRIM_COLS }, (_, x) => dot(x, y))}
+                    </View>
+                  ))}
+                </View>
+              )
             ) : null}
-            <View class="absolute left-10 top-5 w-[160px] gap-1 border border-border bg-card p-2">
+            <View
+              class={
+                terminal
+                  ? "absolute left-4 top-2 w-[144px] gap-1 border border-border bg-card p-1"
+                  : "absolute left-10 top-5 w-[160px] gap-1 border border-border bg-card p-2"
+              }
+            >
               <Text class="font-mono text-[11px] font-bold text-foreground">:: DIALOG</Text>
               <Text class="font-mono text-[11px] text-muted-foreground">
                 The scrim is dots, not alpha.
@@ -1558,15 +1925,15 @@ function Scrim() {
             </View>
           </View>
         </View>
-        <View class="flex-row flex-wrap items-center justify-between gap-3">
-          <Text class="min-w-[220px] flex-1 font-mono text-[11px] text-muted-foreground">
+        <View class={terminal ? "flex-col gap-2" : "flex-row flex-wrap items-center justify-between gap-3"}>
+          <Text class={terminal ? "font-mono text-[11px] text-muted-foreground" : "min-w-[220px] flex-1 font-mono text-[11px] text-muted-foreground"}>
             Density steps one level per tick.
           </Text>
-          <View class="flex-row flex-wrap items-center gap-2">
+          <View class="flex-row flex-wrap items-center gap-1">
             {SCRIM_STEPS.map(([label, value]) => (
               <Button
                 label={label}
-                size="sm"
+                size={terminal ? "xs" : "sm"}
                 variant={target() === value ? "default" : "outline"}
                 onPress={() => aim(value)}
               />
@@ -1584,6 +1951,7 @@ const DETENT_CELLS = 24;
 const DETENT_STEP = 4;
 
 function DetentSlider() {
+  const terminal = isTerminal();
   const value = signal(12);
   const changed = signal(-99);
   const tick = signal(0);
@@ -1614,9 +1982,9 @@ function DetentSlider() {
   };
 
   return (
-    <Panel title="Detent" class="min-w-[280px] flex-1">
-      <View class="gap-4">
-        <View class="gap-2 border border-border bg-background p-4">
+    <Panel title="Detent" class={terminal ? "flex-1" : "min-w-[280px] flex-1"}>
+      <View class={terminal ? "gap-2" : "gap-4"}>
+        <View class={`gap-2 border border-border bg-background ${terminal ? "p-2" : "p-4"}`}>
           <View class="flex-row items-center justify-between">
             <Text class="font-mono text-[11px] font-bold tracking-[0.22em] text-muted-foreground">
               GAIN
@@ -1646,34 +2014,53 @@ function DetentSlider() {
               set(cell);
             }}
           >
-            {Array.from({ length: DETENT_CELLS }, (_, index) => (
-              <View class={`h-4 flex-1 ${cellClass(index)}`} />
-            ))}
+            {terminal ? (
+              <Text class="font-mono text-xs leading-none tracking-normal">
+                {Array.from({ length: DETENT_CELLS }, (_, index) => {
+                  const fill = cellClass(index);
+                  return (
+                    <Text class={cellInk(fill)}>{cellShade(fill)}</Text>
+                  );
+                })}
+              </Text>
+            ) : (
+              Array.from({ length: DETENT_CELLS }, (_, index) => (
+                <View class={`h-4 flex-1 ${cellClass(index)}`} />
+              ))
+            )}
           </View>
-          <View class="flex-row items-start gap-[2px]" accessibilityElementsHidden>
-            {Array.from({ length: DETENT_CELLS }, (_, index) => (
-              <View class="h-1 flex-1 items-center">
-                {index % DETENT_STEP === 0 ? <View class="h-1 w-[2px] bg-muted-foreground" /> : null}
-              </View>
-            ))}
-            <View class="h-1 w-[2px] bg-muted-foreground" />
-          </View>
+          {terminal ? (
+            <Text class="font-mono text-[11px] leading-none text-muted-foreground" accessibilityElementsHidden>
+              {Array.from({ length: DETENT_CELLS }, (_, index) =>
+                index % DETENT_STEP === 0 ? "|" : " ",
+              ).join("")}|{" "}
+            </Text>
+          ) : (
+            <View class="flex-row items-start gap-[2px]" accessibilityElementsHidden>
+              {Array.from({ length: DETENT_CELLS }, (_, index) => (
+                <View class="h-1 flex-1 items-center">
+                  {index % DETENT_STEP === 0 ? <View class="h-1 w-[2px] bg-muted-foreground" /> : null}
+                </View>
+              ))}
+              <View class="h-1 w-[2px] bg-muted-foreground" />
+            </View>
+          )}
         </View>
-        <View class="flex-row flex-wrap items-center justify-between gap-3">
-          <Text class="min-w-[220px] flex-1 font-mono text-[11px] text-muted-foreground">
+        <View class={terminal ? "flex-col gap-2" : "flex-row flex-wrap items-center justify-between gap-3"}>
+          <Text class={terminal ? "font-mono text-[11px] text-muted-foreground" : "min-w-[220px] flex-1 font-mono text-[11px] text-muted-foreground"}>
             {`Seven detents, ${DETENT_STEP} cells apart. A press anywhere snaps to the nearest one; the thumb stays hot for three ticks.`}
           </Text>
-          <View class="flex-row items-center gap-2">
+          <View class="flex-row items-center gap-1">
             <Button
               label="−"
-              size="sm"
+              size={terminal ? "xs" : "sm"}
               variant="outline"
               disabled={value() <= 0}
               onPress={() => set(value() - DETENT_STEP)}
             />
             <Button
               label="+"
-              size="sm"
+              size={terminal ? "xs" : "sm"}
               variant="outline"
               disabled={value() >= DETENT_CELLS}
               onPress={() => set(value() + DETENT_STEP)}
@@ -1686,6 +2073,7 @@ function DetentSlider() {
 }
 
 function Shake() {
+  const terminal = isTerminal();
   const phase = signal(99);
   const offset = signal(0);
   const state = signal<"idle" | "error" | "ok">("idle");
@@ -1724,13 +2112,33 @@ function Shake() {
   };
 
   return (
-    <Panel title="Shake" class="min-w-[280px] flex-1">
-      <View class="gap-4">
-        <View class="h-[104px] justify-center gap-2 border border-border bg-background p-4">
+    <Panel title="Shake" class={terminal ? "flex-1" : "min-w-[280px] flex-1"}>
+      <View class={terminal ? "gap-2" : "gap-4"}>
+        <View
+          class={
+            terminal
+              ? "h-[160px] justify-center gap-2 border border-border bg-background p-2"
+              : "h-[104px] justify-center gap-2 border border-border bg-background p-4"
+          }
+        >
           <View class={offset() < 0 ? "-ml-2" : offset() > 0 ? "ml-2" : "ml-0"}>
-            <View class="relative h-[42px] w-[174px] flex-row items-center px-3">
-              {edgeRing(cellClass)}
-              <Text class="font-mono text-xs text-muted-foreground">deploy@prod</Text>
+            <View
+              class={
+                terminal
+                  ? "relative h-[96px] w-[176px] flex-row items-center px-3"
+                  : "relative h-[42px] w-[174px] flex-row items-center px-3"
+              }
+            >
+              {terminal ? (
+                <View class="flex-col" accessibilityElementsHidden>
+                  {edgeRows(cellClass, "deploy@prod", "text-muted-foreground").map((row) => inkRow(row))}
+                </View>
+              ) : (
+                <>
+                  {edgeRing(cellClass)}
+                  <Text class="font-mono text-xs text-muted-foreground">deploy@prod</Text>
+                </>
+              )}
             </View>
           </View>
           <Text
@@ -1749,14 +2157,14 @@ function Shake() {
                 : "// press submit"}
           </Text>
         </View>
-        <View class="flex-row flex-wrap items-center justify-between gap-3">
-          <Text class="min-w-[220px] flex-1 font-mono text-[11px] text-muted-foreground">
+        <View class={terminal ? "flex-col gap-2" : "flex-row flex-wrap items-center justify-between gap-3"}>
+          <Text class={terminal ? "font-mono text-[11px] text-muted-foreground" : "min-w-[220px] flex-1 font-mono text-[11px] text-muted-foreground"}>
             An invalid submit inks the border in two ticks and steps the field one cell left, one
             right, home.
           </Text>
-          <View class="flex-row flex-wrap items-center gap-2">
-            <Button label="Submit empty" size="sm" variant="outline" onPress={() => submit(false)} />
-            <Button label="Submit valid" size="sm" onPress={() => submit(true)} />
+          <View class="flex-row flex-wrap items-center gap-1">
+            <Button label="Submit empty" size={terminal ? "xs" : "sm"} variant="outline" onPress={() => submit(false)} />
+            <Button label="Submit valid" size={terminal ? "xs" : "sm"} onPress={() => submit(true)} />
           </View>
         </View>
       </View>
@@ -1773,6 +2181,7 @@ const WEEKDAYS = ["MON", "TUE", "WED", "THU", "FRI", "SAT", "SUN"];
 const SWEEP_SPEED = 2;
 
 function Sweep() {
+  const terminal = isTerminal();
   const first = signal(9);
   const last = signal(18);
   const anchor = signal<number | null>(null);
@@ -1829,12 +2238,18 @@ function Sweep() {
 
   return (
     <Panel title="Sweep">
-      <View class="gap-4">
-        <View class="items-center justify-center border border-border bg-background p-4">
+      <View class={terminal ? "gap-2" : "gap-4"}>
+        <View
+          class={
+            terminal
+              ? "items-center justify-center border border-border bg-background p-2"
+              : "items-center justify-center border border-border bg-background p-4"
+          }
+        >
           <View class="gap-1">
             <View class="flex-row gap-1">
               {WEEKDAYS.map((day) => (
-                <View class="h-6 w-9 items-center justify-center">
+                <View class={`${terminal ? "w-7" : "h-6 w-9"} items-center justify-center`}>
                   <Text class="font-mono text-[11px] font-bold text-muted-foreground">{day}</Text>
                 </View>
               ))}
@@ -1843,10 +2258,10 @@ function Sweep() {
               <View class="flex-row gap-1">
                 {Array.from({ length: DAY_COLS }, (_, col) => {
                   const day = row * DAY_COLS + col - DAY_LEAD + 1;
-                  if (day < 1 || day > DAY_COUNT) return <View class="h-8 w-9" />;
+                  if (day < 1 || day > DAY_COUNT) return <View class={terminal ? "h-6 w-7" : "h-8 w-9"} />;
                   return (
                     <View
-                      class={`h-8 w-9 items-center justify-center ${dayClass(day)}`}
+                      class={`${terminal ? "h-6 w-7" : "h-8 w-9"} items-center justify-center ${dayClass(day)}`}
                       role="button"
                       accessibilityLabel={`Day ${day}`}
                       accessibilityState={{ selected: day >= first() && day <= last() }}
@@ -1860,8 +2275,8 @@ function Sweep() {
             ))}
           </View>
         </View>
-        <View class="flex-row flex-wrap items-center justify-between gap-3">
-          <Text class="min-w-[220px] flex-1 font-mono text-[11px] text-muted-foreground">
+        <View class={terminal ? "flex-col gap-2" : "flex-row flex-wrap items-center justify-between gap-3"}>
+          <Text class={terminal ? "font-mono text-[11px] text-muted-foreground" : "min-w-[220px] flex-1 font-mono text-[11px] text-muted-foreground"}>
             {`Press a day, then another: the range fills from the first to the last at ${SWEEP_SPEED} days per tick, in reading order, like a carriage.`}
           </Text>
           <Text class="font-mono text-[11px] text-muted-foreground">
@@ -1879,6 +2294,7 @@ const RECEIPT_CELLS = 16;
 const RECEIPT_HOLD = 5;
 
 function Receipt() {
+  const terminal = isTerminal();
   const shown = signal(false);
   const left = signal(RECEIPT_CELLS);
   const count = signal(0);
@@ -1908,10 +2324,10 @@ function Receipt() {
 
   return (
     <Panel title="Receipt">
-      <View class="gap-4">
-        <View class="h-[124px] justify-end border border-border bg-background p-3">
+      <View class={terminal ? "gap-2" : "gap-4"}>
+        <View class={`${terminal ? "h-[104px] p-2" : "h-[124px] p-3"} justify-end border border-border bg-background`}>
           {shown() ? (
-            <View class="w-[300px] gap-2 border border-border bg-card p-3">
+            <View class={`${terminal ? "w-[280px] p-2" : "w-[300px] p-3"} gap-2 border border-border bg-card`}>
               <View class="flex-row items-center justify-between">
                 <Text class="font-mono text-xs font-bold text-foreground">[OK] DEPLOYED</Text>
                 <Text class="font-mono text-[11px] tabular-nums text-muted-foreground">
@@ -1921,27 +2337,31 @@ function Receipt() {
               <Text class="font-mono text-xs text-muted-foreground">
                 3 migrations · 0 warnings
               </Text>
-              <View class="flex-row gap-[2px]" accessibilityElementsHidden>
-                {Array.from({ length: RECEIPT_CELLS }, (_, index) => (
-                  <View class={`h-1 flex-1 ${index < left() ? LIT : OFF}`} />
-                ))}
-              </View>
+              {terminal ? (
+                shadeRow(Array.from({ length: RECEIPT_CELLS }, (_, index) => (index < left() ? LIT : OFF)))
+              ) : (
+                <View class="flex-row gap-[2px]" accessibilityElementsHidden>
+                  {Array.from({ length: RECEIPT_CELLS }, (_, index) => (
+                    <View class={`h-1 flex-1 ${index < left() ? LIT : OFF}`} />
+                  ))}
+                </View>
+              )}
             </View>
           ) : (
             <Text class="font-mono text-[11px] text-muted-foreground">// no active receipt</Text>
           )}
         </View>
-        <View class="flex-row flex-wrap items-center justify-between gap-3">
-          <Text class="min-w-[220px] flex-1 font-mono text-[11px] text-muted-foreground">
+        <View class={terminal ? "flex-col gap-2" : "flex-row flex-wrap items-center justify-between gap-3"}>
+          <Text class={terminal ? "font-mono text-[11px] text-muted-foreground" : "min-w-[220px] flex-1 font-mono text-[11px] text-muted-foreground"}>
             {`A toast is a printed receipt that counts its own lifetime down in cells, one every ${RECEIPT_HOLD} ticks, and is cut away when the bar runs out.`}
           </Text>
-          <View class="flex-row items-center gap-3">
+          <View class="flex-row flex-wrap items-center gap-2">
             <Text class="font-mono text-[11px] tabular-nums text-muted-foreground">
               {count() === 0
                 ? "no receipt yet"
                 : `receipt #${String(count()).padStart(4, "0")} · ${(RECEIPT_CELLS * RECEIPT_HOLD * TICK) / 1000} s`}
             </Text>
-            <Button label="Send toast" size="sm" onPress={send} />
+            <Button label="Send toast" size={terminal ? "xs" : "sm"} onPress={send} />
           </View>
         </View>
       </View>
@@ -1956,6 +2376,7 @@ const STREAM_TEXT =
 const STREAM_TRACE = ["plan · done", "search · 3 results", "edit · pending"];
 
 function Stream() {
+  const terminal = isTerminal();
   const chars = signal(STREAM_TEXT.length);
   const streaming = signal(false);
   const cursor = signal(true);
@@ -2000,8 +2421,8 @@ function Stream() {
 
   return (
     <Panel title="Stream">
-      <View class="gap-4">
-        <View class="gap-3 border border-border bg-background p-4">
+      <View class={terminal ? "gap-2" : "gap-4"}>
+        <View class={`gap-3 border border-border bg-background ${terminal ? "p-2" : "p-4"}`}>
           <View class="gap-1">
             {STREAM_TRACE.map((label, index) => {
               const done = index < trace();
@@ -2033,11 +2454,11 @@ function Stream() {
             </Text>
           </View>
         </View>
-        <View class="flex-row flex-wrap items-center justify-between gap-3">
-          <Text class="min-w-[220px] flex-1 font-mono text-[11px] text-muted-foreground">
+        <View class={terminal ? "flex-col gap-2" : "flex-row flex-wrap items-center justify-between gap-3"}>
+          <Text class={terminal ? "font-mono text-[11px] text-muted-foreground" : "min-w-[220px] flex-1 font-mono text-[11px] text-muted-foreground"}>
             {`Three characters per tick behind a hard-cut cursor; the running step blinks on the slow clock.`}
           </Text>
-          <Button label="Stream again" size="sm" variant="outline" onPress={play} />
+          <Button label="Stream again" size={terminal ? "xs" : "sm"} variant="outline" onPress={play} />
         </View>
       </View>
     </Panel>
@@ -2058,6 +2479,7 @@ function glowRow(age: number): string {
 }
 
 function DragLab() {
+  const terminal = isTerminal();
   const items = signal<string[]>([...DRAG_SEED]);
   const marker = signal<{ index: number; before: boolean } | null>(null);
   const landed = signal<{ id: string; index: number } | null>(null);
@@ -2149,11 +2571,11 @@ function DragLab() {
 
   return (
     <Panel title="Drag">
-      <View class="gap-4">
+      <View class={terminal ? "gap-2" : "gap-4"}>
         <View class="border border-border bg-background">
           {items().map((label, index) => (
             <View
-              class={`relative h-9 flex-row items-center gap-3 px-3 data-dragging:border-dashed data-dragging:border-primary data-dragging:bg-secondary data-dragging:text-muted-foreground ${
+              class={`relative ${terminal ? "h-7 px-2 gap-2" : "h-9 px-3 gap-3"} flex-row items-center data-dragging:border-dashed data-dragging:border-primary data-dragging:bg-secondary data-dragging:text-muted-foreground ${
                 landed()?.index === index && glowRow(age())
                   ? `border-b border-border ${glowRow(age())}`
                   : "border-b border-border bg-card text-foreground"
@@ -2202,7 +2624,7 @@ function DragLab() {
               </Text>
               <Text class="flex-1 font-mono text-xs">{label}</Text>
               <View
-                class={`flex size-5 items-center justify-center ${
+                class={`${terminal ? "flex h-6 w-4" : "flex size-5"} items-center justify-center ${
                   index === 0
                     ? "text-muted-foreground opacity-30"
                     : "cursor-pointer border border-transparent text-muted-foreground hover:border-border hover:bg-card hover:text-foreground"
@@ -2214,7 +2636,7 @@ function DragLab() {
                 <Text class="font-mono text-[11px]">▲</Text>
               </View>
               <View
-                class={`flex size-5 items-center justify-center ${
+                class={`${terminal ? "flex h-6 w-4" : "flex size-5"} items-center justify-center ${
                   index === items().length - 1
                     ? "text-muted-foreground opacity-30"
                     : "cursor-pointer border border-transparent text-muted-foreground hover:border-border hover:bg-card hover:text-foreground"
@@ -2227,14 +2649,14 @@ function DragLab() {
               </View>
               {marker()?.index === index && marker()?.before ? (
                 <View
-                  class={`pointer-events-none absolute left-0 right-0 top-0 h-[2px] ${
+                  class={`pointer-events-none absolute left-0 right-0 top-0 ${terminal ? "h-1" : "h-[2px]"} ${
                     beat() || reduceMotion() ? "bg-primary" : "bg-transparent"
                   }`}
                 />
               ) : null}
               {marker()?.index === index && marker()?.before === false ? (
                 <View
-                  class={`pointer-events-none absolute left-0 right-0 bottom-0 h-[2px] ${
+                  class={`pointer-events-none absolute left-0 right-0 bottom-0 ${terminal ? "h-1" : "h-[2px]"} ${
                     beat() || reduceMotion() ? "bg-primary" : "bg-transparent"
                   }`}
                 />
@@ -2242,13 +2664,13 @@ function DragLab() {
             </View>
           ))}
         </View>
-        <View class="flex-row flex-wrap items-center justify-between gap-3">
-          <Text class="min-w-[220px] flex-1 font-mono text-[11px] text-muted-foreground">
+        <View class={terminal ? "flex-col gap-2" : "flex-row flex-wrap items-center justify-between gap-3"}>
+          <Text class={terminal ? "font-mono text-[11px] text-muted-foreground" : "min-w-[220px] flex-1 font-mono text-[11px] text-muted-foreground"}>
             {`Drag a row onto another: a line blinks at the drop slot on the slow clock, the order cuts at once, and the moved row keeps a ${DRAG_RAMP}-tick afterglow. The arrows are the same move without a pointer.`}
           </Text>
-          <View class="flex-row flex-wrap items-center gap-3">
+          <View class="flex-row flex-wrap items-center gap-2">
             <Text class="font-mono text-[11px] text-muted-foreground">{status()}</Text>
-            <Button label="Reset order" size="sm" variant="outline" onPress={reset} />
+            <Button label="Reset order" size={terminal ? "xs" : "sm"} variant="outline" onPress={reset} />
           </View>
         </View>
       </View>
@@ -2275,6 +2697,7 @@ const PATCH_RAMP = 5;
 const PATCH_END = PATCH_CHANGED.length + PATCH_RAMP;
 
 function PatchLab() {
+  const terminal = isTerminal();
   const applied = signal(false);
   const wave = signal(99);
   const copied = signal(false);
@@ -2350,9 +2773,9 @@ function PatchLab() {
 
   return (
     <Panel title="Patch">
-      <View class="gap-4">
+      <View class={terminal ? "gap-2" : "gap-4"}>
         <View class="border border-border bg-background">
-          <View class="h-8 flex-row items-center justify-between border-b border-border px-3">
+          <View class={`${terminal ? "h-6 px-2" : "h-8 px-3"} flex-row items-center justify-between border-b border-border`}>
             <Text class="font-mono text-[11px] text-muted-foreground">motion.ts</Text>
             <View
               class={`h-6 cursor-pointer flex-row items-center px-2 ${
@@ -2368,7 +2791,7 @@ function PatchLab() {
             </View>
           </View>
           {PATCH_OLD.map((_, index) => (
-            <View class={`h-7 flex-row items-center gap-2 px-3 ${rowClass(index)}`}>
+            <View class={`${terminal ? "h-6 px-2" : "h-7 px-3"} flex-row items-center gap-2 ${rowClass(index)}`}>
               <Text class={`w-4 font-mono text-[11px] ${lineTone(index)}`}>
                 {orderOf(index) < 0 ? " " : applied() ? "+" : "~"}
               </Text>
@@ -2379,17 +2802,17 @@ function PatchLab() {
             </View>
           ))}
         </View>
-        <View class="flex-row flex-wrap items-center justify-between gap-3">
-          <Text class="min-w-[220px] flex-1 font-mono text-[11px] text-muted-foreground">
+        <View class={terminal ? "flex-col gap-2" : "flex-row flex-wrap items-center justify-between gap-3"}>
+          <Text class={terminal ? "font-mono text-[11px] text-muted-foreground" : "min-w-[220px] flex-1 font-mono text-[11px] text-muted-foreground"}>
             {`A patch flips its changed lines as the wave reaches them, one line per tick, and leaves the same ${PATCH_RAMP}-tick afterglow. Copy answers with a glyph receipt for one blink.`}
           </Text>
-          <View class="flex-row flex-wrap items-center gap-3">
+          <View class="flex-row flex-wrap items-center gap-2">
             <Text class="font-mono text-[11px] text-muted-foreground">
               {applied() ? "patched · 3 lines changed" : "original · 0 lines changed"}
             </Text>
             <Button
               label={applied() ? "Revert" : "Apply patch"}
-              size="sm"
+              size={terminal ? "xs" : "sm"}
               onPress={() => flip(!applied())}
             />
           </View>
@@ -2414,6 +2837,7 @@ const SORT_ROWS: SortRow[] = [
 const SORT_RAMP = 5;
 
 function SortLab() {
+  const terminal = isTerminal();
   const key = signal<SortKey>("name");
   const dir = signal<"asc" | "desc">("asc");
   const onlyErrors = signal(false);
@@ -2495,9 +2919,9 @@ function SortLab() {
 
   return (
     <Panel title="Sort">
-      <View class="gap-4">
+      <View class={terminal ? "gap-2" : "gap-4"}>
         <View class="border border-border bg-background">
-          <View class="h-8 flex-row items-center border-b border-border px-3">
+          <View class={`${terminal ? "h-6 px-2" : "h-8 px-3"} flex-row items-center border-b border-border`}>
             <View
               class="flex-1"
               role="button"
@@ -2517,7 +2941,7 @@ function SortLab() {
             </View>
           </View>
           {rows().map((row, index) => (
-            <View class={`h-8 flex-row items-center border-b border-border px-3 ${rowClass(index)}`}>
+            <View class={`${terminal ? "h-6 px-2" : "h-8 px-3"} flex-row items-center border-b border-border ${rowClass(index)}`}>
               <Text class="flex-1 font-mono text-xs">{row.name}</Text>
               <Text class={`w-16 px-2 font-mono text-xs ${mutedOnRow(index)}`}>{row.state}</Text>
               <Text class={`w-20 text-right font-mono text-xs tabular-nums ${mutedOnRow(index)}`}>
@@ -2526,17 +2950,17 @@ function SortLab() {
             </View>
           ))}
         </View>
-        <View class="flex-row flex-wrap items-center justify-between gap-3">
-          <Text class="min-w-[220px] flex-1 font-mono text-[11px] text-muted-foreground">
+        <View class={terminal ? "flex-col gap-2" : "flex-row flex-wrap items-center justify-between gap-3"}>
+          <Text class={terminal ? "font-mono text-[11px] text-muted-foreground" : "min-w-[220px] flex-1 font-mono text-[11px] text-muted-foreground"}>
             {`Sorting or filtering never slides rows: the table cuts to its new order, then a scan confirms it from the top down, one row per tick. The old order is gone in one frame.`}
           </Text>
-          <View class="flex-row flex-wrap items-center gap-3">
+          <View class="flex-row flex-wrap items-center gap-2">
             <Text class="font-mono text-[11px] text-muted-foreground">
               {`sorted by ${key()} ${dir()} · ${count()} ${count() === 1 ? "row" : "rows"}`}
             </Text>
             <Button
               label={onlyErrors() ? "Show all" : "Errors only"}
-              size="sm"
+              size={terminal ? "xs" : "sm"}
               variant={onlyErrors() ? "default" : "outline"}
               onPress={toggleFilter}
             />
@@ -2577,6 +3001,7 @@ function MenuRows() {
 }
 
 function NaturalDirection() {
+  const terminal = isTerminal();
   const menu = signal(false);
   const menuT = signal(0);
   const dialog = signal(false);
@@ -2649,9 +3074,15 @@ function NaturalDirection() {
     };
   };
   return (
-    <Panel title="Natural" class="min-w-[280px] flex-1">
-      <View class="gap-4">
-        <View class="relative h-[230px] overflow-hidden border border-border bg-background p-4">
+    <Panel title="Natural" class={terminal ? "flex-1" : "min-w-[280px] flex-1"}>
+      <View class={terminal ? "gap-2" : "gap-4"}>
+        <View
+          class={
+            terminal
+              ? "relative h-[192px] overflow-hidden border border-border bg-background p-2"
+              : "relative h-[230px] overflow-hidden border border-border bg-background p-4"
+          }
+        >
           <View class="flex-row flex-wrap items-center gap-2">
             <LabButton label="Menu ▾" onPress={toggleMenu} />
             <LabButton label="Dialog" onPress={toggleDialog} />
@@ -2660,14 +3091,14 @@ function NaturalDirection() {
               onPress={() => reading.set(reading() === "042.7" ? "071.3" : "042.7")}
             />
           </View>
-          <View class="mt-4 flex-row items-center gap-2">
+          <View class={`${terminal ? "mt-2" : "mt-4"} flex-row items-center gap-2`}>
             <Text class="font-mono text-[11px] text-muted-foreground">reading</Text>
             <Text class="font-mono text-sm font-bold tabular-nums text-foreground">
               {reading()}
             </Text>
           </View>
           <View
-            class={`absolute left-4 top-12 w-36 border border-border bg-popover ${
+            class={`absolute ${terminal ? "left-2 top-10 w-[112px]" : "left-4 top-12 w-36"} border border-border bg-popover focus:bg-muted focus:text-foreground ${
               menu() ? "" : "pointer-events-none"
             }`}
             style={menuStyle()}
@@ -2684,7 +3115,7 @@ function NaturalDirection() {
             />
             <View class="absolute inset-0 flex items-center justify-center">
               <View
-                class={`w-[200px] gap-3 border border-border bg-card p-3 ${
+                class={`${terminal ? "w-[160px] p-2" : "w-[200px] p-3"} gap-3 border border-border bg-card ${
                   dialog() ? "" : "pointer-events-none"
                 }`}
                 style={panelStyle()}
@@ -2710,7 +3141,7 @@ function NaturalDirection() {
 
 function Directions() {
   return (
-    <View class="flex-row flex-wrap gap-4">
+    <View class={pairClass()}>
       <NaturalDirection />
     </View>
   );
@@ -2720,7 +3151,7 @@ function Directions() {
 
 export function Motion() {
   return (
-    <View class="gap-10">
+    <View class={isTerminal() ? "gap-6" : "gap-10"}>
       <Manifesto />
 
       <Section
@@ -2760,7 +3191,7 @@ export function Motion() {
         title="Ripple"
         description="A key lights from the press point. Where there is no room for cells, the border inks around the edge."
       >
-        <View class="flex-row flex-wrap gap-4">
+        <View class={pairClass()}>
           <RippleKey />
           <EdgeTrace />
         </View>
@@ -2779,7 +3210,7 @@ export function Motion() {
         title="Print"
         description="Surfaces do not fade in. A frame is inked along its perimeter, then its rows print."
       >
-        <View class="flex-row flex-wrap gap-4">
+        <View class={pairClass()}>
           <PrintFrame />
           <PrintRows />
         </View>
@@ -2798,7 +3229,7 @@ export function Motion() {
         title="Density"
         description="There is no opacity here. A placeholder is a dot pattern, a reveal thins it, a scrim is made of it."
       >
-        <View class="flex-row flex-wrap gap-4">
+        <View class={pairClass()}>
           <Dissolve />
           <Scrim />
         </View>
@@ -2809,7 +3240,7 @@ export function Motion() {
         title="Detent"
         description="Controls have positions, not transitions: the thumb snaps, an invalid field steps aside."
       >
-        <View class="flex-row flex-wrap gap-4">
+        <View class={pairClass()}>
           <DetentSlider />
           <Shake />
         </View>

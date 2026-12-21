@@ -22,32 +22,37 @@ const MARKER: &str = "absolute z-10 flex size-5 cursor-pointer items-center just
     border border-background bg-primary font-mono text-[11px] font-bold text-primary-foreground \
     hover:border-foreground focus-visible:outline-none focus-visible:ring-2 \
     focus-visible:ring-ring";
-const MARKER_SELECTED: &str = "ring-2 ring-ring";
+const MARKER_SELECTED: &str = "absolute z-10 flex size-5 cursor-pointer items-center justify-center \
+    border border-foreground bg-foreground font-mono text-[11px] font-bold text-background \
+    hover:border-foreground focus-visible:outline-none focus-visible:ring-2 \
+    focus-visible:ring-ring";
 const PLACE_HINT: &str = "flex min-w-0 flex-row flex-wrap items-center gap-2 font-mono \
-    text-[11px] font-bold text-primary";
+    text-[11px] font-bold text-accent-foreground";
 const LIST: &str = "flex w-full min-w-0 flex-col";
 const ROW: &str = "flex min-h-9 min-w-0 flex-row items-center gap-2 border-b border-border \
     px-0.5 py-1 last:border-b-0";
 const ROW_SELECTED: &str = "bg-secondary";
 const NUMBER: &str = "inline-flex size-5 shrink-0 cursor-pointer items-center justify-center \
     border border-border bg-card font-mono text-[11px] font-bold text-foreground \
-    hover:border-primary hover:text-primary focus-visible:outline-none \
+    hover:border-primary hover:text-accent-foreground focus-visible:outline-none \
     focus-visible:ring-2 focus-visible:ring-ring";
-const NUMBER_SELECTED: &str = "border-primary text-primary";
-const INPUT: &str = "h-8 min-w-0 flex-1 border border-input bg-card px-2 font-mono text-xs \
+const NUMBER_SELECTED: &str = "inline-flex size-5 shrink-0 cursor-pointer items-center justify-center \
+    border border-primary bg-card font-mono text-[11px] font-bold text-accent-foreground \
+    hover:border-primary hover:text-accent-foreground focus-visible:outline-none \
+    focus-visible:ring-2 focus-visible:ring-ring";
+const INPUT: &str = "h-8 min-w-0 flex-1 border border-input bg-card px-2 font-mono text-[13px] \
     text-foreground outline-none placeholder:text-muted-foreground \
-    focus-visible:border-primary focus-visible:ring-1 focus-visible:ring-ring";
-const ROW_TEXT: &str = "min-w-0 flex-1 truncate font-mono text-xs text-foreground";
-const ROW_TEXT_MUTED: &str = "min-w-0 flex-1 truncate font-mono text-xs text-muted-foreground";
+    focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-ring";
+const ROW_TEXT: &str = "min-w-0 flex-1 truncate font-mono text-[13px] text-foreground";
+const ROW_TEXT_MUTED: &str = "min-w-0 flex-1 truncate font-mono text-[13px] text-muted-foreground";
 const ACTIONS: &str = "flex min-w-0 flex-row flex-wrap items-center gap-2";
-const STATUS_OK: &str = "font-mono text-[11px] font-bold text-primary";
+const STATUS_OK: &str = "font-mono text-[11px] font-bold text-accent-foreground";
 const STATUS_BAD: &str = "font-mono text-[11px] font-bold text-destructive";
-const STATUS_REASON: &str = "font-mono text-[11px] text-muted-foreground";
 const EMPTY_IMAGE: &str = "flex h-[180px] w-full flex-col items-center justify-center gap-1 \
-    border border-border bg-secondary px-3 text-center font-mono opacity-60";
+    border border-border bg-secondary px-3 text-center font-mono text-muted-foreground";
 const TUI_HEADER: &str = "flex min-w-0 flex-row flex-wrap items-center gap-2 border border-border \
     bg-secondary px-2 py-1 font-mono text-[11px] text-secondary-foreground";
-const TUI_TAG: &str = "shrink-0 font-mono text-[11px] font-bold text-primary";
+const TUI_TAG: &str = "shrink-0 font-mono text-[11px] font-bold text-accent-foreground";
 
 /// One numbered annotation placed on a screenshot with normalized coordinates
 /// from 0 to 1.
@@ -253,7 +258,7 @@ pub fn AnnotatedScreenshot(
                 root = root.child(
                     view().app_class(Some(SharedString::from(EMPTY_IMAGE))).child(
                         text(format!("[!] {error}"))
-                            .app_class(Some(SharedString::from(STATUS_REASON))),
+                            .app_class(Some(SharedString::from(STATUS_BAD))),
                     ),
                 );
             } else {
@@ -307,10 +312,11 @@ pub fn AnnotatedScreenshot(
                                 .absolute()
                                 .left(px(left))
                                 .top(px(top))
-                                .app_class(Some(cn([
-                                    MARKER,
-                                    if is_selected { MARKER_SELECTED } else { "" },
-                                ])))
+                                .app_class(Some(SharedString::from(if is_selected {
+                                    MARKER_SELECTED
+                                } else {
+                                    MARKER
+                                })))
                                 .on_press(move |_: &()| {
                                     untracked(|| marker_selected.set(Some(id.clone())));
                                 })
@@ -340,7 +346,7 @@ pub fn AnnotatedScreenshot(
                 root = root.child(
                     view()
                         .app_class(Some(SharedString::from(PLACE_HINT)))
-                        .child(text("[~] Click image to place annotation"))
+                        .child(text("[i] Click image to place annotation"))
                         .child(kbd().label(Some(SharedString::from("Esc"))))
                         .child(text("exit")),
                 );
@@ -356,10 +362,11 @@ pub fn AnnotatedScreenshot(
                         .role(AccessibilityRole::Button)
                         .label(format!("Select annotation {number}"))
                         .focusable(true)
-                        .app_class(Some(cn([
-                            NUMBER,
-                            if is_selected { NUMBER_SELECTED } else { "" },
-                        ])))
+                        .app_class(Some(SharedString::from(if is_selected {
+                            NUMBER_SELECTED
+                        } else {
+                            NUMBER
+                        })))
                         .on_press({
                             let id = id.clone();
                             move |_: &()| {
@@ -593,7 +600,6 @@ mod tests {
             ACTIONS,
             STATUS_OK,
             STATUS_BAD,
-            STATUS_REASON,
             EMPTY_IMAGE,
             TUI_HEADER,
             TUI_TAG,

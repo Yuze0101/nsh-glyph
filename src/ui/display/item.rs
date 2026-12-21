@@ -10,17 +10,17 @@ const ITEM_ROW: &str = "border-b border-l-2 border-l-transparent bg-background";
 const ITEM_CARD: &str = "border border-l-2 border-l-transparent bg-card";
 const ITEM_DEFAULT: &str = "gap-3 px-3 py-2.5";
 const ITEM_COMPACT: &str = "gap-2 px-2 py-1.5";
-const ITEM_SELECTED: &str = "bg-muted border-l-primary";
-const ITEM_DISABLED: &str = "opacity-40";
+const ITEM_SELECTED: &str = "bg-secondary border-l-2 border-l-primary";
+const ITEM_DISABLED: &str = "bg-muted text-muted-foreground";
 const ITEM_PRESSABLE: &str = "cursor-pointer hover:border-l-2 hover:border-l-foreground \
     focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
 const MEDIA: &str = "flex shrink-0 items-center justify-center border border-border bg-card \
-    font-mono text-xs font-bold";
+    font-mono text-[11px] font-bold";
 const MEDIA_DEFAULT: &str = "size-9";
 const MEDIA_COMPACT: &str = "size-7";
 const CONTENT: &str = "flex min-w-0 flex-1 flex-col gap-1";
-const TITLE: &str = "min-w-0 font-mono text-xs font-bold text-foreground";
-const DESCRIPTION: &str = "min-w-0 font-mono text-xs leading-relaxed text-muted-foreground";
+const TITLE: &str = "min-w-0 font-mono text-[13px] font-bold text-foreground";
+const DESCRIPTION: &str = "min-w-0 font-mono text-[13px] leading-relaxed text-muted-foreground";
 const TRUNCATE: &str = "min-w-0 truncate";
 const ACTIONS: &str = "flex shrink-0 flex-row items-center gap-2";
 const SEPARATOR: &str = "h-px w-full bg-border";

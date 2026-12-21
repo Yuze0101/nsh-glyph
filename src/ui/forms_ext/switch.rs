@@ -12,15 +12,17 @@ use crate::cn::cn;
 use crate::ui::foundation::motion::{TickRun, motion_active};
 
 const ROOT: &str = "flex flex-row cursor-pointer items-center gap-3 border-0 bg-transparent p-0 \
-    font-mono text-sm font-bold text-foreground disabled:opacity-40";
+    font-mono text-[13px] font-bold text-foreground \
+    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring \
+    disabled:pointer-events-none disabled:text-muted-foreground";
 const TRACK_MD: &str = "flex h-5 w-10 shrink-0 items-center justify-center border";
 const TRACK_SM: &str = "flex h-4 w-8 shrink-0 items-center justify-center border";
 const TRACK_OFF: &str = "border-input bg-muted";
 const TRACK_ON: &str = "border-primary bg-primary";
 const GRID_MD: &str = "flex flex-col gap-0.5";
 const ROW_MD: &str = "flex flex-row gap-0.5";
-const GRID_SM: &str = "flex flex-col gap-[1px]";
-const ROW_SM: &str = "flex flex-row gap-[1px]";
+const GRID_SM: &str = "flex flex-col gap-0.5";
+const ROW_SM: &str = "flex flex-row gap-0.5";
 const CELL: &str = "size-0.5 shrink-0";
 const CELL_OFF: &str = "bg-border";
 const CELL_ON: &str = "bg-primary";
@@ -122,16 +124,7 @@ pub fn Switch(props: SwitchProps, cx: Scope<SwitchEvent>) -> impl IntoElement {
             own.set(next);
             cx.emit(SwitchEvent::CheckedChange(next));
         })
-        .app_class(move || {
-            Some(SharedString::from(format!(
-                "{ROOT} {}",
-                if props.size.get() == SwitchSize::Sm {
-                    "text-[11px]"
-                } else {
-                    "text-sm"
-                }
-            )))
-        })
+        .app_class(Some(SharedString::from(ROOT)))
         .track_class(Some(SharedString::from(HIDDEN)))
         .thumb_class(Some(SharedString::from(HIDDEN)))
         .child(dynamic(move || {
@@ -198,8 +191,7 @@ mod tests {
     fn every_class_is_known_to_nsh() {
         let all = format!(
             "{ROOT} {TRACK_MD} {TRACK_SM} {TRACK_OFF} {TRACK_ON} {GRID_MD} {ROW_MD} {GRID_SM} \
-             {ROW_SM} {CELL} {CELL_OFF} {CELL_ON} {THUMB_OFF} {THUMB_ON} {THUMB_HOT} {HIDDEN} \
-             text-[11px] text-sm"
+             {ROW_SM} {CELL} {CELL_OFF} {CELL_ON} {THUMB_OFF} {THUMB_ON} {THUMB_HOT} {HIDDEN}"
         );
         let unknown = crate::cn::unknown_classes(&all);
         assert!(unknown.is_empty(), "classes NSH does not know: {unknown:?}");

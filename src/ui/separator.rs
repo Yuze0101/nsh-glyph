@@ -45,7 +45,7 @@ pub fn Separator(props: SeparatorProps, _cx: Scope<NoEvent>) -> impl IntoElement
         return view()
             .accessibility_elements_hidden(true)
             .app_class(Some(SharedString::from(
-                "h-full w-2 shrink-0 overflow-hidden",
+                "h-full w-1 shrink-0 overflow-hidden",
             )))
             .on_layout(move |frame: &Bounds<Points>| {
                 let n = ((frame.size.height.0 / cell).floor() as usize).clamp(1, 80);
@@ -95,7 +95,7 @@ mod tests {
     fn every_class_is_known_to_nsh() {
         let all = cn([
             "w-full shrink-0 overflow-hidden whitespace-nowrap",
-            "h-full w-2 shrink-0 overflow-hidden",
+            "h-full w-1 shrink-0 overflow-hidden",
             "font-mono leading-none",
             "h-px w-full",
             "h-full w-px",

@@ -25,27 +25,35 @@ import siteIcon from "../icon.png";
 import { Mono } from "./ui";
 
 function Section(props: { title: string; note: string; children: JSX.Element }) {
+  const terminal = platform.idiom === "terminal";
   return (
-    <View class="w-full gap-2.5">
+    <View class={terminal ? "w-full gap-1" : "w-full gap-2.5"}>
       <View class="flex-row flex-wrap items-baseline justify-between gap-2">
-        <Text class="font-mono text-xs font-semibold text-foreground">{props.title}</Text>
-        <Text class="font-mono text-xs text-muted-foreground">{props.note}</Text>
+        <Text class={`font-mono ${terminal ? "text-[11px]" : "text-xs"} font-semibold text-foreground`}>{props.title}</Text>
+        <Text class={`font-mono ${terminal ? "text-[11px]" : "text-xs"} text-muted-foreground`}>{props.note}</Text>
       </View>
-      <View class="w-full gap-3 border border-border bg-card p-4">{props.children}</View>
+      <View class={terminal ? "w-full gap-2 border border-border bg-card p-2" : "w-full gap-3 border border-border bg-card p-4"}>{props.children}</View>
     </View>
   );
 }
 
 function Cell(props: { label: string; note?: string; children: JSX.Element }) {
+  const terminal = platform.idiom === "terminal";
   return (
-    <View class="min-w-0 flex-1 gap-2 border border-border bg-card p-4">
+    <View
+      class={
+        terminal
+          ? "min-w-0 w-full gap-1.5 border border-border bg-card p-2"
+          : "min-w-0 flex-1 gap-2 border border-border bg-card p-4"
+      }
+    >
       <View class="flex-row items-baseline justify-between gap-2">
-        <Text class="font-mono text-xs font-medium text-muted-foreground">{props.label}</Text>
+        <Text class={`font-mono ${terminal ? "text-[11px]" : "text-xs"} font-medium text-muted-foreground`}>{props.label}</Text>
         {props.note ? (
-          <Text class="font-mono text-xs text-muted-foreground">{props.note}</Text>
+          <Text class={`font-mono ${terminal ? "text-[11px]" : "text-xs"} text-muted-foreground`}>{props.note}</Text>
         ) : null}
       </View>
-      <View class="w-full gap-2">{props.children}</View>
+      <View class={`w-full ${terminal ? "gap-1.5" : "gap-2"}`}>{props.children}</View>
     </View>
   );
 }
@@ -993,7 +1001,7 @@ export function BrowserBarDemo() {
         <Cell label="Empty address" note="Inline [!] reason">
           <BrowserBar defaultUrl="" showNavigation={false} />
         </Cell>
-        <Cell label="Annotation on" note="[~] + primary left edge">
+        <Cell label="Annotation on" note="[✓] + primary left edge">
           <BrowserBar
             defaultUrl="http://localhost:4173/"
             annotationAvailable
@@ -1118,23 +1126,27 @@ export function AnnotatedScreenshotDemo() {
 }
 
 export function AgentP2Demo(props: { name: string }) {
+  const terminal = platform.idiom === "terminal";
+  const wrap = (children: JSX.Element) => (
+    <View class={terminal ? "w-full gap-3" : "w-full gap-4"}>{children}</View>
+  );
   switch (props.name) {
     case "HistorySearchPopover":
-      return <HistorySearchPopoverDemo />;
+      return wrap(<HistorySearchPopoverDemo />);
     case "VoiceButton":
-      return <VoiceButtonDemo />;
+      return wrap(<VoiceButtonDemo />);
     case "ChecksList":
-      return <ChecksListDemo />;
+      return wrap(<ChecksListDemo />);
     case "LayoutSwitcher":
-      return <LayoutSwitcherDemo />;
+      return wrap(<LayoutSwitcherDemo />);
     case "ShortcutRecorder":
-      return <ShortcutRecorderDemo />;
+      return wrap(<ShortcutRecorderDemo />);
     case "DensitySwitch":
-      return <DensitySwitchDemo />;
+      return wrap(<DensitySwitchDemo />);
     case "BrowserBar":
-      return <BrowserBarDemo />;
+      return wrap(<BrowserBarDemo />);
     case "AnnotatedScreenshot":
-      return <AnnotatedScreenshotDemo />;
+      return wrap(<AnnotatedScreenshotDemo />);
     default:
       return null;
   }

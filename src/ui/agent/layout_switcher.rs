@@ -11,7 +11,6 @@ const ROOT: &str = "flex w-full min-w-0 flex-row flex-wrap items-center gap-2 bo
     border-border bg-background px-2 py-1.5 font-mono text-foreground";
 const GROUP: &str = "shrink-0";
 const TOGGLES: &str = "flex min-w-0 flex-row flex-wrap items-center gap-2";
-const STATE: &str = "min-w-0 truncate font-mono text-[10px] text-muted-foreground";
 const DISABLED_REASON: &str = "min-w-0 basis-full font-mono text-[11px] text-muted-foreground";
 const KBD_ROW: &str = "inline-flex items-center";
 
@@ -43,14 +42,6 @@ impl LayoutMode {
             "split" => Some(LayoutMode::Split),
             "full" => Some(LayoutMode::Full),
             _ => None,
-        }
-    }
-
-    fn label(self) -> &'static str {
-        match self {
-            LayoutMode::Edit => "Edit",
-            LayoutMode::Split => "Split",
-            LayoutMode::Full => "Full",
         }
     }
 }
@@ -211,20 +202,11 @@ pub fn LayoutSwitcher(
                         .app_class(Some(SharedString::from(TOGGLES)))
                         .child(panel)
                         .child(drawer),
-                )
-                .child(
-                    text(format!(
-                        ":: {} · panel {} · terminal {}",
-                        layout.label(),
-                        if bottom_panel { "on" } else { "off" },
-                        if terminal { "on" } else { "off" }
-                    ))
-                    .app_class(Some(SharedString::from(STATE))),
                 );
             if disabled {
                 root = root.child(
                     text(format!(
-                        "[!] {}",
+                        "[i] {}",
                         props
                             .disabled_reason
                             .get()
@@ -253,14 +235,8 @@ mod tests {
 
     #[test]
     fn every_class_is_known_to_nsh() {
-        let unknown = crate::cn::unknown_classes(&cn([
-            ROOT,
-            GROUP,
-            TOGGLES,
-            STATE,
-            DISABLED_REASON,
-            KBD_ROW,
-        ]));
+        let unknown =
+            crate::cn::unknown_classes(&cn([ROOT, GROUP, TOGGLES, DISABLED_REASON, KBD_ROW]));
         assert!(unknown.is_empty(), "classes NSH does not know: {unknown:?}");
     }
 

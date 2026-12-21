@@ -7,16 +7,17 @@ use crate::ui::button::{ButtonSize, ButtonVariant, button};
 
 const ROOT: &str = "flex w-full flex-row items-start gap-3 rounded-none border-l-2 \
     bg-card px-3 py-2.5 font-mono text-foreground";
-const SYMBOL: &str = "mt-0.5 shrink-0 font-mono text-xs font-bold";
+const SYMBOL: &str = "mt-0.5 shrink-0 font-mono text-[13px] font-bold";
 const CONTENT: &str = "flex min-w-0 flex-1 flex-col gap-1";
-const TITLE: &str = "font-mono text-xs font-bold text-foreground";
+const TITLE: &str = "font-mono text-[13px] font-bold text-foreground";
 const BODY: &str = "font-mono text-[13px] leading-relaxed text-muted-foreground";
 const ACTIONS: &str = "ml-auto flex shrink-0 flex-row flex-wrap items-center gap-2";
-const TOGGLE: &str =
-    "cursor-pointer font-mono text-[11px] font-bold text-muted-foreground hover:text-foreground";
+const TOGGLE: &str = "cursor-pointer font-mono text-[11px] font-bold text-muted-foreground \
+    hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
 const DETAILS: &str = "pt-2 font-mono text-[11px] text-muted-foreground";
 const CLOSE: &str = "flex size-6 shrink-0 cursor-pointer items-center justify-center \
-    font-mono text-xs text-muted-foreground hover:text-foreground";
+    font-mono text-[13px] text-muted-foreground hover:text-foreground \
+    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
 
 /// The semantic tone of a [`NoticeBanner`].
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, PropEnum)]
@@ -46,8 +47,8 @@ impl NoticeTone {
     fn classes(self) -> (&'static str, &'static str) {
         match self {
             NoticeTone::Info => ("border-l-foreground", "text-foreground"),
-            NoticeTone::Success => ("border-l-primary", "text-primary"),
-            NoticeTone::Warning => ("border-l-primary", "text-primary"),
+            NoticeTone::Success => ("border-l-primary", "text-accent-foreground"),
+            NoticeTone::Warning => ("border-l-primary", "text-accent-foreground"),
             NoticeTone::Danger => ("border-l-destructive", "text-destructive"),
         }
     }
@@ -230,11 +231,11 @@ mod tests {
         );
         assert_eq!(
             NoticeTone::Success.classes(),
-            ("border-l-primary", "text-primary")
+            ("border-l-primary", "text-accent-foreground")
         );
         assert_eq!(
             NoticeTone::Warning.classes(),
-            ("border-l-primary", "text-primary"),
+            ("border-l-primary", "text-accent-foreground"),
             "warning shares the single signal accent with success; the [~] symbol and word keep them apart"
         );
         assert_eq!(
@@ -264,7 +265,7 @@ mod tests {
             "border-l-primary",
             "border-l-destructive",
             "text-foreground",
-            "text-primary",
+            "text-accent-foreground",
             "text-destructive",
         ]
         .join(" ");

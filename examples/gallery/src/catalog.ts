@@ -1355,7 +1355,7 @@ Too many requests. [Retry] [Copy]`,
   local-mini  [offline]  (unavailable)`,
   ReviewFileList: `Changes 3 files · 1/3 viewed
 ▸ M src/composer.rs   +18 -3  [ ]  [✓]`,
-  HintNote: `[i] Rate limit approaching     1/1
+  HintNote: `[i] Rate limit approaching
 Retries slow down after 10 calls.
 [1 Understood] [2 Details] [4 Chat]`,
   PasteChip: `Pasted text #2 · 412 lines ▸ ×
@@ -1399,7 +1399,7 @@ Notifications             [on ]`,
 │ ▷ line    │ │ ▷ line    │
 │ [ btn ]   │ │ [ btn ]   │
 └───────────┘ └───────────┘`,
-  PermissionCard: `[bell] Notifications   [~] Not asked
+  PermissionCard: `[bell] Notifications   [i] Not asked
 Turns finished · Needs you · Error
 [Enable notifications]  [Off]`,
   CommandMeta: `Run the test suite
@@ -1408,7 +1408,7 @@ $ cargo test --all-features
   HistorySearchPopover: `> <Search history...>       2/4
 › cargo test --all-targets    14:02
   cargo fmt --check           13:41`,
-  VoiceButton: `● [~] Recording 00:07  ▁▃▅▂▇▃  [Stop] [Cancel]
+  VoiceButton: `● [REC] Recording 00:07  ▁▃▅▂▇▃  [Stop] [Cancel]
 [OK] Transcribed
 [!] No microphone detected`,
   ChecksList: `2/5 passed  [!] 1 failed  [~] 2 waiting

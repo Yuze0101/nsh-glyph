@@ -46,23 +46,22 @@ const COLUMN: &str = "flex flex-col items-center gap-1";
 const LABEL_ROW: &str = "flex flex-row items-center gap-1.5";
 const TAB_KIND: &str = "tabs";
 const DEFAULT_MAX_VISIBLE: u32 = 6;
-const TRIGGER_WRAP: &str = "group flex flex-row items-center";
-const STATUS_GLYPH: &str = "shrink-0 font-mono text-[10px] text-primary";
-const TAB_BADGE: &str = "shrink-0 border border-border px-1 font-mono text-[10px] \
+const TRIGGER_WRAP: &str = "flex flex-row items-center";
+const STATUS_GLYPH: &str = "shrink-0 font-mono text-[11px] text-accent-foreground";
+const TAB_BADGE: &str = "shrink-0 border border-border px-1 font-mono text-[11px] \
     font-bold tabular-nums text-muted-foreground";
 const CLOSE: &str = "flex size-5 shrink-0 cursor-pointer items-center justify-center \
     border-0 bg-transparent text-muted-foreground hover:bg-secondary \
     hover:text-foreground \
     focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
-const CLOSE_HIDDEN: &str = "opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 \
-    focus-visible:opacity-100";
+const CLOSE_HIDDEN: &str = "opacity-100";
 const CLOSE_SHOWN: &str = "opacity-100";
 const OVERFLOW_TRIGGER: &str = "inline-flex h-8 shrink-0 cursor-pointer items-center \
     gap-1 border border-border bg-card px-2 font-mono text-[11px] font-bold text-foreground \
     hover:border-foreground hover:bg-secondary hover:text-foreground \
     focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
 const OVERFLOW_ITEM: &str = "flex w-full cursor-default flex-row items-center gap-2 px-2 py-1.5 \
-    font-mono text-xs font-bold hover:bg-accent hover:text-accent-foreground \
+    font-mono text-[13px] font-bold hover:bg-accent hover:text-accent-foreground \
     focus:bg-accent focus:text-accent-foreground";
 const OVERFLOW_POPUP: &str = "border border-border bg-popover font-mono text-popover-foreground";
 const DROP_BEFORE: &str = "border-l-2 border-l-primary";
@@ -72,8 +71,8 @@ const ADD_TRIGGER: &str = "inline-flex size-8 shrink-0 cursor-pointer items-cent
     hover:text-foreground focus-visible:outline-none focus-visible:ring-2 \
     focus-visible:ring-ring";
 const ADD_AT_LIMIT: &str = "inline-flex size-8 shrink-0 items-center justify-center \
-    border border-border bg-card text-muted-foreground opacity-40";
-const ADD_REASON: &str = "shrink-0 font-mono text-[10px] text-muted-foreground";
+    border border-border bg-muted text-muted-foreground";
+const ADD_REASON: &str = "shrink-0 font-mono text-[11px] text-muted-foreground";
 
 #[derive(Clone)]
 struct TabEntry {
@@ -273,15 +272,19 @@ fn trigger_classes(variant: TabsListVariant, orientation: TabsOrientation) -> Sh
     cn([
         "relative inline-flex flex-auto cursor-pointer flex-col items-center justify-center \
          gap-1 overflow-hidden whitespace-nowrap rounded-none px-3 py-1 font-mono \
-         text-xs font-bold text-muted-foreground hover:text-foreground selected:text-foreground \
+         text-[13px] font-bold text-muted-foreground hover:text-foreground \
+         selected:text-foreground \
          focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring \
-         disabled:pointer-events-none disabled:opacity-50",
+         disabled:pointer-events-none disabled:text-muted-foreground",
         match orientation {
             TabsOrientation::Horizontal => "",
             TabsOrientation::Vertical => "w-full items-start",
         },
         match variant {
-            TabsListVariant::Boxed => "px-3",
+            TabsListVariant::Boxed => {
+                "px-3 border border-transparent selected:border-border selected:bg-background \
+                 selected:text-foreground"
+            }
             TabsListVariant::Line => match orientation {
                 TabsOrientation::Horizontal => "px-2",
                 TabsOrientation::Vertical => "w-full items-start py-1.5 pl-3 pr-4",
@@ -836,7 +839,7 @@ pub fn TabsTrigger(props: TabsTriggerProps, _cx: Scope<NoEvent>) -> impl IntoEle
                     .accessibility_elements_hidden(true)
                     .app_class(Some(SharedString::from(
                         "flex w-fit flex-row items-center gap-2 border border-primary \
-                         bg-background px-2 py-1 font-mono text-xs font-bold text-foreground",
+                         bg-background px-2 py-1 font-mono text-[13px] font-bold text-foreground",
                     )))
                     .child(text(move || {
                         preview_label.get().unwrap_or_else(|| preview_value.get())
@@ -944,7 +947,7 @@ mod tests {
             SharedString::from(ADD_REASON),
             SharedString::from(
                 "flex w-fit flex-row items-center gap-2 border border-primary \
-                 bg-background px-2 py-1 font-mono text-xs font-bold text-foreground",
+                 bg-background px-2 py-1 font-mono text-[13px] font-bold text-foreground",
             ),
         ];
         for orientation in [TabsOrientation::Horizontal, TabsOrientation::Vertical] {

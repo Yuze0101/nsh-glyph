@@ -174,7 +174,7 @@ impl PixelMotionTone {
     fn text_class(self) -> &'static str {
         match self {
             PixelMotionTone::Default => "text-foreground",
-            PixelMotionTone::Accent => "text-primary",
+            PixelMotionTone::Accent => "text-accent-foreground",
             PixelMotionTone::Danger => "text-destructive",
             PixelMotionTone::Muted => "text-muted-foreground",
             PixelMotionTone::Inherit => "text-current",

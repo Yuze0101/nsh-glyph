@@ -9,29 +9,29 @@ use crate::ui::button::{ButtonSize, ButtonVariant, button};
 const ROOT: &str = "flex w-full min-w-0 flex-col border-l-2 border-l-primary bg-card font-mono \
     text-foreground";
 const HEADER: &str = "flex min-w-0 flex-row flex-wrap items-center gap-2 px-3 py-2";
-const STEP: &str = "shrink-0 font-mono text-[11px] font-bold tabular-nums text-primary";
+const STEP: &str = "shrink-0 font-mono text-[11px] font-bold tabular-nums text-accent-foreground";
 const PROGRESS: &str = "shrink-0 font-mono text-[11px] tracking-normal text-muted-foreground";
-const TITLE: &str = "min-w-0 flex-1 basis-48 font-mono text-xs font-bold text-foreground";
+const TITLE: &str = "min-w-0 flex-1 basis-48 font-mono text-[13px] font-bold text-foreground";
 const BODY: &str = "flex min-w-0 flex-col gap-2 p-3";
 const DESC: &str = "font-mono text-[13px] leading-relaxed text-muted-foreground";
 const OPTIONS: &str = "flex min-w-0 flex-col gap-1";
 const OPTION: &str = "flex min-h-7 min-w-0 cursor-pointer flex-row items-center gap-2 \
-    border border-transparent px-1.5 py-1 text-left font-mono text-xs text-foreground \
+    border border-transparent px-1.5 py-1 text-left font-mono text-[13px] text-foreground \
     hover:border-border hover:bg-accent hover:text-accent-foreground \
     focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring \
-    disabled:pointer-events-none disabled:opacity-50";
+    disabled:pointer-events-none disabled:bg-muted disabled:text-muted-foreground disabled:border-border";
 const OPTION_SELECTED: &str = "border-l-2 border-l-primary bg-secondary text-foreground";
-const OPTION_OFF: &str = "opacity-50";
-const MARK: &str = "min-w-6 shrink-0 whitespace-nowrap font-mono text-xs font-bold \
+const OPTION_OFF: &str = "bg-muted text-muted-foreground";
+const MARK: &str = "min-w-6 shrink-0 whitespace-nowrap font-mono text-[13px] font-bold \
     text-muted-foreground";
-const MARK_SELECTED: &str = "min-w-6 shrink-0 whitespace-nowrap font-mono text-xs font-bold \
-    text-primary";
+const MARK_SELECTED: &str = "min-w-6 shrink-0 whitespace-nowrap font-mono text-[13px] font-bold \
+    text-accent-foreground";
 const OPTION_TEXT: &str = "min-w-0 flex-1 truncate";
-const OPTION_DESC: &str = "min-w-0 truncate font-mono text-[10px] text-muted-foreground";
-const FIELD: &str = "h-9 w-full border border-input bg-card px-2.5 font-mono text-xs \
+const OPTION_DESC: &str = "min-w-0 truncate font-mono text-[11px] text-muted-foreground";
+const FIELD: &str = "h-9 w-full border border-input bg-card px-2.5 font-mono text-[13px] \
     text-foreground outline-none placeholder:text-muted-foreground \
-    focus-visible:border-primary focus-visible:ring-1 focus-visible:ring-ring \
-    disabled:opacity-50";
+    focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-ring \
+    disabled:bg-muted disabled:text-muted-foreground disabled:border-border";
 const ERROR: &str = "flex min-w-0 flex-row items-center gap-1.5 border-l-2 border-l-destructive \
     bg-background px-2 py-1.5 font-mono text-[11px] font-bold text-destructive";
 const FOOTER: &str = "flex min-w-0 flex-row flex-wrap items-center justify-between gap-2 \
@@ -40,13 +40,13 @@ const LEFT: &str = "flex min-w-0 flex-row flex-wrap items-center gap-2";
 const RIGHT: &str = "flex min-w-0 flex-row flex-wrap items-center gap-2";
 const HINT: &str = "flex min-w-0 flex-row flex-wrap items-center gap-1.5 font-mono \
     text-[11px] text-muted-foreground";
-const SUBMITTING: &str = "font-mono text-[11px] font-bold text-primary";
+const SUBMITTING: &str = "font-mono text-[11px] font-bold text-accent-foreground";
 const ANSWERED: &str = "flex min-w-0 flex-col";
-const ANSWER_ROW: &str = "flex min-w-0 flex-row items-start gap-2 px-3 py-2 font-mono text-xs";
-const ANSWER_DONE: &str = "min-w-6 shrink-0 whitespace-nowrap font-bold text-primary";
+const ANSWER_ROW: &str = "flex min-w-0 flex-row items-start gap-2 px-3 py-2 font-mono text-[13px]";
+const ANSWER_DONE: &str = "min-w-6 shrink-0 whitespace-nowrap font-bold text-accent-foreground";
 const ANSWER_TITLE: &str = "min-w-0 flex-1 truncate text-foreground";
 const ANSWER_VALUE: &str = "min-w-0 shrink-0 max-w-[50%] truncate text-muted-foreground";
-const KEY_HINT: &str = "border border-border px-1 font-mono text-[10px] font-bold \
+const KEY_HINT: &str = "border border-border px-1 font-mono text-[11px] font-bold \
     text-muted-foreground";
 
 /// The kind of answer a question expects.

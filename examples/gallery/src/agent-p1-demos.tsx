@@ -1,5 +1,5 @@
 import type { JSX } from "nsh";
-import { colorScheme, setColorScheme, signal, Text, View } from "nsh";
+import { colorScheme, platform, setColorScheme, signal, Text, View } from "nsh";
 import {
   AnchorRail,
   Button,
@@ -33,27 +33,35 @@ import siteIcon from "../icon.png";
 import { Mono } from "./ui";
 
 function Section(props: { title: string; note: string; children: JSX.Element }) {
+  const terminal = platform.idiom === "terminal";
   return (
-    <View class="w-full gap-2.5">
+    <View class={terminal ? "w-full gap-1" : "w-full gap-2.5"}>
       <View class="flex-row flex-wrap items-baseline justify-between gap-2">
-        <Text class="font-mono text-xs font-semibold text-foreground">{props.title}</Text>
-        <Text class="font-mono text-xs text-muted-foreground">{props.note}</Text>
+        <Text class={`font-mono ${terminal ? "text-[11px]" : "text-xs"} font-semibold text-foreground`}>{props.title}</Text>
+        <Text class={`font-mono ${terminal ? "text-[11px]" : "text-xs"} text-muted-foreground`}>{props.note}</Text>
       </View>
-      <View class="w-full gap-3 border border-border bg-card p-4">{props.children}</View>
+      <View class={terminal ? "w-full gap-2 border border-border bg-card p-2" : "w-full gap-3 border border-border bg-card p-4"}>{props.children}</View>
     </View>
   );
 }
 
 function Cell(props: { label: string; note?: string; children: JSX.Element }) {
+  const terminal = platform.idiom === "terminal";
   return (
-    <View class="min-w-0 flex-1 gap-2 border border-border bg-card p-4">
+    <View
+      class={
+        terminal
+          ? "min-w-0 w-full gap-1.5 border border-border bg-card p-2"
+          : "min-w-0 flex-1 gap-2 border border-border bg-card p-4"
+      }
+    >
       <View class="flex-row items-baseline justify-between gap-2">
-        <Text class="font-mono text-xs font-medium text-muted-foreground">{props.label}</Text>
+        <Text class={`font-mono ${terminal ? "text-[11px]" : "text-xs"} font-medium text-muted-foreground`}>{props.label}</Text>
         {props.note ? (
-          <Text class="font-mono text-xs text-muted-foreground">{props.note}</Text>
+          <Text class={`font-mono ${terminal ? "text-[11px]" : "text-xs"} text-muted-foreground`}>{props.note}</Text>
         ) : null}
       </View>
-      <View class="w-full gap-2">{props.children}</View>
+      <View class={`w-full ${terminal ? "gap-1.5" : "gap-2"}`}>{props.children}</View>
     </View>
   );
 }
@@ -238,7 +246,7 @@ export function ImageAttachmentCardDemo() {
         </Cell>
       </View>
       <View class="w-full flex-col gap-4 md:flex-row">
-        <Cell label="Oversized" note="[!] Over budget">
+        <Cell label="Oversized" note="[~] Over budget">
           <ImageAttachmentCard name="huge.png" dimensions="6000×4000" bytes={24_000_000} status="oversized" />
         </Cell>
         <Cell label="Text" note="[TXT] placeholder">
@@ -1362,7 +1370,7 @@ export function SettingsListDemo() {
             ]}
           />
         </Cell>
-        <Cell label="Disabled" note="40% + reason">
+        <Cell label="Disabled" note="Muted + reason">
           <SettingsList
             rows={[
               {
@@ -1491,14 +1499,14 @@ export function ThemeSwatchesDemo() {
             />
           </View>
         </Cell>
-        <Cell label="Current marker" note="2px primary frame + [✓] text">
+        <Cell label="Current marker" note="1px primary frame + [✓] text">
           <Text class="font-mono text-[11px] text-muted-foreground">
-            Current is encoded twice: a 2px primary frame and the `[✓] Current` label, so it is
+            Current is encoded twice: a 1px primary frame and the `[✓] Current` label, so it is
             readable without color. The mini workbench uses the theme's real background, card,
             foreground, muted, primary and input tokens.
           </Text>
         </Cell>
-        <Cell label="Disabled" note="40% + reason">
+        <Cell label="Disabled" note="Muted + reason">
           <ThemeSwatches themes={swatchThemes.slice(4)} />
         </Cell>
       </View>
@@ -1775,39 +1783,43 @@ export function CommandMetaDemo() {
 }
 
 export function AgentP1Demo(props: { name: string }) {
+  const terminal = platform.idiom === "terminal";
+  const wrap = (children: JSX.Element) => (
+    <View class={terminal ? "w-full gap-3" : "w-full gap-4"}>{children}</View>
+  );
   switch (props.name) {
     case "HintNote":
-      return <HintNoteDemo />;
+      return wrap(<HintNoteDemo />);
     case "PasteChip":
-      return <PasteChipDemo />;
+      return wrap(<PasteChipDemo />);
     case "ImageAttachmentCard":
-      return <ImageAttachmentCardDemo />;
+      return wrap(<ImageAttachmentCardDemo />);
     case "DraftChip":
-      return <DraftChipDemo />;
+      return wrap(<DraftChipDemo />);
     case "StepGroup":
-      return <StepGroupDemo />;
+      return wrap(<StepGroupDemo />);
     case "KeyValueList":
-      return <KeyValueListDemo />;
+      return wrap(<KeyValueListDemo />);
     case "CommentThread":
-      return <CommentThreadDemo />;
+      return wrap(<CommentThreadDemo />);
     case "ChangeSummary":
-      return <ChangeSummaryDemo />;
+      return wrap(<ChangeSummaryDemo />);
     case "FilterBar":
-      return <FilterBarDemo />;
+      return wrap(<FilterBarDemo />);
     case "ViewToolbar":
-      return <ViewToolbarDemo />;
+      return wrap(<ViewToolbarDemo />);
     case "FindBar":
-      return <FindBarDemo />;
+      return wrap(<FindBarDemo />);
     case "AnchorRail":
-      return <AnchorRailDemo />;
+      return wrap(<AnchorRailDemo />);
     case "SettingsList":
-      return <SettingsListDemo />;
+      return wrap(<SettingsListDemo />);
     case "ThemeSwatches":
-      return <ThemeSwatchesDemo />;
+      return wrap(<ThemeSwatchesDemo />);
     case "PermissionCard":
-      return <PermissionCardDemo />;
+      return wrap(<PermissionCardDemo />);
     case "CommandMeta":
-      return <CommandMetaDemo />;
+      return wrap(<CommandMetaDemo />);
     default:
       return null;
   }

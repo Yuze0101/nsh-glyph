@@ -17,12 +17,12 @@ use nsh_core::prelude::*;
 
 use crate::cn::cn;
 
-const CHART_ROOT: &str = "relative flex aspect-video min-h-56 w-full flex-col justify-center \
-    border border-border bg-card p-3 font-mono text-xs text-foreground";
+const CHART_ROOT: &str = "relative flex min-h-56 w-full flex-col justify-center \
+    border border-border bg-card p-3 font-mono text-[13px] text-foreground";
 const PLOT: &str = "relative min-h-40 w-full flex-1 font-mono text-foreground";
 const TICK: &str = "pt-2 text-[11px] font-bold text-muted-foreground";
 const Y_TICK: &str = "pr-2 text-[11px] font-bold text-muted-foreground";
-const GRID: &str = "stroke-border/50";
+const GRID: &str = "stroke-border";
 const CURSOR_BAND: &str = "bg-muted";
 const CURSOR_LINE: &str = "h-full w-px bg-border";
 const HOVER_DOT: &str = "size-2";
@@ -31,8 +31,8 @@ const SPARK_ROOT: &str = "flex flex-col gap-3 border border-border bg-card p-3 \
     font-mono text-foreground";
 const SPARK_ROW: &str = "flex flex-row items-center gap-3";
 const SPARK_LABEL: &str = "w-24 shrink-0 truncate text-[11px] font-bold";
-const SPARK: &str = "min-w-0 flex-1 whitespace-nowrap text-xs tracking-[0.15em]";
-const SPARK_VALUE: &str = "w-12 shrink-0 text-right text-xs font-bold";
+const SPARK: &str = "min-w-0 flex-1 whitespace-nowrap text-xs";
+const SPARK_VALUE: &str = "w-12 shrink-0 text-right text-[13px] font-bold";
 
 const LEGEND: &str = "flex flex-row flex-wrap items-center justify-center gap-4 font-mono \
     text-[11px] font-bold text-muted-foreground";
@@ -40,7 +40,7 @@ const LEGEND_ITEM: &str = "flex items-center gap-1.5";
 const LEGEND_SWATCH: &str = "h-2 w-3 shrink-0 border border-foreground";
 
 const TOOLTIP: &str = "grid w-fit min-w-[8rem] items-start gap-1.5 border border-border \
-    bg-popover p-2 font-mono text-xs text-popover-foreground";
+    bg-popover p-2 font-mono text-[13px] text-popover-foreground";
 const TOOLTIP_ROW: &str = "flex w-full flex-wrap items-stretch gap-2";
 const TOOLTIP_TEXT: &str = "flex flex-1 items-center justify-between leading-none";
 const LEGACY_TOOLTIP: &str = "flex w-fit flex-col gap-1 border border-border bg-popover \
@@ -995,16 +995,16 @@ pub fn ChartTooltip(props: ChartTooltipProps, _cx: Scope<NoEvent>) -> impl IntoE
                     );
                 }
                 if let Some(value) = value.get() {
-                    body = body.child(
-                        text(value)
-                            .app_class(Some(cn(["text-lg font-bold", tone.get().text_class()]))),
-                    );
+                    body =
+                        body.child(text(value).app_class(Some(cn([
+                            "text-[13px] font-bold",
+                            tone.get().text_class(),
+                        ]))));
                 }
                 if let Some(description) = description.get() {
-                    body = body.child(
-                        text(description)
-                            .app_class(Some(SharedString::from("text-xs text-muted-foreground"))),
-                    );
+                    body = body.child(text(description).app_class(Some(SharedString::from(
+                        "text-[11px] leading-relaxed text-muted-foreground",
+                    ))));
                 }
                 return body.into_element();
             }
@@ -1021,9 +1021,9 @@ pub fn ChartTooltip(props: ChartTooltipProps, _cx: Scope<NoEvent>) -> impl IntoE
             if !props.hide_label.get()
                 && let Some(label) = props.label.get()
             {
-                body = body.child(
-                    text(label).app_class(Some(SharedString::from("text-[11px] font-bold"))),
-                );
+                body = body.child(text(label).app_class(Some(SharedString::from(
+                    "text-[11px] font-bold text-muted-foreground",
+                ))));
             }
             for item in &items {
                 let color = item_color(item, &config);
@@ -1039,13 +1039,12 @@ pub fn ChartTooltip(props: ChartTooltipProps, _cx: Scope<NoEvent>) -> impl IntoE
                 row = row.child(
                     view()
                         .app_class(Some(SharedString::from(TOOLTIP_TEXT)))
-                        .child(
-                            text(item.name.clone())
-                                .app_class(Some(SharedString::from("text-muted-foreground"))),
-                        )
+                        .child(text(item.name.clone()).app_class(Some(SharedString::from(
+                            "text-[11px] text-muted-foreground",
+                        ))))
                         .child(
                             text(format_value(item.value)).app_class(Some(SharedString::from(
-                                "font-mono font-bold tabular-nums text-foreground",
+                                "font-mono text-[13px] font-bold tabular-nums text-foreground",
                             ))),
                         ),
                 );
@@ -1093,10 +1092,11 @@ pub fn ChartTooltipContent(props: ChartTooltipProps, _cx: Scope<NoEvent>) -> imp
                     );
                 }
                 if let Some(value) = value.get() {
-                    body = body.child(
-                        text(value)
-                            .app_class(Some(cn(["text-lg font-bold", tone.get().text_class()]))),
-                    );
+                    body =
+                        body.child(text(value).app_class(Some(cn([
+                            "text-[13px] font-bold",
+                            tone.get().text_class(),
+                        ]))));
                 }
                 if let Some(description) = description.get() {
                     body = body.child(text(description).app_class(Some(SharedString::from(
@@ -1117,7 +1117,7 @@ pub fn ChartTooltipContent(props: ChartTooltipProps, _cx: Scope<NoEvent>) -> imp
                 ))));
                 row = row.child(
                     text(format_value(item.value))
-                        .app_class(Some(SharedString::from("ml-auto text-xs font-bold"))),
+                        .app_class(Some(SharedString::from("ml-auto text-[13px] font-bold"))),
                 );
                 body = body.child(row);
             }
@@ -1251,9 +1251,12 @@ mod tests {
             TOOLTIP_TEXT,
             LEGACY_TOOLTIP,
             "text-[11px] font-bold",
-            "text-lg font-bold",
-            "text-xs text-muted-foreground",
-            "font-mono font-bold tabular-nums text-foreground",
+            "text-[11px] font-bold text-muted-foreground",
+            "text-[11px] leading-relaxed text-muted-foreground",
+            "text-[11px] text-muted-foreground",
+            "text-[13px] font-bold",
+            "ml-auto text-[13px] font-bold",
+            "font-mono text-[13px] font-bold tabular-nums text-foreground",
         ]
         .into_iter()
         .map(SharedString::from)

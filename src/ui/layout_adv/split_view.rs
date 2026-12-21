@@ -3,7 +3,7 @@
 use nsh_base::{ColumnVisibility, split_view as base_split_view};
 use nsh_core::prelude::*;
 
-const ROOT: &str = "h-full w-full overflow-hidden border border-border bg-card";
+const ROOT: &str = "h-full w-full overflow-hidden";
 
 /// Props for [`SplitView`].
 #[derive(Debug, Clone, PartialEq, Props)]

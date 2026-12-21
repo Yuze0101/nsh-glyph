@@ -19,11 +19,10 @@ use nsh_core::prelude::*;
 use super::chart::{ChartEvent, ChartTone, format_value};
 use super::plot::{bar, cell, grid, plot, plot_axis, radial_grid, radial_line, rule};
 
-const CROSS_BAND: &str = "w-full bg-muted/40";
+const CROSS_BAND: &str = "w-full bg-muted";
 const FUNNEL_BAR: &str = "stroke-none fill-chart-1";
 const FUNNEL_VALUE: &str = "font-mono text-[11px] font-bold text-foreground";
-const HEAT_LABEL: &str =
-    "font-mono text-[11px] font-bold text-foreground data-dark:text-background";
+const HEAT_LABEL: &str = "font-mono text-[11px] font-bold text-foreground";
 const HEAT_HOVER: &str = "outline outline-1 outline-foreground";
 const RADAR_LABEL: &str = "bg-background px-1 py-0.5 font-mono text-[11px] font-bold \
     text-muted-foreground";
@@ -270,8 +269,7 @@ pub fn WaterfallChart(props: WaterfallChartProps, cx: Scope<ChartEvent>) -> impl
                         .value(Some(RowAccessor::key("end")))
                         .base(BarBase::Row(RowAccessor::key("start")))
                         .color(move || Some(waterfall_category(&rows.get())))
-                        .stagger(Percentage(0.45))
-                        .inactive_opacity(Some(Percentage(0.35))),
+                        .stagger(Percentage(0.45)),
                 )
                 .child(dynamic(move || {
                     if !show_x_axis.get() {
@@ -456,7 +454,6 @@ pub fn FunnelChart(props: FunnelChartProps, cx: Scope<ChartEvent>) -> impl IntoE
                         })
                         .label_class(Some(SharedString::from(FUNNEL_VALUE)))
                         .stagger(Percentage(0.55))
-                        .inactive_opacity(Some(Percentage(0.35)))
                         .app_class(Some(SharedString::from(FUNNEL_BAR))),
                 )
                 .child(dynamic(move || {
@@ -640,16 +637,14 @@ pub fn CandlestickChart(props: CandlestickChartProps, cx: Scope<ChartEvent>) -> 
                         .value(Some(RowAccessor::key("high")))
                         .base(BarBase::Row(RowAccessor::key("low")))
                         .color(move || Some(candlestick_direction(&rows.get())))
-                        .stagger(Percentage(0.5))
-                        .inactive_opacity(Some(Percentage(0.32))),
+                        .stagger(Percentage(0.5)),
                 )
                 .child(
                     bar()
                         .value(Some(RowAccessor::key("close")))
                         .base(BarBase::Row(RowAccessor::key("open")))
                         .color(move || Some(candlestick_direction(&rows.get())))
-                        .stagger(Percentage(0.5))
-                        .inactive_opacity(Some(Percentage(0.32))),
+                        .stagger(Percentage(0.5)),
                 )
                 .child(dynamic(move || {
                     if !show_x_axis.get() {
@@ -775,8 +770,7 @@ pub fn HeatmapChart(props: HeatmapChartProps, cx: Scope<ChartEvent>) -> impl Int
                         })
                         .label_class(Some(SharedString::from(HEAT_LABEL)))
                         .hover_cell_class(Some(SharedString::from(HEAT_HOVER)))
-                        .stagger(Percentage(0.35))
-                        .inactive_opacity(Some(Percentage(0.36))),
+                        .stagger(Percentage(0.35)),
                 )
                 .child(dynamic(move || {
                     if !show_x_axis.get() {
@@ -856,11 +850,10 @@ fn default_radar_series(rows: &Rows) -> Vec<RadarSeries> {
     rows.keys()
         .enumerate()
         .map(|(index, key)| {
-            let tone = match index % 4 {
+            let tone = match index % 3 {
                 0 => ChartTone::Default,
                 1 => ChartTone::Accent,
-                2 => ChartTone::Muted,
-                _ => ChartTone::Danger,
+                _ => ChartTone::Muted,
             };
             RadarSeries::new(key.to_owned(), key.to_owned()).with_tone(tone)
         })
@@ -894,7 +887,7 @@ fn radar_max(rows: &Rows, series: &[RadarSeries], explicit: Option<f64>) -> f64 
 fn radar_classes(color: &str) -> String {
     format!(
         "{} {} stroke-2",
-        color_class("fill", color) + "/20",
+        color_class("fill", color),
         color_class("stroke", color)
     )
 }

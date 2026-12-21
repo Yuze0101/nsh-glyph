@@ -13,25 +13,25 @@ const ROOT: &str = "flex min-w-0 flex-col overflow-hidden rounded-none border bo
 const ROOT_DESTRUCTIVE: &str = "border-destructive";
 const HEADER: &str = "flex flex-row items-center justify-between gap-2 border-b border-border \
     bg-background px-3 py-2";
-const TITLE: &str = "min-w-0 truncate font-mono text-[11px] font-bold \
-    text-muted-foreground";
+const TITLE: &str = "min-w-0 truncate font-mono text-[13px] font-bold text-foreground";
 const ACTIONS: &str = "flex shrink-0 flex-row items-center gap-1";
 const CONTENT: &str = "min-w-0 flex-col overflow-hidden p-3";
 const CONTENT_SM: &str = "p-2";
-const CODE: &str = "font-mono text-xs leading-relaxed text-foreground";
-const CODE_SM: &str = "text-[11px]";
+const CODE: &str = "font-mono text-[13px] leading-relaxed text-foreground";
+const CODE_SM: &str = "text-[13px]";
 const LINE: &str = "flex w-full flex-row items-baseline gap-3";
 const LINE_HIGHLIGHTED: &str = "bg-muted";
 const LINE_ADDED: &str = "bg-accent text-accent-foreground";
-const LINE_REMOVED: &str = "text-muted-foreground line-through";
+const LINE_REMOVED: &str = "text-muted-foreground";
 const GUTTER: &str = "w-8 shrink-0 select-none text-right font-mono text-[11px] \
     tabular-nums text-muted-foreground";
 const MARKER: &str = "w-4 shrink-0 select-none font-mono text-[11px] font-bold";
-const TEXT: &str = "min-w-0 flex-1 font-mono text-xs leading-relaxed";
+const TEXT: &str = "min-w-0 flex-1 font-mono text-[13px] leading-relaxed";
 const FOOTER: &str = "flex flex-row items-center gap-2 border-t border-border bg-background \
     px-3 py-2 font-mono text-[11px] text-muted-foreground";
 const COPY_BUTTON: &str = "inline-flex h-7 items-center justify-center gap-1 px-2 \
-    font-mono text-[11px] font-bold";
+    font-mono text-[11px] font-bold \
+    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
 const COPY_REST: &str = "border border-border bg-card text-foreground \
     hover:border-foreground hover:bg-secondary hover:text-foreground active:translate-y-px";
 const COPY_COPIED: &str = "bg-primary text-primary-foreground";
@@ -285,7 +285,7 @@ pub fn CodeBlockCopyButton(
         }))
         .child(text(
             move || {
-                if receipt.lit() { "✓ COPIED" } else { "Copy" }
+                if receipt.lit() { "[OK] COPIED" } else { "COPY" }
             },
         ))
 }
@@ -332,7 +332,7 @@ pub fn CodeBlockContent(props: CodeBlockContentProps, _cx: Scope<NoEvent>) -> im
         .into_element()
 }
 
-/// The numbered lines, with their gutter and the block's own `[ code ]` label.
+/// The numbered lines, with their gutter.
 fn numbered_lines(code: &str, size: CodeBlockSize, start_line: u32) -> AnyElement {
     let lines = lines_of(code);
     let digits = format!("{}", start_line as usize + lines.len().saturating_sub(1))
@@ -340,39 +340,21 @@ fn numbered_lines(code: &str, size: CodeBlockSize, start_line: u32) -> AnyElemen
         .max(2);
     view()
         .flex_col()
-        .child(
+        .app_class(Some(SharedString::from("p-2")))
+        .children(lines.iter().enumerate().map(|(index, line)| {
+            let number = start_line as usize + index;
             view()
-                .app_class(Some(SharedString::from(
-                    "flex flex-row items-baseline gap-3 p-2",
-                )))
+                .app_class(Some(SharedString::from(LINE)))
                 .child(
-                    text(format!("{:digits$}", start_line, digits = digits))
+                    text(format!("{:digits$}", number, digits = digits))
                         .app_class(Some(SharedString::from(GUTTER))),
                 )
-                .child(text("[ code ]").app_class(Some(SharedString::from(
-                    "font-mono text-[11px] font-bold \
-                         text-muted-foreground",
-                )))),
-        )
-        .child(
-            view()
-                .flex_col()
-                .app_class(Some(SharedString::from("p-2")))
-                .children(lines.iter().enumerate().map(|(index, line)| {
-                    let number = start_line as usize + index;
-                    view()
-                        .app_class(Some(SharedString::from(LINE)))
-                        .child(
-                            text(format!("{:digits$}", number, digits = digits))
-                                .app_class(Some(SharedString::from(GUTTER))),
-                        )
-                        .child(
-                            text(SharedString::from(expand_tabs(line, 4)))
-                                .app_class(Some(SharedString::from(size.code()))),
-                        )
-                        .into_element()
-                })),
-        )
+                .child(
+                    text(SharedString::from(expand_tabs(line, 4)))
+                        .app_class(Some(cn([TEXT, size.code()]))),
+                )
+                .into_element()
+        }))
         .into_element()
 }
 

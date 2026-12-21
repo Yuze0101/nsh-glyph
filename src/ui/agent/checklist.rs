@@ -10,16 +10,17 @@ use crate::ui::foundation::motion::{FRAME_INTERVAL, motion_active};
 const ROOT: &str = "flex w-full min-w-0 flex-col bg-card font-mono text-foreground";
 const HEADER: &str = "flex min-h-7 min-w-0 flex-row flex-wrap items-center gap-2 \
     px-2.5 py-1.5";
-const TOGGLE: &str = "flex size-5 shrink-0 cursor-pointer items-center justify-center border-0 \
-    bg-transparent p-0 font-mono text-xs text-muted-foreground hover:text-foreground \
+const TOGGLE: &str = "flex size-6 shrink-0 cursor-pointer items-center justify-center border-0 \
+    bg-transparent p-0 font-mono text-[13px] text-muted-foreground hover:text-foreground \
     focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring \
-    disabled:pointer-events-none disabled:opacity-40";
+    disabled:pointer-events-none disabled:bg-muted disabled:text-muted-foreground";
 const TITLE: &str = "min-w-0 flex-1 truncate font-mono text-[11px] font-bold text-foreground";
 const COUNT: &str = "shrink-0 font-mono text-[11px] font-bold tabular-nums text-muted-foreground";
-const COUNT_DONE: &str = "shrink-0 font-mono text-[11px] font-bold tabular-nums text-primary";
+const COUNT_DONE: &str =
+    "shrink-0 font-mono text-[11px] font-bold tabular-nums text-accent-foreground";
 const COUNT_BLOCKED: &str = "shrink-0 font-mono text-[11px] font-bold tabular-nums \
     text-destructive";
-const METER_TEXT: &str = "shrink-0 font-mono text-[11px] leading-none text-primary";
+const METER_TEXT: &str = "shrink-0 font-mono text-[11px] leading-none text-accent-foreground";
 const METER_GUI: &str = "flex shrink-0 flex-row items-center gap-0.5";
 const METER_BLOCK: &str = "h-1 w-2 shrink-0";
 const METER_ON: &str = "bg-primary";
@@ -29,24 +30,24 @@ const ROW: &str = "flex min-h-7 min-w-0 flex-row items-center gap-2 \
     px-2.5 py-1.5 hover:bg-accent hover:text-accent-foreground \
     focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring \
     disabled:pointer-events-none";
-const ROW_DISABLED: &str = "opacity-50";
+const ROW_DISABLED: &str = "bg-muted text-muted-foreground";
 const MARK_WIDTH_GUI: &str = "w-8";
 const MARK_WIDTH_TUI: &str = "w-16";
-const MARK: &str = "shrink-0 font-mono text-xs font-bold text-muted-foreground";
-const MARK_DONE: &str = "shrink-0 font-mono text-xs font-bold text-primary";
-const MARK_ACTIVE: &str = "shrink-0 font-mono text-xs font-bold text-primary";
-const MARK_BLOCKED: &str = "shrink-0 font-mono text-xs font-bold text-destructive";
-const LABEL: &str = "min-w-0 flex-1 truncate font-mono text-xs text-foreground";
-const LABEL_DONE: &str = "min-w-0 flex-1 truncate font-mono text-xs line-through \
+const MARK: &str = "shrink-0 font-mono text-[13px] font-bold text-muted-foreground";
+const MARK_DONE: &str = "shrink-0 font-mono text-[13px] font-bold text-accent-foreground";
+const MARK_ACTIVE: &str = "shrink-0 font-mono text-[13px] font-bold text-accent-foreground";
+const MARK_BLOCKED: &str = "shrink-0 font-mono text-[13px] font-bold text-destructive";
+const LABEL: &str = "min-w-0 flex-1 truncate font-mono text-[13px] text-foreground";
+const LABEL_DONE: &str = "min-w-0 flex-1 truncate font-mono text-[13px] line-through \
     text-muted-foreground";
-const LABEL_BLOCKED: &str = "min-w-0 flex-1 truncate font-mono text-xs text-destructive";
-const NOTE: &str = "shrink-0 font-mono text-[10px] text-muted-foreground";
-const NOTE_BLOCKED: &str = "min-w-0 shrink truncate font-mono text-[10px] text-destructive";
+const LABEL_BLOCKED: &str = "min-w-0 flex-1 truncate font-mono text-[13px] text-destructive";
+const NOTE: &str = "shrink-0 font-mono text-[11px] text-muted-foreground";
+const NOTE_BLOCKED: &str = "min-w-0 shrink truncate font-mono text-[11px] text-destructive";
 const FOOTER: &str = "flex flex-row flex-wrap items-center justify-between gap-2 \
     px-2.5 py-1.5";
 const SUMMARY: &str = "min-w-0 truncate font-mono text-[11px] text-muted-foreground";
 const SHOW_ALL: &str = "cursor-pointer border-0 bg-transparent p-0 font-mono text-[11px] \
-    font-bold text-primary hover:text-foreground focus-visible:outline-none \
+    font-bold text-accent-foreground hover:text-foreground focus-visible:outline-none \
     focus-visible:ring-2 focus-visible:ring-ring";
 
 const BRAILLE_FRAMES: [&str; 10] = ["⠋", "⠙", "⠹", "⠸", "⠼", "⠴", "⠦", "⠧", "⠇", "⠏"];

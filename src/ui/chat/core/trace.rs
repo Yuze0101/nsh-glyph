@@ -2,30 +2,33 @@
 
 use nsh_core::prelude::*;
 
-use crate::ui::foundation::motion::{BLINK_INTERVAL, Blink, TickRun, motion_active};
+use crate::ui::foundation::dialect::Dialect;
+use crate::ui::foundation::motion::{Blink, TickRun, motion_active};
 use crate::ui::foundation::pixel_icon::{PixelIconSize, PixelIconTone, pixel_icon_inline};
 use crate::ui::overlays::modal::OpenContext;
 
 const ROOT: &str = "flex w-full min-w-0 flex-col items-stretch";
 const LINE: &str = "flex min-h-10 max-w-full min-w-0 flex-row items-center gap-2 \
-    self-start text-xs text-muted-foreground";
-const LINE_PENDING: &str = "opacity-60";
+    self-start text-[13px] text-muted-foreground";
+const LINE_PENDING: &str = "text-muted-foreground";
 const LINE_RUNNING: &str = "text-foreground";
 const LINE_ERROR: &str = "text-destructive";
 const ICON: &str = "flex size-4 shrink-0 items-center justify-center";
-const TITLE: &str = "min-w-0 shrink font-mono text-xs";
+const TITLE: &str = "min-w-0 shrink font-mono text-[13px]";
 const DESCRIPTION: &str = "shrink-0 font-mono text-[11px] tabular-nums text-muted-foreground";
 const TRIGGER: &str = "flex max-w-full min-w-0 flex-row items-center gap-2 self-start \
     rounded-none cursor-pointer hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring";
-const CONTENT: &str = "flex flex-col items-stretch gap-1 pt-1 pl-6 text-xs text-muted-foreground";
+const CONTENT: &str = "flex flex-col items-stretch gap-1 pt-1 pl-6 text-[13px] \
+    text-muted-foreground";
 const GROUP_HEADER: &str = "flex min-h-7 min-w-0 cursor-pointer flex-row items-center gap-2 \
-    border-t border-border py-1 font-mono text-xs \
+    border-t border-border py-1 font-mono text-[13px] \
     focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
-const GROUP_CHEVRON: &str = "shrink-0 font-mono text-xs text-muted-foreground";
-const GROUP_SUMMARY: &str = "min-w-0 flex-1 truncate font-mono text-xs font-bold text-foreground";
+const GROUP_CHEVRON: &str = "shrink-0 font-mono text-[11px] text-muted-foreground";
+const GROUP_SUMMARY: &str =
+    "min-w-0 flex-1 truncate font-mono text-[13px] font-bold text-foreground";
 const GROUP_META: &str = "shrink-0 font-mono text-[11px] tabular-nums text-muted-foreground";
-const GROUP_MARK_RUNNING: &str = "shrink-0 font-mono text-[11px] text-primary";
-const GROUP_MARK_DONE: &str = "shrink-0 font-mono text-[11px] text-primary";
+const GROUP_MARK_RUNNING: &str = "shrink-0 font-mono text-[11px] text-accent-foreground";
+const GROUP_MARK_DONE: &str = "shrink-0 font-mono text-[11px] text-accent-foreground";
 const GROUP_MARK_ERROR: &str = "shrink-0 font-mono text-[11px] font-bold text-destructive";
 const GROUP_MARK_PENDING: &str = "shrink-0 font-mono text-[11px] text-muted-foreground";
 
@@ -36,9 +39,9 @@ pub enum TraceStatus {
     /// A step that is done.
     #[default]
     Done,
-    /// Spins its icon and pulses its title.
+    /// Streams its title and pulses its cursor.
     Running,
-    /// Dimmed, queued.
+    /// Muted, queued.
     Pending,
     /// Takes the destructive role.
     Error,
@@ -166,25 +169,16 @@ pub fn TraceLine(props: TraceLineProps, cx: Scope<TraceLineEvent>) -> impl IntoE
     let role = pressable
         .get_untracked()
         .then_some(AccessibilityRole::Button);
-    let lit = signal(true);
-    effect(move || {
-        if status.get() != TraceStatus::Running || !motion_active(true) {
-            untracked(|| lit.set(true));
-            return;
-        }
-        untracked(|| lit.set(true));
-        let task = set_interval(BLINK_INTERVAL, move || {
-            untracked(|| lit.update(|value| *value = !*value));
-        });
-        cleanup(move || task.cancel());
-    });
     view()
         .role(move || role.unwrap_or(AccessibilityRole::Group))
         .optional_label(props.accessibility_label)
         .app_class(move || {
             let status = status.get();
-            let running = status == TraceStatus::Running && motion_active(true) && lit.get();
-            let classes = if running { LINE_RUNNING } else { status.line() };
+            let classes = if status == TraceStatus::Running {
+                LINE_RUNNING
+            } else {
+                status.line()
+            };
             Some(crate::cn::cn([LINE, classes]))
         })
         .on_press(move |_: &()| cx.emit(TraceLineEvent::Press))
@@ -258,7 +252,8 @@ pub fn TraceTitle(props: TraceTitleProps, _cx: Scope<NoEvent>) -> impl IntoEleme
             let prefix: String = value.chars().take(shown).collect();
             let mut line = text(prefix);
             if motion_active(true) && blink.lit() {
-                line = line.child(text("█").app_class(Some(SharedString::from("text-primary"))));
+                line = line
+                    .child(text("█").app_class(Some(SharedString::from("text-accent-foreground"))));
             }
             Some(line.into_element())
         }))
@@ -410,10 +405,25 @@ pub fn TraceCollapsibleTrigger(
         .on_press(move |_: &()| toggle())
         .child(props.children)
         .child(dynamic(move || {
-            if chevron_state.get() {
-                pixel_icon_inline("chevron-down", PixelIconSize::Xs, PixelIconTone::Primary)
+            let open = chevron_state.get();
+            if Dialect::current().has_pixel() {
+                if open {
+                    view()
+                        .app_class(Some(SharedString::from("text-accent-foreground")))
+                        .child(pixel_icon_inline(
+                            "chevron-down",
+                            PixelIconSize::Xs,
+                            PixelIconTone::Inherit,
+                        ))
+                        .into_element()
+                } else {
+                    pixel_icon_inline("chevron-right", PixelIconSize::Xs, PixelIconTone::Muted)
+                }
             } else {
-                pixel_icon_inline("chevron-right", PixelIconSize::Xs, PixelIconTone::Muted)
+                text(if open { "▾" } else { "▸" })
+                    .accessibility_elements_hidden(true)
+                    .app_class(Some(SharedString::from(GROUP_CHEVRON)))
+                    .into_element()
             }
         }))
 }
@@ -474,7 +484,7 @@ mod tests {
             super::GROUP_MARK_DONE,
             super::GROUP_MARK_ERROR,
             super::GROUP_MARK_PENDING,
-            "text-primary",
+            "text-accent-foreground",
         ]);
         let unknown = crate::cn::unknown_classes(all.as_ref());
         assert!(unknown.is_empty(), "classes NSH does not know: {unknown:?}");

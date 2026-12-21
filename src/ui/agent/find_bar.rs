@@ -10,24 +10,24 @@ const ROOT: &str = "flex w-full min-w-0 flex-col border-b border-border bg-backg
     font-mono text-foreground";
 const ROW: &str = "flex min-w-0 flex-row flex-wrap items-center gap-2 px-3 py-2";
 const INPUT_WRAP: &str = "flex min-w-[180px] flex-1 flex-row items-center";
-const INPUT: &str = "h-8 w-full min-w-0 border border-input bg-card px-2 font-mono text-xs \
+const INPUT: &str = "h-8 w-full min-w-0 border border-input bg-card px-2 font-mono text-[13px] \
     text-foreground outline-none placeholder:text-muted-foreground \
-    focus-visible:border-primary focus-visible:ring-1 focus-visible:ring-ring";
+    focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-ring";
 const INPUT_BAD: &str = "h-8 w-full min-w-0 border border-destructive bg-card px-2 font-mono \
-    text-xs text-foreground outline-none placeholder:text-muted-foreground \
-    focus-visible:border-destructive focus-visible:ring-1 focus-visible:ring-destructive";
+    text-[13px] text-foreground outline-none placeholder:text-muted-foreground \
+    focus-visible:border-destructive focus-visible:ring-2 focus-visible:ring-destructive";
 const COUNT: &str = "shrink-0 font-mono text-[11px] tabular-nums text-muted-foreground";
 const COUNT_BAD: &str = "shrink-0 font-mono text-[11px] font-bold tabular-nums \
     text-destructive";
-const ICON_ACTION: &str = "flex size-7 shrink-0 cursor-pointer items-center justify-center \
+const ICON_ACTION: &str = "flex size-8 shrink-0 cursor-pointer items-center justify-center \
     border border-border bg-card text-foreground hover:border-foreground hover:bg-secondary hover:text-foreground \
     focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring \
-    disabled:pointer-events-none disabled:opacity-40";
-const TOGGLE: &str = "flex h-7 min-w-7 shrink-0 cursor-pointer items-center justify-center \
+    disabled:pointer-events-none disabled:border-border disabled:bg-muted disabled:text-muted-foreground";
+const TOGGLE: &str = "flex h-8 min-w-8 shrink-0 cursor-pointer items-center justify-center \
     border border-input bg-card px-1 font-mono text-[11px] font-bold text-foreground \
     hover:border-foreground focus-visible:outline-none focus-visible:ring-2 \
     focus-visible:ring-ring";
-const TOGGLE_ON: &str = "flex h-7 min-w-7 shrink-0 cursor-pointer items-center justify-center \
+const TOGGLE_ON: &str = "flex h-8 min-w-8 shrink-0 cursor-pointer items-center justify-center \
     border border-foreground bg-foreground px-1 font-mono text-[11px] font-bold text-background \
     hover:border-primary hover:bg-primary hover:text-primary-foreground \
     focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";

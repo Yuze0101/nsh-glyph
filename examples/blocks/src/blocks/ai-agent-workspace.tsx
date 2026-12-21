@@ -1,4 +1,4 @@
-import { Clipboard, Scroll, signal, Text, View } from "nsh";
+import { Clipboard, platform, Scroll, signal, Text, View, windowSize } from "nsh";
 import {
   Alert,
   Attachment,
@@ -97,6 +97,9 @@ export function AiAgentWorkspace() {
   const running = () => approval() === "pending";
   const paused = signal(false);
   const attachment = signal<string | null>(null);
+  const terminal = platform.idiom === "terminal";
+  const terminalWide = () => windowSize().width >= 1000;
+  const terminalSplit = () => windowSize().width >= 1200;
 
   const sendPrompt = () => {
     const text = draft().trim();
@@ -125,8 +128,61 @@ export function AiAgentWorkspace() {
   };
 
   return (
-    <SidebarProvider class="h-[760px] w-full min-w-0 border border-border bg-background">
-      <Sidebar class="hidden w-60 md:flex">
+    <SidebarProvider
+      class={
+        terminal
+          ? "w-full min-w-0 flex-col border border-border bg-background"
+          : "h-[760px] w-full min-w-0 border border-border bg-background"
+      }
+    >
+      {terminal ? (
+        <View
+          role="navigation"
+          accessibilityLabel="Agent workspace navigation"
+          class="flex-none flex-col gap-1.5 border-b border-border bg-card px-2 py-1.5"
+        >
+          <View class="flex-row flex-wrap items-center justify-between gap-2">
+            <View class="flex-row items-center gap-2">
+              <Avatar fallback="AI" alt="NSH Agent" />
+              <View class="flex-row items-baseline gap-1.5">
+                <Text class="font-mono text-[11px] font-bold text-foreground">
+                  NSH AGENT
+                </Text>
+                <Text class="font-mono text-[11px] text-muted-foreground">
+                  Agent 4 · 32K
+                </Text>
+              </View>
+              <Badge label="Local" variant="outline" />
+            </View>
+            {terminalWide() ? (
+              <Text class="font-mono text-[11px] text-muted-foreground">
+                Avery Lin · Operator · allowed
+              </Text>
+            ) : null}
+          </View>
+          <View class="flex-row flex-wrap items-center gap-1">
+            {CONVERSATIONS.map((item) => (
+              <Button
+                label={item.label}
+                size="xs"
+                variant={activeConversation() === item.label ? "default" : "ghost"}
+                onPress={() => activeConversation.set(item.label)}
+              />
+            ))}
+          </View>
+          <View class="flex-row flex-wrap items-center gap-1">
+            {TOOLS.map((item) => (
+              <Button
+                label={item.label}
+                size="xs"
+                variant="ghost"
+                onPress={() => showToast(item.label, "Tool settings opened.", "info")}
+              />
+            ))}
+          </View>
+        </View>
+      ) : (
+        <Sidebar class="hidden w-60 md:flex">
         <SidebarHeader>
           <View class="flex w-full flex-row items-center gap-2">
             <Avatar fallback="AI" alt="NSH Agent" />
@@ -196,17 +252,38 @@ export function AiAgentWorkspace() {
             </View>
           </View>
         </SidebarFooter>
-      </Sidebar>
+        </Sidebar>
+      )}
 
       <SidebarInset class="min-h-0 min-w-0 flex-1">
-        <Scroll class="min-h-0 flex-1">
-          <View class="flex w-full min-w-0 flex-col gap-5 bg-background p-4 md:p-6">
-            <View class="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
+        <Scroll class="min-w-0 flex-1" scrollbar={!terminal}>
+          <View
+            class={
+              terminal
+                ? "flex w-full min-w-0 flex-col gap-2 bg-background p-2"
+                : "flex w-full min-w-0 flex-col gap-5 bg-background p-4 md:p-6"
+            }
+          >
+            <View
+              class={
+                terminal
+                  ? "flex flex-col gap-1"
+                  : "flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between"
+              }
+            >
               <View class="flex min-w-0 flex-col gap-1.5">
                 <Text class="font-mono text-[11px] font-bold text-muted-foreground">
                   {`Agent / Production · ${activeConversation()}`}
                 </Text>
-                <Text class="font-display text-2xl font-bold tracking-tight text-foreground">
+                <Text
+                  role="header"
+                  accessibilityLevel={2}
+                  class={
+                    terminal
+                      ? "font-mono text-base font-bold text-foreground"
+                      : "font-display text-2xl font-bold tracking-tight text-foreground"
+                  }
+                >
                   Checkout latency investigation
                 </Text>
                 <Text class="max-w-2xl font-mono text-xs leading-relaxed text-muted-foreground">
@@ -230,7 +307,7 @@ export function AiAgentWorkspace() {
                 <Button
                   label={paused() ? "Resume" : "Pause"}
                   variant="outline"
-                  size="sm"
+                  size={terminal ? "xs" : "sm"}
                   icon={paused() ? "play" : "pause"}
                   onPress={() => {
                     const next = !paused();
@@ -244,22 +321,44 @@ export function AiAgentWorkspace() {
                 />
                 <Button
                   label="New run"
-                  size="sm"
+                  size={terminal ? "xs" : "sm"}
                   icon="plus"
                   onPress={() => showToast("New run", "Starting a clean investigation session.", "info")}
                 />
               </View>
             </View>
 
-            <View class="flex w-full min-w-0 flex-col gap-4 xl:flex-row">
-              <View class="flex min-w-0 flex-1 flex-col gap-4">
+            <View
+              class={
+                terminal
+                  ? terminalSplit()
+                    ? "flex w-full min-w-0 flex-row items-start gap-2"
+                    : "w-full min-w-0 flex-col gap-2"
+                  : "flex w-full min-w-0 flex-col gap-4 xl:flex-row"
+              }
+            >
+              <View
+                class={
+                  terminal
+                    ? terminalSplit()
+                      ? "flex min-w-0 flex-1 flex-col gap-2"
+                      : "w-full min-w-0 flex-col gap-2"
+                    : "flex min-w-0 flex-1 flex-col gap-4"
+                }
+              >
                 <Card class="w-full min-w-0">
                   <CardHeader action={<Badge label="Live trace" variant="outline" dot />}>
                     <CardTitle text="Investigation transcript" />
                     <CardDescription text="The agent correlates traces, deploys and logs before proposing a change." />
                   </CardHeader>
                   <CardContent>
-                    <View class="flex w-full min-w-0 flex-col gap-4">
+                    <View
+                      class={
+                        terminal
+                          ? "flex w-full min-w-0 flex-col gap-3"
+                          : "flex w-full min-w-0 flex-col gap-4"
+                      }
+                    >
                       <Marker variant="separator">
                         <MarkerContent text="Session started · 09:41" />
                       </Marker>
@@ -361,7 +460,13 @@ export function AiAgentWorkspace() {
                                 <Text class="text-sm leading-relaxed">
                                   Raise the checkout pool to 16 and roll out the change during the next deploy window.
                                 </Text>
-                                <View class="flex flex-row flex-wrap items-center justify-between gap-2 border border-border bg-muted px-3 py-2">
+                                <View
+                                  class={
+                                    terminal
+                                      ? "flex flex-row flex-wrap items-center justify-between gap-2 border border-border bg-muted px-2 py-1"
+                                      : "flex flex-row flex-wrap items-center justify-between gap-2 border border-border bg-muted px-3 py-2"
+                                  }
+                                >
                                   <Text class="font-mono text-xs font-bold text-foreground">
                                     checkout.pool.max = 16
                                   </Text>
@@ -399,7 +504,13 @@ export function AiAgentWorkspace() {
                     </View>
                   </CardContent>
                   <CardFooter>
-                    <View class="flex w-full flex-col gap-3">
+                    <View
+                      class={
+                        terminal
+                          ? "w-full flex-col gap-2"
+                          : "flex w-full flex-col gap-3"
+                      }
+                    >
                       {attachment() ? (
                         <Attachment
                           name={attachment()!}
@@ -422,6 +533,7 @@ export function AiAgentWorkspace() {
                         value={draft()}
                         placeholder="Ask the agent to inspect a trace, run a query or propose a fix…"
                         accessibilityLabel="Message the agent"
+                        class={terminal ? "min-h-[48px]" : undefined}
                         onChange={(event) => draft.set(event.value)}
                       />
                       <View class="flex flex-row flex-wrap items-center gap-2">
@@ -443,7 +555,7 @@ export function AiAgentWorkspace() {
                         <View class="flex-1" />
                         <Button
                           label="Send"
-                          size="sm"
+                          size={terminal ? "xs" : "sm"}
                           icon="send"
                           onPress={sendPrompt}
                         />
@@ -453,7 +565,15 @@ export function AiAgentWorkspace() {
                 </Card>
               </View>
 
-              <View class="flex w-full flex-col gap-4 xl:w-80">
+              <View
+                class={
+                  terminal
+                    ? terminalSplit()
+                      ? "flex w-80 min-w-0 flex-col gap-2"
+                      : "w-full min-w-0 flex-col gap-2"
+                    : "flex w-full flex-col gap-4 xl:w-80"
+                }
+              >
                 <Card class="w-full">
                   <CardHeader>
                     <CardTitle text="Run context" />

@@ -12,19 +12,21 @@ const ROOT: &str = "relative flex max-w-full flex-row flex-wrap items-center gap
 const LIST: &str = "flex flex-row flex-wrap items-center gap-1";
 const ITEM: &str = "flex";
 const TRIGGER: &str = "relative flex h-8 cursor-pointer items-center border-b-2 border-transparent \
-    px-3 py-1.5 font-mono text-xs font-bold text-foreground \
+    px-3 py-1.5 font-mono text-[13px] font-bold text-foreground \
     hover:bg-accent hover:text-accent-foreground \
-    focus-visible:bg-accent focus-visible:text-accent-foreground disabled:pointer-events-none \
-    disabled:opacity-40";
-const TRIGGER_OPEN: &str = "border-b-primary bg-accent/50 text-accent-foreground hover:bg-accent hover:text-accent-foreground focus-visible:bg-accent focus-visible:text-accent-foreground";
+    focus-visible:bg-accent focus-visible:text-accent-foreground \
+    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring \
+    disabled:pointer-events-none disabled:text-muted-foreground";
+const TRIGGER_OPEN: &str = "border-b-primary bg-accent text-accent-foreground hover:bg-accent hover:text-accent-foreground focus-visible:bg-accent focus-visible:text-accent-foreground";
 const CONTENT: &str = "w-72 border border-border bg-popover p-1 font-mono text-popover-foreground";
 const HEADING: &str = "px-2 py-1 font-mono text-[11px] font-bold \
     text-muted-foreground";
 const PANEL: &str = "flex w-full flex-col gap-0.5";
 const LINK: &str = "flex w-full cursor-pointer flex-row items-center px-2 py-1.5 font-mono \
-    text-xs font-bold text-foreground hover:bg-accent hover:text-accent-foreground \
+    text-[13px] font-bold text-foreground hover:bg-accent hover:text-accent-foreground \
     focus-visible:bg-accent focus-visible:text-accent-foreground \
-    disabled:pointer-events-none disabled:opacity-40";
+    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring \
+    disabled:pointer-events-none disabled:text-muted-foreground";
 
 /// One top-level entry of a [`NavigationMenu`].
 #[derive(Debug, Clone, Default, PartialEq, JsObject)]

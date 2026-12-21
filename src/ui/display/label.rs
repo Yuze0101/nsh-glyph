@@ -2,9 +2,9 @@
 
 use nsh_core::prelude::*;
 
-const BASE: &str = "flex flex-col gap-1.5 font-mono text-xs font-bold text-foreground";
-const REQUIRED: &str = "text-destructive";
-const DISABLED: &str = "opacity-40";
+const BASE: &str = "flex flex-col gap-1.5 font-mono text-[13px] font-bold text-foreground";
+const REQUIRED: &str = "text-muted-foreground";
+const DISABLED: &str = "text-muted-foreground";
 
 /// Props for [`Label`].
 #[derive(Debug, Clone, PartialEq, Props)]

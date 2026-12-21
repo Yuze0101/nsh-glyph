@@ -12,14 +12,14 @@ use crate::ui::foundation::pixel_icon::{PixelIconSize, PixelIconTone, pixel_icon
 
 use crate::ui::overlays::modal::OpenContext;
 
-const BACKDROP: &str = "fixed inset-0 z-50 bg-background/95";
+const BACKDROP: &str = "fixed inset-0 z-50 bg-background";
 const CONTENT: &str = "fixed inset-0 z-50 flex flex-col items-center justify-center p-8";
 const IMAGE: &str = "h-full w-full object-contain";
 const CAPTION: &str = "pointer-events-none absolute inset-x-0 bottom-0 z-10 border-t \
-    border-border bg-background/95 px-6 py-3 text-center font-mono text-xs \
+    border-border bg-background px-6 py-3 text-center font-mono text-[11px] \
     text-muted-foreground";
 const CLOSE: &str = "absolute right-4 top-4 z-10 inline-flex size-8 cursor-pointer \
-    items-center justify-center border border-border bg-card font-mono text-xs \
+    items-center justify-center border border-border bg-card font-mono text-[13px] \
     font-bold text-foreground hover:border-foreground hover:bg-secondary hover:text-foreground \
     active:translate-y-px focus-visible:outline-none focus-visible:ring-2 \
     focus-visible:ring-ring";

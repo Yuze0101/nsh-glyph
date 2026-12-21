@@ -6,14 +6,17 @@ use nsh_core::prelude::*;
 use nsh_core::time::{Instant, now};
 
 use crate::cn::cn;
+use crate::ui::foundation::dialect::Dialect;
 use crate::ui::foundation::pixel_icon::{PixelIconSize, PixelIconTone, pixel_icon_inline};
 
 const TOAST: &str = "flex w-full flex-row items-start gap-2 border border-border bg-popover p-3 \
     font-mono text-popover-foreground transition";
 const CONTENT: &str = "flex min-w-0 flex-1 flex-col gap-1";
-const TITLE: &str = "font-mono text-xs font-bold";
-const DESCRIPTION: &str = "text-xs leading-relaxed text-muted-foreground";
+const TITLE: &str = "font-mono text-[13px] font-bold";
+const DESCRIPTION: &str = "text-[13px] leading-relaxed text-muted-foreground";
 const ACTION: &str = "ml-auto flex shrink-0 flex-row items-center gap-2";
+const CLOSE: &str = "cursor-pointer focus-visible:outline-none focus-visible:ring-2 \
+    focus-visible:ring-ring";
 const HOST: &str = "fixed z-50 flex w-80 flex-col gap-2";
 const STARTING: &str = "opacity-0 translate-y-2";
 const ENDING: &str = "opacity-0 translate-y-2";
@@ -36,13 +39,31 @@ pub enum ToastTone {
 }
 
 impl ToastTone {
-    pub(crate) fn icon(self) -> (&'static str, PixelIconTone) {
+    pub(crate) fn icon(self) -> &'static str {
         match self {
-            ToastTone::Default => ("circle-info", PixelIconTone::Default),
-            ToastTone::Success => ("check", PixelIconTone::Primary),
-            ToastTone::Info => ("circle-info", PixelIconTone::Muted),
-            ToastTone::Warning => ("warning-diamond", PixelIconTone::Primary),
-            ToastTone::Danger => ("square-alert", PixelIconTone::Danger),
+            ToastTone::Default => "circle-info",
+            ToastTone::Success => "check",
+            ToastTone::Info => "circle-info",
+            ToastTone::Warning => "warning-diamond",
+            ToastTone::Danger => "square-alert",
+        }
+    }
+
+    pub(crate) fn glyph(self) -> &'static str {
+        match self {
+            ToastTone::Default | ToastTone::Info => "[i]",
+            ToastTone::Success => "[OK]",
+            ToastTone::Warning => "[~]",
+            ToastTone::Danger => "[!]",
+        }
+    }
+
+    pub(crate) fn text_class(self) -> &'static str {
+        match self {
+            ToastTone::Default => "text-foreground",
+            ToastTone::Success | ToastTone::Warning => "text-accent-foreground",
+            ToastTone::Info => "text-muted-foreground",
+            ToastTone::Danger => "text-destructive",
         }
     }
 
@@ -54,6 +75,22 @@ impl ToastTone {
             ToastTone::Warning => "border-primary",
             ToastTone::Danger => "border-destructive",
         }
+    }
+}
+
+pub(crate) fn tone_mark(tone: ToastTone) -> AnyElement {
+    let class = SharedString::from(tone.text_class());
+    if Dialect::current().has_pixel() {
+        view()
+            .app_class(Some(class))
+            .child(pixel_icon_inline(
+                tone.icon(),
+                PixelIconSize::Sm,
+                PixelIconTone::Inherit,
+            ))
+            .into_element()
+    } else {
+        text(tone.glyph()).app_class(Some(class)).into_element()
     }
 }
 
@@ -214,10 +251,7 @@ pub fn Toast(props: ToastProps, cx: Scope<ToastEvent>) -> impl IntoElement {
         .on_mouse_enter(move |_: &MouseEvent| hovered.set(true))
         .on_mouse_leave(move |_: &MouseEvent| hovered.set(false))
         .app_class(move || Some(cn([TOAST, "transition", props.tone.get().classes()])))
-        .child(dynamic(move || {
-            let (icon_name, icon_tone) = props.tone.get().icon();
-            pixel_icon_inline(icon_name, PixelIconSize::Sm, icon_tone)
-        }))
+        .child(dynamic(move || tone_mark(props.tone.get())))
         .child(
             view()
                 .app_class(Some(SharedString::from(CONTENT)))
@@ -247,6 +281,7 @@ pub fn Toast(props: ToastProps, cx: Scope<ToastEvent>) -> impl IntoElement {
                             .role(AccessibilityRole::Button)
                             .label("Close notification")
                             .cursor_pointer()
+                            .app_class(Some(SharedString::from(CLOSE)))
                             .child(pixel_icon_inline(
                                 "close",
                                 PixelIconSize::Xs,
@@ -331,7 +366,14 @@ mod tests {
         for tone in tones {
             for classes in [
                 cn([TOAST, tone.classes(), "transition"]),
-                cn([CONTENT, TITLE, DESCRIPTION, ACTION]),
+                cn([
+                    CONTENT,
+                    TITLE,
+                    DESCRIPTION,
+                    ACTION,
+                    CLOSE,
+                    tone.text_class(),
+                ]),
             ] {
                 unknown.extend(crate::cn::unknown_classes(classes.as_ref()));
             }
