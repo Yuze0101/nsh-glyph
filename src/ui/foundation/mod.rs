@@ -33,8 +33,9 @@ pub use dot_matrix::{
 };
 pub use pixel_grid::{PixelGrid, PixelGridElement, PixelGridProps};
 pub use pixel_icon::{
-    PixelIcon, PixelIconElement, PixelIconProps, PixelIconSize, PixelIconTone, lookup_pixel_icon,
-    pixel_icon_names,
+    PixelIcon, PixelIconElement, PixelIconProps, PixelIconSize, PixelIconTone,
+    TERMINAL_ICON_FALLBACK, lookup_pixel_icon, lookup_terminal_icon_glyph, pixel_icon_names,
+    terminal_icon_glyph,
 };
 pub use pixel_motion::{
     PixelMotion, PixelMotionElement, PixelMotionPattern, PixelMotionProps, PixelMotionSize,

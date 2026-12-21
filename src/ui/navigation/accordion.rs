@@ -4,6 +4,7 @@ use std::rc::Rc;
 
 use nsh_core::prelude::*;
 
+use crate::ui::foundation::dialect::Dialect;
 use crate::ui::foundation::pixel_icon::{PixelIconSize, PixelIconTone, pixel_icon_inline};
 
 use crate::cn::cn;
@@ -115,26 +116,30 @@ pub fn AccordionTrigger(props: AccordionTriggerProps, _cx: Scope<NoEvent>) -> im
                         .flex_row()
                         .items_center()
                         .gap_2()
-                        .child(
-                            view()
-                                .app_class(Some(SharedString::from("group-aria-expanded:hidden")))
-                                .child(pixel_icon_inline(
-                                    "chevron-right",
-                                    PixelIconSize::Sm,
-                                    PixelIconTone::Muted,
-                                )),
-                        )
-                        .child(
-                            view()
-                                .app_class(Some(SharedString::from(
-                                    "hidden group-aria-expanded:flex text-accent-foreground",
-                                )))
-                                .child(pixel_icon_inline(
-                                    "chevron-down",
-                                    PixelIconSize::Sm,
-                                    PixelIconTone::Inherit,
-                                )),
-                        )
+                        .when(Dialect::current().has_pixel(), |v| {
+                            v.child(
+                                view()
+                                    .app_class(Some(SharedString::from(
+                                        "group-aria-expanded:hidden",
+                                    )))
+                                    .child(pixel_icon_inline(
+                                        "chevron-right",
+                                        PixelIconSize::Sm,
+                                        PixelIconTone::Muted,
+                                    )),
+                            )
+                            .child(
+                                view()
+                                    .app_class(Some(SharedString::from(
+                                        "hidden group-aria-expanded:flex text-accent-foreground",
+                                    )))
+                                    .child(pixel_icon_inline(
+                                        "chevron-down",
+                                        PixelIconSize::Sm,
+                                        PixelIconTone::Inherit,
+                                    )),
+                            )
+                        })
                         .child(dynamic(move || {
                             label.get().map(|label| text(label).into_element())
                         }))

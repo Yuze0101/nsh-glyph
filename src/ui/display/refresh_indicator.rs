@@ -39,7 +39,7 @@ pub struct RefreshIndicatorProps {
     pub label: Prop<Option<SharedString>>,
 }
 
-/// A centered ASCII chip over a scroll view: `[v]` while pulling,
+/// A centered ASCII chip over a scroll view: `[↓]` while pulling,
 /// `[ .... ]` while refreshing.
 ///
 /// It takes no presses and is hidden while neither `pulling` nor `refreshing`
@@ -101,8 +101,6 @@ pub fn RefreshIndicator(props: RefreshIndicatorProps, _cx: Scope<NoEvent>) -> im
                                     PixelMotionTone::Accent,
                                 )
                             }
-                        } else if terminal {
-                            text("v").into_element()
                         } else {
                             pixel_icon_inline(
                                 "arrow-down",

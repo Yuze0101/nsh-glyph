@@ -7,6 +7,7 @@ use nsh_base::{
 };
 use nsh_core::prelude::*;
 
+use crate::ui::foundation::dialect::Dialect;
 use crate::ui::foundation::pixel_icon::{PixelIconSize, PixelIconTone, pixel_icon_inline};
 
 use super::view::{CalendarCaptionLayout, item_classes, render_entry};
@@ -170,11 +171,13 @@ pub fn DatePicker(props: DatePickerProps, cx: Scope<DatePickerEvent>) -> impl In
                         value_label(shown(), time_precision.get().is_some())
                     })),
             )
-            .child(pixel_icon_inline(
-                "calendar",
-                PixelIconSize::Sm,
-                PixelIconTone::Muted,
-            ))
+            .when(Dialect::current().has_pixel(), |v| {
+                v.child(pixel_icon_inline(
+                    "calendar",
+                    PixelIconSize::Sm,
+                    PixelIconTone::Muted,
+                ))
+            })
             .into_element()
     });
     let header = props.header.place(|slot| slot);

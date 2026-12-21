@@ -4,6 +4,7 @@ use nsh_base::SelectItem;
 use nsh_core::prelude::*;
 
 use crate::cn::cn;
+use crate::ui::foundation::dialect::Dialect;
 use crate::ui::foundation::motion::Refusal;
 use crate::ui::foundation::pixel_icon::{PixelIconSize, PixelIconTone, pixel_icon_inline};
 
@@ -120,11 +121,13 @@ pub fn NativeSelect(props: NativeSelectProps, cx: Scope<NativeSelectEvent>) -> i
             ]))
         })
         .child(text(title))
-        .child(pixel_icon_inline(
-            "chevron-down",
-            PixelIconSize::Sm,
-            PixelIconTone::Muted,
-        ));
+        .when(Dialect::current().has_pixel(), |v| {
+            v.child(pixel_icon_inline(
+                "chevron-down",
+                PixelIconSize::Sm,
+                PixelIconTone::Muted,
+            ))
+        });
     nsh_base::select()
         .items(options)
         .value(move || Some(shown.get()))
