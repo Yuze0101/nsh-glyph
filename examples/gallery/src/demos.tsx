@@ -7449,7 +7449,7 @@ function renderDemo(name: string) {
       return (
         <View class="gap-5">
           <View class="flex-row flex-wrap items-center gap-4 border border-border bg-card p-5">
-            {["home", "terminal", "search", "wifi", "cpu", "sliders", "lock", "bell", "play", "sun", "moon", "check"].map(
+            {["home", "terminal", "search", "wifi", "cpu", "sliders", "settings", "lock", "bell", "play", "sun", "moon", "check"].map(
               (iconName) => (
                 <View class="w-[84px] items-center gap-2 border border-border bg-background p-3">
                   <PixelIcon name={iconName} size="lg" />
