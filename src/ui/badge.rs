@@ -8,7 +8,7 @@ use crate::ui::foundation::motion::{Glow, motion_active};
 use crate::ui::foundation::pixel_icon::{PixelIconSize, PixelIconTone, pixel_icon};
 
 const BASE: &str = "inline-flex w-fit shrink-0 items-center justify-center gap-1 rounded-none \
-    border border-transparent px-2 py-0.5 font-mono text-xs font-medium leading-4 whitespace-nowrap";
+    border border-transparent px-2 py-0.5 font-mono text-[11px] font-medium leading-4 whitespace-nowrap";
 const SIGNAL_DOT: &str = "size-1.5 shrink-0";
 
 /// The tone of a [`Badge`].
@@ -37,12 +37,12 @@ impl BadgeVariant {
         match self {
             BadgeVariant::Default => "bg-foreground text-background",
             BadgeVariant::Secondary => "bg-secondary text-secondary-foreground",
-            BadgeVariant::Destructive => {
-                "bg-destructive text-white dark:bg-destructive/60 dark:text-white"
-            }
+            BadgeVariant::Destructive => "bg-destructive text-background",
             BadgeVariant::Outline => "bg-transparent text-foreground",
             BadgeVariant::Ghost => "bg-transparent text-foreground",
-            BadgeVariant::Link => "bg-transparent text-primary underline-offset-4",
+            BadgeVariant::Link => {
+                "bg-transparent text-accent-foreground underline underline-offset-4"
+            }
             BadgeVariant::Accent => "bg-primary text-primary-foreground",
         }
     }
@@ -61,7 +61,7 @@ impl BadgeVariant {
         match self {
             BadgeVariant::Default => "bg-background",
             BadgeVariant::Secondary => "bg-secondary-foreground",
-            BadgeVariant::Destructive => "bg-white",
+            BadgeVariant::Destructive => "bg-background",
             BadgeVariant::Outline | BadgeVariant::Ghost => "bg-foreground",
             BadgeVariant::Link => "bg-primary",
             BadgeVariant::Accent => "bg-primary-foreground",

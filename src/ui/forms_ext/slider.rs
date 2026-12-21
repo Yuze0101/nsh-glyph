@@ -8,20 +8,22 @@ use crate::cn::cn;
 use crate::ui::foundation::dialect::Dialect;
 use crate::ui::foundation::motion::{Glow, Rung, motion_active};
 
-const ROOT: &str = "flex w-full items-center select-none disabled:opacity-40";
+const ROOT: &str = "flex w-full items-center select-none disabled:text-muted-foreground";
 const ROOT_VERTICAL: &str = "h-full min-h-44 w-auto flex-col";
 const ROOT_TERMINAL: &str = "flex w-full flex-col select-none";
 const ROOT_VERTICAL_TERMINAL: &str = "flex h-full flex-row select-none";
 const TRACK: &str = "flex flex-1 items-center";
 const TRACK_VERTICAL: &str = "flex-col self-stretch";
-const RAIL: &str = "relative grow border border-border bg-secondary";
+const RAIL: &str = "relative grow border border-input bg-secondary \
+    disabled:border-border disabled:bg-muted disabled:text-muted-foreground";
 const RAIL_HORIZONTAL: &str = "h-2.5 w-full";
 const RAIL_VERTICAL: &str = "h-full w-2.5";
-const RANGE: &str = "absolute bg-primary";
+const RANGE: &str = "absolute bg-primary disabled:bg-muted disabled:text-muted-foreground";
 const RANGE_HORIZONTAL: &str = "h-full";
 const RANGE_VERTICAL: &str = "w-full";
 const THUMB_BASE: &str = "block h-5 w-3 shrink-0 border \
-    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
+    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring \
+    disabled:border-border disabled:bg-muted disabled:text-muted-foreground";
 const THUMB: &str = "border-foreground bg-card";
 const THUMB_HOT: &str = "border-primary bg-primary";
 const THUMB_LIT: &str = "border-foreground bg-foreground";

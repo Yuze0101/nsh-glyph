@@ -108,7 +108,7 @@ test("P2 voice button and annotated screenshot complete local flows", async () =
   await app.waitFor("INSERT / 2 annotations · image + list passed to composer");
   await app.waitFor("[OK] Inserted into input");
   await app.press("Add annotation >> nth=0");
-  await app.waitFor("[~] Click image to place annotation");
+  await app.waitFor("[i] Click image to place annotation");
   await app.press("Place annotation on image");
   await app.waitFor("ANNOTATIONS / 3 items");
   await app.press("Delete annotation 3 >> nth=0");

@@ -7,18 +7,18 @@ use nsh_core::prelude::*;
 use crate::cn::cn;
 use crate::ui::foundation::dialect::Dialect;
 
-const ROOT: &str = "absolute inset-y-0 z-10 flex w-2 flex-col items-center justify-center \
+const ROOT: &str = "absolute inset-y-0 z-10 flex w-3 flex-col items-center justify-center \
     gap-1.5 bg-transparent";
 const POSITION_RIGHT: &str = "right-1";
 const POSITION_LEFT: &str = "left-1";
-const ITEM: &str = "flex h-3 w-2 shrink-0 cursor-pointer items-center justify-center border-0 \
-    bg-transparent p-0 font-mono text-[10px] focus-visible:outline-none \
+const ITEM: &str = "flex h-4 w-3 shrink-0 cursor-pointer items-center justify-center border-0 \
+    bg-transparent p-0 font-mono text-[11px] focus-visible:outline-none \
     focus-visible:ring-2 focus-visible:ring-ring";
-const CURRENT: &str = "font-mono text-[10px] font-bold text-primary";
-const DONE: &str = "font-mono text-[10px] text-foreground";
-const FAILED: &str = "font-mono text-[10px] font-bold text-destructive";
-const CANCELLED: &str = "font-mono text-[10px] text-muted-foreground";
-const FLASH: &str = "h-[2px] w-2 bg-primary";
+const CURRENT: &str = "font-mono text-[11px] font-bold text-accent-foreground";
+const DONE: &str = "font-mono text-[11px] text-foreground";
+const FAILED: &str = "font-mono text-[11px] font-bold text-destructive";
+const CANCELLED: &str = "font-mono text-[11px] text-muted-foreground";
+const FLASH: &str = "h-[2px] w-3 bg-primary";
 const TOOLTIP: &str = "pointer-events-none absolute top-1/2 w-fit max-w-[220px] \
     -translate-y-1/2 whitespace-nowrap border border-border bg-card px-2 py-1 \
     font-mono text-[11px] text-foreground";

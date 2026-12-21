@@ -9,29 +9,29 @@ use crate::ui::foundation::dialect::Dialect;
 const ROOT: &str = "flex w-full min-w-0 flex-col gap-1.5 font-mono text-foreground";
 const LABEL_LINE: &str = "flex min-w-0 flex-row flex-wrap items-center gap-2";
 const LABEL: &str = "shrink-0 font-mono text-[11px] font-bold tracking-wide text-foreground";
-const ENV_TAG: &str = "shrink-0 border border-primary px-1 font-mono text-[10px] font-bold \
-    text-primary";
+const ENV_TAG: &str = "shrink-0 border border-primary px-1 font-mono text-[11px] font-bold \
+    text-accent-foreground";
 const WRAPPER: &str = "flex h-9 w-full min-w-0 flex-row items-stretch border border-input \
-    bg-card focus-within:border-primary focus-within:ring-1 focus-within:ring-ring";
+    bg-card focus-within:border-primary focus-within:ring-2 focus-within:ring-ring";
 const WRAPPER_TERMINAL: &str = "flex h-12 w-full min-w-0 flex-row items-stretch border \
-    border-input bg-card focus-within:border-primary focus-within:ring-1 \
+    border-input bg-card focus-within:border-primary focus-within:ring-2 \
     focus-within:ring-ring";
 const WRAPPER_INVALID: &str = "border-destructive focus-within:border-destructive \
     focus-within:ring-destructive";
-const WRAPPER_OFF: &str = "border-border bg-muted opacity-60";
+const WRAPPER_OFF: &str = "border-border bg-muted text-muted-foreground";
 const PREFIX: &str = "flex shrink-0 items-center border-r border-border bg-secondary px-2.5 \
-    font-mono text-[10px] font-bold tracking-wide text-secondary-foreground";
+    font-mono text-[11px] font-bold tracking-wide text-secondary-foreground";
 const PREFIX_ENV: &str = "flex shrink-0 items-center border-r border-border bg-background \
-    px-2.5 font-mono text-[10px] font-bold text-muted-foreground";
-const FIELD: &str = "h-full min-w-0 flex-1 border-0 bg-transparent px-3 font-mono text-sm \
+    px-2.5 font-mono text-[11px] font-bold text-muted-foreground";
+const FIELD: &str = "h-full min-w-0 flex-1 border-0 bg-transparent px-3 font-mono text-[13px] \
     text-foreground outline-none placeholder:text-muted-foreground focus-visible:ring-0 \
-    disabled:opacity-60";
+    disabled:bg-muted disabled:text-muted-foreground";
 const REVEAL: &str = "flex shrink-0 cursor-pointer items-center justify-center border-0 \
     border-l border-border bg-card px-3 font-mono text-[11px] font-bold text-foreground \
     hover:bg-secondary hover:text-foreground \
     focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring \
-    disabled:pointer-events-none disabled:opacity-40";
-const STATUS_OK: &str = "min-h-4 font-mono text-[11px] font-bold text-primary";
+    disabled:pointer-events-none disabled:bg-muted disabled:text-muted-foreground";
+const STATUS_OK: &str = "min-h-4 font-mono text-[11px] font-bold text-accent-foreground";
 const STATUS_ERR: &str = "min-h-4 font-mono text-[11px] font-bold text-destructive";
 const STATUS_MUTED: &str = "min-h-4 font-mono text-[11px] text-muted-foreground";
 

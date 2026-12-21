@@ -11,8 +11,8 @@ const POPUP: &str = "z-50 w-72 border border-border bg-popover \
     font-mono text-popover-foreground";
 const CONTENT: &str = "flex flex-col gap-3 p-4";
 const HEADER: &str = "flex flex-col gap-1";
-const TITLE: &str = "font-mono text-xs font-bold";
-const DESCRIPTION: &str = "text-xs leading-relaxed text-muted-foreground";
+const TITLE: &str = "font-mono text-[13px] font-bold";
+const DESCRIPTION: &str = "text-[13px] leading-relaxed text-muted-foreground";
 const FOOTER: &str = "flex flex-row items-center justify-end gap-2 border-t border-border pt-3";
 
 /// The state a popover's parts share.

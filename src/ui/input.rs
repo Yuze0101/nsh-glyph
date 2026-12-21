@@ -9,12 +9,13 @@ use crate::ui::foundation::pixel_icon::{PixelIconSize, PixelIconTone, pixel_icon
 
 const WRAPPER: &str = "relative flex w-full shrink flex-row items-center";
 const INPUT: &str = "h-9 w-full shrink rounded-none border border-input bg-card \
-    px-3 font-mono text-sm text-foreground outline-none placeholder:text-muted-foreground \
-    focus-visible:border-primary focus-visible:ring-1 focus-visible:ring-ring";
+    px-3 font-mono text-[13px] text-foreground outline-none placeholder:text-muted-foreground \
+    focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-ring";
 const MASKED_PADDING: &str = "pr-10";
 const REVEAL_BUTTON: &str = "absolute right-0 top-0 bottom-0 flex w-10 cursor-pointer items-center \
     justify-center text-muted-foreground hover:text-foreground disabled:pointer-events-none \
-    disabled:opacity-40";
+    disabled:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 \
+    focus-visible:ring-ring";
 const INVALID: &str =
     "border-destructive focus-visible:border-destructive focus-visible:ring-destructive";
 /// The invalid border's hot frame before it settles on destructive.
@@ -271,6 +272,7 @@ pub fn Input(props: InputProps, cx: Scope<InputEvent>) -> impl IntoElement {
                 view()
                     .role(AccessibilityRole::Button)
                     .disabled(props.disabled)
+                    .focusable(move || !props.disabled.get())
                     .label(move || {
                         if revealed.get() {
                             "Hide password"

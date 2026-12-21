@@ -1,5 +1,6 @@
 import type { JSX } from "nsh";
 import { horizontalSizeClass, platform, Scroll, signal, Text, View, windowSize } from "nsh";
+import coverUrl from "../icon.png?url";
 import { createNavStack, NavPage, NavStack } from "nsh/base";
 import {
   Accordion,
@@ -671,7 +672,7 @@ function NewComponentDemo(props: { kind: string }) {
           <View class="flex-col gap-3">
             <Button label="Open image" variant="outline" onPress={() => viewer.set(true)} />
             <Button label="Close image" variant="ghost" onPress={() => viewer.set(false)} />
-            <ImageViewer open={viewer()} src="asset:/cover.png" alt="Cover" onClose={() => viewer.set(false)} />
+            <ImageViewer open={viewer()} src={coverUrl} alt="Cover" onClose={() => viewer.set(false)} />
           </View>
         </MatrixPanel>
       );
@@ -2306,6 +2307,30 @@ function DisplayBasicDemo(props: { kind: string }) {
               <Mono>No remote services are configured for this workspace.</Mono>
             </Alert>
           </MatrixPanel>
+          <MatrixPanel title="Structured actions" note="Credential guidance">
+            <Alert title="Credential required" tone="warning">
+              <AlertTitle title="The model provider needs a fresh token" />
+              <AlertDescription description="Connect the provider in Settings, then resume the queued request." />
+              <AlertAction accessibilityLabel="Credential actions">
+                <Button
+                  label="Reconnect provider"
+                  size="sm"
+                  onPress={() => showToast("Provider", "Credential flow opened.", "info")}
+                />
+                <Button
+                  label="Copy request"
+                  size="sm"
+                  variant="outline"
+                  onPress={() => showToast("Copied", "Pending request copied.", "success")}
+                />
+              </AlertAction>
+            </Alert>
+          </MatrixPanel>
+        </View>
+      );
+    case "AlertAction":
+      return (
+        <View class="w-full gap-4">
           <MatrixPanel title="Structured actions" note="Credential guidance">
             <Alert title="Credential required" tone="warning">
               <AlertTitle title="The model provider needs a fresh token" />
@@ -4406,6 +4431,44 @@ function FormDemo(props: { kind: string }) {
 function OverlayDemo(props: { kind: string }) {
   const terminal = platform.idiom === "terminal";
   switch (props.kind) {
+    case "DialogBody":
+      return (
+        <View class="w-full gap-4">
+          <MatrixPanel title="Scrollable body" note="Bounded height / header and footer stay visible">
+            <Dialog trigger={<Button label="Open scrollable body" variant="outline" />}>
+              <DialogContent>
+                <DialogHeader>
+                  <DialogTitle text="Runner configuration" />
+                  <DialogDescription text="Twelve settings fit inside a bounded scroll region." />
+                </DialogHeader>
+                <DialogBody size="sm" gutter accessibilityLabel="Runner settings">
+                  {[
+                    "Concurrency",
+                    "Timeout",
+                    "Retry count",
+                    "Working directory",
+                    "Environment",
+                    "Network access",
+                    "Cache policy",
+                    "Output retention",
+                  ].map((label, index) => (
+                    <Field label={label}>
+                      <Input
+                        defaultValue={`value ${String(index + 1).padStart(2, "0")}`}
+                        accessibilityLabel={label}
+                      />
+                    </Field>
+                  ))}
+                </DialogBody>
+                <DialogFooter>
+                  <DialogClose button={<Button label="Cancel" variant="outline" size="sm" />} />
+                  <DialogClose button={<Button label="Save runner" size="sm" />} />
+                </DialogFooter>
+              </DialogContent>
+            </Dialog>
+          </MatrixPanel>
+        </View>
+      );
     case "Dialog":
       return (
         <View class={terminal ? "w-full gap-3" : "w-full gap-4"}>

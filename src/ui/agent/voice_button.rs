@@ -12,39 +12,39 @@ use crate::ui::foundation::motion::{Blink, motion_active};
 use crate::ui::foundation::pixel_icon::{PixelIconSize, PixelIconTone, pixel_icon_inline};
 
 const ROOT: &str = "inline-flex max-w-full flex-row flex-wrap items-center gap-2 \
-    font-mono text-xs text-foreground";
+    font-mono text-[13px] text-foreground";
 const STATUS_ROW: &str = "inline-flex min-w-0 flex-row flex-wrap items-center gap-1.5";
-const RECORDING: &str = "inline-flex shrink-0 flex-row items-center gap-1.5 font-mono text-xs \
+const RECORDING: &str = "inline-flex shrink-0 flex-row items-center gap-1.5 font-mono text-[13px] \
     font-bold tabular-nums text-foreground";
-const RECORDING_MARK: &str = "shrink-0 font-mono text-xs font-bold text-primary";
-const TIMER: &str = "font-mono text-xs font-bold tabular-nums text-foreground";
+const RECORDING_MARK: &str = "shrink-0 font-mono text-[13px] font-bold text-accent-foreground";
+const TIMER: &str = "font-mono text-[13px] font-bold tabular-nums text-foreground";
 const PULSE: &str = "size-1.5 shrink-0 bg-primary";
 const PULSE_OFF: &str = "size-1.5 shrink-0 bg-transparent";
 const WAVE: &str = "inline-flex h-4 shrink-0 flex-row items-center gap-0.5";
 const WAVE_BAR: &str = "w-0.5 shrink-0 bg-primary";
 const HINT: &str = "min-w-0 truncate font-mono text-[11px] text-muted-foreground";
-const STATUS_OK: &str = "inline-flex shrink-0 items-center gap-1 font-mono text-xs font-bold \
-    text-primary";
-const STATUS_WARN: &str = "inline-flex shrink-0 items-center gap-1.5 font-mono text-xs \
+const STATUS_OK: &str = "inline-flex shrink-0 items-center gap-1 font-mono text-[13px] font-bold \
+    text-accent-foreground";
+const STATUS_WARN: &str = "inline-flex shrink-0 items-center gap-1.5 font-mono text-[13px] \
     text-muted-foreground";
-const STATUS_BAD: &str = "inline-flex min-w-0 flex-wrap items-center gap-2 font-mono text-xs \
+const STATUS_BAD: &str = "inline-flex min-w-0 flex-wrap items-center gap-2 font-mono text-[13px] \
     font-bold text-destructive";
-const STATUS_OFF: &str = "inline-flex min-w-0 flex-wrap items-center gap-2 font-mono text-xs \
+const STATUS_OFF: &str = "inline-flex min-w-0 flex-wrap items-center gap-2 font-mono text-[13px] \
     text-muted-foreground";
 const REASON_MUTED: &str = "min-w-0 font-mono text-[11px] text-muted-foreground";
 const SQUARE_DISABLED: &str = "inline-flex size-7 shrink-0 items-center justify-center \
-    border border-border bg-card text-muted-foreground opacity-40";
+    border border-border bg-card text-muted-foreground";
 const PRIMARY_BUTTON: &str = "inline-flex h-8 shrink-0 cursor-pointer flex-row items-center \
-    justify-center gap-1.5 border border-border bg-card px-2.5 font-mono text-xs font-bold \
+    justify-center gap-1.5 border border-border bg-card px-2.5 font-mono text-[13px] font-bold \
     text-foreground hover:border-foreground hover:bg-secondary hover:text-foreground \
     focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
 const PRIMARY_BUTTON_ON: &str = "inline-flex h-8 shrink-0 cursor-pointer flex-row items-center \
-    justify-center gap-1.5 border border-foreground bg-foreground px-2.5 font-mono text-xs \
-    font-bold text-background hover:border-primary hover:bg-primary hover:text-primary-foreground \
+    justify-center gap-1.5 border border-primary bg-primary px-2.5 font-mono text-[13px] \
+    font-bold text-primary-foreground hover:border-primary hover:bg-primary hover:text-primary-foreground \
     focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
 const PRIMARY_BUTTON_DISABLED: &str = "inline-flex h-8 shrink-0 items-center justify-center \
-    gap-1.5 border border-border bg-card px-2.5 font-mono text-xs font-bold \
-    text-muted-foreground opacity-40";
+    gap-1.5 border border-border bg-muted px-2.5 font-mono text-[13px] font-bold \
+    text-muted-foreground";
 
 /// The lifecycle state of a [`VoiceButton`].
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, PropEnum)]
@@ -305,7 +305,7 @@ pub fn VoiceButton(props: VoiceButtonProps, cx: Scope<VoiceButtonEvent>) -> impl
                         .child(action)
                         .child(
                             text(if disabled {
-                                format!("[!] {hint}")
+                                format!("[i] {hint}")
                             } else {
                                 hint.to_string()
                             })
@@ -397,7 +397,8 @@ pub fn VoiceButton(props: VoiceButtonProps, cx: Scope<VoiceButtonEvent>) -> impl
                                 .app_class(Some(SharedString::from(RECORDING)))
                                 .child(pulse)
                                 .child(
-                                    text("[~]").app_class(Some(SharedString::from(RECORDING_MARK))),
+                                    text("[REC]")
+                                        .app_class(Some(SharedString::from(RECORDING_MARK))),
                                 )
                                 .child(timer),
                         )
@@ -407,7 +408,7 @@ pub fn VoiceButton(props: VoiceButtonProps, cx: Scope<VoiceButtonEvent>) -> impl
                 }
                 VoiceStatus::Transcribing => {
                     let loader = if terminal {
-                        text("[~]").into_element()
+                        text("[i]").into_element()
                     } else {
                         pixel_icon_inline("loader", PixelIconSize::Xs, PixelIconTone::Primary)
                     };
@@ -452,7 +453,7 @@ pub fn VoiceButton(props: VoiceButtonProps, cx: Scope<VoiceButtonEvent>) -> impl
                         )
                     };
                     let label = if status == VoiceStatus::Busy {
-                        "[~] Busy"
+                        "[i] Busy"
                     } else {
                         "Voice"
                     };
@@ -476,7 +477,7 @@ pub fn VoiceButton(props: VoiceButtonProps, cx: Scope<VoiceButtonEvent>) -> impl
                                 .app_class(Some(SharedString::from(STATUS_OFF)))
                                 .child(text(label))
                                 .child(
-                                    text(format!("[!] {reason}"))
+                                    text(format!("[i] {reason}"))
                                         .app_class(Some(SharedString::from(REASON_MUTED))),
                                 ),
                         )

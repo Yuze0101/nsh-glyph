@@ -14,13 +14,13 @@ const ROOT: &str = "relative inline-flex shrink-0 overflow-hidden rounded-none \
     font-mono font-bold select-none";
 const IMAGE: &str = "aspect-square size-full object-cover";
 const FALLBACK: &str = "flex size-full items-center justify-center \
-    bg-muted text-sm text-muted-foreground";
+    bg-muted text-[13px] text-muted-foreground";
 const IN_GROUP: &str = "ring-2 ring-background";
 const BADGE: &str = "absolute right-0 bottom-0 z-10 inline-flex items-center justify-center \
     rounded-none bg-primary text-primary-foreground ring-2 ring-background select-none";
 const GROUP: &str = "flex -space-x-2";
 const GROUP_COUNT: &str = "relative flex size-8 shrink-0 items-center justify-center rounded-none \
-    bg-muted font-mono text-sm font-bold text-muted-foreground ring-2 ring-background";
+    bg-muted font-mono text-[13px] font-bold text-muted-foreground ring-2 ring-background";
 
 /// The size of an [`Avatar`].
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, PropEnum)]
@@ -46,7 +46,7 @@ impl AvatarSize {
 
     fn fallback_classes(self) -> &'static str {
         match self {
-            AvatarSize::Sm => "text-xs",
+            AvatarSize::Sm => "text-[11px]",
             AvatarSize::Md | AvatarSize::Lg => "",
         }
     }
@@ -68,7 +68,7 @@ impl AvatarSize {
 
     fn count_classes(self) -> &'static str {
         match self {
-            AvatarSize::Sm => "size-6 text-xs",
+            AvatarSize::Sm => "size-6 text-[11px]",
             AvatarSize::Md => "",
             AvatarSize::Lg => "size-10",
         }

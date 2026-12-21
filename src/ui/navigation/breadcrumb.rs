@@ -8,28 +8,28 @@ use crate::ui::foundation::dialect::Dialect;
 use crate::ui::foundation::pixel_icon::{PixelIconSize, PixelIconTone, pixel_icon_inline};
 
 const ROOT: &str = "flex";
-const LIST: &str = "flex flex-row flex-wrap items-center gap-2 font-mono text-xs";
+const LIST: &str = "flex flex-row flex-wrap items-center gap-2 font-mono text-[13px]";
 const ITEM: &str = "inline-flex items-center gap-2";
-const LINK: &str = "cursor-pointer font-mono text-xs text-muted-foreground \
+const LINK: &str = "cursor-pointer font-mono text-[13px] text-muted-foreground \
     hover:text-foreground hover:underline focus-visible:outline-none \
     focus-visible:ring-2 focus-visible:ring-ring";
-const PAGE: &str = "font-mono text-xs font-bold text-foreground";
-const SEPARATOR: &str = "font-mono text-xs text-muted-foreground";
-const ELLIPSIS: &str = "font-mono text-xs text-muted-foreground";
-const LINK_UNREACHABLE: &str = "cursor-pointer font-mono text-xs text-destructive \
+const PAGE: &str = "font-mono text-[13px] font-bold text-foreground";
+const SEPARATOR: &str = "font-mono text-[13px] text-muted-foreground";
+const ELLIPSIS: &str = "font-mono text-[13px] text-muted-foreground";
+const LINK_UNREACHABLE: &str = "cursor-pointer font-mono text-[13px] text-destructive \
     hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
-const SEGMENT_BUTTON: &str = "cursor-pointer border-0 bg-transparent p-0 font-mono text-xs \
+const SEGMENT_BUTTON: &str = "cursor-pointer border-0 bg-transparent p-0 font-mono text-[13px] \
     text-muted-foreground hover:text-foreground hover:underline \
     focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
-const ELLIPSIS_BUTTON: &str = "cursor-pointer border-0 bg-transparent p-0 font-mono text-xs \
+const ELLIPSIS_BUTTON: &str = "cursor-pointer border-0 bg-transparent p-0 font-mono text-[13px] \
     text-muted-foreground hover:text-foreground \
     focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
 const COPY_BUTTON: &str = "inline-flex cursor-pointer flex-row items-center gap-1 border-0 \
     bg-transparent p-0 font-mono text-[11px] text-muted-foreground hover:text-foreground \
     focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
-const COPIED: &str = "font-mono text-[11px] font-bold text-primary";
+const COPIED: &str = "font-mono text-[11px] font-bold text-accent-foreground";
 const UNREACHABLE_MARK: &str = "font-mono text-[11px] font-bold text-destructive";
-const PATH_BAD: &str = "font-mono text-xs font-bold text-destructive";
+const PATH_BAD: &str = "font-mono text-[13px] font-bold text-destructive";
 
 /// Props shared by breadcrumb containers.
 #[derive(Debug, Clone, PartialEq, Props)]
@@ -416,7 +416,7 @@ pub fn BreadcrumbSeparator(
         .child(dynamic(move || {
             Some(match props.symbol.get() {
                 Some(sym) => text(sym).into_element(),
-                None => pixel_icon_inline("chevron-right", PixelIconSize::Xs, PixelIconTone::Muted),
+                None => text("/").into_element(),
             })
         }))
 }

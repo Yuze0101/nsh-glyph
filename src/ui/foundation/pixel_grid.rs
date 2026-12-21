@@ -5,7 +5,7 @@ use nsh_core::prelude::*;
 use crate::cn::cn;
 
 const BASE: &str = "flex flex-col gap-1 font-mono leading-none";
-const FRAMED: &str = "border border-border bg-card p-3 text-xs text-muted-foreground";
+const FRAMED: &str = "border border-border bg-card p-3 text-[11px] text-muted-foreground";
 const UNFRAMED: &str = "text-[11px] text-border";
 const ROW: &str = "flex flex-row gap-2";
 const CELL: &str = "w-3 text-center";

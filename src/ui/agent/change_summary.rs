@@ -6,12 +6,12 @@ use crate::cn::cn;
 use crate::ui::foundation::pixel_icon::{PixelIconSize, PixelIconTone, pixel_icon_inline};
 
 const ROOT: &str = "flex w-full min-w-0 flex-row flex-wrap items-center gap-2 \
-    bg-background px-2 font-mono text-xs text-foreground";
+    bg-background px-2 font-mono text-[13px] text-foreground";
 const NORMAL: &str = "py-1.5";
 const DENSE: &str = "py-0.5 text-[11px]";
 const FILES: &str = "font-mono font-bold text-foreground";
 const SEP: &str = "font-mono text-muted-foreground";
-const ADDED: &str = "font-mono font-bold tabular-nums text-primary";
+const ADDED: &str = "font-mono font-bold tabular-nums text-accent-foreground";
 const REMOVED: &str = "font-mono font-bold tabular-nums text-destructive";
 const UNDO: &str = "inline-flex h-6 shrink-0 cursor-pointer flex-row items-center gap-1 \
     border-0 bg-transparent px-1 font-mono text-[11px] font-bold text-foreground \

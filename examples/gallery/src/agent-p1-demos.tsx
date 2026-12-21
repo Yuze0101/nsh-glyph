@@ -246,7 +246,7 @@ export function ImageAttachmentCardDemo() {
         </Cell>
       </View>
       <View class="w-full flex-col gap-4 md:flex-row">
-        <Cell label="Oversized" note="[!] Over budget">
+        <Cell label="Oversized" note="[~] Over budget">
           <ImageAttachmentCard name="huge.png" dimensions="6000×4000" bytes={24_000_000} status="oversized" />
         </Cell>
         <Cell label="Text" note="[TXT] placeholder">
@@ -1370,7 +1370,7 @@ export function SettingsListDemo() {
             ]}
           />
         </Cell>
-        <Cell label="Disabled" note="40% + reason">
+        <Cell label="Disabled" note="Muted + reason">
           <SettingsList
             rows={[
               {
@@ -1499,14 +1499,14 @@ export function ThemeSwatchesDemo() {
             />
           </View>
         </Cell>
-        <Cell label="Current marker" note="2px primary frame + [✓] text">
+        <Cell label="Current marker" note="1px primary frame + [✓] text">
           <Text class="font-mono text-[11px] text-muted-foreground">
-            Current is encoded twice: a 2px primary frame and the `[✓] Current` label, so it is
+            Current is encoded twice: a 1px primary frame and the `[✓] Current` label, so it is
             readable without color. The mini workbench uses the theme's real background, card,
             foreground, muted, primary and input tokens.
           </Text>
         </Cell>
-        <Cell label="Disabled" note="40% + reason">
+        <Cell label="Disabled" note="Muted + reason">
           <ThemeSwatches themes={swatchThemes.slice(4)} />
         </Cell>
       </View>

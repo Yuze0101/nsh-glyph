@@ -6,15 +6,16 @@ use nsh_core::prelude::*;
 use crate::ui::foundation::motion::{FRAME_INTERVAL, motion_active};
 
 const ROOT: &str =
-    "inline-flex min-w-0 flex-row items-center gap-2 font-mono text-xs text-foreground";
-const GLYPH: &str = "shrink-0 font-mono text-xs font-bold text-foreground";
-const GLYPH_SUCCESS: &str = "shrink-0 font-mono text-xs font-bold text-primary";
-const GLYPH_ERROR: &str = "shrink-0 font-mono text-xs font-bold text-destructive";
-const GLYPH_MUTED: &str = "shrink-0 font-mono text-xs font-bold text-muted-foreground";
-const SHADE: &str = "shrink-0 font-mono text-xs text-muted-foreground";
-const LABEL: &str = "min-w-0 shrink truncate font-mono text-xs text-foreground";
-const LABEL_BOLD: &str = "min-w-0 shrink truncate font-mono text-xs font-bold text-foreground";
-const LABEL_ERROR: &str = "min-w-0 shrink truncate font-mono text-xs font-bold text-destructive";
+    "inline-flex min-w-0 flex-row items-center gap-2 font-mono text-[13px] text-foreground";
+const GLYPH: &str = "shrink-0 font-mono text-[13px] font-bold text-foreground";
+const GLYPH_SUCCESS: &str = "shrink-0 font-mono text-[13px] font-bold text-accent-foreground";
+const GLYPH_ERROR: &str = "shrink-0 font-mono text-[13px] font-bold text-destructive";
+const GLYPH_MUTED: &str = "shrink-0 font-mono text-[13px] font-bold text-muted-foreground";
+const SHADE: &str = "shrink-0 font-mono text-[13px] text-muted-foreground";
+const LABEL: &str = "min-w-0 shrink truncate font-mono text-[13px] text-foreground";
+const LABEL_BOLD: &str = "min-w-0 shrink truncate font-mono text-[13px] font-bold text-foreground";
+const LABEL_ERROR: &str =
+    "min-w-0 shrink truncate font-mono text-[13px] font-bold text-destructive";
 const COUNT: &str = "ml-auto shrink-0 font-mono text-[11px] tabular-nums text-muted-foreground";
 
 const BRAILLE_FRAMES: [&str; 10] = ["⠋", "⠙", "⠹", "⠸", "⠼", "⠴", "⠦", "⠧", "⠇", "⠏"];

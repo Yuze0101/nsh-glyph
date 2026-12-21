@@ -5,15 +5,15 @@ use nsh_core::prelude::*;
 
 use super::common::{self, MenuItemVariant};
 use crate::cn::cn;
-use crate::ui::foundation::matrix::{matrix_check_well, matrix_radio_well};
 
 const TRIGGER: &str = "inline-flex h-9 cursor-pointer items-center justify-center gap-2 \
-    border border-border bg-card px-3 font-mono text-xs font-bold \
-    text-foreground hover:border-foreground hover:bg-secondary hover:text-foreground";
+    border border-border bg-card px-3 font-mono text-[13px] font-bold \
+    text-foreground hover:border-foreground hover:bg-secondary hover:text-foreground \
+    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
 const CHECKABLE: &str = "flex w-full cursor-default flex-row items-center gap-2 px-2 py-1.5 \
-    font-mono text-xs font-bold hover:bg-accent hover:text-accent-foreground \
-    focus:bg-accent focus:text-accent-foreground \
-    disabled:opacity-40";
+    font-mono text-[13px] font-bold hover:bg-accent hover:text-accent-foreground \
+    focus:bg-accent focus:text-accent-foreground disabled:pointer-events-none \
+    disabled:text-muted-foreground";
 
 /// Props for [`DropdownMenu`].
 #[derive(Debug, Clone, PartialEq, Props)]
@@ -203,7 +203,7 @@ pub fn DropdownMenuCheckboxItem(
         .checked(move || Some(checked.get()))
         .app_class(Some(SharedString::from(CHECKABLE)))
         .on_select(move || cx.emit(DropdownMenuCheckboxItemEvent::CheckedChange(next())))
-        .indicator(dynamic(move || matrix_check_well(checked.get(), false)))
+        .indicator(dynamic(move || common::check_indicator(checked.get())))
         .child(dynamic(move || {
             props.label.get().map(|label| text(label).into_element())
         }))
@@ -244,7 +244,7 @@ pub fn DropdownMenuRadioItem(
         .checked(move || Some(checked.get()))
         .app_class(Some(SharedString::from(CHECKABLE)))
         .on_select(move || cx.emit(DropdownMenuRadioItemEvent::Select))
-        .indicator(dynamic(move || matrix_radio_well(checked.get())))
+        .indicator(dynamic(move || common::radio_indicator(checked.get())))
         .child(dynamic(move || {
             props.label.get().map(|label| text(label).into_element())
         }))

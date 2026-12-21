@@ -11,18 +11,20 @@ const HEADER: &str = "flex min-h-7 min-w-0 flex-row flex-wrap items-center gap-2
     px-2.5 py-1.5";
 const TITLE: &str = "min-w-0 flex-1 truncate font-mono text-[11px] font-bold text-foreground";
 const COUNT: &str = "shrink-0 font-mono text-[11px] tabular-nums text-muted-foreground";
-const COUNT_DONE: &str = "shrink-0 font-mono text-[11px] font-bold tabular-nums text-primary";
+const COUNT_DONE: &str = "shrink-0 font-mono text-[11px] font-bold tabular-nums \
+    text-accent-foreground";
 const TOOLBAR: &str = "flex min-w-0 flex-row flex-wrap items-center gap-1.5 \
     px-2.5 py-1.5";
 const FILTER: &str = "cursor-pointer border border-border bg-card px-1.5 py-0.5 font-mono \
-    text-[10px] font-bold text-muted-foreground hover:text-foreground \
+    text-[11px] font-bold text-muted-foreground hover:text-foreground \
     focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
-const FILTER_ON: &str = "border-foreground bg-foreground text-background";
-const SORT: &str = "ml-auto cursor-pointer border-0 bg-transparent p-0 font-mono text-[10px] \
+const FILTER_ON: &str = "cursor-pointer border border-foreground bg-foreground px-1.5 py-0.5 \
+    font-mono text-[11px] font-bold text-background";
+const SORT: &str = "ml-auto cursor-pointer border-0 bg-transparent p-0 font-mono text-[11px] \
     font-bold text-muted-foreground hover:text-foreground \
     focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
 const SORT_ON: &str = "ml-auto cursor-pointer border-0 bg-transparent p-0 font-mono \
-    text-[10px] font-bold text-primary hover:text-foreground \
+    text-[11px] font-bold text-accent-foreground hover:text-foreground \
     focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
 const LIST: &str = "flex min-w-0 flex-col";
 const ROW: &str = "flex min-h-7 min-w-0 flex-row items-center gap-1.5 \
@@ -30,26 +32,28 @@ const ROW: &str = "flex min-h-7 min-w-0 flex-row items-center gap-1.5 \
     focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
 const ROW_SELECTED: &str = "border-l-2 border-l-primary bg-secondary";
 const ROW_CURRENT: &str = "bg-secondary";
-const ROW_OFF: &str = "opacity-50";
-const CURSOR: &str = "w-3 shrink-0 font-mono text-[11px] font-bold text-primary";
+const ROW_OFF: &str = "bg-muted text-muted-foreground";
+const CURSOR: &str = "w-3 shrink-0 font-mono text-[11px] font-bold text-accent-foreground";
 const STATUS: &str = "w-3 shrink-0 font-mono text-[11px] font-bold";
-const STATUS_M: &str = "text-primary";
+const STATUS_M: &str = "text-accent-foreground";
 const STATUS_A: &str = "text-foreground";
 const STATUS_D: &str = "text-destructive";
 const MAIN: &str = "flex min-w-0 flex-1 cursor-pointer flex-row items-center gap-2 \
     border-0 bg-transparent p-0 text-left focus-visible:outline-none";
-const PATH: &str = "min-w-0 flex-1 truncate font-mono text-[11px] text-foreground";
-const ADDED: &str = "shrink-0 font-mono text-[10px] font-bold tabular-nums text-primary";
-const REMOVED: &str = "shrink-0 font-mono text-[10px] tabular-nums text-destructive";
+const PATH: &str = "min-w-0 flex-1 truncate font-mono text-[13px] text-foreground";
+const ADDED: &str = "shrink-0 font-mono text-[11px] font-bold tabular-nums text-accent-foreground";
+const REMOVED: &str = "shrink-0 font-mono text-[11px] tabular-nums text-destructive";
 const REVIEW: &str = "flex h-6 shrink-0 cursor-pointer items-center justify-center border \
-    border-border bg-card px-1.5 font-mono text-[10px] font-bold text-muted-foreground \
+    border-border bg-card px-1.5 font-mono text-[11px] font-bold text-muted-foreground \
     hover:border-foreground hover:text-foreground \
     focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring \
-    disabled:pointer-events-none disabled:opacity-40";
+    disabled:pointer-events-none disabled:bg-muted disabled:text-muted-foreground \
+    disabled:border-border";
 const REVIEW_ON: &str = "flex h-6 shrink-0 cursor-pointer items-center justify-center border \
-    border-primary bg-secondary px-1.5 font-mono text-[10px] font-bold text-primary \
+    border-primary bg-secondary px-1.5 font-mono text-[11px] font-bold text-accent-foreground \
     focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring \
-    disabled:pointer-events-none disabled:opacity-40";
+    disabled:pointer-events-none disabled:bg-muted disabled:text-muted-foreground \
+    disabled:border-border";
 const EMPTY: &str = "flex min-h-12 items-center justify-center px-3 py-3 font-mono text-[11px] \
     text-muted-foreground";
 const SKELETON_ROW: &str = "flex min-h-7 items-center gap-2 border-b border-border px-2.5 \

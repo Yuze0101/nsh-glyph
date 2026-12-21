@@ -12,32 +12,35 @@ use nsh_base::{ComboboxEvent as BaseEvent, SelectEntry, SelectGroup, SelectItem}
 use nsh_core::prelude::*;
 
 use crate::cn::cn;
-use crate::ui::foundation::matrix::matrix_check_well;
 use crate::ui::foundation::pixel_icon::{PixelIconSize, PixelIconTone, pixel_icon_inline};
 
+use super::common::check_indicator;
+
 const ROOT: &str = "flex h-9 w-full flex-row items-center border border-input \
-    bg-card px-2 font-mono text-xs text-foreground focus-within:border-ring \
+    bg-card px-2 font-mono text-[13px] text-foreground focus-within:border-ring \
     focus-within:ring-2 focus-within:ring-ring";
-const INPUT: &str = "h-full w-full flex-1 border-0 bg-transparent px-1 font-mono text-xs \
+const INPUT: &str = "h-full w-full flex-1 border-0 bg-transparent px-1 font-mono text-[13px] \
     font-bold text-foreground outline-none \
     placeholder:text-muted-foreground";
 const BUTTON: &str = "flex h-full w-8 shrink-0 items-center justify-center border-0 \
-    bg-transparent font-mono text-xs font-bold text-muted-foreground hover:text-foreground";
+    bg-transparent font-mono text-[13px] font-bold text-muted-foreground hover:text-foreground \
+    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
 const CONTENT: &str = "border border-border bg-popover font-mono text-popover-foreground";
 const LIST: &str = "p-1";
 const ITEM: &str = "flex w-full cursor-default flex-row items-center gap-2 px-2 py-1.5 \
-    font-mono text-xs font-bold hover:bg-accent hover:text-accent-foreground \
-    focus:bg-accent focus:text-accent-foreground \
-    disabled:opacity-40";
+    font-mono text-[13px] font-bold hover:bg-accent hover:text-accent-foreground \
+    focus:bg-accent focus:text-accent-foreground disabled:pointer-events-none \
+    disabled:text-muted-foreground";
 const GROUP: &str = "px-2 py-1.5 font-mono text-[11px] font-bold \
     text-muted-foreground";
 const EMPTY: &str = "flex w-full items-center justify-center px-3 py-4 text-center font-mono \
-    text-xs text-muted-foreground";
+    text-[13px] text-muted-foreground";
 const CHIPS: &str = "flex flex-row flex-wrap items-center gap-1";
 const CHIP: &str = "inline-flex flex-row items-center gap-1 border border-border \
     bg-secondary px-1.5 py-0.5 font-mono text-[11px] font-bold text-secondary-foreground";
 const CHIP_REMOVE: &str = "cursor-pointer border-0 bg-transparent px-0 font-mono text-[11px] \
-    font-bold text-muted-foreground hover:text-destructive";
+    font-bold text-muted-foreground hover:text-destructive focus-visible:outline-none \
+    focus-visible:ring-2 focus-visible:ring-ring";
 const DISABLED: &str = "border-border bg-muted text-muted-foreground";
 
 /// One registered choice.
@@ -543,7 +546,7 @@ pub fn ComboboxContent(
                         .flex_row()
                         .items_center()
                         .gap_2()
-                        .child(matrix_check_well(selected(entry), false))
+                        .child(check_indicator(selected(entry)))
                         .child(text(entry.title.clone()))
                         .into_element()
                 }

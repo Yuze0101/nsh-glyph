@@ -1001,7 +1001,7 @@ export function BrowserBarDemo() {
         <Cell label="Empty address" note="Inline [!] reason">
           <BrowserBar defaultUrl="" showNavigation={false} />
         </Cell>
-        <Cell label="Annotation on" note="[~] + primary left edge">
+        <Cell label="Annotation on" note="[✓] + primary left edge">
           <BrowserBar
             defaultUrl="http://localhost:4173/"
             annotationAvailable

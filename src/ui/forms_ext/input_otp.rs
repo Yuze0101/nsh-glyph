@@ -10,15 +10,17 @@ use crate::ui::foundation::motion::Refusal;
 const ROOT: &str = "flex w-fit max-w-full flex-wrap items-center gap-1 sm:gap-2";
 const GROUP: &str = "flex flex-wrap items-center gap-1 sm:gap-2";
 const CELL: &str = "flex h-9 w-9 items-center justify-center border border-input \
-    bg-card font-mono text-sm font-bold text-foreground disabled:pointer-events-none \
-    disabled:opacity-50";
+    bg-card font-mono text-[13px] font-bold text-foreground disabled:pointer-events-none \
+    disabled:border-border disabled:bg-muted disabled:text-muted-foreground";
 const COMPACT_CELL: &str = "flex h-8 w-7 items-center justify-center border border-input \
-    bg-card font-mono text-sm font-bold text-foreground disabled:pointer-events-none \
-    disabled:opacity-50";
-const FOCUS: &str = "focus:border-primary focus:ring-1 focus:ring-ring";
-const INVALID: &str =
-    "border-destructive focus:border-destructive focus:ring-1 focus:ring-destructive";
-const INVALID_INK: &str = "border-primary focus:border-primary focus:ring-1 focus:ring-primary";
+    bg-card font-mono text-[13px] font-bold text-foreground disabled:pointer-events-none \
+    disabled:border-border disabled:bg-muted disabled:text-muted-foreground";
+const FOCUS: &str = "focus-visible:outline-none focus-visible:border-primary \
+    focus-visible:ring-2 focus-visible:ring-ring";
+const INVALID: &str = "border-destructive focus-visible:outline-none \
+    focus-visible:border-destructive focus-visible:ring-2 focus-visible:ring-destructive";
+const INVALID_INK: &str = "border-destructive focus-visible:outline-none \
+    focus-visible:border-destructive focus-visible:ring-2 focus-visible:ring-destructive";
 const CARET: &str = "h-4 w-0.5 bg-primary";
 
 /// Props for [`InputOtp`].
@@ -89,7 +91,7 @@ pub fn InputOtp(props: InputOtpProps, cx: Scope<InputOtpEvent>) -> impl IntoElem
         .group_class(move || {
             if separators.get() {
                 Some(SharedString::from(
-                    "flex items-center gap-2 border-r-2 border-border pr-2 \
+                    "flex items-center gap-2 border-r border-border pr-2 \
                      last:border-r-0 last:pr-0",
                 ))
             } else {
@@ -140,7 +142,7 @@ mod tests {
             super::INVALID,
             super::INVALID_INK,
             super::CARET,
-            "flex items-center gap-2 border-r-2 border-border pr-2 last:border-r-0 last:pr-0"
+            "flex items-center gap-2 border-r border-border pr-2 last:border-r-0 last:pr-0"
         );
         let unknown = crate::cn::unknown_classes(&all);
         assert!(unknown.is_empty(), "classes NSH does not know: {unknown:?}");

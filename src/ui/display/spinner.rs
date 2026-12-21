@@ -76,9 +76,7 @@ impl SpinnerSize {
 
     fn label_classes(self) -> &'static str {
         match self {
-            SpinnerSize::Sm => "text-xs",
-            SpinnerSize::Md => "text-sm",
-            SpinnerSize::Lg => "text-base",
+            SpinnerSize::Sm | SpinnerSize::Md | SpinnerSize::Lg => "text-[13px]",
         }
     }
 

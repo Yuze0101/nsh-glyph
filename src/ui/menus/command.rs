@@ -16,33 +16,34 @@ const ROOT: &str = "flex w-full flex-col overflow-hidden border border-border \
     bg-popover font-mono text-popover-foreground";
 const INNER: &str = "flex w-full flex-col border-0 bg-popover font-mono text-popover-foreground";
 const TRIGGER_HEADER: &str = "flex min-h-7 flex-row items-center gap-2 border-b border-border \
-    bg-background px-3 py-1 font-mono text-[11px] font-bold text-foreground";
+    bg-popover px-3 py-1 font-mono text-[11px] font-bold text-foreground";
 const TRIGGER: &str = "border border-primary px-1.5 py-0.5 font-mono text-[11px] font-bold \
-    text-primary";
+    text-accent-foreground";
 const TRIGGER_TITLE: &str = "min-w-0 flex-1 truncate text-muted-foreground";
 const FOOTER: &str = "flex min-w-0 flex-row flex-wrap items-center gap-2 border-t border-border \
-    bg-background px-3 py-1.5 font-mono text-[11px] text-muted-foreground";
+    bg-popover px-3 py-1.5 font-mono text-[11px] text-muted-foreground";
 const FOOTER_HINT: &str = "min-w-0";
-const ROW_MARKER: &str = "w-3 shrink-0 font-mono text-[11px] font-bold text-primary";
+const ROW_MARKER: &str = "w-3 shrink-0 font-mono text-[11px] font-bold text-accent-foreground";
 const ROW_MARKER_OFF: &str = "w-3 shrink-0 font-mono text-[11px] font-bold text-muted-foreground";
+const ROW_CHECK: &str = "text-accent-foreground";
 const ROW_COPY: &str = "min-w-0 flex-row items-center gap-2 flex-1";
-const ROW_DETAIL: &str = "min-w-0 flex-1 truncate text-right font-mono text-[10px] \
+const ROW_DETAIL: &str = "min-w-0 flex-1 truncate text-right font-mono text-[11px] \
     font-normal text-muted-foreground";
-const ROW_SOURCE: &str = "shrink-0 border border-border px-1 font-mono text-[9px] font-bold \
+const ROW_SOURCE: &str = "shrink-0 border border-border px-1 font-mono text-[11px] font-bold \
     text-muted-foreground";
 const SEARCH_BAR: &str = "flex h-11 flex-row items-center gap-2 border-b border-border px-3";
-const SEARCH: &str = "h-9 flex-1 border-0 bg-transparent font-mono text-sm text-foreground \
+const SEARCH: &str = "h-9 flex-1 border-0 bg-transparent font-mono text-[13px] text-foreground \
     outline-none placeholder:text-muted-foreground";
 const LIST: &str = "max-h-[320px] p-1";
 const ITEM: &str = "group flex w-full cursor-default flex-row items-center gap-2 px-2 py-2 \
-    font-mono text-xs font-bold hover:bg-accent hover:text-accent-foreground \
-    focus:bg-accent focus:text-accent-foreground \
-    disabled:opacity-40";
+    font-mono text-[13px] font-bold hover:bg-accent hover:text-accent-foreground \
+    focus:bg-accent focus:text-accent-foreground disabled:pointer-events-none \
+    disabled:text-muted-foreground";
 const GROUP: &str = "px-2 py-1.5 font-mono text-[11px] font-bold \
     text-muted-foreground";
 const SEPARATOR: &str = "my-1 h-px bg-border";
-const SHORTCUT: &str = "ml-auto font-mono text-[11px] font-bold opacity-70";
-const EMPTY: &str = "block px-3 py-8 text-center font-mono text-xs text-muted-foreground";
+const SHORTCUT: &str = "ml-auto font-mono text-[11px] font-bold";
+const EMPTY: &str = "block px-3 py-8 text-center font-mono text-[13px] text-muted-foreground";
 const EMPTY_SUGGESTION: &str = "mt-1 block px-3 pb-5 text-center font-mono text-[11px] \
     text-muted-foreground";
 
@@ -149,6 +150,17 @@ pub enum CommandEvents {
     /// The highlighted row changed.
     #[args(id)]
     HighlightChange(Option<SharedString>),
+}
+
+fn checked_mark() -> AnyElement {
+    view()
+        .app_class(Some(SharedString::from(ROW_CHECK)))
+        .child(pixel_icon_inline(
+            "check",
+            PixelIconSize::Xs,
+            PixelIconTone::Inherit,
+        ))
+        .into_element()
 }
 
 fn meta_for<'a>(meta: &'a [CommandItemMeta], id: &str) -> Option<&'a CommandItemMeta> {
@@ -265,11 +277,7 @@ pub fn Command(props: CommandProps, cx: Scope<CommandEvents>) -> impl IntoElemen
                             .app_class(Some(SharedString::from(SHORTCUT)))
                     })
                 }))
-                .child(dynamic(move || {
-                    checked.then(|| {
-                        pixel_icon_inline("check", PixelIconSize::Xs, PixelIconTone::Primary)
-                    })
-                }));
+                .child(dynamic(move || checked.then(checked_mark)));
             row.into_element()
         })
         .render_group(move |group: &CommandGroup| {
@@ -397,9 +405,7 @@ pub fn CommandRow(props: CommandRowProps, _cx: Scope<NoEvent>) -> impl IntoEleme
                 .clone()
                 .map(|keys| kbd().label(keys).into_element())
         }))
-        .child(dynamic(move || {
-            checked.then(|| pixel_icon_inline("check", PixelIconSize::Xs, PixelIconTone::Primary))
-        }))
+        .child(dynamic(move || checked.then(checked_mark)))
 }
 
 /// Props for [`CommandHeading`].
@@ -483,6 +489,7 @@ mod tests {
             FOOTER_HINT,
             ROW_MARKER,
             ROW_MARKER_OFF,
+            ROW_CHECK,
             ROW_COPY,
             ROW_DETAIL,
             ROW_SOURCE,

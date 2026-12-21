@@ -12,17 +12,17 @@ const SUMMARY_COUNT: &str = "font-[family-name:Doto,monospace] text-[15px] font-
     leading-none tabular-nums text-foreground";
 const SUMMARY_UNIT: &str = "font-mono text-[11px] text-muted-foreground";
 const SUMMARY_FAILED: &str = "font-mono text-[11px] font-bold text-destructive";
-const SUMMARY_WAITING: &str = "font-mono text-[11px] font-bold text-primary";
+const SUMMARY_WAITING: &str = "font-mono text-[11px] font-bold text-accent-foreground";
 const SUMMARY_SKIPPED: &str = "font-mono text-[11px] text-muted-foreground";
 const ROW_WRAP: &str = "flex min-w-0 flex-col border-b border-border last:border-b-0";
 const ROW: &str =
     "flex min-h-8 min-w-0 flex-row flex-wrap items-center gap-x-2 gap-y-1 px-1 py-1.5";
-const MARK_OK: &str = "w-9 shrink-0 font-mono text-[11px] font-bold text-primary";
+const MARK_OK: &str = "w-9 shrink-0 font-mono text-[11px] font-bold text-accent-foreground";
 const MARK_BAD: &str = "w-9 shrink-0 font-mono text-[11px] font-bold text-destructive";
-const MARK_WAIT: &str = "w-9 shrink-0 font-mono text-[11px] font-bold text-primary";
+const MARK_WAIT: &str = "w-9 shrink-0 font-mono text-[11px] font-bold text-accent-foreground";
 const MARK_SKIP: &str = "w-9 shrink-0 font-mono text-[11px] text-muted-foreground";
-const NAME: &str = "min-w-0 flex-1 truncate font-mono text-xs font-bold text-foreground";
-const NAME_SKIPPED: &str = "min-w-0 flex-1 truncate font-mono text-xs text-muted-foreground";
+const NAME: &str = "min-w-0 flex-1 truncate font-mono text-[13px] font-bold text-foreground";
+const NAME_SKIPPED: &str = "min-w-0 flex-1 truncate font-mono text-[13px] text-muted-foreground";
 const DURATION: &str = "shrink-0 font-mono text-[11px] tabular-nums text-muted-foreground";
 const REASON: &str = "min-w-0 basis-full truncate font-mono text-[11px] text-destructive";
 const SKIP_REASON: &str = "min-w-0 basis-full truncate font-mono text-[11px] \
@@ -31,7 +31,7 @@ const ACTIONS: &str = "flex shrink-0 flex-row items-center gap-1";
 const LOG: &str = "flex w-full min-w-0 flex-col gap-1 bg-secondary px-2.5 py-1.5 \
     font-mono text-[11px] text-secondary-foreground";
 const LOG_HEAD: &str = "flex min-w-0 flex-row flex-wrap items-center justify-between gap-2 \
-    font-mono text-[10px] text-muted-foreground";
+    font-mono text-[11px] text-muted-foreground";
 const LOG_SCROLL: &str = "max-h-[110px] w-full min-w-0";
 const LOG_LINES: &str = "flex w-full min-w-0 flex-col";
 const LOG_LINE: &str = "flex min-w-0 flex-row items-start gap-2 font-mono text-[11px] leading-5 \
@@ -39,7 +39,7 @@ const LOG_LINE: &str = "flex min-w-0 flex-row items-start gap-2 font-mono text-[
 const LOG_NUMBER: &str = "w-6 shrink-0 text-right tabular-nums text-muted-foreground";
 const LOG_TEXT: &str = "min-w-0 flex-1";
 const ALL_PASSED: &str = "flex min-h-8 min-w-0 flex-row flex-wrap items-center gap-2 px-1 py-1.5";
-const ALL_PASSED_TEXT: &str = "font-mono text-xs font-bold text-primary";
+const ALL_PASSED_TEXT: &str = "font-mono text-[13px] font-bold text-accent-foreground";
 const TITLE: &str = "font-mono text-[11px] font-bold text-muted-foreground";
 const DISABLED: &str = "px-1 pb-1.5 font-mono text-[11px] text-muted-foreground";
 
@@ -220,7 +220,7 @@ pub fn ChecksList(props: ChecksListProps, cx: Scope<ChecksListEvent>) -> impl In
                 root = root.child(row);
                 if disabled {
                     root = root.child(
-                        text(format!("[!] {disabled_reason}"))
+                        text(format!("[i] {disabled_reason}"))
                             .app_class(Some(SharedString::from(DISABLED))),
                     );
                 }
@@ -422,7 +422,7 @@ pub fn ChecksList(props: ChecksListProps, cx: Scope<ChecksListEvent>) -> impl In
             }
             if disabled {
                 root = root.child(
-                    text(format!("[!] {disabled_reason}"))
+                    text(format!("[i] {disabled_reason}"))
                         .app_class(Some(SharedString::from(DISABLED))),
                 );
             }

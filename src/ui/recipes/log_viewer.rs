@@ -15,8 +15,8 @@ const ROW: &str = "flex flex-row items-start gap-3 border-b border-border px-3 p
 const TIME: &str = "w-20 shrink-0 font-mono text-[11px] text-muted-foreground";
 const LEVEL: &str = "inline-flex w-16 shrink-0 flex-row items-center gap-1 font-mono \
     text-[11px] font-bold";
-const MESSAGE: &str = "min-w-0 flex-1 font-mono text-xs";
-const EMPTY: &str = "p-5 font-mono text-xs text-muted-foreground";
+const MESSAGE: &str = "min-w-0 flex-1 font-mono text-[13px]";
+const EMPTY: &str = "p-5 font-mono text-[13px] text-muted-foreground";
 
 /// The level of a log entry.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, PropEnum)]
@@ -39,8 +39,8 @@ impl LogLevel {
     fn classes(self) -> &'static str {
         match self {
             LogLevel::Info => "text-muted-foreground",
-            LogLevel::Success => "text-foreground",
-            LogLevel::Warning => "text-foreground",
+            LogLevel::Success => "text-accent-foreground",
+            LogLevel::Warning => "text-accent-foreground",
             LogLevel::Error => "text-destructive",
             LogLevel::Debug => "text-accent-foreground",
         }
@@ -201,5 +201,13 @@ mod tests {
         }
         let unknown = crate::cn::unknown_classes(&all.join(" "));
         assert!(unknown.is_empty(), "classes NSH does not know: {unknown:?}");
+    }
+
+    #[test]
+    fn success_and_warning_use_readable_accent_with_distinct_marks() {
+        assert_eq!(LogLevel::Success.classes(), "text-accent-foreground");
+        assert_eq!(LogLevel::Warning.classes(), "text-accent-foreground");
+        assert_ne!(LogLevel::Success.label(), LogLevel::Warning.label());
+        assert_ne!(LogLevel::Success.icon(), LogLevel::Warning.icon());
     }
 }

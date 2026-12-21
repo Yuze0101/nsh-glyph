@@ -127,7 +127,7 @@ by the terminal painter rather than imitated.
 | Component | GUI dialect | Terminal dialect |
 |---|---|---|
 | `HistorySearchPopover` | anchored 1px popover with highlighted matches, `›` selection and `1/N` count | same one-row search input and result list, `[match]` highlighting, `›` marker and key hints |
-| `VoiceButton` | square icon button, waveform bars, pulse, timer and status words | `[mic] Speak` / `[REC] Stop`, `[~] Recording 00:07`, `[OK]`/`[!]` status and the same disabled reasons |
+| `VoiceButton` | square icon button, waveform bars, pulse, timer and status words | `[mic] Speak` / `[REC] Stop`, `[REC] Recording 00:07`, `[OK]`/`[!]` status and the same disabled reasons |
 | `ChecksList` | no-frame rows with `[OK]`/`[ERR]`/`[~]`/`—`, durations, failure tail and text actions | same row marks, waiting word, numbered log tail, full-log scroll and Rerun/Open log text actions |
 | `LayoutSwitcher` | segmented `Edit`/`Split`/`Full` with icon labels, panel/terminal toggles and Kbd caps | `[Edit] Split Full` bracket segmented row, text toggles and key labels; unavailable Full is greyed with its reason |
 | `ShortcutRecorder` | 1px recording box, Kbd keycaps, pulse, platform modifiers and conflict text | `Ctrl+K` cell text, `[~] Waiting for keys...` recording row, Esc cancel and named conflict |

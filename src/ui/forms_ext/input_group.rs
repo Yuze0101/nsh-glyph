@@ -9,16 +9,17 @@ use crate::ui::foundation::motion::Refusal;
 
 const GROUP: &str = "flex w-full min-w-0 items-center border border-input bg-card \
     focus-within:border-ring focus-within:ring-2 focus-within:ring-ring";
-const GROUP_INVALID: &str = "border-destructive focus-within:ring-destructive";
+const GROUP_INVALID: &str =
+    "border-destructive focus-within:border-destructive focus-within:ring-destructive";
 const GROUP_INVALID_INK: &str =
-    "border-primary focus-within:border-primary focus-within:ring-primary";
-const CONTROL: &str = "h-9 flex-1 border-0 bg-transparent px-2 shadow-none outline-none \
+    "border-destructive focus-within:border-destructive focus-within:ring-destructive";
+const CONTROL: &str = "h-full flex-1 border-0 bg-transparent px-2 shadow-none outline-none \
     focus-visible:ring-0";
 const CONTROL_TEXTAREA: &str = "flex-1 border-0 bg-transparent px-2 shadow-none outline-none \
     focus-visible:ring-0";
-const ADDON: &str = "flex shrink-0 items-center gap-2 font-mono text-xs font-bold \
-    tracking-wider text-muted-foreground";
-const TEXT: &str = "flex items-center gap-2 font-mono text-xs text-muted-foreground";
+const ADDON: &str = "flex shrink-0 items-center gap-2 font-mono text-[11px] font-bold \
+    text-muted-foreground";
+const TEXT: &str = "flex items-center gap-2 font-mono text-[13px] text-muted-foreground";
 const BUTTON: &str = "px-2 text-[11px]";
 
 /// Where an addon sits in a [`InputGroup`].

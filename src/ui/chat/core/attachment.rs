@@ -13,10 +13,12 @@ const BASE_VERTICAL: &str = "flex w-40 flex-col items-start gap-2 rounded-none b
 const GLYPH: &str = "flex h-10 w-12 shrink-0 items-center justify-center border \
     font-mono text-[11px] font-bold";
 const CONTENT: &str = "flex min-w-0 flex-1 flex-col gap-1";
-const NAME: &str = "truncate font-mono text-xs font-bold";
+const NAME: &str = "truncate font-mono text-[13px] font-bold";
 const META: &str = "truncate font-mono text-[11px] text-muted-foreground";
 const STATUS: &str = "font-mono text-[11px] font-bold";
 const ACTIONS: &str = "flex shrink-0 flex-row items-center gap-2";
+const FOCUS: &str = "cursor-pointer focus-visible:outline-none focus-visible:ring-2 \
+    focus-visible:ring-ring";
 
 /// The lifecycle state of an [`Attachment`].
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, PropEnum)]
@@ -65,12 +67,12 @@ impl AttachmentStatus {
             ),
             AttachmentStatus::Uploading => (
                 "border-primary",
-                "border-primary bg-primary text-primary-foreground",
+                "border-primary bg-secondary text-accent-foreground",
                 "text-accent-foreground",
             ),
             AttachmentStatus::Error => (
                 "border-destructive",
-                "border-destructive bg-destructive text-white dark:bg-destructive/60 dark:text-white",
+                "border-destructive bg-destructive text-background",
                 "text-destructive",
             ),
         }
@@ -146,7 +148,7 @@ pub fn Attachment(props: AttachmentProps, _cx: Scope<NoEvent>) -> impl IntoEleme
                 border,
                 match props.size.get() {
                     AttachmentSize::Default => "",
-                    AttachmentSize::Sm => "gap-2 p-2 text-xs",
+                    AttachmentSize::Sm => "gap-2 p-2 text-[13px]",
                     AttachmentSize::Xs => "gap-1.5 p-1.5 text-[11px]",
                 },
             ]))
@@ -302,7 +304,11 @@ pub fn AttachmentActions(props: AttachmentPartProps, _cx: Scope<NoEvent>) -> imp
 /// One action on an attachment.
 #[component]
 pub fn AttachmentAction(props: AttachmentPartProps, _cx: Scope<NoEvent>) -> impl IntoElement {
-    view().role(AccessibilityRole::Button).child(props.children)
+    view()
+        .role(AccessibilityRole::Button)
+        .focusable(true)
+        .app_class(Some(SharedString::from(FOCUS)))
+        .child(props.children)
 }
 
 /// Makes the whole attachment pressable.
@@ -310,7 +316,8 @@ pub fn AttachmentAction(props: AttachmentPartProps, _cx: Scope<NoEvent>) -> impl
 pub fn AttachmentTrigger(props: AttachmentPartProps, _cx: Scope<NoEvent>) -> impl IntoElement {
     view()
         .role(AccessibilityRole::Button)
-        .cursor_pointer()
+        .focusable(true)
+        .app_class(Some(SharedString::from(FOCUS)))
         .child(props.children)
 }
 
@@ -390,10 +397,11 @@ mod tests {
                 META,
                 STATUS,
                 ACTIONS,
+                FOCUS,
                 border,
                 glyph,
                 label,
-                "gap-2 p-2 text-xs",
+                "gap-2 p-2 text-[13px]",
                 "gap-1.5 p-1.5 text-[11px]",
             ]);
             unknown.extend(crate::cn::unknown_classes(all.as_ref()));

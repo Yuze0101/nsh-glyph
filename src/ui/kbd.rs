@@ -2,10 +2,14 @@
 
 use nsh_core::prelude::*;
 
+use crate::ui::foundation::dialect::Dialect;
+
 const COMMON: &str = "inline-flex h-[18px] min-w-[18px] items-center justify-center rounded-none \
     border border-border bg-background px-1 text-foreground";
-const ASCII: &str = "font-mono text-[10px] font-medium leading-none";
-const SYMBOL: &str = "font-[family-name:system-ui] text-[11px] font-medium leading-none";
+const TERMINAL: &str = "inline-flex items-center font-mono text-[11px] font-medium leading-none \
+    text-foreground";
+const ASCII: &str = "font-mono text-[11px] font-medium leading-none";
+const SYMBOL: &str = "font-mono text-[11px] font-medium leading-none";
 
 /// Props for [`Kbd`].
 #[derive(Debug, Clone, PartialEq, Props)]
@@ -24,6 +28,9 @@ pub fn Kbd(props: KbdProps, _cx: Scope<NoEvent>) -> impl IntoElement {
                 .get()
                 .as_ref()
                 .is_some_and(|value| !value.is_empty() && value.chars().all(|c| !c.is_ascii()));
+            if !Dialect::current().has_pixel() {
+                return Some(SharedString::from(TERMINAL));
+            }
             Some(crate::cn::cn([
                 COMMON,
                 if is_symbol { SYMBOL } else { ASCII },
@@ -68,6 +75,7 @@ mod tests {
     fn every_class_is_known_to_nsh() {
         let unknown = crate::cn::unknown_classes(&crate::cn::cn([
             super::COMMON,
+            super::TERMINAL,
             super::ASCII,
             super::SYMBOL,
         ]));

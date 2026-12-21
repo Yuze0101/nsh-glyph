@@ -6,6 +6,7 @@ use nsh_core::prelude::*;
 use crate::ui::agent::attachment_strip::format_attachment_bytes;
 use crate::ui::button::{ButtonSize, ButtonVariant, button};
 use crate::ui::display::skeleton as skeleton_element;
+use crate::ui::foundation::dialect::Dialect;
 use crate::ui::foundation::pixel_icon::{PixelIconSize, PixelIconTone, pixel_icon_inline};
 
 const ROOT: &str = "flex min-w-0 max-w-[340px] flex-row items-start gap-3 bg-card p-2.5 \
@@ -15,24 +16,25 @@ const THUMB: &str = "relative flex h-16 w-16 shrink-0 items-center justify-cente
     text-muted-foreground";
 const THUMB_IMAGE: &str = "h-full w-full object-cover";
 const CONTENT: &str = "flex min-w-0 flex-1 flex-col gap-0.5";
-const NAME: &str = "min-w-0 truncate font-mono text-xs font-bold text-foreground";
+const NAME: &str = "min-w-0 truncate font-mono text-[13px] font-bold text-foreground";
 const META: &str = "min-w-0 truncate font-mono text-[11px] tabular-nums text-muted-foreground";
-const STATUS_OK: &str = "font-mono text-[11px] font-bold text-primary";
+const STATUS_OK: &str = "font-mono text-[11px] font-bold text-accent-foreground";
+const STATUS_WARN: &str = "font-mono text-[11px] font-bold text-accent-foreground";
 const STATUS_MUTED: &str = "font-mono text-[11px] text-muted-foreground";
 const STATUS_BAD: &str = "font-mono text-[11px] font-bold text-destructive";
 const ACTIONS: &str = "flex shrink-0 flex-row items-center gap-1 self-center";
 const ICON_ACTION: &str = "flex size-6 shrink-0 cursor-pointer items-center justify-center \
     border-0 bg-transparent text-muted-foreground hover:bg-secondary hover:text-foreground \
     focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
-const PREVIEW_BACKDROP: &str = "fixed inset-0 z-50 bg-background/95";
+const PREVIEW_BACKDROP: &str = "fixed inset-0 z-50 bg-background";
 const PREVIEW_CONTENT: &str = "fixed inset-0 z-50 flex flex-col items-center \
     justify-center p-8";
 const PREVIEW_IMAGE: &str = "h-full w-full object-contain";
 const PREVIEW_CAPTION: &str = "pointer-events-none absolute inset-x-0 bottom-0 z-10 border-t \
-    border-border bg-background/95 px-6 py-3 text-center font-mono text-xs \
+    border-border bg-background px-6 py-3 text-center font-mono text-[13px] \
     text-muted-foreground";
 const PREVIEW_CLOSE: &str = "absolute right-4 top-4 z-10 inline-flex size-8 cursor-pointer \
-    items-center justify-center border border-border bg-card font-mono text-xs font-bold \
+    items-center justify-center border border-border bg-card font-mono text-[13px] font-bold \
     text-foreground hover:border-foreground hover:bg-secondary hover:text-foreground \
     active:translate-y-px focus-visible:outline-none focus-visible:ring-2 \
     focus-visible:ring-ring";
@@ -70,10 +72,10 @@ impl ImageAttachmentStatus {
     fn status_text(self) -> (&'static str, &'static str) {
         match self {
             ImageAttachmentStatus::Ready => ("[OK] Ready", STATUS_OK),
-            ImageAttachmentStatus::Uploading => ("[~] Uploading", STATUS_MUTED),
+            ImageAttachmentStatus::Uploading => ("[i] Uploading", STATUS_MUTED),
             ImageAttachmentStatus::Optimized => ("[OK] Optimized", STATUS_OK),
             ImageAttachmentStatus::Failed => ("[ERR] Upload failed", STATUS_BAD),
-            ImageAttachmentStatus::Oversized => ("[!] Over budget", STATUS_OK),
+            ImageAttachmentStatus::Oversized => ("[~] Over budget", STATUS_WARN),
             ImageAttachmentStatus::Text => ("[OK] Text", STATUS_OK),
             ImageAttachmentStatus::Pdf => ("[OK] PDF", STATUS_OK),
         }
@@ -149,8 +151,12 @@ pub fn ImageAttachmentCard(
                         | ImageAttachmentStatus::Oversized
                 );
                 let thumb_src = thumbnail.clone();
+                let has_pixel = Dialect::current().has_pixel();
                 dynamic(move || {
-                    if show_image && let Some(src) = thumb_src.clone() {
+                    if show_image
+                        && has_pixel
+                        && let Some(src) = thumb_src.clone()
+                    {
                         return Some(
                             image(src)
                                 .app_class(Some(SharedString::from(THUMB_IMAGE)))
@@ -277,12 +283,16 @@ pub fn ImageAttachmentCard(
                                 let src = src.clone();
                                 move || {
                                     src.clone().map(|src| {
-                                        image(src)
-                                            .role(AccessibilityRole::Image)
-                                            .accessible(true)
-                                            .label("Attachment preview")
-                                            .app_class(Some(SharedString::from(PREVIEW_IMAGE)))
-                                            .into_element()
+                                        if Dialect::current().has_pixel() {
+                                            image(src)
+                                                .role(AccessibilityRole::Image)
+                                                .accessible(true)
+                                                .label("Attachment preview")
+                                                .app_class(Some(SharedString::from(PREVIEW_IMAGE)))
+                                                .into_element()
+                                        } else {
+                                            text("[IMG] Attachment preview").into_element()
+                                        }
                                     })
                                 }
                             }))
@@ -338,7 +348,7 @@ mod tests {
             ImageAttachmentStatus::Oversized
                 .status_text()
                 .0
-                .contains("[!]")
+                .contains("[~]")
         );
     }
 
@@ -352,6 +362,7 @@ mod tests {
             NAME,
             META,
             STATUS_OK,
+            STATUS_WARN,
             STATUS_MUTED,
             STATUS_BAD,
             ACTIONS,

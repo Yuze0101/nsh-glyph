@@ -16,7 +16,7 @@ const LABEL_SLOT: &str = "shrink-0 font-mono text-[11px] tabular-nums text-muted
 const TRACK: &str = "hidden";
 const INDICATOR: &str = "hidden";
 const SEGMENTS: usize = 16;
-const METER: &str = "font-mono text-xs font-bold tracking-normal text-foreground tabular-nums";
+const METER: &str = "font-mono text-[13px] font-bold tracking-normal text-foreground tabular-nums";
 const BUDGET_ROOT: &str = "flex w-full min-w-0 flex-col gap-1.5 font-mono text-foreground";
 const BUDGET_ROW: &str = "flex min-w-0 flex-row flex-wrap items-center gap-2";
 const BUDGET_BAR: &str = "h-4 min-w-[120px] flex-1 overflow-hidden rounded-none \
@@ -26,16 +26,16 @@ const BUDGET_BAR_EXCEEDED: &str = "h-4 min-w-[120px] flex-1 overflow-hidden roun
 const BUDGET_PERCENT: &str = "shrink-0 font-[family-name:Doto,monospace] text-[15px] font-bold leading-none \
     tabular-nums text-foreground";
 const BUDGET_PERCENT_WARN: &str = "shrink-0 font-[family-name:Doto,monospace] text-[15px] font-bold leading-none \
-    tabular-nums text-primary";
+    tabular-nums text-accent-foreground";
 const BUDGET_PERCENT_BAD: &str = "shrink-0 font-[family-name:Doto,monospace] text-[15px] font-bold leading-none \
     tabular-nums text-destructive";
 const BUDGET_COPY: &str = "flex min-w-0 flex-row flex-wrap items-center gap-x-2 gap-y-1 \
-    font-mono text-xs tabular-nums text-foreground";
+    font-mono text-[13px] tabular-nums text-foreground";
 const BUDGET_MUTED: &str = "font-mono text-[11px] text-muted-foreground";
-const BUDGET_WARN: &str = "font-mono text-[11px] font-bold text-primary";
+const BUDGET_WARN: &str = "font-mono text-[11px] font-bold text-accent-foreground";
 const BUDGET_BAD: &str = "font-mono text-[11px] font-bold text-destructive";
 const BUDGET_ACTION: &str = "ml-auto flex shrink-0 flex-row items-center gap-1";
-const BUDGET_DISABLED: &str = "opacity-40";
+const BUDGET_DISABLED: &str = "text-muted-foreground";
 
 /// The budget state of a [`Progress`] driven by `used` and `limit`.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, PropEnum)]
@@ -433,12 +433,11 @@ fn budget_body(props: &ProgressProps, budget: &Memo<BudgetView>, gui: bool) -> A
         BudgetState::Warning => {
             let used = view_data.used.clone().unwrap_or_default();
             let limit = view_data.limit.clone().unwrap_or_default();
-            let class = if terminal { BUDGET_WARN } else { BUDGET_MUTED };
             copy = copy
                 .child(text(format!("{used} / {limit}")))
                 .child(
                     text(percent_text.unwrap_or_default())
-                        .app_class(Some(SharedString::from(class))),
+                        .app_class(Some(SharedString::from(BUDGET_WARN))),
                 )
                 .child(text("[~] Near limit").app_class(Some(SharedString::from(BUDGET_WARN))));
         }
@@ -487,7 +486,7 @@ fn budget_body(props: &ProgressProps, budget: &Memo<BudgetView>, gui: bool) -> A
             .get()
             .unwrap_or_else(|| SharedString::from("Budget tracking is disabled"));
         root = root
-            .child(text(format!("[!] {reason}")).app_class(Some(SharedString::from(BUDGET_MUTED))));
+            .child(text(format!("[i] {reason}")).app_class(Some(SharedString::from(BUDGET_MUTED))));
     }
     root.into_element()
 }

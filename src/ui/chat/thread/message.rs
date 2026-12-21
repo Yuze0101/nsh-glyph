@@ -72,14 +72,14 @@ pub enum MessageAlign {
 }
 
 const GROUP: &str = "flex min-w-0 flex-col gap-2";
-const MESSAGE: &str = "group/message relative flex w-full min-w-0 gap-2 font-mono text-sm \
+const MESSAGE: &str = "group/message relative flex w-full min-w-0 gap-2 font-mono text-[13px] \
     data-align-end:flex-row-reverse";
-const AVATAR: &str = "flex w-fit min-w-8 shrink-0 items-center justify-center self-end \
-    overflow-hidden bg-muted group-data-has-footer/message:-translate-y-8";
-const CONTENT: &str = "flex w-full min-w-0 flex-col gap-2.5 group-data-align-end/message:items-end";
-const HEADER: &str = "flex max-w-full min-w-0 items-center px-3 text-xs font-medium \
+const AVATAR: &str = "flex w-fit min-w-8 shrink-0 items-center justify-center self-start \
+    overflow-hidden bg-muted";
+const CONTENT: &str = "flex w-full min-w-0 flex-col gap-2 group-data-align-end/message:items-end";
+const HEADER: &str = "flex max-w-full min-w-0 items-center px-3 text-[11px] font-medium \
     text-muted-foreground group-data-has-ghost/message:px-0";
-const FOOTER: &str = "flex max-w-full min-w-0 items-center px-3 text-xs font-medium \
+const FOOTER: &str = "flex max-w-full min-w-0 items-center px-3 text-[11px] font-medium \
     text-muted-foreground group-data-has-ghost/message:px-0 \
     group-data-align-end/message:justify-end";
 
@@ -147,8 +147,7 @@ pub struct MessageAvatarProps {
     pub children: Prop<Children>,
 }
 
-/// The sender's avatar, at the bottom of the message, beside its last
-/// bubble (above a footer).
+/// The sender's avatar, at the start of the message beside its content.
 #[component]
 pub fn MessageAvatar(props: MessageAvatarProps, _cx: Scope<NoEvent>) -> impl IntoElement {
     view()
@@ -200,8 +199,7 @@ pub struct MessageFooterProps {
     pub children: Prop<Children>,
 }
 
-/// A line under a message's bubbles: its status or its actions. The
-/// message's avatar moves up to the bubbles above it.
+/// A line under a message's bubbles: its status or its actions.
 #[component]
 pub fn MessageFooter(props: MessageFooterProps, _cx: Scope<NoEvent>) -> impl IntoElement {
     if let Some(message) = use_context::<MessageContext>() {

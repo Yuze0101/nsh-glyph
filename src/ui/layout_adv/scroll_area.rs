@@ -4,13 +4,11 @@ use nsh_base::{ScrollbarMode, ScrollbarTarget};
 use nsh_core::geometry::Axis;
 use nsh_core::prelude::*;
 
-const ROOT: &str = "relative overflow-hidden border border-border bg-card";
+const ROOT: &str = "relative overflow-hidden";
 const VIEWPORT: &str = "h-full w-full";
-const THUMB: &str = "relative flex-1 rounded-full bg-border";
-const VERTICAL_TRACK: &str = "absolute inset-y-0 right-0 flex h-full w-2.5 border-l \
-    border-l-transparent p-px select-none";
-const HORIZONTAL_TRACK: &str = "absolute inset-x-0 bottom-0 flex h-2.5 flex-col border-t \
-    border-t-transparent p-px select-none";
+const THUMB: &str = "relative flex-1 rounded-none bg-muted-foreground";
+const VERTICAL_TRACK: &str = "absolute inset-y-0 right-0 flex h-full w-1.5 p-px select-none";
+const HORIZONTAL_TRACK: &str = "absolute inset-x-0 bottom-0 flex h-1.5 flex-col p-px select-none";
 
 fn track_classes(horizontal: bool) -> &'static str {
     if horizontal {
@@ -44,7 +42,7 @@ pub struct ScrollAreaProps {
     pub children: Prop<Children>,
 }
 
-/// A framed native scroll viewport.
+/// A native scroll viewport.
 #[component]
 pub fn ScrollArea(props: ScrollAreaProps, _cx: Scope<NoEvent>) -> impl IntoElement {
     let horizontal = props.orientation.get_untracked() == ScrollAreaOrientation::Horizontal;
@@ -64,7 +62,7 @@ pub fn ScrollArea(props: ScrollAreaProps, _cx: Scope<NoEvent>) -> impl IntoEleme
                 ScrollbarMode::Scrolling
             }
         })
-        .min_thumb_length(px(18.0))
+        .min_thumb_length(px(48.0))
         .thumb_class(Some(SharedString::from(THUMB)))
         .app_class(Some(SharedString::from(track_classes(horizontal))))
         .into_element();

@@ -3,13 +3,16 @@
 use nsh_base::menu_button as base_menu_button;
 use nsh_core::prelude::*;
 
+use crate::ui::foundation::dialect::Dialect;
 use crate::ui::foundation::pixel_icon::{PixelIconSize, PixelIconTone, pixel_icon_inline};
 
 const TRIGGER: &str = "inline-flex h-9 w-fit cursor-pointer items-center justify-center gap-2 \
-    border border-border bg-card px-3 font-mono text-xs font-bold \
+    border border-border bg-card px-3 font-mono text-[13px] font-bold \
     text-foreground hover:border-foreground hover:bg-secondary hover:text-foreground \
     focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring \
-    disabled:pointer-events-none disabled:opacity-50";
+    disabled:pointer-events-none disabled:border-border disabled:bg-muted \
+    disabled:text-muted-foreground";
+const CHEVRON: &str = "font-mono text-[11px] text-muted-foreground";
 
 pub use nsh_base::MenuButtonItem;
 
@@ -55,11 +58,13 @@ pub fn MenuButton(props: MenuButtonProps, cx: Scope<MenuButtonEvent>) -> impl In
                 label.get().unwrap_or_else(|| SharedString::from("Menu"))
             )
         }))
-        .child(pixel_icon_inline(
-            "chevron-down",
-            PixelIconSize::Sm,
-            PixelIconTone::Muted,
-        ))
+        .child(if Dialect::current().has_pixel() {
+            pixel_icon_inline("chevron-down", PixelIconSize::Sm, PixelIconTone::Muted)
+        } else {
+            text("▾")
+                .app_class(Some(SharedString::from(CHEVRON)))
+                .into_element()
+        })
         .child(props.children);
     base_menu_button()
         .app_class(Some(SharedString::from("w-fit self-start")))
@@ -89,8 +94,8 @@ mod tests {
 
     #[test]
     fn every_class_is_known_to_nsh() {
-        let all = TRIGGER;
-        let unknown = crate::cn::unknown_classes(all);
+        let all = [TRIGGER, CHEVRON].join(" ");
+        let unknown = crate::cn::unknown_classes(&all);
         assert!(unknown.is_empty(), "classes NSH does not know: {unknown:?}");
     }
 }

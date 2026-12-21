@@ -9,10 +9,11 @@ use crate::ui::foundation::motion::{Glow, motion_active};
 use crate::ui::foundation::pixel_icon::{PixelIconSize, PixelIconTone};
 
 const BASE: &str = "inline-flex select-none items-center justify-center gap-2 \
-    whitespace-nowrap rounded-none border font-mono text-sm font-semibold \
+    whitespace-nowrap rounded-none border font-mono text-[13px] font-semibold \
     active:translate-y-px \
     focus-visible:outline-none \
-    focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50";
+    focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none \
+    disabled:border-border disabled:bg-muted disabled:text-muted-foreground";
 const TRUNCATE_LABEL: &str = "min-w-0 shrink truncate text-left";
 
 /// The visual treatment of a button.
@@ -52,19 +53,20 @@ impl ButtonVariant {
                  hover:border-foreground hover:bg-secondary hover:text-foreground"
             }
             ButtonVariant::Destructive => {
-                "border-destructive bg-destructive text-white dark:bg-destructive/60 dark:text-white \
-                 hover:bg-card hover:text-destructive dark:hover:bg-card dark:hover:text-destructive"
+                "border-destructive bg-destructive text-background \
+                 hover:border-destructive hover:bg-card hover:text-destructive"
             }
             ButtonVariant::Secondary => {
                 "border-border bg-secondary text-secondary-foreground \
                  hover:border-foreground hover:bg-card hover:text-foreground"
             }
             ButtonVariant::Link => {
-                "border-transparent bg-transparent px-0 text-primary underline \
+                "border-transparent bg-transparent px-0 text-accent-foreground underline \
                  underline-offset-4 hover:text-foreground"
             }
             ButtonVariant::Ascii => {
-                "border-transparent bg-transparent px-0 text-foreground hover:text-primary"
+                "border-transparent bg-transparent px-0 text-foreground \
+                 hover:text-accent-foreground"
             }
         }
     }
@@ -101,8 +103,8 @@ impl ButtonSize {
         match (self, has_icon) {
             (ButtonSize::Default, false) => "h-9 px-4 py-2",
             (ButtonSize::Default, true) => "h-9 px-3 py-2",
-            (ButtonSize::Xs, false) => "h-6 gap-1 px-2 text-xs",
-            (ButtonSize::Xs, true) => "h-6 gap-1 px-1.5 text-xs",
+            (ButtonSize::Xs, false) => "h-6 gap-1 px-2 text-[11px]",
+            (ButtonSize::Xs, true) => "h-6 gap-1 px-1.5 text-[11px]",
             (ButtonSize::Sm, false) => "h-8 gap-1.5 px-3",
             (ButtonSize::Sm, true) => "h-8 gap-1.5 px-2.5",
             (ButtonSize::Lg, false) => "h-10 px-6",

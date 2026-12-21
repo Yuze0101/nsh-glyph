@@ -14,7 +14,7 @@ pub use nsh_base::{
 };
 
 const ROOT: &str = "relative grid w-full min-h-48 overflow-hidden rounded-none border \
-    border-border bg-card p-1 font-mono text-xs text-foreground";
+    border-border bg-card p-1 font-mono text-[13px] text-foreground";
 
 /// An `nsh-glyph` terminal element.
 pub type TerminalElement = ComponentElement<Terminal>;

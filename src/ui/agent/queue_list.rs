@@ -16,38 +16,38 @@ const ROOT: &str = "flex w-full min-w-0 flex-col bg-card font-mono text-foregrou
 const LIST: &str = "flex min-w-0 flex-col";
 const EMPTY: &str = "px-3 py-3 font-mono text-[11px] text-muted-foreground";
 const ROW: &str = "group flex min-h-7 min-w-0 flex-row items-center gap-2 \
-    bg-transparent px-2.5 py-1.5 font-mono text-xs \
+    bg-transparent px-2.5 py-1.5 font-mono text-[13px] \
     hover:bg-accent hover:text-accent-foreground \
     focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring \
     data-dragging:border-dashed data-dragging:border-primary \
     data-dragging:bg-secondary data-dragging:text-foreground";
 const ROW_EDITING: &str = "border-l-2 border-l-primary bg-secondary";
 const ROW_DRAG_OVER: &str = "border-t-2 border-t-primary";
-const ROW_OFF: &str = "opacity-60";
-const PROMPT: &str = "shrink-0 font-mono text-xs font-bold text-muted-foreground";
-const STATUS: &str = "shrink-0 font-mono text-xs text-muted-foreground";
-const STATUS_INSERTED: &str = "text-primary";
+const ROW_OFF: &str = "bg-muted text-muted-foreground";
+const PROMPT: &str = "shrink-0 font-mono text-[13px] font-bold text-muted-foreground";
+const STATUS: &str = "shrink-0 font-mono text-[13px] text-muted-foreground";
+const STATUS_INSERTED: &str = "text-accent-foreground";
 const TEXT: &str =
-    "min-w-0 flex-1 cursor-text truncate text-left font-mono text-xs text-foreground";
-const EDIT_BADGE: &str = "shrink-0 border border-primary px-1 font-mono text-[10px] \
-    font-bold text-primary";
-const NOTE: &str = "shrink-0 font-mono text-[10px] font-bold text-primary";
-const INSERTED_NUMBER: &str = "shrink-0 border border-primary px-1 font-mono text-[10px] \
-    font-bold tabular-nums text-primary";
+    "min-w-0 flex-1 cursor-text truncate text-left font-mono text-[13px] text-foreground";
+const EDIT_BADGE: &str = "shrink-0 border border-primary px-1 font-mono text-[11px] \
+    font-bold text-accent-foreground";
+const NOTE: &str = "shrink-0 font-mono text-[11px] font-bold text-accent-foreground";
+const INSERTED_NUMBER: &str = "shrink-0 border border-primary px-1 font-mono text-[11px] \
+    font-bold tabular-nums text-accent-foreground";
 const ACTIONS: &str = "flex shrink-0 flex-row items-center gap-1";
 const ACTION: &str = "flex h-6 shrink-0 cursor-pointer items-center justify-center border-0 \
     bg-transparent px-1 font-mono text-[11px] text-muted-foreground \
     hover:bg-secondary hover:text-foreground \
     focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring \
-    disabled:pointer-events-none disabled:opacity-40";
+    disabled:pointer-events-none disabled:bg-transparent disabled:text-muted-foreground";
 const FOOTER: &str = "flex min-w-0 flex-row flex-wrap items-center justify-between gap-2 \
     px-2.5 py-1.5 font-mono text-[11px] text-muted-foreground";
 const FOOTER_NOTE: &str = "min-w-0 truncate";
 const TOGGLE: &str = "cursor-pointer border-0 bg-transparent p-0 font-mono text-[11px] \
-    font-bold text-foreground hover:text-primary \
+    font-bold text-foreground hover:text-accent-foreground \
     focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
 const DRAG_PREVIEW: &str = "flex w-fit flex-row items-center gap-2 border border-primary \
-    bg-background px-2 py-1 font-mono text-xs font-bold text-foreground";
+    bg-background px-2 py-1 font-mono text-[13px] font-bold text-foreground";
 const DRAG_MARK: &str = "font-mono text-[11px] text-muted-foreground";
 
 const DEFAULT_MAX_VISIBLE: u32 = 2;
@@ -290,6 +290,7 @@ pub fn QueueList(props: QueueListProps, cx: Scope<QueueListEvent>) -> impl IntoE
                             if editing { ROW_EDITING } else { "" },
                             if dragging_over { ROW_DRAG_OVER } else { "" },
                             if disabled { ROW_OFF } else { "" },
+                            if inserted { "flex-wrap" } else { "" },
                         ]))
                     })
                     .focusable(move || !disabled)

@@ -16,7 +16,7 @@ const BASE: &str = "inline-flex shrink-0 items-center justify-center";
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, PropEnum)]
 #[non_exhaustive]
 pub enum PixelIconSize {
-    /// 14px (`size-3.5`).
+    /// 12px (`size-3`).
     Xs,
     /// 16px (`size-4`).
     Sm,
@@ -32,7 +32,7 @@ pub enum PixelIconSize {
 impl PixelIconSize {
     fn class(self) -> &'static str {
         match self {
-            PixelIconSize::Xs => "size-3.5",
+            PixelIconSize::Xs => "size-3",
             PixelIconSize::Sm => "size-4",
             PixelIconSize::Md => "size-5",
             PixelIconSize::Lg => "size-6",
@@ -52,7 +52,7 @@ pub enum PixelIconTone {
     Inherit,
     /// Secondary quiet ink (`text-muted-foreground`).
     Muted,
-    /// Braun signal-orange accent (`text-primary`).
+    /// Braun signal-orange accent (`text-accent-foreground`).
     Primary,
     /// Destructive / error semantic (`text-destructive`).
     Danger,
@@ -64,7 +64,7 @@ impl PixelIconTone {
             PixelIconTone::Default => "text-foreground",
             PixelIconTone::Inherit => "",
             PixelIconTone::Muted => "text-muted-foreground",
-            PixelIconTone::Primary => "text-primary",
+            PixelIconTone::Primary => "text-accent-foreground",
             PixelIconTone::Danger => "text-destructive",
         }
     }

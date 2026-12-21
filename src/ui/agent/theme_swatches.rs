@@ -11,9 +11,9 @@ const ROOT: &str = "flex w-full min-w-0 flex-wrap gap-3 bg-background font-mono 
 const CARD: &str = "flex min-w-[210px] max-w-[320px] flex-1 flex-col gap-2 border-0 \
     bg-transparent p-0 text-left font-mono text-foreground \
     focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
-const CARD_OFF: &str = "cursor-default opacity-40";
+const CARD_OFF: &str = "cursor-default";
 const THUMB: &str = "flex h-[76px] w-full min-w-0 flex-col overflow-hidden border";
-const THUMB_CURRENT: &str = "border-2 border-primary";
+const THUMB_CURRENT: &str = "border border-primary";
 const THUMB_IDLE: &str = "border-border hover:border-foreground";
 const THUMB_TOP: &str = "flex h-4 shrink-0 flex-row items-center gap-1 border-b px-1.5";
 const THUMB_BODY: &str = "flex min-w-0 flex-1 flex-col justify-center gap-1 px-2";
@@ -26,9 +26,10 @@ const THUMB_BUTTON: &str = "flex h-4 w-9 items-center justify-center";
 const THUMB_BUTTON_LINE: &str = "h-1 w-5";
 const THUMB_SPLIT: &str = "flex w-full min-w-0 flex-row";
 const HEAD: &str = "flex min-w-0 flex-row flex-wrap items-baseline gap-2";
-const NAME: &str = "min-w-0 font-mono text-xs font-bold text-foreground";
-const CURRENT: &str = "shrink-0 font-mono text-[11px] font-bold text-primary";
-const BADGE: &str = "shrink-0 border border-border px-1 font-mono text-[10px] font-bold \
+const NAME: &str = "min-w-0 font-mono text-[13px] font-bold text-foreground";
+const NAME_OFF: &str = "min-w-0 font-mono text-[13px] font-bold text-muted-foreground";
+const CURRENT: &str = "shrink-0 font-mono text-[11px] font-bold text-accent-foreground";
+const BADGE: &str = "shrink-0 border border-border px-1 font-mono text-[11px] font-bold \
     text-muted-foreground";
 const DESCRIPTION: &str = "line-clamp-2 font-mono text-[13px] leading-snug text-muted-foreground";
 const REASON: &str = "font-mono text-[11px] text-muted-foreground";
@@ -70,7 +71,7 @@ pub struct ThemeOption {
     /// Which real token palette draws the mini workbench.
     #[prop(default)]
     pub palette: ThemePalette,
-    /// Blocks selection and dims the card to 40%.
+    /// Blocks selection and mutes the card.
     #[prop(default)]
     pub disabled: bool,
     /// Why the theme is unavailable.
@@ -459,9 +460,13 @@ pub fn ThemeSwatches(props: ThemeSwatchesProps, cx: Scope<ThemeSwatchesEvent>) -
                             }
                         });
                 }
-                let mut head = view()
-                    .app_class(Some(SharedString::from(HEAD)))
-                    .child(text(theme.name.clone()).app_class(Some(SharedString::from(NAME))));
+                let mut head = view().app_class(Some(SharedString::from(HEAD))).child(
+                    text(theme.name.clone()).app_class(Some(SharedString::from(if disabled {
+                        NAME_OFF
+                    } else {
+                        NAME
+                    }))),
+                );
                 if palette == ThemePalette::Auto {
                     head = head.child(text("[A] Auto").app_class(Some(SharedString::from(BADGE))));
                 } else if let Some(badge) = theme.badge.clone() {
@@ -492,12 +497,12 @@ pub fn ThemeSwatches(props: ThemeSwatchesProps, cx: Scope<ThemeSwatchesEvent>) -
                 if disabled {
                     if let Some(reason) = theme.disabled_reason.clone() {
                         body = body.child(
-                            text(format!("[!] Unavailable · {reason}"))
+                            text(format!("[i] Unavailable · {reason}"))
                                 .app_class(Some(SharedString::from(REASON))),
                         );
                     } else {
                         body = body.child(
-                            text("[!] Unavailable").app_class(Some(SharedString::from(REASON))),
+                            text("[i] Unavailable").app_class(Some(SharedString::from(REASON))),
                         );
                     }
                 }
@@ -550,6 +555,7 @@ mod tests {
             THUMB_SPLIT,
             HEAD,
             NAME,
+            NAME_OFF,
             CURRENT,
             BADGE,
             DESCRIPTION,

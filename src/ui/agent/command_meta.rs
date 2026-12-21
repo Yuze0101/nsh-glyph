@@ -18,20 +18,21 @@ const META_ROW: &str = "flex min-w-0 flex-row flex-wrap items-center gap-2 font-
     text-muted-foreground";
 const CWD: &str = "min-w-0 truncate";
 const DURATION: &str = "shrink-0 tabular-nums";
-const STATUS_OK: &str = "font-mono text-[11px] font-bold text-primary";
+const STATUS_OK: &str = "font-mono text-[11px] font-bold text-accent-foreground";
 const STATUS_BAD: &str = "font-mono text-[11px] font-bold text-destructive";
 const STATUS_MUTED: &str = "font-mono text-[11px] text-muted-foreground";
-const STATUS_RUNNING: &str = "font-mono text-[11px] font-bold text-primary";
-const BG_BADGE: &str = "shrink-0 border border-primary px-1 font-mono text-[10px] \
-    font-bold text-primary";
+const STATUS_RUNNING: &str = "font-mono text-[11px] font-bold text-accent-foreground";
+const BG_BADGE: &str = "shrink-0 border border-primary px-1 font-mono text-[11px] \
+    font-bold text-accent-foreground";
 const ACTIONS: &str = "ml-auto flex shrink-0 flex-row flex-wrap items-center gap-1.5";
 const ACTION: &str = "inline-flex h-6 shrink-0 cursor-pointer flex-row items-center gap-1 \
     border border-border bg-card px-1.5 font-mono text-[11px] font-bold text-foreground \
     hover:border-foreground hover:bg-secondary hover:text-foreground focus-visible:outline-none \
-    focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-40";
+    focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:border-border \
+    disabled:bg-muted disabled:text-muted-foreground";
 const ACTION_DANGER: &str = "inline-flex h-6 shrink-0 cursor-pointer flex-row items-center gap-1 \
     border border-destructive bg-card px-1.5 font-mono text-[11px] font-bold text-destructive \
-    hover:bg-destructive hover:text-white focus-visible:outline-none \
+    hover:bg-destructive hover:text-background focus-visible:outline-none \
     focus-visible:ring-2 focus-visible:ring-ring";
 const CONFIRM: &str = "flex min-w-0 flex-row flex-wrap items-center gap-2 border border-destructive \
     bg-card px-2 py-1 font-mono text-[11px] text-destructive";
@@ -155,7 +156,7 @@ pub fn CommandMeta(props: CommandMetaProps, cx: Scope<CommandMetaEvent>) -> impl
                     .child(text(command).app_class(Some(SharedString::from(COMMAND)))),
             );
             let (mark, mark_class) = if is_background {
-                ("[BG] Backgrounded", STATUS_RUNNING)
+                ("Backgrounded", STATUS_RUNNING)
             } else {
                 match status_now {
                     CommandMetaStatus::Running => ("● Running", STATUS_RUNNING),
@@ -170,7 +171,7 @@ pub fn CommandMeta(props: CommandMetaProps, cx: Scope<CommandMetaEvent>) -> impl
                     CommandMetaStatus::Failed => ("[!] Failed", STATUS_BAD),
                     CommandMetaStatus::Cancelled => ("/ Cancelled", STATUS_MUTED),
                     CommandMetaStatus::TimedOut => ("[!] Timed out", STATUS_BAD),
-                    CommandMetaStatus::Backgrounded => ("[BG] Backgrounded", STATUS_RUNNING),
+                    CommandMetaStatus::Backgrounded => ("Backgrounded", STATUS_RUNNING),
                 }
             };
             let mut meta = view()

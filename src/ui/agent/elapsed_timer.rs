@@ -9,18 +9,19 @@ use nsh_core::time::unix_ms;
 use crate::ui::foundation::dialect::Dialect;
 use crate::ui::foundation::motion::{FRAME_INTERVAL, motion_active};
 
-const ROOT: &str = "inline-flex flex-row items-center gap-1.5 font-mono text-xs text-foreground";
-const FRAME: &str = "shrink-0 font-mono text-xs font-bold text-foreground";
-const TIMEOUT_FRAME: &str = "shrink-0 font-mono text-xs font-bold text-primary";
-const PAUSED_FRAME: &str = "shrink-0 font-mono text-xs font-bold text-muted-foreground";
-const LABEL: &str = "font-mono text-xs text-muted-foreground";
+const ROOT: &str =
+    "inline-flex flex-row items-center gap-1.5 font-mono text-[13px] text-foreground";
+const FRAME: &str = "shrink-0 font-mono text-[13px] font-bold text-foreground";
+const TIMEOUT_FRAME: &str = "shrink-0 font-mono text-[13px] font-bold text-accent-foreground";
+const PAUSED_FRAME: &str = "shrink-0 font-mono text-[13px] font-bold text-muted-foreground";
+const LABEL: &str = "font-mono text-[13px] text-muted-foreground";
 const VALUE: &str = "font-mono text-lg font-bold leading-none tabular-nums text-foreground";
 const VALUE_TIMEOUT: &str =
     "font-mono text-lg font-bold leading-none tabular-nums text-foreground underline";
 const VALUE_COMPACT: &str =
     "font-mono text-[11px] font-bold leading-none tabular-nums text-muted-foreground";
 const VALUE_COMPACT_TIMEOUT: &str = "font-mono text-[11px] font-bold leading-none \
-    tabular-nums text-primary underline";
+    tabular-nums text-accent-foreground underline";
 
 const BRAILLE_FRAMES: [&str; 10] = ["⠋", "⠙", "⠹", "⠸", "⠼", "⠴", "⠦", "⠧", "⠇", "⠏"];
 

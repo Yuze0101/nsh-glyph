@@ -2,7 +2,10 @@
 
 use nsh_core::prelude::*;
 
+use crate::ui::foundation::dialect::Dialect;
 use crate::ui::foundation::pixel_icon::{PixelIconSize, PixelIconTone, pixel_icon_inline};
+
+const MARKER: &str = "shrink-0 pt-0.5 font-mono text-[13px] font-bold text-accent-foreground";
 
 /// The direction of a chat message.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, PropEnum)]
@@ -63,9 +66,17 @@ impl ChatDirection {
 
     fn icon(self) -> &'static str {
         match self {
-            ChatDirection::Incoming => "arrow-right",
-            ChatDirection::Outgoing => "arrow-left",
+            ChatDirection::Incoming => "arrow-left",
+            ChatDirection::Outgoing => "arrow-right",
             ChatDirection::System => "info-box",
+        }
+    }
+
+    fn glyph(self) -> &'static str {
+        match self {
+            ChatDirection::Incoming => "←",
+            ChatDirection::Outgoing => "→",
+            ChatDirection::System => "[i]",
         }
     }
 
@@ -104,15 +115,19 @@ pub fn Direction(props: DirectionProps, _cx: Scope<NoEvent>) -> impl IntoElement
         .app_class(move || Some(SharedString::from(props.direction.get().classes())))
         .child(
             view()
-                .app_class(Some(SharedString::from("shrink-0 pt-0.5")))
+                .app_class(Some(SharedString::from(MARKER)))
                 .accessibility_elements_hidden(true)
                 .child(dynamic(move || {
-                    pixel_icon_inline(
-                        props.direction.get().icon(),
-                        PixelIconSize::Xs,
-                        PixelIconTone::Primary,
-                    )
-                    .into_element()
+                    let direction = props.direction.get();
+                    if Dialect::current().has_pixel() {
+                        pixel_icon_inline(
+                            direction.icon(),
+                            PixelIconSize::Xs,
+                            PixelIconTone::Inherit,
+                        )
+                    } else {
+                        text(direction.glyph()).into_element()
+                    }
                 })),
         )
         .child(props.children)
@@ -168,7 +183,6 @@ mod tests {
 
     #[test]
     fn every_class_is_known_to_nsh() {
-        let marker = "shrink-0 font-mono text-xs font-bold text-accent-foreground";
         let unknown: Vec<String> = [
             ChatDirection::Incoming,
             ChatDirection::Outgoing,
@@ -176,9 +190,18 @@ mod tests {
         ]
         .into_iter()
         .flat_map(|direction| {
-            crate::cn::unknown_classes(&format!("{} {marker}", direction.classes()))
+            crate::cn::unknown_classes(&format!("{} {MARKER}", direction.classes()))
         })
         .collect();
         assert!(unknown.is_empty(), "classes NSH does not know: {unknown:?}");
+    }
+
+    #[test]
+    fn arrows_point_toward_and_away_from_the_reader() {
+        assert_eq!(ChatDirection::Incoming.icon(), "arrow-left");
+        assert_eq!(ChatDirection::Outgoing.icon(), "arrow-right");
+        assert_eq!(ChatDirection::Incoming.glyph(), "←");
+        assert_eq!(ChatDirection::Outgoing.glyph(), "→");
+        assert_eq!(ChatDirection::System.glyph(), "[i]");
     }
 }

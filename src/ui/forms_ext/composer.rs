@@ -12,49 +12,47 @@ use crate::ui::foundation::motion::Refusal;
 use crate::ui::kbd::kbd;
 
 const ROOT: &str = "flex w-full min-w-0 flex-col rounded-none border border-input \
-    bg-card font-mono focus-within:border-primary focus-within:ring-1 \
+    bg-card font-mono focus-within:border-primary focus-within:ring-2 \
     focus-within:ring-ring";
 const INVALID: &str = "border-destructive focus-within:border-destructive \
     focus-within:ring-destructive";
-const INVALID_INK: &str = "border-primary focus-within:border-primary focus-within:ring-primary";
-const DISABLED: &str = "border-border bg-muted opacity-40";
+const INVALID_INK: &str = "border-destructive focus-within:border-destructive \
+    focus-within:ring-destructive";
+const DISABLED: &str = "border-border bg-muted text-muted-foreground";
 const WAITING_EDGE: &str = "border-l-2 border-l-primary";
 const ROW: &str = "flex min-w-0 flex-row items-start gap-2 px-3 pt-3";
-const PROMPT: &str = "shrink-0 pt-1 font-mono text-sm font-bold text-muted-foreground \
+const PROMPT: &str = "shrink-0 pt-1 font-mono text-[13px] font-bold text-muted-foreground \
     select-none";
-const FIELD: &str = "min-h-16 flex-1 border-0 bg-transparent p-0 shadow-none outline-none \
-    focus-visible:ring-0";
+const FIELD: &str = "min-h-16 flex-1 border-0 bg-transparent p-0 text-[13px] shadow-none \
+    outline-none focus-visible:ring-0";
 const FIELD_WRAP: &str = "relative min-h-16 min-w-0 flex-1";
-const TOOLBAR: &str = "flex flex-row flex-wrap items-center justify-between gap-2 \
-    bg-background px-3 py-2";
+const TOOLBAR: &str = "flex flex-row flex-wrap items-center justify-between gap-2 px-3 py-2";
 const HINT: &str = "min-w-0 flex-1 font-mono text-[11px] text-muted-foreground";
 const ERROR: &str = "min-w-0 flex-1 font-mono text-[11px] font-bold text-destructive";
 const ACTIONS: &str = "flex shrink-0 flex-row items-center gap-2";
 const TRAILING: &str = "flex shrink-0 flex-row items-center gap-2";
 const FOOTER: &str = "flex w-full min-w-0 flex-row flex-wrap items-center gap-2 \
-    bg-background px-3 py-2 font-mono text-[11px] \
-    text-muted-foreground";
+    px-3 py-2 font-mono text-[11px] text-muted-foreground";
 const HEADER_ROW: &str = "flex min-w-0 flex-row flex-wrap items-center gap-2 \
-    bg-background px-3 py-1.5 font-mono text-[11px]";
+    px-3 py-1.5 font-mono text-[11px]";
 const HEADER_SLOT: &str = "flex min-w-0 flex-row flex-wrap items-center gap-2";
-const QUEUE_ROW: &str = "min-w-0 bg-background px-3 py-2";
-const CHIPS_ROW: &str = "flex min-w-0 flex-row flex-wrap items-center gap-2 \
-    bg-background px-3 py-2";
+const QUEUE_ROW: &str = "min-w-0 px-3 py-2";
+const CHIPS_ROW: &str = "flex min-w-0 flex-row flex-wrap items-center gap-2 px-3 py-2";
 const MODE_BADGE: &str = "shrink-0 border border-foreground bg-foreground px-1.5 py-0.5 \
-    font-mono text-[10px] font-bold text-background";
+    font-mono text-[11px] font-bold text-background";
 const MODE_WAIT: &str = "shrink-0 border border-primary px-1.5 py-0.5 font-mono \
-    text-[10px] font-bold text-primary";
+    text-[11px] font-bold text-accent-foreground";
 const MODE_INVALID: &str = "shrink-0 border border-destructive px-1.5 py-0.5 font-mono \
-    text-[10px] font-bold text-destructive";
+    text-[11px] font-bold text-destructive";
 const GHOST: &str = "pointer-events-none absolute left-0 right-0 top-0 truncate \
-    border-b border-dashed border-border pb-px font-mono text-sm \
-    text-muted-foreground opacity-70";
-const GHOST_ROW: &str = "flex min-w-0 flex-row items-center gap-1 bg-background px-3 py-1 \
+    border-b border-dashed border-border pb-px font-mono text-[13px] \
+    text-muted-foreground";
+const GHOST_ROW: &str = "flex min-w-0 flex-row items-center gap-1 px-3 py-1 \
     font-mono text-[11px] text-muted-foreground";
 const MODE_HINT_ROW: &str = "flex w-full min-w-0 flex-row flex-wrap items-center gap-1.5 \
-    border-t border-border bg-background px-3 py-2 font-mono text-[11px] text-muted-foreground";
-const DISABLED_REASON: &str = "flex w-full min-w-0 flex-row items-center gap-1 bg-background \
-    px-3 pb-2 font-mono text-[11px] text-destructive";
+    border-t border-border px-3 py-2 font-mono text-[11px] text-muted-foreground";
+const DISABLED_REASON: &str = "flex w-full min-w-0 flex-row items-center gap-1 \
+    px-3 pb-2 font-mono text-[11px] text-muted-foreground";
 
 /// The interaction mode of a [`Composer`].
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, PropEnum)]
@@ -126,7 +124,7 @@ pub struct ComposerProps {
     pub mode: Prop<ComposerMode>,
     /// A muted inline suggestion accepted with Tab.
     pub ghost_suggestion: Prop<Option<SharedString>>,
-    /// Why the composer is disabled, shown as a quiet destructive note.
+    /// Why the composer is disabled, shown as a quiet muted note.
     pub disabled_reason: Prop<Option<SharedString>>,
     /// Earlier submitted prompts available with Up/Down.
     #[prop(default)]
@@ -760,7 +758,7 @@ pub fn Composer(props: ComposerProps, cx: Scope<ComposerEvent>) -> impl IntoElem
             Some(
                 view()
                     .app_class(Some(SharedString::from(DISABLED_REASON)))
-                    .child(text(format!("[!] {reason}")))
+                    .child(text(format!("[i] {reason}")))
                     .into_element(),
             )
         }))

@@ -20,13 +20,13 @@ const MESSAGE: &str = "font-mono text-[13px] leading-relaxed text-foreground";
 const DETAIL_TOGGLE: &str = "w-fit cursor-pointer border-0 bg-transparent p-0 font-mono \
     text-[11px] font-bold text-muted-foreground hover:text-foreground \
     focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
-const DETAILS: &str = "min-w-0 border border-border bg-background px-2 py-1.5";
-const COUNTDOWN: &str = "font-mono text-[11px] tabular-nums text-primary";
+const DETAILS: &str = "min-w-0 bg-background px-2 py-1.5";
+const COUNTDOWN: &str = "font-mono text-[11px] tabular-nums text-accent-foreground";
 const RECOVERED: &str = "flex min-h-7 w-full min-w-0 flex-row items-center gap-2 \
-    bg-card px-3 py-1.5 font-mono text-xs text-primary";
+    bg-card px-3 py-1.5 font-mono text-[13px] text-accent-foreground";
 const RECOVERED_NOTE: &str = "min-w-0 truncate text-muted-foreground";
 const ACTIONS: &str = "flex min-w-0 flex-row flex-wrap items-center gap-2 px-3 py-2";
-const RECEIPT: &str = "font-mono text-[11px] font-bold text-primary";
+const RECEIPT: &str = "font-mono text-[11px] font-bold text-accent-foreground";
 const HINT: &str = "font-mono text-[11px] text-muted-foreground";
 
 /// High-level category of an [`ErrorState`].
@@ -292,7 +292,7 @@ pub fn ErrorState(props: ErrorStateProps, cx: Scope<ErrorStateEvent>) -> impl In
                         .gap_1()
                         .child(
                             text("[OK] Recovered")
-                                .app_class(Some(SharedString::from("text-primary"))),
+                                .app_class(Some(SharedString::from("text-accent-foreground"))),
                         )
                         .child(
                             text(format!("· {recovered}"))
@@ -311,7 +311,7 @@ pub fn ErrorState(props: ErrorStateProps, cx: Scope<ErrorStateEvent>) -> impl In
             let header_class = if tone.destructive() {
                 cn([CODE, "text-destructive"])
             } else {
-                cn([CODE, "text-primary"])
+                cn([CODE, "text-accent-foreground"])
             };
             let mut root = view()
                 .app_class(Some(cn([
@@ -546,7 +546,7 @@ mod tests {
             RECEIPT,
             HINT,
             "text-destructive",
-            "text-primary",
+            "text-accent-foreground",
             RECOVERED,
         ]
         .join(" ");

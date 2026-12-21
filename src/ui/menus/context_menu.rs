@@ -4,14 +4,14 @@ use nsh_base::ContextMenuEvents;
 use nsh_core::prelude::*;
 
 use super::common::{self, MenuItemVariant};
-use crate::ui::foundation::matrix::{matrix_check_well, matrix_radio_well};
 
 const TRIGGER: &str = "flex min-h-20 items-center justify-center border border-dashed \
-    border-border bg-background p-4 font-mono text-xs text-muted-foreground";
+    border-border bg-background p-4 font-mono text-[11px] text-muted-foreground \
+    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
 const CHECKABLE: &str = "flex w-full cursor-default flex-row items-center gap-2 px-2 py-1.5 \
-    font-mono text-xs font-bold hover:bg-accent hover:text-accent-foreground \
-    focus:bg-accent focus:text-accent-foreground \
-    disabled:opacity-40";
+    font-mono text-[13px] font-bold hover:bg-accent hover:text-accent-foreground \
+    focus:bg-accent focus:text-accent-foreground disabled:pointer-events-none \
+    disabled:text-muted-foreground";
 
 /// Props for [`ContextMenu`].
 #[derive(Debug, Clone, PartialEq, Props)]
@@ -188,7 +188,7 @@ pub fn ContextMenuCheckboxItem(
                 !checked.get_untracked(),
             ))
         })
-        .indicator(dynamic(move || matrix_check_well(checked.get(), false)))
+        .indicator(dynamic(move || common::check_indicator(checked.get())))
         .child(dynamic(move || {
             props.label.get().map(|label| text(label).into_element())
         }))
@@ -229,7 +229,7 @@ pub fn ContextMenuRadioItem(
         .checked(move || Some(checked.get()))
         .app_class(Some(SharedString::from(CHECKABLE)))
         .on_select(move || cx.emit(ContextMenuRadioItemEvent::Select))
-        .indicator(dynamic(move || matrix_radio_well(checked.get())))
+        .indicator(dynamic(move || common::radio_indicator(checked.get())))
         .child(dynamic(move || {
             props.label.get().map(|label| text(label).into_element())
         }))

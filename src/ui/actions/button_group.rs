@@ -6,9 +6,9 @@ use crate::cn::cn;
 
 const ROOT: &str = "flex w-fit items-stretch";
 const TEXT: &str = "flex items-center gap-2 rounded-none border border-border bg-muted px-3 \
-    font-mono text-xs font-bold text-muted-foreground";
-const SEPARATOR_VERTICAL: &str = "w-px shrink-0 self-stretch -ml-px bg-input";
-const SEPARATOR_HORIZONTAL: &str = "h-px w-full shrink-0 -mt-px bg-input";
+    font-mono text-[11px] font-bold text-muted-foreground";
+const SEPARATOR_VERTICAL: &str = "w-px shrink-0 self-stretch -ml-px bg-border";
+const SEPARATOR_HORIZONTAL: &str = "h-px w-full shrink-0 -mt-px bg-border";
 
 /// The direction of a [`ButtonGroup`].
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, PropEnum)]

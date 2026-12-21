@@ -8,13 +8,14 @@ use crate::ui::foundation::pixel_icon::{PixelIconSize, PixelIconTone, pixel_icon
 
 use crate::cn::cn;
 
-const ITEM: &str = "border-b-2 border-border last:border-b-0";
+const ITEM: &str = "border-b border-border last:border-b-0";
 const HEADER: &str = "flex";
 const TRIGGER: &str = "group flex flex-1 cursor-pointer items-center justify-between gap-3 \
-    py-3 text-left font-mono text-xs font-bold text-foreground \
+    py-3 text-left font-mono text-[13px] font-bold text-foreground \
     hover:bg-secondary hover:text-foreground focus-visible:outline-none focus-visible:ring-2 \
-    focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-40";
-const PANEL: &str = "overflow-hidden text-sm";
+    focus-visible:ring-ring disabled:pointer-events-none disabled:bg-muted \
+    disabled:text-muted-foreground";
+const PANEL: &str = "overflow-hidden font-mono text-[13px]";
 const INNER: &str = "pb-3";
 
 /// Props for [`Accordion`].
@@ -126,12 +127,12 @@ pub fn AccordionTrigger(props: AccordionTriggerProps, _cx: Scope<NoEvent>) -> im
                         .child(
                             view()
                                 .app_class(Some(SharedString::from(
-                                    "hidden group-aria-expanded:flex",
+                                    "hidden group-aria-expanded:flex text-accent-foreground",
                                 )))
                                 .child(pixel_icon_inline(
                                     "chevron-down",
                                     PixelIconSize::Sm,
-                                    PixelIconTone::Primary,
+                                    PixelIconTone::Inherit,
                                 )),
                         )
                         .child(dynamic(move || {
@@ -185,7 +186,7 @@ mod tests {
             PANEL,
             INNER,
             "group-aria-expanded:hidden",
-            "hidden group-aria-expanded:flex",
+            "hidden group-aria-expanded:flex text-accent-foreground",
         ]
         .join(" ");
         let unknown = crate::cn::unknown_classes(&all);

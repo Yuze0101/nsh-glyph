@@ -7,12 +7,14 @@ use crate::ui::foundation::motion::Refusal;
 use crate::ui::input::InputAutoFill;
 
 const TEXTAREA: &str = "flex min-h-16 w-full shrink rounded-none border border-input \
-    bg-card p-3 font-mono text-sm leading-relaxed text-foreground outline-none \
-    placeholder:text-muted-foreground focus-visible:border-primary focus-visible:ring-1 \
-    focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50";
-const INVALID: &str = "border-destructive focus-visible:ring-destructive";
-const INVALID_INK: &str = "border-primary focus-visible:border-primary focus-visible:ring-primary";
-const DISABLED: &str = "border-border bg-muted text-muted-foreground opacity-100";
+    bg-card p-3 font-mono text-[13px] leading-relaxed text-foreground outline-none \
+    placeholder:text-muted-foreground focus-visible:border-primary focus-visible:ring-2 \
+    focus-visible:ring-ring disabled:pointer-events-none";
+const INVALID: &str = "border-destructive focus-visible:border-destructive \
+    focus-visible:ring-destructive";
+const INVALID_INK: &str = "border-destructive focus-visible:border-destructive \
+    focus-visible:ring-destructive";
+const DISABLED: &str = "border-border bg-muted text-muted-foreground";
 const READONLY: &str = "border-border bg-muted text-foreground";
 
 /// Props for [`Textarea`].

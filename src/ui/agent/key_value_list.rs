@@ -8,22 +8,21 @@ use crate::ui::foundation::dialect::Dialect;
 const ROOT: &str = "flex w-full min-w-0 flex-col bg-background font-mono text-foreground";
 const GROUP: &str = "flex min-w-0 flex-col";
 const GROUP_SEP: &str = "flex min-w-0 flex-col border-t border-border";
-const GROUP_TITLE: &str = "px-2 py-1 font-mono text-[11px] font-bold tracking-[0.12em] \
-    text-muted-foreground";
-const ROW: &str = "flex min-w-0 flex-row items-center gap-3 bg-transparent px-2.5 py-1";
+const GROUP_TITLE: &str = "px-2 py-1 font-mono text-[11px] font-bold text-muted-foreground";
+const ROW: &str = "flex min-w-0 flex-row items-center gap-3 bg-transparent px-2 py-1";
 const ROW_DENSE: &str = "flex min-w-0 flex-row items-center gap-3 bg-transparent px-2 py-0.5";
 const ROW_INTERACTIVE: &str = "cursor-pointer hover:bg-secondary hover:text-foreground focus-visible:outline-none \
     focus-visible:ring-2 focus-visible:ring-ring";
 const LABEL_WRAP: &str = "flex min-w-0 flex-1 flex-col";
-const LABEL: &str = "min-w-0 truncate font-mono text-xs text-foreground";
+const LABEL: &str = "min-w-0 truncate font-mono text-[13px] text-foreground";
 const NOTE: &str = "min-w-0 truncate font-mono text-[11px] text-muted-foreground";
 const VALUE_WRAP: &str = "flex min-w-20 shrink-0 flex-row items-baseline justify-end gap-1 \
     text-right";
-const VALUE: &str = "font-mono text-xs tabular-nums text-foreground";
-const VALUE_UNKNOWN: &str = "font-mono text-xs tabular-nums text-muted-foreground";
+const VALUE: &str = "font-mono text-[13px] tabular-nums text-foreground";
+const VALUE_UNKNOWN: &str = "font-mono text-[13px] tabular-nums text-muted-foreground";
 const UNIT: &str = "font-mono text-[11px] text-muted-foreground";
-const EMPTY: &str = "px-2.5 py-2 font-mono text-[11px] text-muted-foreground";
-const FOOTER: &str = "border-t border-border px-2.5 py-1.5 font-mono text-[11px] \
+const EMPTY: &str = "px-2 py-2 font-mono text-[11px] text-muted-foreground";
+const FOOTER: &str = "border-t border-border px-2 py-1.5 font-mono text-[11px] \
     text-muted-foreground";
 
 /// One left-label, right-value row.

@@ -42,7 +42,7 @@ pub enum DotDigitsSize {
 impl DotDigitsSize {
     fn dot_class(self) -> &'static str {
         match self {
-            DotDigitsSize::Sm => "size-[3px]",
+            DotDigitsSize::Sm => "size-[2px]",
             DotDigitsSize::Md => "size-[4px]",
             DotDigitsSize::Lg => "size-[6px]",
         }
@@ -101,7 +101,7 @@ impl DotDigitsTone {
     fn text_class(self) -> &'static str {
         match self {
             DotDigitsTone::Default => "text-foreground",
-            DotDigitsTone::Accent => "text-primary",
+            DotDigitsTone::Accent => "text-accent-foreground",
             DotDigitsTone::Danger => "text-destructive",
             DotDigitsTone::Muted => "text-muted-foreground",
         }

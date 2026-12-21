@@ -23,7 +23,7 @@ use crate::ui::foundation::pixel_motion::{
 const ROOT: &str =
     "pointer-events-none absolute inset-x-0 top-0 flex items-center justify-center py-2";
 const CHIP: &str = "inline-flex items-center justify-center gap-2 border border-border \
-    bg-card px-2 py-1 font-mono text-xs font-bold \
+    bg-card px-2 py-1 font-mono text-[13px] font-bold \
     text-foreground";
 
 /// Props for [`RefreshIndicator`].

@@ -3,19 +3,22 @@
 use nsh_core::prelude::*;
 
 use crate::cn::cn;
+use crate::ui::foundation::dialect::Dialect;
 use crate::ui::foundation::motion::{Glow, motion_active};
 use crate::ui::foundation::pixel_icon::{PixelIconSize, PixelIconTone, pixel_icon_inline};
 
 const ROOT: &str = "flex h-9 w-full min-w-0 items-center rounded-none border border-input \
     bg-card font-mono text-foreground focus-within:border-ring focus-within:ring-2 \
-    focus-within:ring-ring disabled:opacity-40";
+    focus-within:ring-ring disabled:border-border disabled:bg-muted \
+    disabled:text-muted-foreground";
 const INPUT: &str = "h-full min-w-0 flex-1 rounded-none border-0 bg-transparent px-2 text-center \
-    font-mono text-sm text-foreground outline-none placeholder:text-muted-foreground \
-    focus-visible:ring-0";
+    font-mono text-[13px] text-foreground outline-none placeholder:text-muted-foreground \
+    focus-visible:ring-0 disabled:text-muted-foreground";
 const BUTTON: &str = "flex h-full w-8 shrink-0 items-center justify-center rounded-none border-0 \
-    bg-transparent px-0 font-mono text-sm font-bold text-foreground hover:bg-secondary \
+    bg-transparent px-0 font-mono text-[13px] font-bold text-foreground hover:bg-secondary \
     hover:text-foreground focus-visible:outline-none focus-visible:ring-2 \
-    focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50";
+    focus-visible:ring-ring disabled:pointer-events-none disabled:bg-muted \
+    disabled:text-muted-foreground";
 const CONTROLS: &str = "flex h-full shrink-0 flex-row items-stretch border-l border-border";
 
 /// Props for [`NumberInput`].
@@ -67,6 +70,17 @@ pub enum NumberInputEvent {
 pub fn NumberInput(props: NumberInputProps, cx: Scope<NumberInputEvent>) -> impl IntoElement {
     let controls_right = props.controls_right;
     let glow = Glow::new();
+    let terminal = !Dialect::current().has_pixel();
+    let decrement = if terminal {
+        text("−").into_element()
+    } else {
+        pixel_icon_inline("minus", PixelIconSize::Sm, PixelIconTone::Inherit)
+    };
+    let increment = if terminal {
+        text("+").into_element()
+    } else {
+        pixel_icon_inline("plus", PixelIconSize::Sm, PixelIconTone::Inherit)
+    };
     nsh_base::number_input()
         .value(props.value)
         .default_value(props.default_value)
@@ -83,16 +97,8 @@ pub fn NumberInput(props: NumberInputProps, cx: Scope<NumberInputEvent>) -> impl
         .decrement_button_class(Some(cn([BUTTON])))
         .increment_button_class(Some(cn([BUTTON])))
         .controls_class(move || controls_right.get().then(|| cn([CONTROLS])))
-        .decrement_button(pixel_icon_inline(
-            "minus",
-            PixelIconSize::Sm,
-            PixelIconTone::Inherit,
-        ))
-        .increment_button(pixel_icon_inline(
-            "plus",
-            PixelIconSize::Sm,
-            PixelIconTone::Inherit,
-        ))
+        .decrement_button(decrement)
+        .increment_button(increment)
         .on_change(move |value: &Option<f64>| {
             glow.pulse(motion_active(true));
             cx.emit(NumberInputEvent::Change(*value));

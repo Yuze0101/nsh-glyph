@@ -5,6 +5,7 @@ use std::time::Duration;
 
 use nsh_core::prelude::*;
 
+use crate::ui::foundation::dialect::Dialect;
 use crate::ui::foundation::pixel_icon::{PixelIconSize, PixelIconTone, pixel_icon_inline};
 
 const ROOT: &str = "relative flex h-full min-h-0 w-full flex-col";
@@ -16,7 +17,8 @@ const JUMP: &str = "mt-2 self-end border border-border bg-card px-2 py-1 \
     hover:border-foreground hover:bg-secondary hover:text-foreground \
     focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
 const JUMP_ROW: &str = "flex flex-row items-center gap-1";
-const JUMP_COUNT: &str = "shrink-0 font-mono text-[11px] font-bold tabular-nums text-primary";
+const JUMP_COUNT: &str =
+    "shrink-0 font-mono text-[11px] font-bold tabular-nums text-accent-foreground";
 const FLASH: &str = "pointer-events-none absolute bottom-0 left-0 right-0 h-[2px] bg-primary";
 
 /// Props for [`MessageScroller`] and its parts.
@@ -173,14 +175,17 @@ fn jump_control(
         let content = if let Some(render) = props.render_jump.get() {
             render.render(label.clone(), label.clone()).into_element()
         } else {
-            let mut row = view()
-                .app_class(Some(SharedString::from(JUMP_ROW)))
-                .child(pixel_icon_inline(
+            let mut row = view().app_class(Some(SharedString::from(JUMP_ROW)));
+            if Dialect::current().has_pixel() {
+                row = row.child(pixel_icon_inline(
                     "arrow-down",
                     PixelIconSize::Xs,
                     PixelIconTone::Inherit,
-                ))
-                .child(text(label.clone()));
+                ));
+            } else {
+                row = row.child(text("↓").accessibility_elements_hidden(true));
+            }
+            let mut row = row.child(text(label.clone()));
             if count > 0 {
                 row = row.child(
                     text(format!("· {count} new")).app_class(Some(SharedString::from(JUMP_COUNT))),

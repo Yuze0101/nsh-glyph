@@ -8,28 +8,29 @@ use crate::ui::foundation::pixel_icon::{PixelIconSize, PixelIconTone, pixel_icon
 
 const ROOT: &str = "min-h-48 bg-card p-1.5 font-mono text-foreground";
 const ITEM: &str = "group flex min-h-7 w-full cursor-default flex-row items-center gap-1.5 px-2 py-1.5 \
-    font-mono text-xs font-medium text-foreground \
+    font-mono text-[13px] font-medium text-foreground \
     hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground \
     selected:bg-accent selected:text-accent-foreground \
     focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring \
-    disabled:pointer-events-none disabled:opacity-40";
+    disabled:pointer-events-none disabled:bg-muted disabled:text-muted-foreground";
 const CHEVRON: &str = "flex size-4 shrink-0 items-center justify-center \
     group-aria-expanded:rotate-90";
 const CHEVRON_TEXT: &str = "w-3 shrink-0 font-mono text-[11px] font-bold text-muted-foreground";
 const LABEL: &str = "min-w-0 flex-1 truncate";
 const FILE_STATUS_MUTED: &str =
     "w-3 shrink-0 font-mono text-[11px] font-bold text-muted-foreground";
-const FILE_STATUS_MODIFIED: &str = "w-3 shrink-0 font-mono text-[11px] font-bold text-primary";
+const FILE_STATUS_MODIFIED: &str =
+    "w-3 shrink-0 font-mono text-[11px] font-bold text-accent-foreground";
 const FILE_STATUS_DELETED: &str = "w-3 shrink-0 font-mono text-[11px] font-bold text-destructive";
-const FILE_ADDED: &str = "shrink-0 font-mono text-[10px] tabular-nums text-primary";
-const FILE_REMOVED: &str = "shrink-0 font-mono text-[10px] tabular-nums text-destructive";
-const FILE_REVIEWED: &str = "shrink-0 font-mono text-[10px] font-bold text-primary";
-const FILE_UNREVIEWED: &str = "shrink-0 font-mono text-[10px] font-bold text-muted-foreground";
-const FILE_MUTED: &str = "opacity-50";
+const FILE_ADDED: &str = "shrink-0 font-mono text-[11px] tabular-nums text-accent-foreground";
+const FILE_REMOVED: &str = "shrink-0 font-mono text-[11px] tabular-nums text-destructive";
+const FILE_REVIEWED: &str = "shrink-0 font-mono text-[11px] font-bold text-accent-foreground";
+const FILE_UNREVIEWED: &str = "shrink-0 font-mono text-[11px] font-bold text-muted-foreground";
+const FILE_MUTED: &str = "text-muted-foreground";
 const FILE_ERROR: &str =
-    "min-w-0 max-w-[45%] truncate font-mono text-[10px] font-bold text-destructive";
-const FILE_LOADING: &str = "shrink-0 font-mono text-[10px] text-muted-foreground";
-const EMPTY_TEXT: &str = "flex min-h-16 items-center justify-center px-3 font-mono text-xs \
+    "min-w-0 max-w-[45%] truncate font-mono text-[11px] font-bold text-destructive";
+const FILE_LOADING: &str = "shrink-0 font-mono text-[11px] text-muted-foreground";
+const EMPTY_TEXT: &str = "flex min-h-16 items-center justify-center px-3 font-mono text-[13px] \
     text-muted-foreground";
 
 /// The git-style change status of a file row.

@@ -5,7 +5,6 @@ use nsh_core::KeyCapture;
 use nsh_core::keymap::Modifiers;
 use nsh_core::prelude::*;
 
-use crate::cn::cn;
 use crate::ui::button::{ButtonSize, ButtonVariant, button};
 use crate::ui::foundation::dialect::Dialect;
 use crate::ui::foundation::motion::{Blink, motion_active};
@@ -13,18 +12,19 @@ use crate::ui::kbd::kbd;
 
 const ROOT: &str = "flex w-full min-w-0 flex-col gap-1 border-b border-border py-1.5 \
     font-mono text-foreground";
-const ROOT_OFF: &str = "opacity-40";
+const ROOT_OFF: &str = "flex w-full min-w-0 flex-col gap-1 border-b border-border py-1.5 \
+    font-mono text-muted-foreground";
 const ROW: &str = "flex min-w-0 flex-row flex-wrap items-center gap-2";
-const ACTION: &str = "min-w-0 flex-1 truncate font-mono text-xs font-bold text-foreground";
+const ACTION: &str = "min-w-0 flex-1 truncate font-mono text-[13px] font-bold text-foreground";
 const COMBO: &str = "inline-flex shrink-0 flex-row flex-wrap items-center gap-1";
 const UNASSIGNED: &str = "shrink-0 font-mono text-[11px] text-muted-foreground";
 const ACTIONS: &str = "inline-flex shrink-0 flex-row items-center gap-1";
 const RECORD_BOX: &str = "flex h-8 min-w-[200px] flex-1 cursor-text flex-row items-center gap-2 \
-    border border-input bg-card px-2 font-mono text-xs text-foreground \
-    focus-visible:border-primary focus-visible:outline-none focus-visible:ring-1 \
+    border border-input bg-card px-2 font-mono text-[13px] text-foreground \
+    focus-visible:border-primary focus-visible:outline-none focus-visible:ring-2 \
     focus-visible:ring-ring";
-const WAIT: &str = "inline-flex shrink-0 flex-row items-center gap-1.5 font-mono text-xs \
-    font-bold text-primary";
+const WAIT: &str = "inline-flex shrink-0 flex-row items-center gap-1.5 font-mono text-[13px] \
+    font-bold text-accent-foreground";
 const PULSE: &str = "size-1.5 shrink-0 bg-primary";
 const PULSE_OFF: &str = "size-1.5 shrink-0 bg-transparent";
 const CONFLICT: &str = "min-w-0 font-mono text-[11px] font-bold text-destructive";
@@ -580,11 +580,11 @@ pub fn ShortcutRecorder(
                 row = row.child(combo_row).child(actions);
             }
             let mut root = view()
-                .app_class(Some(if disabled {
-                    cn([ROOT, ROOT_OFF])
+                .app_class(Some(SharedString::from(if disabled {
+                    ROOT_OFF
                 } else {
-                    SharedString::from(ROOT)
-                }))
+                    ROOT
+                })))
                 .child(row);
             if let Some(message) = invalid.get() {
                 root = root.child(
@@ -599,7 +599,7 @@ pub fn ShortcutRecorder(
             } else if disabled {
                 root = root.child(
                     text(format!(
-                        "[!] {}",
+                        "[i] {}",
                         props
                             .disabled_reason
                             .get()
@@ -624,6 +624,7 @@ pub(crate) fn register(registry: &mut Registry) {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::cn::cn;
 
     #[test]
     fn every_class_is_known_to_nsh() {

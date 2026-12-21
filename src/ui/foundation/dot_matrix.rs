@@ -6,7 +6,7 @@ use crate::cn::cn;
 use crate::ui::foundation::dialect::Dialect;
 
 const BASE: &str = "inline-flex flex-col border border-border bg-card p-2 \
-    font-mono text-[10px] leading-none text-foreground";
+    font-mono text-[11px] leading-none text-foreground";
 const ROW: &str = "flex flex-row";
 const CELL: &str = "w-[7px] text-center";
 const BRAILLE_ROW: &str = "whitespace-nowrap font-mono text-xs leading-none tracking-normal";
@@ -48,7 +48,7 @@ impl DotMatrixTone {
     fn text_class(self) -> &'static str {
         match self {
             DotMatrixTone::Default => "text-foreground",
-            DotMatrixTone::Accent => "text-primary",
+            DotMatrixTone::Accent => "text-accent-foreground",
             DotMatrixTone::Danger => "text-destructive",
             DotMatrixTone::Muted => "text-muted-foreground",
         }

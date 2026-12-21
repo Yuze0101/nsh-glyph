@@ -51,37 +51,65 @@ pub fn Stepper(props: StepperProps, _cx: Scope<NoEvent>) -> impl IntoElement {
             let last = steps.len().saturating_sub(1);
             let mut content = view().app_class(Some(SharedString::from(root_classes(orientation))));
             for (index, label) in steps.into_iter().enumerate() {
-                let (icon_name, icon_tone) = if index < current {
-                    ("check", PixelIconTone::Primary)
+                let active = index <= current;
+                let icon_name = if index < current {
+                    "check"
                 } else if index == current {
-                    ("arrow-right", PixelIconTone::Primary)
+                    "arrow-right"
                 } else {
-                    ("circle", PixelIconTone::Muted)
+                    "circle"
                 };
-                let color = if index <= current {
+                let icon_tone = if active {
+                    PixelIconTone::Inherit
+                } else {
+                    PixelIconTone::Muted
+                };
+                let color = if active {
                     "text-foreground"
                 } else {
                     "text-muted-foreground"
                 };
-                content = content.child(
-                    view()
-                        .flex_row()
-                        .items_center()
-                        .gap_2()
-                        .label(format!("Step {}: {label}", index + 1))
-                        .child(pixel_icon_inline(icon_name, PixelIconSize::Sm, icon_tone))
-                        .child(
-                            text(label).app_class(Some(cn(["font-mono text-xs font-bold", color]))),
-                        ),
-                );
-                if index < last {
+                let step_label = format!("Step {}: {label}", index + 1);
+                let icon = view()
+                    .when(active, |view| {
+                        view.app_class(Some(SharedString::from("text-accent-foreground")))
+                    })
+                    .child(pixel_icon_inline(icon_name, PixelIconSize::Sm, icon_tone));
+                let label_el =
+                    text(label).app_class(Some(cn(["font-mono text-[13px] font-bold", color])));
+                if orientation == StepperOrientation::Vertical {
+                    let mut column = view()
+                        .app_class(Some(SharedString::from(
+                            "flex w-4 shrink-0 flex-col items-center",
+                        )))
+                        .child(icon);
+                    if index < last {
+                        column = column.child(
+                            text("│").text_color(move || nsh_base::theme().muted_foreground),
+                        );
+                    }
                     content = content.child(
-                        text(match orientation {
-                            StepperOrientation::Horizontal => "───",
-                            StepperOrientation::Vertical => "│",
-                        })
-                        .text_color(move || nsh_base::theme().muted_foreground),
+                        view()
+                            .app_class(Some(SharedString::from("flex flex-row items-start gap-2")))
+                            .label(step_label)
+                            .child(column)
+                            .child(label_el),
                     );
+                } else {
+                    content = content.child(
+                        view()
+                            .flex_row()
+                            .items_center()
+                            .gap_2()
+                            .label(step_label)
+                            .child(icon)
+                            .child(label_el),
+                    );
+                    if index < last {
+                        content = content.child(
+                            text("───").text_color(move || nsh_base::theme().muted_foreground),
+                        );
+                    }
                 }
             }
             content.into_element()
@@ -106,7 +134,10 @@ mod tests {
             root_classes(StepperOrientation::Vertical),
             "text-foreground",
             "text-muted-foreground",
-            "font-mono text-xs font-bold",
+            "text-accent-foreground",
+            "font-mono text-[13px] font-bold",
+            "flex w-4 shrink-0 flex-col items-center",
+            "flex flex-row items-start gap-2",
         ]);
         let unknown = crate::cn::unknown_classes(&all);
         assert!(unknown.is_empty(), "classes NSH does not know: {unknown:?}");

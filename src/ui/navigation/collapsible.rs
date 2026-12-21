@@ -10,11 +10,11 @@ use crate::cn::cn;
 
 const ROOT: &str = "flex flex-col";
 const TRIGGER: &str = "flex flex-row cursor-pointer items-center justify-between gap-3 \
-    border-b-2 border-border bg-background py-3 text-left font-mono text-xs font-bold \
+    border-b border-border bg-background py-3 text-left font-mono text-[13px] font-bold \
     text-foreground hover:bg-secondary hover:text-foreground \
     focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring \
-    disabled:pointer-events-none disabled:opacity-40";
-const CONTENT: &str = "overflow-hidden text-sm";
+    disabled:pointer-events-none disabled:bg-muted disabled:text-muted-foreground";
+const CONTENT: &str = "overflow-hidden font-mono text-[13px]";
 const INNER: &str = "pb-3";
 
 #[derive(Clone)]
@@ -106,7 +106,14 @@ pub fn CollapsibleTrigger(props: CollapsibleTriggerProps, _cx: Scope<NoEvent>) -
                 .gap_2()
                 .child(dynamic(move || {
                     if open.get() {
-                        pixel_icon_inline("chevron-down", PixelIconSize::Sm, PixelIconTone::Primary)
+                        view()
+                            .app_class(Some(SharedString::from("text-accent-foreground")))
+                            .child(pixel_icon_inline(
+                                "chevron-down",
+                                PixelIconSize::Sm,
+                                PixelIconTone::Inherit,
+                            ))
+                            .into_element()
                     } else {
                         pixel_icon_inline("chevron-right", PixelIconSize::Sm, PixelIconTone::Muted)
                     }
@@ -163,7 +170,7 @@ mod tests {
 
     #[test]
     fn every_class_is_known_to_nsh() {
-        let all = format!("{ROOT} {TRIGGER} {CONTENT} {INNER}");
+        let all = format!("{ROOT} {TRIGGER} {CONTENT} {INNER} text-accent-foreground");
         let unknown = crate::cn::unknown_classes(&all);
         assert!(unknown.is_empty(), "classes NSH does not know: {unknown:?}");
     }

@@ -10,12 +10,12 @@ use crate::ui::button::{ButtonSize, ButtonVariant, button};
 use crate::ui::foundation::motion::{FRAME_INTERVAL, motion_active};
 
 const ROOT: &str = "flex w-full flex-row flex-wrap items-center gap-2 rounded-none \
-    border-l-2 border-l-primary bg-card px-3 py-2 font-mono text-xs text-foreground";
+    border-l-2 border-l-primary bg-card px-3 py-2 font-mono text-[13px] text-foreground";
 const COMPACT: &str = "py-1";
 const RECOVERED: &str = "border-primary";
-const DOT: &str = "shrink-0 font-mono text-xs font-bold text-muted-foreground";
-const PRIMARY: &str = "shrink-0 font-mono text-xs font-bold text-primary";
-const ERROR: &str = "shrink-0 font-mono text-xs font-bold text-destructive";
+const DOT: &str = "shrink-0 font-mono text-[13px] font-bold text-muted-foreground";
+const PRIMARY: &str = "shrink-0 font-mono text-[13px] font-bold text-accent-foreground";
+const ERROR: &str = "shrink-0 font-mono text-[13px] font-bold text-destructive";
 const MESSAGE: &str = "min-w-0 flex-1 truncate font-mono text-[13px] text-foreground";
 const NOTE: &str = "min-w-0 font-mono text-[13px] text-muted-foreground";
 const ACTIONS: &str = "ml-auto flex shrink-0 flex-row flex-wrap items-center gap-2";

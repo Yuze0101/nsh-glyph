@@ -8,20 +8,22 @@ use nsh_core::{Checked, LiveRegion};
 use crate::ui::foundation::dialect::Dialect;
 use crate::ui::foundation::pixel_icon::{PixelIconSize, PixelIconTone, pixel_icon_inline};
 
-const ROOT: &str = "flex w-full min-w-0 flex-col gap-1 bg-background font-mono text-foreground";
+const ROOT: &str = "flex w-full min-w-0 flex-col gap-1 bg-background px-3 py-2 \
+    font-mono text-foreground";
 const ROW: &str = "flex min-w-0 flex-row flex-wrap items-center gap-1.5";
 const SEARCH_WRAP: &str = "relative flex min-w-[170px] flex-1 flex-row items-center";
 const SEARCH_ICON: &str = "pointer-events-none absolute left-2 z-10 flex items-center";
 const INPUT: &str = "h-8 w-full min-w-0 border border-input bg-card px-2 pl-7 font-mono \
-    text-xs text-foreground outline-none placeholder:text-muted-foreground \
-    focus-visible:border-primary focus-visible:ring-1 focus-visible:ring-ring";
+    text-[13px] text-foreground outline-none placeholder:text-muted-foreground \
+    focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-ring";
 const COUNT: &str = "shrink-0 font-mono text-[11px] tabular-nums text-muted-foreground";
 const COUNT_EMPTY: &str = "shrink-0 font-mono text-[11px] font-bold tabular-nums \
     text-destructive";
 const ACTION: &str = "inline-flex h-8 shrink-0 cursor-pointer flex-row items-center gap-1.5 \
     border border-border bg-card px-2 font-mono text-[11px] font-bold text-foreground \
     hover:border-foreground hover:bg-secondary hover:text-foreground focus-visible:outline-none \
-    focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-40";
+    focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:border-border \
+    disabled:bg-muted disabled:text-muted-foreground";
 const ACTION_ON: &str = "inline-flex h-8 shrink-0 cursor-pointer flex-row items-center gap-1.5 \
     border border-foreground bg-foreground px-2 font-mono text-[11px] font-bold \
     text-background hover:border-primary hover:bg-primary hover:text-primary-foreground \
@@ -32,7 +34,7 @@ const FILTER_TRIGGER: &str = "inline-flex h-8 shrink-0 cursor-pointer flex-row i
     focus-visible:ring-2 focus-visible:ring-ring";
 const MENU_POPUP: &str = "border border-border bg-popover font-mono text-popover-foreground";
 const MENU_ITEM: &str = "flex w-full cursor-default flex-row items-center gap-2 px-2 py-1.5 \
-    font-mono text-xs font-bold hover:bg-accent hover:text-accent-foreground \
+    font-mono text-[13px] font-bold hover:bg-accent hover:text-accent-foreground \
     focus:bg-accent focus:text-accent-foreground";
 const ACTIONS: &str = "ml-auto flex shrink-0 flex-row items-center gap-1.5";
 const HIDE_WIDE: &str = "hidden sm:flex";

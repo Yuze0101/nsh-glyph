@@ -18,32 +18,33 @@ const PURPOSE: &str = "font-mono text-[13px] leading-relaxed text-muted-foregrou
 const SEARCH_WRAP: &str = "relative flex w-full min-w-0 flex-row items-center";
 const SEARCH_ICON: &str = "pointer-events-none absolute left-2 z-10 flex items-center";
 const SEARCH_INPUT: &str = "h-8 w-full min-w-0 border border-input bg-card px-2 pl-7 pr-8 \
-    font-mono text-xs text-foreground outline-none placeholder:text-muted-foreground \
-    focus-visible:border-primary focus-visible:ring-1 focus-visible:ring-ring";
+    font-mono text-[13px] text-foreground outline-none placeholder:text-muted-foreground \
+    focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-ring";
 const SEARCH_CLEAR: &str = "absolute right-1 z-10 flex size-6 cursor-pointer items-center \
     justify-center border-0 bg-transparent text-muted-foreground hover:text-foreground \
     focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
 const GROUPS: &str = "flex min-w-0 flex-col gap-4";
 const GROUP: &str = "flex min-w-0 flex-col";
-const GROUP_TITLE: &str = "pb-1 font-mono text-[11px] font-bold tracking-[0.12em] \
+const GROUP_TITLE: &str = "pb-1 font-mono text-[11px] font-bold uppercase tracking-[0.12em] \
     text-muted-foreground";
 const ROWS: &str = "flex min-w-0 flex-col";
 const ROW: &str = "flex min-w-0 flex-col gap-2 border-b border-border py-2.5 \
     last:border-b-0 sm:flex-row sm:items-center sm:justify-between sm:gap-4";
-const ROW_OFF: &str = "opacity-40";
+const ROW_OFF: &str = "text-muted-foreground";
 const LEFT: &str = "flex min-w-0 flex-1 flex-col gap-0.5";
 const LABEL: &str = "min-w-0 font-mono text-[13px] leading-snug text-foreground";
+const LABEL_OFF: &str = "min-w-0 font-mono text-[13px] leading-snug text-muted-foreground";
 const DESCRIPTION: &str = "min-w-0 max-h-10 overflow-hidden font-mono text-[13px] leading-snug \
     text-muted-foreground";
 const REASON: &str = "min-w-0 font-mono text-[11px] text-muted-foreground";
 const ERROR: &str = "min-w-0 font-mono text-[11px] font-bold text-destructive";
-const SAVING: &str = "min-w-0 font-mono text-[11px] text-muted-foreground";
+const SAVING: &str = "min-w-0 font-mono text-[11px] text-accent-foreground";
 const CONTROL: &str = "flex shrink-0 flex-row flex-wrap items-center gap-2 sm:justify-end";
 const VALUE: &str = "font-mono text-[11px] tabular-nums text-muted-foreground";
 const LINK: &str = "inline-flex h-6 shrink-0 cursor-pointer flex-row items-center gap-1 \
-    border-0 bg-transparent px-1 font-mono text-[11px] font-bold text-primary \
+    border-0 bg-transparent px-1 font-mono text-[11px] font-bold text-accent-foreground \
     hover:text-foreground focus-visible:outline-none focus-visible:ring-2 \
-    focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-40";
+    focus-visible:ring-ring disabled:pointer-events-none disabled:text-muted-foreground";
 const EMPTY: &str = "flex min-w-0 flex-row flex-wrap items-center gap-2 border-t border-border \
     px-1 py-3 font-mono text-[13px] text-muted-foreground";
 
@@ -172,7 +173,7 @@ pub struct SettingsRow {
     /// The right-hand control.
     #[prop(default)]
     pub control: SettingsControl,
-    /// Disables the control and dims the row to 40%.
+    /// Disables the control and mutes the row.
     #[prop(default)]
     pub disabled: bool,
     /// Why the row is disabled.
@@ -481,15 +482,22 @@ fn row_view(
         .role(AccessibilityRole::Group)
         .label(row.label.clone())
         .app_class(Some(cn([ROW, if disabled { ROW_OFF } else { "" }])));
-    let mut left = view()
-        .app_class(Some(SharedString::from(LEFT)))
-        .child(text(row.label.clone()).app_class(Some(SharedString::from(LABEL))));
+    let mut left =
+        view()
+            .app_class(Some(SharedString::from(LEFT)))
+            .child(
+                text(row.label.clone()).app_class(Some(SharedString::from(if disabled {
+                    LABEL_OFF
+                } else {
+                    LABEL
+                }))),
+            );
     if let Some(description) = row.description.clone() {
         left = left.child(text(description).app_class(Some(SharedString::from(DESCRIPTION))));
     }
     if let Some(reason) = row.disabled_reason.clone() {
         left = left.child(
-            text(format!("Disabled · {reason}")).app_class(Some(SharedString::from(REASON))),
+            text(format!("[i] Disabled · {reason}")).app_class(Some(SharedString::from(REASON))),
         );
     }
     if row.saving {
@@ -707,6 +715,7 @@ mod tests {
             ROW_OFF,
             LEFT,
             LABEL,
+            LABEL_OFF,
             DESCRIPTION,
             REASON,
             ERROR,

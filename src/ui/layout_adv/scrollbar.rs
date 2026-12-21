@@ -4,10 +4,10 @@ use nsh_base::{ScrollbarMode, ScrollbarMotion, ScrollbarTarget, scrollbar as bas
 use nsh_core::geometry::Axis;
 use nsh_core::prelude::*;
 
-const VERTICAL_TRACK: &str = "absolute inset-y-0 right-0 w-4 p-0.5";
-const HORIZONTAL_TRACK: &str = "absolute inset-x-0 bottom-0 h-4 p-0.5";
-const VERTICAL_THUMB: &str = "w-full bg-foreground";
-const HORIZONTAL_THUMB: &str = "h-full bg-foreground";
+const VERTICAL_TRACK: &str = "absolute inset-y-0 right-0 w-1.5 bg-transparent p-px";
+const HORIZONTAL_TRACK: &str = "absolute inset-x-0 bottom-0 h-1.5 bg-transparent p-px";
+const VERTICAL_THUMB: &str = "w-full rounded-none bg-foreground";
+const HORIZONTAL_THUMB: &str = "h-full rounded-none bg-foreground";
 
 /// The direction of a [`Scrollbar`].
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, PropEnum)]

@@ -17,21 +17,21 @@ const ITEM_TERMINAL: &str = "relative flex min-h-12 w-full min-w-0 flex-row item
     border-l-2 border-l-transparent bg-secondary px-2 py-1.5 focus-within:border-l-primary";
 const ITEM_ACTIVE: &str = "border-l-primary";
 const ITEM_REJECTED: &str = "border-l-destructive";
-const ITEM_OFF: &str = "opacity-60";
-const THUMB: &str = "flex size-10 shrink-0 items-center justify-center border border-border \
-    bg-secondary font-mono text-[10px] font-bold text-secondary-foreground";
-const THUMB_TERMINAL: &str = "flex h-8 w-20 shrink-0 items-center justify-center border \
-    border-border bg-secondary font-mono text-[10px] font-bold text-secondary-foreground";
+const ITEM_OFF: &str = "bg-muted text-muted-foreground";
+const THUMB: &str = "flex size-10 shrink-0 items-center justify-center bg-background \
+    font-mono text-[11px] font-bold text-secondary-foreground";
+const THUMB_TERMINAL: &str = "flex h-8 w-20 shrink-0 items-center justify-center \
+    bg-background font-mono text-[11px] font-bold text-secondary-foreground";
 const CONTENT: &str = "flex min-w-0 flex-1 flex-col gap-0.5";
-const NAME: &str = "min-w-0 truncate font-mono text-xs font-bold text-foreground";
+const NAME: &str = "min-w-0 truncate font-mono text-[13px] font-bold text-foreground";
 const META: &str = "truncate font-mono text-[11px] tabular-nums text-muted-foreground";
-const WARN: &str = "font-mono text-[10px] font-bold text-destructive";
-const DETAIL: &str = "font-mono text-[10px] tabular-nums text-primary";
+const WARN: &str = "font-mono text-[11px] font-bold text-destructive";
+const DETAIL: &str = "font-mono text-[11px] tabular-nums text-accent-foreground";
 const REMOVE: &str = "flex size-6 shrink-0 cursor-pointer items-center justify-center \
     border-0 bg-transparent font-mono text-sm text-muted-foreground \
     hover:bg-secondary hover:text-foreground \
     focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring \
-    disabled:pointer-events-none disabled:opacity-40";
+    disabled:pointer-events-none disabled:bg-transparent disabled:text-muted-foreground";
 const FOOTER: &str = "flex min-w-0 flex-row flex-wrap items-center gap-2";
 const ADD: &str = "min-w-0";
 const HINT: &str = "font-mono text-[11px] tabular-nums text-muted-foreground";
@@ -245,7 +245,7 @@ pub fn AttachmentStrip(
                 item.state == AttachmentItemState::Rejected || item.size_bytes > max_bytes
             });
 
-            let mut body = view().app_class(Some(SharedString::from(ROOT)));
+            let mut body = view();
             if items.is_empty() && !adding {
                 let empty = props
                     .empty_label

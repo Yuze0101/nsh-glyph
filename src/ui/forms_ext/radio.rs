@@ -10,7 +10,9 @@ use crate::ui::foundation::matrix::{BLOOM_TICKS, LedTone, pixel_well_3x3, radio_
 use crate::ui::foundation::motion::{TickRun, motion_active};
 
 const RADIO: &str = "flex cursor-pointer flex-row items-center gap-2.5 border-0 bg-transparent p-0 \
-    font-mono text-sm font-bold text-foreground disabled:opacity-40";
+    font-mono text-[13px] font-medium text-foreground \
+    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring \
+    disabled:pointer-events-none disabled:text-muted-foreground";
 const MARK: &str =
     "flex size-5 shrink-0 items-center justify-center border border-input bg-secondary";
 const MARK_LIT: &str =

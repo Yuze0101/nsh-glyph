@@ -25,7 +25,7 @@ const MONTHS: [&str; 12] = [
 ];
 const WEEKDAYS: [&str; 7] = ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"];
 
-const ROOT: &str = "flex w-fit min-w-0 flex-col gap-3 border border-border bg-card p-3 \
+const ROOT: &str = "flex w-fit min-w-0 flex-col gap-3 p-3 \
     font-mono text-foreground";
 const HEADER: &str = "flex h-8 w-full items-center justify-center";
 const BODY: &str = "relative flex w-full flex-col gap-4";
@@ -34,12 +34,13 @@ const ROW: &str = "mt-2 w-full";
 const NAV: &str = "inline-flex size-8 shrink-0 cursor-pointer select-none items-center \
     justify-center rounded-none p-0 text-foreground \
     hover:bg-accent hover:text-accent-foreground focus-visible:z-10 focus-visible:outline-none \
-    focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50";
-const CAPTION: &str = "px-1 font-mono text-xs font-bold";
+    focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none \
+    disabled:bg-muted disabled:text-muted-foreground";
+const CAPTION: &str = "px-1 font-mono text-[13px] font-bold";
 const WEEKDAY: &str = "min-w-0 flex-1 py-1 text-center font-mono text-[11px] font-normal \
-    text-muted-foreground select-none";
+    uppercase tracking-[0.12em] text-muted-foreground select-none";
 const DAY: &str = "inline-flex aspect-square w-full min-w-8 shrink-0 items-center \
-    justify-center font-mono text-xs font-bold leading-none outline-none \
+    justify-center font-mono text-[13px] font-bold leading-none outline-none \
     group-hover:bg-accent group-hover:text-accent-foreground \
     group-selected:bg-primary group-selected:text-primary-foreground \
     group-data-range-start:bg-primary group-data-range-start:text-primary-foreground \
@@ -50,10 +51,11 @@ const DAY: &str = "inline-flex aspect-square w-full min-w-8 shrink-0 items-cente
     group-data-range-preview-middle:bg-accent group-data-range-preview-middle:text-accent-foreground \
     focus-visible:z-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
 const PICKER: &str = "inline-flex h-8 w-full items-center justify-center gap-2 rounded-none \
-    px-2 font-mono text-xs font-bold text-foreground \
+    px-2 font-mono text-[13px] font-bold text-foreground \
     hover:bg-accent hover:text-accent-foreground focus-visible:outline-none \
     focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none \
-    disabled:opacity-50 group-selected:bg-primary group-selected:text-primary-foreground";
+    disabled:bg-muted disabled:text-muted-foreground group-selected:bg-primary \
+    group-selected:text-primary-foreground";
 
 /// What a press picks.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, PropEnum)]
@@ -121,7 +123,7 @@ pub(crate) fn item_classes(show_outside_days: bool) -> SharedString {
     cn([
         "group relative flex items-center justify-center p-0 text-center select-none \
          first:mr-auto last:ml-auto \
-         disabled:text-muted-foreground disabled:opacity-50 \
+         disabled:text-muted-foreground \
          data-range-start:bg-accent data-range-start:text-accent-foreground \
          data-range-middle:bg-accent data-range-middle:text-accent-foreground \
          data-range-end:bg-accent data-range-end:text-accent-foreground \

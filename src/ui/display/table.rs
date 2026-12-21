@@ -9,12 +9,13 @@ const TABLE: &str = "flex w-full flex-col overflow-hidden rounded-none border \
     border-border bg-card font-mono text-foreground";
 const HEADER: &str = "border-b border-border bg-muted text-muted-foreground";
 const BODY: &str = "flex flex-col";
-const FOOTER: &str = "border-t border-border bg-muted/50";
-const ROW: &str = "flex flex-row border-b border-border hover:bg-muted/50 hover:text-foreground";
-const ROW_SELECTED: &str = "bg-accent text-accent-foreground";
+const FOOTER: &str = "border-t border-border bg-secondary";
+const ROW: &str = "flex flex-row border-b border-l-2 border-l-transparent border-border \
+    hover:bg-secondary hover:text-foreground";
+const ROW_SELECTED: &str = "border-l-2 border-l-primary bg-secondary text-foreground";
 const HEAD: &str = "flex-1 items-center justify-start border-r border-border px-3 py-2 \
     text-[11px] font-bold";
-const CELL: &str = "flex-1 items-center justify-start border-r border-border px-3 py-2 text-xs";
+const CELL: &str = "flex-1 items-center justify-start border-r border-border px-3 py-2 text-[13px]";
 const CAPTION: &str = "border-t border-border px-3 py-2 text-[11px] text-muted-foreground";
 
 /// Props for [`Table`].
@@ -36,7 +37,7 @@ pub struct TablePartProps {
 /// Props for [`TableRow`].
 #[derive(Debug, Clone, PartialEq, Props)]
 pub struct TableRowProps {
-    /// Selected rows use the muted fill.
+    /// Selected rows use the secondary fill and a left rule.
     #[prop(default)]
     pub selected: Prop<bool>,
     /// The row's cells.
