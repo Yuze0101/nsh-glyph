@@ -105,8 +105,8 @@ const TERMINAL_ICON_GLYPHS: &[(&str, &str)] = &[
     ("screenshot", "▣"),
     ("search", "/"),
     ("send", "→"),
-    ("settings", "*"),
-    ("settings-2", "*"),
+    ("settings", "⚙"),
+    ("settings-2", "⚙"),
     ("share", "↗"),
     ("sliders", "≡"),
     ("sparkles", "✦"),
@@ -448,6 +448,8 @@ mod tests {
             );
         }
         assert_eq!(terminal_icon_glyph("back"), "←");
+        assert_eq!(terminal_icon_glyph("settings"), "⚙");
+        assert_eq!(terminal_icon_glyph("settings-2"), "⚙");
         assert_eq!(
             terminal_icon_glyph("not-a-real-icon-name"),
             TERMINAL_ICON_FALLBACK

@@ -270,7 +270,7 @@ test(
     );
     let content = await pageText();
     expect(content).not.toMatch(braille);
-    for (const glyph of ["H", ">", "/", "~", "▣", "≡", "!", "▸", "☼", "◐", "✓"]) {
+    for (const glyph of ["H", ">", "/", "~", "▣", "≡", "⚙", "!", "▸", "☼", "◐", "✓"]) {
       expect(content).toContain(glyph);
     }
 
