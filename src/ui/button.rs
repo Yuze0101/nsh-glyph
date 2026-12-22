@@ -332,7 +332,18 @@ pub fn Button(props: ButtonProps, cx: Scope<ButtonEvent>) -> impl IntoElement {
         .child(dynamic(move || {
             let loading = props.loading.get();
             let variant = props.variant.get();
-            let content = label.get();
+            let copy = copy_value.get().is_some();
+            let content = if copy && receipt.lit() {
+                Some(
+                    copied_label
+                        .get()
+                        .unwrap_or_else(|| SharedString::from("[OK] Copied")),
+                )
+            } else if copy {
+                Some(label.get().unwrap_or_else(|| SharedString::from("Copy")))
+            } else {
+                label.get()
+            };
             if loading {
                 let spinner = crate::ui::display::spinner().size(SpinnerSize::Sm);
                 return Some(if variant == ButtonVariant::Ascii {
