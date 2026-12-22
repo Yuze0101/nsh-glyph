@@ -29,6 +29,10 @@ test("P1 settings, themes, hints and inserted corrections respond", async () => 
   expect(app.shows("[✓] Current")).toBe(true);
   expect(app.texts().some((value) => value.includes("Monochrome"))).toBe(true);
   expect(app.count("role:radiogroup[Theme]")).toBeGreaterThan(0);
+  expect(app.shows("[✓] 当前")).toBe(true);
+  expect(app.shows("[A] 自动")).toBe(true);
+  expect(app.shows("[i] 不可用 · 未加载主题文件。")).toBe(true);
+  expect(app.count("role:radiogroup[主题]")).toBeGreaterThan(0);
 
   await openComponent(app, "hint note", "Non-blocking hint");
   await app.press("Understood");

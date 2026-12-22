@@ -1490,6 +1490,47 @@ export function ThemeSwatchesDemo() {
         </View>
         <Mono>{`${swatchLog()} · preview ${swatchPreview() ?? "none"} · scheme ${colorScheme()}`}</Mono>
       </Section>
+      <Section title="Localized labels" note="labels + paletteLabel overrides">
+        <View class="w-full max-w-[260px]">
+          <ThemeSwatches
+            themes={[
+              {
+                id: "auto",
+                name: "自动",
+                description: "跟随系统外观。",
+                palette: "auto",
+                paletteLabel: "跟随系统明暗",
+              },
+              {
+                id: "ascii-light",
+                name: "ASCII 浅色",
+                description: "纸面与碳黑，配信号橙。",
+                palette: "asciiLight",
+                paletteLabel: "ASCII 浅色",
+                badge: "默认",
+              },
+              {
+                id: "monochrome",
+                name: "单色",
+                description: "仅黑白灰。",
+                palette: "monochromeLight",
+                paletteLabel: "单色浅色",
+                disabled: true,
+                disabledReason: "未加载主题文件。",
+              },
+            ]}
+            value="ascii-light"
+            labels={{
+              current: "[✓] 当前",
+              auto: "[A] 自动",
+              unavailable: "[i] 不可用",
+              group: "主题",
+              currentSpoken: "当前主题",
+              unavailableSpoken: "不可用",
+            }}
+          />
+        </View>
+      </Section>
       <View class="w-full flex-col gap-4 md:flex-row">
         <Cell label="Narrow" note="Cards wrap to one column">
           <View class="w-full max-w-[260px]">

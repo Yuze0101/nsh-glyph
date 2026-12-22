@@ -148,7 +148,7 @@ pub use step_group::{
 };
 pub use theme_swatches::{
     ThemeOption, ThemePalette, ThemeSwatches, ThemeSwatchesElement, ThemeSwatchesEvent,
-    ThemeSwatchesProps,
+    ThemeSwatchesLabels, ThemeSwatchesProps,
 };
 pub use view_toolbar::{
     ViewFilter, ViewToolbar, ViewToolbarElement, ViewToolbarEvent, ViewToolbarProps,

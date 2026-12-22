@@ -8876,6 +8876,12 @@ export const apiByComponent: Record<string, ApiProp[]> = {
       "event": false
     },
     {
+      "name": "labels",
+      "type": "ThemeSwatchesLabels",
+      "doc": "Optional localized copy and accessibility labels.",
+      "event": false
+    },
+    {
       "name": "onPreview",
       "type": "(event: { id: string | null }) => void",
       "doc": "Hovering or focusing a card previews it; `None` clears the preview. The selection does not change until `Select`.",

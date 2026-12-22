@@ -99,7 +99,7 @@ by the terminal painter rather than imitated.
 | `FindBar` | match count, previous/next, `Aa`/`.*`, error, close | same count and text buttons, `n`/`p` keys and inline error suggestion |
 | `AnchorRail` | right-edge turn ticks, status glyphs, hover labels, jump highlight | hidden in terminal so it never covers text |
 | `SettingsList` | page title, groups, rows with right controls, keyword search, disabled reasons | same text groups, search field, row descriptions, control slots and reasons |
-| `ThemeSwatches` | mini-workbench previews, current `[✓]`, hover preview, Auto, disabled reasons | `[Current]` text marker, theme names/descriptions and palette labels, no color-only cue |
+| `ThemeSwatches` | mini-workbench previews, current `[✓] Current`, hover preview, Auto, disabled reasons | same mini-workbench previews with names/descriptions, `[✓] Current` text marker, Auto/disabled text and optional localized `labels`; no color-only cue |
 | `PermissionCard` | status line, real notification triggers, request/test/disable/settings actions | same `[OK]`/`[!]`/`[~]` status, trigger list, text actions and unsupported reason |
 | `CommandMeta` | description, wrapped command, cwd, duration, background/kill/output actions | `$` command row, tail/middle-truncated cwd, `●`/`[OK]`/`[!]`/`[BG]` marks and text actions |
 
