@@ -42,6 +42,12 @@ const examples: Record<string, string> = {
   onPress={runAudit}
 />
 
+<Button
+  label="Copy path"
+  variant="outline"
+  copyValue="src/components/workspace"
+/>
+
 <Button label="Connect to production workspace" truncate class="w-44" />`,
 
   Stat: `import { Stat, StatGroup } from "nsh-glyph";
@@ -1021,7 +1027,8 @@ import { Button, Composer } from "nsh-glyph";
   ElapsedTimer: `import { ElapsedTimer } from "nsh-glyph";
 
 <ElapsedTimer startedAtMs={startedAt()} running={working()} label="Worked for" />
-<ElapsedTimer elapsedMs={4200} compact />`,
+<ElapsedTimer elapsedMs={4200} compact />
+<ElapsedTimer endsAtMs={expiresAt()} label="Expires in" />`,
   ShimmerLabel: `import { ShimmerLabel } from "nsh-glyph";
 
 <ShimmerLabel

@@ -44,7 +44,7 @@ sections below remain the component-by-component implementation checklist.
 
 | Status | Component | Notes |
 |---|---|---|
-| [x] | `Button` | Default, secondary, outline, ghost, destructive, link and ASCII; optional label truncation |
+| [x] | `Button` | Default, secondary, outline, ghost, destructive, link and ASCII; optional label truncation; `copyValue` copies on press and swaps to a lattice receipt (`[OK] Copied` by default) |
 | [x] | `ButtonGroup` | Joined action groups with collapsed interior borders |
 | [x] | `Toggle` | Pressed state with icon, label, outline and four sizes |
 | [x] | `ToggleGroup` | Single/multiple pressed group with inherited variant and size; segmented single mode, dot/description items, selected-description caption for verbosity switches, disabled reasons and focus-scoped arrow-key roving |
@@ -215,7 +215,7 @@ reusable `WaterfallChart`, `FunnelChart`, `CandlestickChart`, `HeatmapChart` and
 | [x] | `Checklist` | Data-decoupled tasks with ASCII `[x]`/`[~]`/`[ ]`/`[!]` marks, progress meter, notes, folding and blocked rows |
 | [x] | `DecisionCard` | Approval card with risk tone, preview, default-safe options, number/Enter/Esc keys, note, submitting/decided/expired states |
 | [x] | `QuestionForm` | Keyboard single/multiple/yes-no/text questions with progress, read-back, skip/cancel, validation and one answer array |
-| [x] | `ElapsedTimer` | Injectable-clock duration readout with running, paused, timeout, compact and Braille/shade frames |
+| [x] | `ElapsedTimer` | Injectable-clock duration readout with running, paused, timeout, compact and Braille/shade frames; countdown via `endsAtMs`/`remainingMs` with spoken remaining text |
 | [x] | `ShimmerLabel` | Stepped activity label with slowed/reduced motion and success, failed and cancelled states |
 | [x] | `NoticeBanner` | Inline info/success/warning/danger notice with symbol + color, actions, collapsible details and dismissal |
 | [x] | `ErrorState` | Error line with code/tone, redacted details, guarded retry, cooldown, copy receipt, switch/edit actions and recovered state |

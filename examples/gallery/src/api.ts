@@ -317,6 +317,36 @@ export const apiByComponent: Record<string, ApiProp[]> = {
       "event": false
     },
     {
+      "name": "copyValue",
+      "type": "string | null",
+      "doc": "Text copied to the clipboard on press. When set, the button shows the lattice copy receipt and swaps to `copied_label` for the hold.",
+      "event": false
+    },
+    {
+      "name": "copiedLabel",
+      "type": "string | null",
+      "doc": "Visible label during the copy receipt hold; defaults to `[OK] Copied`.",
+      "event": false
+    },
+    {
+      "name": "copiedAccessibilityLabel",
+      "type": "string | null",
+      "doc": "Spoken label during the copy receipt hold; defaults to `Copied`.",
+      "event": false
+    },
+    {
+      "name": "copiedIcon",
+      "type": "string | null",
+      "doc": "Icon during the copy receipt hold; defaults to `check`.",
+      "event": false
+    },
+    {
+      "name": "copyReceiptTicks",
+      "type": "number | null",
+      "doc": "Lattice ticks the copy receipt stays lit; defaults to 36 (1.62 s).",
+      "event": false
+    },
+    {
       "name": "children",
       "type": "JSX.Element",
       "doc": "Additional content after the label.",
@@ -2031,7 +2061,7 @@ export const apiByComponent: Record<string, ApiProp[]> = {
     {
       "name": "disabledReason",
       "type": "string | null",
-      "doc": "Why the composer is disabled, shown as a quiet destructive note.",
+      "doc": "Why the composer is disabled, shown as a quiet muted note.",
       "event": false
     },
     {
@@ -7797,6 +7827,18 @@ export const apiByComponent: Record<string, ApiProp[]> = {
       "name": "timeoutMs",
       "type": "number | null",
       "doc": "Milliseconds after which the readout marks itself timed out.",
+      "event": false
+    },
+    {
+      "name": "endsAtMs",
+      "type": "number | null",
+      "doc": "Wall-clock deadline in milliseconds for a countdown; ticks down on the timer clock and takes precedence over elapsed props.",
+      "event": false
+    },
+    {
+      "name": "remainingMs",
+      "type": "number | null",
+      "doc": "Explicit remaining milliseconds; freezes a countdown when set and overrides `ends_at_ms`.",
       "event": false
     },
     {

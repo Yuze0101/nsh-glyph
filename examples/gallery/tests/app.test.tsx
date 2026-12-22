@@ -27,3 +27,25 @@ test("navigates the component docs and runs live demos", async () => {
   await app.keyboard.press("enter");
   expect(app.texts()).toContain("Month and date selection with dense day cells.");
 });
+
+test("button copy receipt copies, announces, and settles on the lattice clock", async () => {
+  const app = await open("../App.tsx");
+  await app.setViewport(1440, 900);
+  await app.press("All components");
+  await app.press("Filter Actions");
+  await app.press("Open Button");
+  await app.waitFor("id:component-preview");
+
+  await app.press("Copy path");
+  expect(app.clipboard()).toBe("src/components/workspace");
+  expect(app.shows("[OK] Copied")).toBe(true);
+  expect(app.accessibility("role:button[Copied]")).not.toBeNull();
+  await app.wait(2300);
+  expect(app.shows("[OK] Copied")).toBe(false);
+  expect(app.accessibility("role:button[Copy path]")).not.toBeNull();
+
+  await app.press("Copy session");
+  expect(app.clipboard()).toBe("session-42");
+  expect(app.shows("[OK]")).toBe(true);
+  expect(app.accessibility("role:button[Session copied]")).not.toBeNull();
+}, 60000);
