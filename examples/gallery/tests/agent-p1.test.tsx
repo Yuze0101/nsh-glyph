@@ -29,6 +29,10 @@ test("P1 settings, themes, hints and inserted corrections respond", async () => 
   expect(app.shows("[✓] Current")).toBe(true);
   expect(app.texts().some((value) => value.includes("Monochrome"))).toBe(true);
   expect(app.count("role:radiogroup[Theme]")).toBeGreaterThan(0);
+  expect(app.shows("[✓] 当前")).toBe(true);
+  expect(app.shows("[A] 自动")).toBe(true);
+  expect(app.shows("[i] 不可用 · 未加载主题文件。")).toBe(true);
+  expect(app.count("role:radiogroup[主题]")).toBeGreaterThan(0);
 
   await openComponent(app, "hint note", "Non-blocking hint");
   await app.press("Understood");
@@ -44,6 +48,28 @@ test("P1 settings, themes, hints and inserted corrections respond", async () => 
   await openComponent(app, "queue list", "Queued follow-ups");
   await app.press("Withdraw inserted correction 1 >> nth=1");
   await app.waitFor("WITHDRAW / m1");
+}, 60000);
+
+test("ThemeSwatches cards wrap inside a 688px column without overflow", async () => {
+  const app = await open("../App.tsx", { platform: "linux" });
+  await app.setViewport(1440, 1000);
+  await openComponent(app, "theme swatches", "Appearance");
+
+  const box = app.layout("id:theme-swatches-688");
+  const alpha = app.layout("role:radio[Alpha, ASCII light, current]");
+  const beta = app.layout("role:radio[Beta, ASCII dark]");
+  const gamma = app.layout("role:radio[Gamma, Monochrome light]");
+  expect(box).not.toBeNull();
+  expect(alpha).not.toBeNull();
+  expect(beta).not.toBeNull();
+  expect(gamma).not.toBeNull();
+  if (box && alpha && beta && gamma) {
+    for (const card of [alpha, beta, gamma]) {
+      expect(card.x).toBeGreaterThanOrEqual(box.x - 0.5);
+      expect(card.x + card.width).toBeLessThanOrEqual(box.x + box.width + 0.5);
+      expect(card.width).toBeGreaterThanOrEqual(210);
+    }
+  }
 }, 60000);
 
 test("Tabs keep inline, overflow and reorder in children order after a middle insert", async () => {

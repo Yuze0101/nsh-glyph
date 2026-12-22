@@ -8,6 +8,7 @@ use nsh_core::prelude::*;
 use crate::cn::cn;
 
 const ROOT: &str = "flex w-full min-w-0 flex-wrap gap-3 bg-background font-mono text-foreground";
+const ROWS: &str = "flex w-full min-w-0 flex-row flex-wrap gap-3";
 const CARD: &str = "flex min-w-[210px] max-w-[320px] flex-1 flex-col gap-2 border-0 \
     bg-transparent p-0 text-left font-mono text-foreground \
     focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
@@ -80,6 +81,9 @@ pub struct ThemeOption {
     /// Optional short tag shown beside the name.
     #[prop(skip_none)]
     pub badge: Option<SharedString>,
+    /// Spoken palette description overriding the default English palette name.
+    #[prop(skip_none)]
+    pub palette_label: Option<SharedString>,
 }
 
 impl ThemeOption {
@@ -97,6 +101,7 @@ impl ThemeOption {
             disabled: false,
             disabled_reason: None,
             badge: None,
+            palette_label: None,
         }
     }
 
@@ -112,6 +117,97 @@ impl ThemeOption {
         self.disabled_reason = Some(reason.into());
         self
     }
+
+    /// Overrides the spoken palette description for assistive labels.
+    pub fn palette_label(mut self, label: impl Into<SharedString>) -> Self {
+        self.palette_label = Some(label.into());
+        self
+    }
+}
+
+/// Copy and accessibility overrides for [`ThemeSwatches`].
+#[derive(Debug, Clone, Default, PartialEq, JsObject)]
+#[non_exhaustive]
+pub struct ThemeSwatchesLabels {
+    /// Visible current-theme marker; defaults to `[✓] Current`.
+    #[prop(skip_none)]
+    pub current: Option<SharedString>,
+    /// Visible Auto palette badge; defaults to `[A] Auto`.
+    #[prop(skip_none)]
+    pub auto: Option<SharedString>,
+    /// Visible unavailable marker; defaults to `[i] Unavailable`.
+    #[prop(skip_none)]
+    pub unavailable: Option<SharedString>,
+    /// Spoken radiogroup label; defaults to `Theme`.
+    #[prop(skip_none)]
+    pub group: Option<SharedString>,
+    /// Spoken current marker in an option's label; defaults to `current`.
+    #[prop(skip_none)]
+    pub current_spoken: Option<SharedString>,
+    /// Spoken unavailable marker in an option's label; defaults to `unavailable`.
+    #[prop(skip_none)]
+    pub unavailable_spoken: Option<SharedString>,
+}
+
+impl ThemeSwatchesLabels {
+    fn current_text(&self) -> SharedString {
+        self.current
+            .clone()
+            .unwrap_or_else(|| SharedString::from("[✓] Current"))
+    }
+
+    fn auto_text(&self) -> SharedString {
+        self.auto
+            .clone()
+            .unwrap_or_else(|| SharedString::from("[A] Auto"))
+    }
+
+    fn unavailable_text(&self) -> SharedString {
+        self.unavailable
+            .clone()
+            .unwrap_or_else(|| SharedString::from("[i] Unavailable"))
+    }
+
+    fn unavailable_text_with_reason(&self, reason: Option<&str>) -> SharedString {
+        match reason {
+            Some(reason) => SharedString::from(format!("{} · {reason}", self.unavailable_text())),
+            None => self.unavailable_text(),
+        }
+    }
+
+    fn group_text(&self) -> SharedString {
+        self.group
+            .clone()
+            .unwrap_or_else(|| SharedString::from("Theme"))
+    }
+
+    fn current_spoken_text(&self) -> SharedString {
+        self.current_spoken
+            .clone()
+            .unwrap_or_else(|| SharedString::from("current"))
+    }
+
+    fn unavailable_spoken_text(&self) -> SharedString {
+        self.unavailable_spoken
+            .clone()
+            .unwrap_or_else(|| SharedString::from("unavailable"))
+    }
+}
+
+fn palette_description(theme: &ThemeOption) -> SharedString {
+    if let Some(label) = &theme.palette_label {
+        return label.clone();
+    }
+    SharedString::from(match theme.palette {
+        ThemePalette::Auto => "system auto light and dark",
+        ThemePalette::AsciiLight => "ASCII light",
+        ThemePalette::AsciiDark => "ASCII dark",
+        ThemePalette::MonochromeLight => "Monochrome light",
+        ThemePalette::MonochromeDark => "Monochrome dark",
+        ThemePalette::AmberLight => "Amber light",
+        ThemePalette::AmberDark => "Amber dark",
+        ThemePalette::App => "current theme",
+    })
 }
 
 /// Props for [`ThemeSwatches`].
@@ -122,6 +218,9 @@ pub struct ThemeSwatchesProps {
     pub themes: Prop<Vec<ThemeOption>>,
     /// Controlled selected theme id; `None` keeps local selection.
     pub value: Prop<Option<SharedString>>,
+    /// Optional localized copy and accessibility labels.
+    #[prop(default)]
+    pub labels: Prop<ThemeSwatchesLabels>,
 }
 
 /// Events emitted by [`ThemeSwatches`].
@@ -355,15 +454,17 @@ pub fn ThemeSwatches(props: ThemeSwatchesProps, cx: Scope<ThemeSwatchesEvent>) -
         untracked(|| own_value.set(id.clone()));
         cx.emit(ThemeSwatchesEvent::Select(id));
     });
+    let labels = props.labels;
     view()
         .role(AccessibilityRole::Radiogroup)
-        .label("Theme")
+        .label(move || labels.get().group_text())
         .app_class(Some(SharedString::from(ROOT)))
         .child(dynamic(move || {
             refs.borrow_mut().clear();
+            let copy = labels.get();
             let themes = props.themes.get();
             let current = selected.get();
-            let mut row = view().flex_row().flex_wrap().gap_3();
+            let mut row = view().app_class(Some(SharedString::from(ROWS)));
             for theme in themes {
                 let id = theme.id.clone();
                 let disabled = theme.disabled;
@@ -384,20 +485,15 @@ pub fn ThemeSwatches(props: ThemeSwatchesProps, cx: Scope<ThemeSwatchesEvent>) -
                 let id_leave = id.clone();
                 let id_focus = id.clone();
                 let palette = theme.palette;
-                let palette_name = match palette {
-                    ThemePalette::Auto => "system auto light and dark",
-                    ThemePalette::AsciiLight => "ASCII light",
-                    ThemePalette::AsciiDark => "ASCII dark",
-                    ThemePalette::MonochromeLight => "Monochrome light",
-                    ThemePalette::MonochromeDark => "Monochrome dark",
-                    ThemePalette::AmberLight => "Amber light",
-                    ThemePalette::AmberDark => "Amber dark",
-                    ThemePalette::App => "current theme",
-                };
+                let palette_name = palette_description(&theme);
                 let spoken = format!(
                     "{}, {palette_name}{}{}{}",
                     theme.name,
-                    if is_current { ", current" } else { "" },
+                    if is_current {
+                        format!(", {}", copy.current_spoken_text())
+                    } else {
+                        String::new()
+                    },
                     if let Some(desc) = theme.description.as_ref() {
                         format!(", {desc}")
                     } else {
@@ -405,7 +501,8 @@ pub fn ThemeSwatches(props: ThemeSwatchesProps, cx: Scope<ThemeSwatchesEvent>) -
                     },
                     if disabled {
                         format!(
-                            ", unavailable{}",
+                            ", {}{}",
+                            copy.unavailable_spoken_text(),
                             theme
                                 .disabled_reason
                                 .as_ref()
@@ -468,13 +565,15 @@ pub fn ThemeSwatches(props: ThemeSwatchesProps, cx: Scope<ThemeSwatchesEvent>) -
                     }))),
                 );
                 if palette == ThemePalette::Auto {
-                    head = head.child(text("[A] Auto").app_class(Some(SharedString::from(BADGE))));
+                    head = head
+                        .child(text(copy.auto_text()).app_class(Some(SharedString::from(BADGE))));
                 } else if let Some(badge) = theme.badge.clone() {
                     head = head.child(text(badge).app_class(Some(SharedString::from(BADGE))));
                 }
                 if is_current {
-                    head = head
-                        .child(text("[✓] Current").app_class(Some(SharedString::from(CURRENT))));
+                    head = head.child(
+                        text(copy.current_text()).app_class(Some(SharedString::from(CURRENT))),
+                    );
                 }
                 let mut body = card
                     .child(
@@ -495,16 +594,10 @@ pub fn ThemeSwatches(props: ThemeSwatchesProps, cx: Scope<ThemeSwatchesEvent>) -
                         .child(text(description).app_class(Some(SharedString::from(DESCRIPTION))));
                 }
                 if disabled {
-                    if let Some(reason) = theme.disabled_reason.clone() {
-                        body = body.child(
-                            text(format!("[i] Unavailable · {reason}"))
-                                .app_class(Some(SharedString::from(REASON))),
-                        );
-                    } else {
-                        body = body.child(
-                            text("[i] Unavailable").app_class(Some(SharedString::from(REASON))),
-                        );
-                    }
+                    body = body.child(
+                        text(copy.unavailable_text_with_reason(theme.disabled_reason.as_deref()))
+                            .app_class(Some(SharedString::from(REASON))),
+                    );
                 }
                 row = row.child(body);
             }
@@ -535,9 +628,67 @@ mod tests {
     }
 
     #[test]
+    fn default_labels_keep_english_copy() {
+        let labels = ThemeSwatchesLabels::default();
+        assert_eq!(labels.current_text().as_ref(), "[✓] Current");
+        assert_eq!(labels.auto_text().as_ref(), "[A] Auto");
+        assert_eq!(labels.unavailable_text().as_ref(), "[i] Unavailable");
+        assert_eq!(
+            labels.unavailable_text_with_reason(None).as_ref(),
+            "[i] Unavailable"
+        );
+        assert_eq!(
+            labels
+                .unavailable_text_with_reason(Some("No theme file"))
+                .as_ref(),
+            "[i] Unavailable · No theme file"
+        );
+        assert_eq!(labels.group_text().as_ref(), "Theme");
+        assert_eq!(labels.current_spoken_text().as_ref(), "current");
+        assert_eq!(labels.unavailable_spoken_text().as_ref(), "unavailable");
+    }
+
+    #[test]
+    fn label_overrides_replace_visible_and_spoken_copy() {
+        let labels = ThemeSwatchesLabels {
+            current: Some(SharedString::from("[✓] 当前")),
+            auto: Some(SharedString::from("[A] 自动")),
+            unavailable: Some(SharedString::from("[i] 不可用")),
+            group: Some(SharedString::from("主题")),
+            current_spoken: Some(SharedString::from("当前主题")),
+            unavailable_spoken: Some(SharedString::from("不可用")),
+        };
+        assert_eq!(labels.current_text().as_ref(), "[✓] 当前");
+        assert_eq!(labels.auto_text().as_ref(), "[A] 自动");
+        assert_eq!(labels.unavailable_text().as_ref(), "[i] 不可用");
+        assert_eq!(
+            labels
+                .unavailable_text_with_reason(Some("缺少主题文件"))
+                .as_ref(),
+            "[i] 不可用 · 缺少主题文件"
+        );
+        assert_eq!(labels.group_text().as_ref(), "主题");
+        assert_eq!(labels.current_spoken_text().as_ref(), "当前主题");
+        assert_eq!(labels.unavailable_spoken_text().as_ref(), "不可用");
+    }
+
+    #[test]
+    fn option_palette_label_overrides_spoken_palette_description() {
+        let default = ThemeOption::new("ascii", "ASCII", ThemePalette::AsciiLight);
+        assert_eq!(palette_description(&default).as_ref(), "ASCII light");
+        let localized = default.palette_label("ASCII 浅色");
+        assert_eq!(palette_description(&localized).as_ref(), "ASCII 浅色");
+        assert_eq!(
+            palette_description(&ThemeOption::new("auto", "Auto", ThemePalette::Auto)).as_ref(),
+            "system auto light and dark"
+        );
+    }
+
+    #[test]
     fn every_class_is_known_to_nsh() {
         let all = cn([
             ROOT,
+            ROWS,
             CARD,
             CARD_OFF,
             THUMB,
