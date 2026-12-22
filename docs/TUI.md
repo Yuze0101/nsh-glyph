@@ -4,8 +4,12 @@ NSH's terminal backend (`nsh run --target tui`, `nsh-platform-tui`) renders
 the same TSX or Rust component tree into a terminal's Cell grid. `nsh-glyph`
 stays one Rust implementation: behavior comes from `nsh/base`, props and
 events stay semantic, and components switch their **presentation dialect**
-inside the Rust source when the platform idiom is `terminal`
-(`nsh_base::terminal::is_terminal()`, TSX `platform.idiom === "terminal"`).
+inside the Rust source through `Dialect::current()` capabilities in
+`src/ui/foundation/dialect.rs` (`dialect.has_pixel()`,
+`dialect.is_terminal()`, `dialect.has_pointer()`), never by naming a platform
+or checking the environment directly. A guard test in `dialect.rs` forbids
+direct platform checks in component sources. TSX screen-level layout may read
+`platform.idiom === "terminal"`, as the gallery shell does.
 
 ## Guarantees
 
@@ -31,60 +35,60 @@ by the terminal painter rather than imitated.
 | `DotMatrix` (`Led`) | 5px LED views | `braille_lines` 2×4 Braille rows |
 | `DotDigits` (`Led`) | 5×7 pixel dot views | 2-row Braille text (`encode_braille_string`) |
 | `DotDigits` (`Braille` / `Unicode`) | Braille / block text | unchanged |
-| `PixelMotion` | 5×5 LED views | 3×2 Braille cells (`braille_5x5`) |
-| `Spinner` (`Matrix` / `Dots` / `Led`) | LED views | single-cell Braille frames; `Ascii` stays `\|/-\`; `accessibilityLabel` is spoken only |
+| `PixelMotion` | 5×5 LED views | two rows of three Braille cells (`braille_5x5`) |
+| `Spinner` | 5×5 LED / Braille views | single-cell Braille frames; `Ascii` stays `\|/-\`; `accessibilityLabel` is spoken only |
 | `RefreshIndicator` | LED orbit chip | single-cell Braille frame, `↓` while pulling |
 | `Skeleton` | 18 × 8pt dither rows | rows from the app's height / Cell height, absolute fill so the explicit height applies |
 | `Progress` | segmented LED view bar | `nsh/base` terminal bar (`━` / `─`) |
-| `Switch` / `Checkbox` | 3×7 dot-matrix track with 3×3 thumb / 3×3 pixel well | `nsh/base` terminal marks (`[✓]` / `[ ]` / `[-]`) |
+| `Switch` / `Checkbox` | 3×7 dot-matrix track with 3×3 thumb / 3×3 pixel well | `nsh/base` terminal marks (`[✓]` / `[ ]` / `[–]`) |
 | `Radio` | 3×3 pixel well | `nsh/base` terminal mark (`[●]` / `[ ]`), custom mark omitted |
-| `Slider` | 2.5px rail + box thumb | `nsh/base` terminal track (`━` / `─` / `●`), perpendicular root so the track fills; step labels and current value render as ASCII rows below/above the track |
-| `Tabs` | underline pixel strip, closable tabs and `+N` overflow | selected reversed band from `nsh/base`; custom strip omitted, one-row close/status text and overflow menu kept |
+| `Slider` | 2.5px rail + box thumb | `nsh/base` terminal track (`━` / `─` / `●`), perpendicular root so the track fills; step labels render below the track and the current value reads as a text row above it |
+| `Tabs` | underline pixel strip, closable tabs and `+N` overflow | selected band from `nsh/base`; custom strip omitted, one-row close/status text and overflow menu kept |
 | `Separator` | 1px filled rule | `─` row / `│` column sized to the Cell grid |
 | `StatusLine` | 8px filled dot | `●` / `○` glyph in the tone's ink |
 | `DropdownMenu` / `ContextMenu` / `Menubar` checkable items | 3×3 pixel well | `nsh/base` menu mark at the row's end (`✓` / `●`) |
 | `Select` / `Combobox` rows | pixel well / render item | `nsh/base` listbox terminal row and mark |
-| `ResizablePanelGroup` | grip dots, collapsible rail, double-click reset | `nsh/base` terminal divider line; Ctrl/Cmd+Arrow steps and Home/End limits use the same geometry |
+| `ResizablePanelGroup` | grip dots, collapsible rail, double-click reset | `nsh/base` terminal divider line; Ctrl/Cmd+Arrow group steps and one-cell arrow steps on the terminal divider use the same geometry |
 | `PixelIcon` | 24×24 SVG | one-cell Unicode/ASCII glyph from `terminal_icon_glyph`, keeping `accessibilityLabel` |
 | `AsciiRule` / `DitherSurface` / `PixelGrid` / `AsciiFrame` / `Cursor` / status chrome | glyph text | unchanged |
 | `AsciiRule` (`stretch`) | fills measured width | fills measured Cell width; label and gaps reserved |
 | `Textarea` / `Composer` | native multiline input | native terminal multiline input; Return submits in `Composer`, Shift+Return adds a line; `cancelling` disables Stop, `fieldTestID` names the native input, and `trailing`/`footer` slots and the focus ref match desktop |
-| `DiffView` | native diff with `maxHeight` cap and parse fallback | native Cell diff; `maxHeight` caps the Cell viewport, and a malformed patch shows the same ASCII `[ERR] DIFF UNAVAILABLE` fallback plus `onParseError` |
+| `DiffView` | native diff with `maxHeight` cap and parse fallback | native Cell diff; `maxHeight` caps the Cell viewport, and a malformed patch shows the same ASCII `[ERR] DIFF UNAVAILABLE` fallback plus the `ParseError` event (`onParseError` in TSX) |
 | `CodeText` / `CodeBlock` | selectable monospace text | leading spaces preserved; tabs expanded to ordinary spaces; `language` highlighting uses the shared nsh-base syntax palette on both dialects; `wrap={false}` scrolls horizontally inside the block |
 | `MessageScroller` | native scroll + follow controller | native Cell scroll; same follow state, threshold, jump control and ref |
 | `ToolCall` | card with header, command, changes and output | Cell card, ASCII status/prefixes, bounded scroll output, inline byte readout with compact ASCII meter |
 | `Bubble` | fit-content bubble capped at 80% | full-width fit-content bubble so long text wraps instead of clipping |
 | `Empty` | centered header capped by `max-w-sm` | `EmptyHeader` takes `w-full max-w-sm` so its description wraps inside the bound |
-| `DialogBody` | content-sized body capped by its semantic size + scrollbar gutter | content-sized Cell body bounded by its size cap with content padding |
-| `AlertAction` | bordered action strip | wrapping Cell action row with native buttons |
-| `Badge` (`dot`) | 2×2 LED dot | `■` glyph in the badge's text color |
+| `DialogBody` | content-sized body capped by its semantic size + scrollbar gutter | same bounded scroll body with its size cap, content padding and gutter |
+| `AlertAction` | wrapping action row with a top rule | same wrapping action row with native buttons |
+| `Badge` (`dot`) | LED status dot | `■` glyph in the badge's text color |
 
-### P0 agent surface mappings
+### Agent surface mappings
 
 | Component | GUI dialect | Terminal dialect |
 |---|---|---|
 | `RefChip` | `@path#range` chip with × remove | middle-truncated path with `@path#range`, `[!]`/`…` state and Backspace removal |
 | `AttachmentStrip` | thumbnail/file tiles with optimized sizes and × | `[IMG]`/`[TXT]`/`[PDF]` tiles, byte readings, `[!]` rejection reason and × |
-| `QueueList` | bordered action rows with ↑ Take back / × Delete and drag reorder | `>` + `○`/`●` rows, text actions, Alt+↑↓ reorder, same collapse footer |
+| `QueueList` | action rows with ↑ Take back / × Delete and drag reorder | `>` + `○`/`●` rows, text actions, Alt+↑↓ reorder, same collapse footer |
 | `Checklist` | ASCII boxes, pixel meter, blocked notes | `[x]`/`[~]`/`[ ]`/`[!]`, Braille active frame, character meter |
-| `DecisionCard` | full card with tone line, Kbd number hints and option buttons | compact card, `[!]`/`[~]` tone, digit options and text footer hints |
-| `QuestionForm` | radio/checkbox glyphs, progress marks, underline text field | identical ASCII marks, one-Cell progress and native terminal input |
+| `DecisionCard` | card with tone line, Kbd number hints and option buttons | same card in Cells, text Kbd hints, digit options and text footer hints |
+| `QuestionForm` | radio/checkbox glyphs, progress marks, bordered text field | identical ASCII marks, same progress marks and native terminal input |
 | `ElapsedTimer` / `ShimmerLabel` | tabular digits with Braille/shade frames | single-Cell Braille frames, `[OK]`/`[ERR]`/`[-]` settled marks; countdown values use the same ASCII time units |
-| `Button` copy receipt | copy/check icon and `[OK] Copied` label on the lattice hold | same ASCII label and `[OK]`/`check` fallback, no pixel-only cue |
+| `Button` copy receipt | copy/check icon and `[OK] Copied` label on the lattice hold | same `[OK] Copied` label and lattice hold; the icon falls back to a one-cell glyph |
 | `NoticeBanner` / `ErrorState` | `[i]`/`[OK]`/`[~]`/`[!]` symbol with tone bar | identical symbol + word, wrapped actions and folded details |
-| `ReconnectBar` | status dot, attempt count, Retry/Cancel/Dismiss | `○`/Braille/`[OK]`/`×` markers, same actions and recovery text |
+| `ReconnectBar` | status dot, attempt count, Retry/Cancel/Dismiss | same status text with `○`/Braille/`×` markers, same actions and recovery text |
 | `SecretField` | masked field with explicit Show/Hide and validation mark | native terminal input/read-only, `[OK]`/`[ERR]`/Braille status, explicit text buttons |
-| `ListPicker` | grouped listbox, marker, meta/badge, star and disabled reason | `:: Group` headings, `▸` marker, text meta/reason, no pixel icons |
-| `ReviewFileList` | M/A/D row, tail-truncated path, ± counts, `[✓]`/`[ ]`, filter/sort | same rows in Cells, tail truncation, Alt+↑↓/keys where the base provides them |
-| `Composer` P0 slots | header/queue/toolbar chips, `! SHELL`, `[~] WAITING`, `[!] INVALID`, ghost/history | same badge text, native multiline input, Tab ghost accept and Up/Down history |
-| `Command` P0 metadata | `/`/`@`/`#` header, source badge, detail and Kbd footer | same text header/badges, Cell key hints, `▸` active row |
-| `ToolCall` P0 | status icon + word, `[BG]`, live timer, re-run, tail preview note | `[OK]`/`[ERR]`/`[~]` + word, `[BG]`, tail preview and truncation note, text re-run |
+| `ListPicker` | grouped listbox, marker, meta/badge, star and disabled reason | `:: Group` headings, `▸` marker, text meta/reason, glyph icons instead of pixel icons |
+| `ReviewFileList` | M/A/D row, tail-truncated path, ± counts, `[✓]`/`[ ]`, filter/sort | same rows in Cells, tail truncation, same filter/sort and key handling |
+| `Composer` slots | queue/toolbar chips, `! SHELL`, `[~] WAITING`, `[!] INVALID`, ghost/history | same badge text, native multiline input, Tab ghost accept and Up/Down history |
+| `Command` metadata | `/`/`@`/`#` header, source badge, detail and Kbd footer | same text header/badges, Cell key hints, `▸` active row |
+| `ToolCall` metadata | status icon + word, `[BG]`, live timer, re-run, tail preview note | `[ ]`/`[~]`/`[OK]`/`[!]`/`[-]` + word, `[BG]`, tail preview and truncation note, text re-run |
 | `Tree` file mode | Pixelarticons folder/file, chevrons, status letters and marks | `▸`/`▾`, M/A/D letters, ± counts, `[✓]`/`[ ]`, loading/error text |
-| `FileIcon` | Pixelarticons file categories (`code`, `terminal`, `sliders`, `book-open`, `chart`, `image`, `archive`, `music`, `video`, `file-text`, `file`, `folder`) | one-cell terminal glyph per category (`#`, `>`, `≡`, `▤`, `▥`, `▣`, `♪`, `▸`, `□`, `▰`) |
-| `ToggleGroup` segmented | joined 1px border, ink-filled active segment, optional dot | `[Plan] Act` bracket styling, bold active, same disabled reason |
-| `DiffView` P0 | scope toolbar, reviewed bar, Accept/Reject hunk buttons, summary strip | unified Cells below 80 columns, text tabs/marks/hunk actions, same events |
+| `FileIcon` | Pixelarticons file categories (`code`, `terminal`, `sliders`, `book-open`, `chart`, `image`, `archive`, `music`, `video`, `file-text`, `file`, `folder`) | one-cell glyph per category from a fixed set: `#` code, `>` terminal, `≡` sliders, `▤` docs/text, `▥` data, `▣` image/archive, `♪` audio, `▸` video, `□` file, `▰` folder |
+| `ToggleGroup` segmented | joined 1px border, ink-filled active segment, optional dot | `[Plan] Act` bracket styling, bold active, same disabled description as a `· reason` |
+| `DiffView` controls | scope toolbar, reviewed bar, Accept/Reject hunk buttons, summary strip | unified Cells below 80 columns, text tabs/marks/hunk actions, same events |
 
-### P1 agent surface mappings
+### Additional agent surface mappings
 
 | Component | GUI dialect | Terminal dialect |
 |---|---|---|
@@ -105,7 +109,7 @@ by the terminal painter rather than imitated.
 | `PermissionCard` | status line, real notification triggers, request/test/disable/settings actions | same `[OK]`/`[!]`/`[~]` status, trigger list, text actions and unsupported reason |
 | `CommandMeta` | description, wrapped command, cwd, duration, background/kill/output actions | `$` command row, tail/middle-truncated cwd, `●`/`[OK]`/`[!]`/`[BG]` marks and text actions |
 
-### P1 enhancement states
+### Enhanced states
 
 - `Trace` collapsible groups keep the `▸`/`▾` summary row, step count, duration
   and `[!]` failure marker in Cells; failures stay forced open.
@@ -116,15 +120,15 @@ by the terminal painter rather than imitated.
 - `Composer` keeps `! SHELL`, `[~] WAITING`, `[!] INVALID`, ghost text and
   disabled reasons as text on its native terminal input.
 - `QueueList` keeps inserted correction numbers, `●` insert note, withdraw
-  action and 2-second confirmation fade (immediate under reduced motion).
-- `Progress` keeps the terminal bar and renders the P1 label slot with the
-  same screen-reader count and completion copy.
-- `Tabs` keeps Delete close, `+N` overflow, unread/running words, and
+  action and 2-second confirmation hold (no confirmation under reduced motion).
+- `Progress` keeps the terminal bar and the label slot with the same
+  screen-reader count.
+- `Tabs` keeps Delete close, `+N` overflow, unread/running status marks, and
   Alt+←→ reorder in the one-row terminal tab list.
 - `Breadcrumb` keeps middle truncation and `Copy`/`[OK]` receipt as text in
   the terminal trail.
 
-### P2 agent surface mappings
+### Extended agent surface mappings
 
 | Component | GUI dialect | Terminal dialect |
 |---|---|---|
@@ -137,7 +141,7 @@ by the terminal painter rather than imitated.
 | `BrowserBar` | back/forward, mono address input, refresh/open, Desktop/Mobile segmented row and breakpoint readout | `←`/`→`, address input, `Refresh` / `↗ Open` text actions, `[Desktop] Mobile` segmented row and breakpoint |
 | `AnnotatedScreenshot` | image container with numbered square markers, editable rows and insert button | `[IMG] name · N annotations` header, numbered text rows, `×` delete and `↵ Insert` action |
 
-### P2 enhancement states
+### Extended enhancement states
 
 - `Progress` keeps the terminal bar for budget states and renders the same
   normal, warning, exceeded, unlimited, unknown and disabled copy in text,
@@ -158,25 +162,29 @@ nsh run --target tui
 ```
 
 The terminal host uses a shell designed for the Cell grid rather than a
-scaled-down desktop frame:
+scaled-down desktop frame (`examples/gallery/App.tsx`). With a Cell measured at
+8×16 points, the shell switches layout at 90 columns (720pt) for the text
+navigation bar and at 120 columns (960pt) for the component sidebar:
 
-- **80×24 compact**: text-only header, search, palette, GitHub and a `Menu`
-  dialog for navigation; no persistent sidebar. Component pages, Icons,
-  Motion and Blocks stack into one full-width column.
-- **100-column detail**: the text navigation bar (Home, Components, Icons,
-  Motion, Blocks) is visible while the sidebar stays hidden, so wrapped prose
-  and live specimens keep the full width.
-- **120×40 and wider**: the text nav, component sidebar and two-column catalog
-  or workbench layouts come together.
+- **Compact (< 90 columns, e.g. 80×24)**: text-only header, search, theme
+  cycling, GitHub and a `Menu` dialog for navigation; no persistent sidebar.
+  Component pages, Icons, Motion and Intro stack into one full-width column.
+- **90–119 columns (e.g. 100-column detail)**: the text navigation bar (Home,
+  Components, Icons, Motion, Blocks) is visible while the sidebar stays
+  hidden, so wrapped prose and live specimens keep the full width.
+- **120 columns and wider (e.g. 120×40)**: the text nav, component sidebar
+  and two-column component catalog or Intro grids come together.
 
-Every component page has a live `TUI SPECIMEN` / Cell-dialect preview, plus
-`Preview`, `Usage` and `API` tabs, the `:: TUI CONTRACT` summary, and previous
-/ next navigation. The command palette (`Ctrl+K` in terminals, or `Cmd+K` in
-hosts that report the Command modifier) opens over a focused control as well
-as an unfocused one. Use the terminal key scheme (Tab to focus, Enter/Space
-to activate, arrows/Home/End to move within tabs and variants, Esc to close
-overlays, scroll keys to read); focus changes have text/background cues, not
-color alone.
+The component index renders every entry as a live `TUI SPECIMEN NNN` card in
+the Cell dialect. Every component page has a live preview, plus `Preview`,
+`Usage` and `API` tabs, the `:: TUI CONTRACT` summary and previous / next
+navigation. The command palette (`Ctrl+K` in terminals, or `Cmd+K` in hosts
+that report the Command modifier; the gallery also binds `ctrl+k` in the
+terminal so a focused control cannot swallow it) opens over a focused control
+as well as an unfocused one. Use the terminal key scheme (Tab to focus,
+Enter/Space to activate, arrows/Home/End to move within tabs and variants, Esc
+to close overlays, scroll keys to read); focus changes have text/background
+cues, not color alone.
 
 Automated coverage:
 
@@ -184,10 +192,13 @@ Automated coverage:
 nsh test examples/gallery --target tui --filter "terminal"
 ```
 
-runs the terminal-only gallery tests: the TUI catalog, every component page
-smoke sweep, LED/Skeleton/control adapters, menu marks, command-palette
-keyboard access and Cell-row text wrapping. Without `--target tui` the same
-tests are skipped.
+runs the terminal-only gallery tests (in `tests/tui.test.tsx` and
+`tests/coding-agent-ui.test.tsx`): the TUI components index and every
+component-page smoke sweep, LED/Skeleton/control adapters, menu and select
+marks, discrete Slider labels, CodeBlock/FileIcon terminal output, PixelIcon
+glyph fallbacks, chat and Empty text wrapping, and the coding-agent Cell
+layouts (Composer cancelling/`fieldTestID`, ToolCall meter, DiffView bounds).
+Without `--target tui` the same tests are skipped.
 
 ## Known NSH terminal backend limits
 
@@ -203,8 +214,11 @@ transforms are intentionally left out by the terminal painter.
 
 1. Keep behavior on `nsh/base`. Do not encode meaning in `ring-*`, opacity,
    fills or motion.
-2. Put a visual branch behind `crate::ui::foundation::terminal::is_terminal()`
-   and keep the same props/events.
+2. Branch on `Dialect::current()` capabilities (`has_pixel()`,
+   `is_terminal()`, `has_pointer()`, `has_hover()` from
+   `crate::ui::foundation::dialect`) and keep the same props/events. Do not
+   call platform or environment checks directly; the guard test in
+   `dialect.rs` rejects them.
 3. Pixel view grids (`size-[Npx]`, sub-Cell gaps, tiny fills) need a glyph
    encoding in the terminal; use Braille 2×4 for dot matrices, block/box
    drawing for rulers and bars.

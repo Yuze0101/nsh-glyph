@@ -1,18 +1,24 @@
 # Snapshot baselines
 
 `examples/snapshots` is the local golden-image and text-frame regression suite
-for `nsh-glyph`. Goldens are split into independent sibling waves, each with
-its own `matrix.json` and `manifest.json`:
+for `nsh-glyph`. Goldens are split into two independent waves, each with its
+own `matrix.json` and `manifest.json`:
 
 | Wave | Goldens | Coverage |
 |---|---|---|
 | L0 | `examples/snapshots/l0/` | The eight core controls across six states: Button, Input, Checkbox, Select, Dialog, Tabs, Table and Toast. |
-| L1 | `examples/snapshots/l1/` | The P0 library wave: 14 new agent exports, enhanced Resizable / DiffView / Composer / Command / ToolCall / Tree / ToggleGroup, and the v0.4-aligned Kbd / Switch / Input controls. |
+| L1 | `examples/snapshots/l1/` | 24 components across 36 states: 14 agent-surface exports, enhanced Resizable / DiffView / Composer / Command / ToolCall / Tree / ToggleGroup, and Kbd / Switch / Input controls. |
 
 Every capture is rendered in the GUI at 1200×800 and in the TUI at 120×40
 plus an 80×24 narrow frame, in all three themes: ascii light, ascii dark and
 monochrome light. The TUI capture also writes a `.cells.json` role file beside
 each text frame.
+
+L0 totals: 8 components, 6 distinct state names, 28 applicable TUI states and
+36 applicable GUI states, 444 artifacts. L1 totals: 24 components, 36
+distinct state names in the matrix, 52 applicable TUI component-state pairs
+and 52 applicable GUI pairs, 780 artifacts. These snapshots are optional local
+checks, not CI gates.
 
 ## L0 matrix
 
@@ -43,11 +49,11 @@ n/a entries cannot receive a fabricated file.
 
 ## L1 matrix
 
-L1 covers the P0 library deliverable. Each component has its own applicable
-state names in `examples/snapshots/l1/matrix.json`; a component-state pair is
-captured in all three themes and both dialects (120×40 and 80×24 TUI plus
-1200×800 GUI). The current matrix has 24 components, 52 component-state pairs,
-156 TUI captures and 156 GUI captures, or 780 artifacts.
+Each component has its own applicable state names in
+`examples/snapshots/l1/matrix.json`; a component-state pair is captured in all
+three themes and both dialects (120×40 and 80×24 TUI plus 1200×800 GUI). The
+matrix has 24 components and 52 component-state pairs: 156 TUI captures and
+156 GUI captures, or 780 artifacts.
 
 | Component | L1 states | Evidence carried by the frames |
 |---|---|---|
@@ -126,8 +132,20 @@ frame as styled runs:
   "palette": {
     "foreground": "#161615",
     "background": "#f1f0ec",
+    "card": "#fafaf8",
+    "popover": "#ffffff",
     "primary": "#d95d16",
-    "destructive": "#c82323"
+    "primary-foreground": "#ffffff",
+    "secondary": "#e6e5e0",
+    "secondary-foreground": "#161615",
+    "muted": "#ebeae5",
+    "muted-foreground": "#696863",
+    "accent": "#faece2",
+    "accent-foreground": "#9e3f08",
+    "destructive": "#c82323",
+    "border": "#d4d3cd",
+    "input": "#c2c1ba",
+    "ring": "#d95d16"
   },
   "rows": [
     {
@@ -211,10 +229,10 @@ actual line. A GUI mismatch prints the first differing pixel and total pixel
 count, and writes a diff image to
 `examples/snapshots/.out/diffs/<wave>/<component>/<state>/<file>.png`.
 
-`update` is refused when `CI` or `GITHUB_ACTIONS` is set. These snapshot waves
-remain available for deterministic local review, but they are not a v1.1 CI
-gate and new components do not require a new L0/L1 matrix. See
-[DESIGN.md](DESIGN.md) for the gallery-first acceptance rule.
+`update` is refused when `CI` or `GITHUB_ACTIONS` is set, and needs both
+`tui,gui` targets. The L0 and L1 snapshots are optional local checks; they are
+not CI gates. See [DESIGN.md](DESIGN.md) for the gallery-first acceptance
+rule.
 
 ## Adding a capture
 

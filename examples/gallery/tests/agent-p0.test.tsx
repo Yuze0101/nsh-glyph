@@ -327,7 +327,7 @@ test("reconnect bar, secret field, list picker and review file list stay usable"
   expect(app.shows("No changes in this session")).toBe(true);
 }, 60000);
 
-test("composer slots, command trigger and tool call header expose P0 states", async () => {
+test("composer slots, command trigger and tool call header expose their states", async () => {
   const app = await open("../App.tsx", { platform: "macos" });
   await app.setViewport(1440, 900);
 

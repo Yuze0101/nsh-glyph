@@ -3168,7 +3168,7 @@ export const apiByComponent: Record<string, ApiProp[]> = {
     {
       "name": "trigger",
       "type": "JSX.Element",
-      "doc": "Optional content that toggles the dialog. Prefer a `DialogTrigger` child; this slot remains for backward compatibility.",
+      "doc": "Optional custom content that toggles the dialog. Prefer a `DialogTrigger` child.",
       "event": false
     },
     {
@@ -3226,7 +3226,7 @@ export const apiByComponent: Record<string, ApiProp[]> = {
     {
       "name": "trigger",
       "type": "JSX.Element",
-      "doc": "Optional content that opens it. Prefer an `AlertDialogTrigger` child; this slot remains for backward compatibility.",
+      "doc": "Optional custom content that opens it. Prefer an `AlertDialogTrigger` child.",
       "event": false
     },
     {
@@ -3258,7 +3258,7 @@ export const apiByComponent: Record<string, ApiProp[]> = {
     {
       "name": "trigger",
       "type": "JSX.Element",
-      "doc": "Optional content that opens the sheet. Prefer a `SheetTrigger` child; this slot remains for backward compatibility.",
+      "doc": "Optional custom content that opens the sheet. Prefer a `SheetTrigger` child.",
       "event": false
     },
     {
@@ -3290,7 +3290,7 @@ export const apiByComponent: Record<string, ApiProp[]> = {
     {
       "name": "trigger",
       "type": "JSX.Element",
-      "doc": "Optional content that opens the drawer. Prefer a `DrawerTrigger` child; this slot remains for backward compatibility.",
+      "doc": "Optional custom content that opens the drawer. Prefer a `DrawerTrigger` child.",
       "event": false
     },
     {

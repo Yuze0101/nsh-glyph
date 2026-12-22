@@ -6,8 +6,7 @@
 //! [`ChartLine`], built in Rust with [`chart_bar`], [`chart_area`] and
 //! [`chart_line`].
 //!
-//! [`Sparkline`] keeps the compact multi-line ASCII sparkline that was the
-//! original `Chart` API.
+//! [`Sparkline`] draws the compact multi-line ASCII sparkline.
 
 use std::sync::Arc;
 
@@ -43,7 +42,7 @@ const TOOLTIP: &str = "grid w-fit min-w-[8rem] items-start gap-1.5 border border
     bg-popover p-2 font-mono text-[13px] text-popover-foreground";
 const TOOLTIP_ROW: &str = "flex w-full flex-wrap items-stretch gap-2";
 const TOOLTIP_TEXT: &str = "flex flex-1 items-center justify-between leading-none";
-const LEGACY_TOOLTIP: &str = "flex w-fit flex-col gap-1 border border-border bg-popover \
+const SINGLE_VALUE_TOOLTIP: &str = "flex w-fit flex-col gap-1 border border-border bg-popover \
     p-2 font-mono text-popover-foreground";
 
 /// The semantic tone of a chart series.
@@ -794,7 +793,7 @@ pub struct ChartLegendProps {
     /// An explicit subset of series; empty uses `config`.
     #[prop(default)]
     pub items: Prop<Vec<ChartConfigItem>>,
-    /// The original sparkline-series form.
+    /// The series to show in the compact sparkline-series form.
     #[prop(default)]
     pub series: Prop<Vec<ChartSeries>>,
     /// Above or below the chart.
@@ -933,13 +932,13 @@ pub struct ChartTooltipProps {
     /// Hides the row indicators.
     #[prop(default)]
     pub hide_indicator: Prop<bool>,
-    /// Original single-value tooltip title.
+    /// Single-value tooltip title.
     pub title: Prop<Option<SharedString>>,
-    /// Original single-value tooltip value.
+    /// Single-value tooltip value.
     pub value: Prop<Option<SharedString>>,
-    /// Original single-value tooltip description.
+    /// Single-value tooltip description.
     pub description: Prop<Option<SharedString>>,
-    /// Original single-value tooltip tone.
+    /// Single-value tooltip tone.
     #[prop(default)]
     pub tone: Prop<ChartTone>,
 }
@@ -970,14 +969,14 @@ fn indicator_classes(indicator: ChartTooltipIndicator, color: &SharedString) -> 
 #[component]
 pub fn ChartTooltip(props: ChartTooltipProps, _cx: Scope<NoEvent>) -> impl IntoElement {
     let chart = use_context::<ChartContext>();
-    let legacy = computed(move || {
+    let single_value = computed(move || {
         props.items.with(Vec::is_empty)
             && (props.value.get().is_some() || props.description.get().is_some())
     });
     view()
         .app_class(move || {
-            Some(if legacy.get() {
-                SharedString::from(LEGACY_TOOLTIP)
+            Some(if single_value.get() {
+                SharedString::from(SINGLE_VALUE_TOOLTIP)
             } else {
                 cn([TOOLTIP, props.align.get().classes()])
             })
@@ -987,7 +986,7 @@ pub fn ChartTooltip(props: ChartTooltipProps, _cx: Scope<NoEvent>) -> impl IntoE
             let value = props.value;
             let description = props.description;
             let tone = props.tone;
-            if legacy.get() {
+            if single_value.get() {
                 let mut body = view().gap_1();
                 if let Some(title) = title.get() {
                     body = body.child(
@@ -1249,7 +1248,7 @@ mod tests {
             TOOLTIP,
             TOOLTIP_ROW,
             TOOLTIP_TEXT,
-            LEGACY_TOOLTIP,
+            SINGLE_VALUE_TOOLTIP,
             "text-[11px] font-bold",
             "text-[11px] font-bold text-muted-foreground",
             "text-[11px] leading-relaxed text-muted-foreground",

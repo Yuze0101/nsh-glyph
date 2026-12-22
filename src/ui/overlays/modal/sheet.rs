@@ -85,8 +85,8 @@ pub struct SheetProps {
     /// Initial open state when uncontrolled.
     #[prop(default)]
     pub default_open: Prop<bool>,
-    /// Optional content that opens the sheet. Prefer a [`SheetTrigger`]
-    /// child; this slot remains for backward compatibility.
+    /// Optional custom content that opens the sheet. Prefer a [`SheetTrigger`]
+    /// child.
     pub trigger: Prop<Option<Slot>>,
     /// The [`SheetTrigger`] and [`SheetContent`] parts.
     pub children: Prop<Children>,

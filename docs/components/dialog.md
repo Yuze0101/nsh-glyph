@@ -38,12 +38,20 @@ ui::dialog()
 
 ## Props and defaults
 
-- `Dialog`: `open` (controlled), `defaultOpen=false`, `trigger` (legacy slot),
-  `children`.
+- `Dialog`: `open` (controlled), `defaultOpen=false`, `children` holding the
+  trigger and content, and an optional `trigger` slot for custom trigger
+  content; prefer a `DialogTrigger` child. The slot toggles the dialog and
+  exposes expanded and has-popup state. Events: `onOpenChange({ open })`.
+- `DialogTrigger`: `label`, `accessibilityLabel` (when the label is not
+  enough), `disabled=false`, `children` (additional content after the label).
 - `DialogContent`: `showCloseButton=true`.
+- `DialogTitle` / `DialogDescription`: `text`, shown and registered with the
+  modal as its name and description.
 - `DialogBody`: `size="md"` (maximum `160 / 320 / 480` points for
   `sm / md / lg`), `gutter=true` (trailing padding so an overlay scrollbar
   does not cover text), `accessibilityLabel`, `children`.
+- `DialogClose`: `button` slot holding the app's element that closes the
+  dialog.
 
 ## Layout and bounded content
 
@@ -61,7 +69,8 @@ and footer remain visible.
 The modal keeps native focus containment, Escape dismissal and title/
 description registration. `DialogBody` is a labelled native scroll region when
 given a label; gutter padding applies to visual content only. Focus returns
-through the underlying `nsh/base` modal behavior.
+through the underlying `nsh/base` modal behavior. The overlay closes the
+dialog when pressed.
 
 ## TUI dialect
 
@@ -69,10 +78,3 @@ The terminal modal uses the same capped content box and Cell-based scroll
 region. Scrollable bodies respond to the terminal key scheme; header and footer
 remain visible. Because the terminal does not paint overlay scrollbars,
 `gutter` is a harmless trailing padding; no pixel-only styling is required.
-
-## Open questions
-
-- Should DialogBody have a named scrollbar variant rather than only a boolean
-  gutter?
-- Should a modal with an expanded body remember scroll position between
-  openings?

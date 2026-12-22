@@ -82,8 +82,8 @@ pub struct DialogProps {
     /// Initial open state when uncontrolled.
     #[prop(default)]
     pub default_open: Prop<bool>,
-    /// Optional content that toggles the dialog. Prefer a [`DialogTrigger`]
-    /// child; this slot remains for backward compatibility.
+    /// Optional custom content that toggles the dialog. Prefer a [`DialogTrigger`]
+    /// child.
     pub trigger: Prop<Option<Slot>>,
     /// The [`DialogTrigger`] and [`DialogContent`] parts.
     #[prop(lazy)]

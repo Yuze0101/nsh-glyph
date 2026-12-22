@@ -57,8 +57,8 @@ pub struct DrawerProps {
     /// Initial open state when uncontrolled.
     #[prop(default)]
     pub default_open: Prop<bool>,
-    /// Optional content that opens the drawer. Prefer a [`DrawerTrigger`]
-    /// child; this slot remains for backward compatibility.
+    /// Optional custom content that opens the drawer. Prefer a [`DrawerTrigger`]
+    /// child.
     pub trigger: Prop<Option<Slot>>,
     /// The [`DrawerTrigger`] and [`DrawerContent`] parts.
     pub children: Prop<Children>,

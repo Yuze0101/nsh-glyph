@@ -22,3 +22,6 @@ Routes are registered in `App.tsx` and restored from `UrlScheme`:
 - `/blocks/ai-agent` — AI agent workspace
 - `/blocks/login` — sign-in block
 - `/blocks/signup` — account-creation block
+
+`readBlockAddress` accepts the aliases `ai` for `/blocks/ai-agent` and
+`register` for `/blocks/signup`, falling back to `saas`.

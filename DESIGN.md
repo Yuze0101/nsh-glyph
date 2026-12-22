@@ -3,10 +3,12 @@
 This document is the visual and interaction source of truth for the nsh-glyph
 library. Update it before changing a shared rule or component convention.
 
-The dot-code UI design baseline v1.1 lives in [docs/DESIGN.md](docs/DESIGN.md).
-It records owner-confirmed refinements and acceptance rules for the shared
-components used by dot-code. When that baseline states an explicit v1.1
-exception, it takes precedence for those components.
+The visual direction is **Brutalist terminal** with the matte-instrument rules
+below: monochrome instrument surfaces, one signal-orange accent, sparse ASCII
+and dense information. The dot-code design rules live in
+[docs/DESIGN.md](docs/DESIGN.md); where that document refines the contract for
+dot-code surfaces and the shared components they use, it takes precedence for
+those components.
 
 ## Thesis
 
@@ -149,8 +151,7 @@ background.
 Semantic roles stay narrow. Success and warning both use `primary` and are
 distinguished by `[OK]` / `[~]` glyphs and status words, not by color alone.
 Info uses foreground ink; danger uses destructive red. Warning never uses an
-ink-only tone. The earlier separate green `ok` mapping and ink-only warning
-rule are superseded by [docs/DESIGN.md](docs/DESIGN.md).
+ink-only tone.
 
 ## Interaction
 
@@ -182,17 +183,21 @@ no looping decoration on content.
 | Clock | Interval | Used for |
 |---|---|---|
 | Lattice | 45 ms (1 tick) | Cell state, afterglow release (5 ticks), waves (cells/tick) |
-| Frame | 90 ms (2 ticks) | Braille spinners, 5×5 LED orbit/flip/dither, loading placeholders |
+| Frame | 90 ms (2 ticks) | Braille spinners, 5×5 LED orbit/flip/dither, refresh indicator, stepped timers and labels |
 | Scan | 90 ms (2 ticks) | Indeterminate LED meter passes and scan patterns |
-| Wave | 135 ms (3 ticks) | Waveform and phosphor-trail advances |
-| Blink | 540 ms (12 ticks) | Hard-cut cursor, running trace rows, receipt hold |
+| Wave | 135 ms (3 ticks) | 5×5 LED wave frames |
+| Blink | 540 ms (12 ticks) | Hard-cut cursor, running trace rows, `Skeleton` density steps, copy receipt hold (three blink periods) |
 | Standby | 1.395 s on / 2.115 s off (31 / 47 ticks) | A slow idle heartbeat, at most one per page |
 
-Every clock is a whole number of lattice ticks. The clocks live in the motion
-foundation (`src/ui/foundation/motion/`), not in component strings. Components
-must not use Tailwind `animate-*`, `transition*`, `duration-*` or `ease-*`
-utilities; a unit test enforces this (toast's platform transition is the one
-documented exception).
+Every clock is a whole number of lattice ticks; a unit test checks the
+divisibility and stepped cadence. The clocks live in the motion foundation
+(`src/ui/foundation/motion/`), not in component strings. Components must not
+use Tailwind animation or transition utilities; a unit test in
+`src/ui/foundation/motion/mod.rs` rejects a forbidden list including
+`animate-pulse`, `animate-spin`, `transition-colors` and `duration-*` across
+`src/ui` (toast's platform transition and swipe `transition-none` are the
+documented exception). Each component also keeps an
+`every_class_is_known_to_nsh` test for its classes.
 
 ### Vocabulary
 
@@ -201,15 +206,16 @@ documented exception).
 - **Stepped busy indicators**: 10-frame Braille (`⠋⠙⠹⠸⠼⠴⠦⠧⠇⠏`), 5×5 LED
   frames (orbit, scan, wave, flip, dither, blink), ASCII fallback, segmented
   LED scan and the stepped loading placeholder.
-- **Mechanical detents**: tabs, toggles and checkboxes change state in one
-  frame; a change may fill cells or flash a mid frame (`[■]`) but settles
-  immediately.
+- **Mechanical detents**: tabs, toggles, checkboxes, radios and switches
+  change state in one frame or step through fixed bloom and detent frames, then
+  settle immediately.
 - **Finite reveals**: scanline row-by-row refresh, type-on labels, flip-dot
   wave, dither reveal and printed receipts are triggered by an event, run on
   a frame clock and settle. They belong to terminal, boot, log and status
   surfaces.
-- **Live data**: split-flap digits, LED bars with a leading-edge accent,
-  phosphor trails (`now` / `trail` / `decay`) and standby heartbeats.
+- **Live data**: LED dot readouts, segmented LED bars with an afterglow ghost,
+  the afterglow ladder (`hot` / `ink` / `shade` / `rest`) and standby
+  heartbeats.
 - **Loops**: at most one looping indicator per region; busy and live loops
   keep a stable lit-cell density from frame to frame.
 
@@ -227,18 +233,21 @@ motion behavior itself is covered by the gallery Motion page and motion tests.
 1. **Foundation**: tokens, spacing, typography, ASCII glyphs, focus and press
    behavior, motion guards.
 2. **Primitives**: `AsciiFrame`, `AsciiRule`, `PixelGrid`, `DitherSurface`,
-   `Cursor`, `PixelIcon`, `StatusLine`.
-3. **Controls**: Button, IconButton, Badge, Checkbox, Radio, Switch, Input,
-   Textarea, Select, Slider, Tabs.
+   `Cursor`, `PixelIcon`, `FileIcon`, `StatusLine`.
+3. **Controls**: Button (including its icon-only `icon_button` form), Badge,
+   Checkbox, Radio, Switch, Input, Textarea, Select, Slider, Tabs.
 4. **Surfaces**: Card, Table, Dialog, Menu, Tooltip, Toast, Command palette.
-5. **Recipes**: terminal window, status bar, boot screen, data console; built
-   only from primitives and controls, not one-off visual hacks.
+5. **Recipes**: terminal window, boot sequence, log viewer, process table,
+   status dashboard; built only from primitives and controls, not one-off
+   visual hacks.
 
 ## Media contract (GUI pixel / terminal Cell)
 
-One Rust implementation renders on every NSH target; the presentation dialect
-is chosen inside components (`nsh_base::terminal::is_terminal()`, TSX
-`platform.idiom === "terminal"`), never by app screens.
+One Rust implementation renders on every NSH target. Components choose their
+presentation dialect through `Dialect::current()` capabilities
+(`src/ui/foundation/dialect.rs`), never by naming a platform or checking the
+environment directly. TSX app screens may read `platform.idiom === "terminal"`
+for screen-level layout, as the gallery does.
 
 Guaranteed on every medium: `nsh/base` behavior and keyboard/pointer parity,
 roles and labels, accessible state and reading order, semantic theme tokens,
@@ -251,7 +260,7 @@ in the terminal, `DotMatrix`/`DotDigits` LED modes become 2×4 Braille text,
 `PixelMotion` and `Spinner` become Braille frames, `Skeleton` fills rows from
 the Cell grid, and controls that `nsh/base` has terminal forms for use its
 glyphs (`[✓]`, `[●]`, `━─`, `│`) instead of app-drawn pixel parts. The full
-mapping and preview/test commands are in [docs/TUI.md](TUI.md).
+mapping and preview/test commands are in [docs/TUI.md](docs/TUI.md).
 
 ## API principles
 
@@ -267,29 +276,14 @@ mapping and preview/test commands are in [docs/TUI.md](TUI.md).
 - The gallery is the primary UI acceptance surface. Review live component
   pages, state matrices, theme switching and interaction instead of collecting
   a per-component screenshot packet.
-- CI keeps Rust formatting, clippy, tests and package verification plus
-  `nsh check` for the gallery and blocks examples. Do not add L0/L1 snapshot
-  matrices or large UI test suites to CI.
-- L0/L1 goldens remain in the repository for optional local checks. They are
-  not a CI gate, and new components do not require a new L0/L1 matrix.
+- CI keeps Rust formatting (`cargo fmt --all --check`), clippy, tests and
+  `cargo package --locked --no-verify` plus `nsh check` for the gallery and
+  blocks examples. Do not add L0/L1 snapshot matrices or large UI test suites
+  to CI.
+- L0/L1 goldens live under `examples/snapshots/` for optional local checks
+  (`python3 examples/snapshots/tools/snapshot.py check`). They are not a CI
+  gate, and new components do not require a new L0/L1 matrix.
 - Theme inconsistency, fake controls and states carried by color alone are
-  rejection conditions. The complete v1.1 rule set is in
+  rejection conditions. The complete dot-code rule set is in
   [docs/DESIGN.md](docs/DESIGN.md).
-
-## Resolved visual direction
-
-The earlier open direction is resolved: the project follows direction 1,
-**Brutalist terminal**, with the v1.1 matte-instrument refinements recorded in
-[docs/DESIGN.md](docs/DESIGN.md). The other options remain historical context,
-not live choices.
-
-1. **Brutalist terminal** (recommended): monochrome, one acid accent, sparse
-   ASCII and dense information. Best fit for developer tools and AI products.
-2. **8-bit game UI**: more decorative frames, chunky shadows, sprites and
-   stronger color. More expressive, less suitable for long-form work.
-3. **Printed ASCII zine**: paper texture, rules and typographic composition,
-   lighter interaction and less terminal chrome.
-
-The current scaffold follows direction 1 so later changes can be judged
-against the concrete v1.1 baseline.
 

@@ -39,9 +39,6 @@ ui::item()
 </ItemGroup>
 ```
 
-The existing Item family already covered structured rows, media, content and
-actions; this is an additive extension rather than a second card component.
-
 ## Parts
 
 `ItemGroup` (`role=List`), `Item`, `ItemMedia`, `ItemContent`, `ItemTitle`,
@@ -52,20 +49,23 @@ Badges and inline controls compose through `ItemActions`.
 
 - `Item`: `variant="row"` or `"card"`; `density="default"` or `"compact"`;
   `pressable=false`, `selected=false`, `disabled=false`,
-  `accessibilityLabel`.
+  `accessibilityLabel`, `children`. Events: `onPress`.
 - `ItemTitle` / `ItemDescription`: `truncate=false`, `maxLines=0` (unclamped),
   `text`, `children`.
 - `ItemMedia`: `9x9` by default, `7x7` in compact density.
+- `ItemGroup`, `ItemContent`, `ItemActions`, `ItemSeparator`, `ItemHeader`,
+  `ItemFooter`: content containers; `ItemSeparator` is decorative
+  (`accessibilityElementsHidden`).
 
 ## States and interactions
 
-- Pressable items become `nsh/base` buttons: Tab reaches them, Enter/Space
-  activates them, and activation emits `onPress`. Non-pressable items remain
+- Pressable items become buttons: focus reaches them, activation emits
+  `onPress`, and `disabled` items emit nothing. Non-pressable items remain
   groups with `selected`/`disabled` accessibility state.
 - Selected: muted surface plus a 2-point primary leading rule, so selection is
   visible in grayscale without moving content. Every item reserves the
   2-point leading rule width (`border-l-2 border-l-transparent`), replaced by
-  the primary ink when selected.
+  the primary ink when selected. Pressable items show a foreground hover rule.
 - Disabled: presses are blocked and the row is dimmed but still legible.
 - Card: full bordered surface; two-line selection cards use `ItemContent` with
   title and description, `ItemActions` with a badge, and optional truncation.
@@ -82,9 +82,3 @@ Focus, activation and Tab order remain native `nsh/base` behavior.
 buttons. Title/description use native text ellipsis/clamping while keeping the
 full text for assistive technology. Any decorative media is not the only
 label.
-
-## Open questions
-
-- Should compact cards expose a separate `size` token for touch targets?
-- Should selected cards use a leading rule, a corner mark, or both at large
-  sizes?
