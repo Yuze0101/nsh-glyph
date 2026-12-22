@@ -395,6 +395,25 @@ export function DecisionCardDemo() {
           <Mono>{decisionLog()}</Mono>
         </View>
       </Section>
+      <Section title="Narrow width" note="Options wrap and hints stay visible at 280px">
+        <View class="w-full max-w-[280px]" testID="decision-card-narrow">
+          <DecisionCard
+            tone="danger"
+            title="Run cargo clean?"
+            status="pending"
+            preview="$ cargo clean"
+            options={[
+              { id: "allow-once", label: "Allow once", kind: "outline" },
+              { id: "allow-session", label: "Allow for session", kind: "outline" },
+              { id: "always-allow", label: "Always allow", kind: "outline" },
+              { id: "deny", label: "Deny", kind: "destructive", safe: true },
+            ]}
+            showNote
+            noteLabel="Reason or note"
+            notePlaceholder="Optional note for the decision"
+          />
+        </View>
+      </Section>
       <View class="w-full flex-col gap-4 md:flex-row">
         <Cell label="Submitting" note="Button locked while sending">
           <DecisionCard

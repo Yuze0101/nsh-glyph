@@ -84,7 +84,7 @@ test("checklist, decision card and question form complete task and approval flow
   expect(app.shows("[OK] Deny")).toBe(true);
   await app.press("Reset decision");
   await app.waitFor("DECISION / awaiting");
-  await app.type("Decision note", "Keep the target directory");
+  await app.type("Decision note >> nth=0", "Keep the target directory");
   await app.press("Allow once >> nth=0");
   await app.waitFor("DECIDED / allow-once · Keep the target directory");
   expect(app.shows("[OK] Allow once")).toBe(true);
@@ -109,6 +109,67 @@ test("checklist, decision card and question form complete task and approval flow
   );
   expect(app.shows("[!] Choose one option to continue.")).toBe(true);
   expect(app.texts().some((value) => value.includes("Unit tests, Clippy"))).toBe(true);
+}, 60000);
+
+test("decision card wraps options and keeps its note and hints inside a 280px column", async () => {
+  const app = await open("../App.tsx", { platform: "macos" });
+  await app.setViewport(1440, 1400);
+  await openComponent(app, "decision card", "Command approval");
+
+  const box = app.layout("id:decision-card-narrow");
+  expect(box).not.toBeNull();
+  if (!box) return;
+
+  const options = [
+    app.layout("role:button[Allow once] >> nth=1"),
+    app.layout("role:button[Allow for session] >> nth=1"),
+    app.layout("role:button[Always allow] >> nth=0"),
+    app.layout("role:button[Deny] >> nth=1"),
+  ];
+  const labels = [
+    app.layout("text:Allow once >> nth=1"),
+    app.layout("text:Allow for session >> nth=1"),
+    app.layout("text:Always allow >> nth=0"),
+    app.layout("text:Deny >> nth=1"),
+  ];
+  for (const option of options) {
+    expect(option).not.toBeNull();
+    if (!option) continue;
+    expect(option.clipped).toBe(false);
+    expect(option.x).toBeGreaterThanOrEqual(box.x - 0.5);
+    expect(option.x + option.width).toBeLessThanOrEqual(box.x + box.width + 0.5);
+  }
+  for (let index = 0; index < labels.length; index += 1) {
+    const label = labels[index];
+    const option = options[index];
+    expect(label).not.toBeNull();
+    if (!label || !option) continue;
+    expect(label.clipped).toBe(false);
+    expect(label.x).toBeGreaterThanOrEqual(option.x - 0.5);
+    expect(label.x + label.width).toBeLessThanOrEqual(option.x + option.width + 0.5);
+  }
+  const rows = new Set(
+    options
+      .filter((option) => option !== null)
+      .map((option) => Math.round(option!.y)),
+  );
+  expect(rows.size).toBeGreaterThan(1);
+
+  const note = app.layout("label:Decision note >> nth=1");
+  expect(note).not.toBeNull();
+  if (note) {
+    expect(note.clipped).toBe(false);
+    expect(note.x).toBeGreaterThanOrEqual(box.x - 0.5);
+    expect(note.x + note.width).toBeLessThanOrEqual(box.x + box.width + 0.5);
+    expect(note.width).toBeGreaterThanOrEqual(box.width - 40);
+  }
+  const esc = app.layout("text:Esc >> nth=1");
+  expect(esc).not.toBeNull();
+  if (esc) {
+    expect(esc.clipped).toBe(false);
+    expect(esc.x).toBeGreaterThanOrEqual(box.x - 0.5);
+    expect(esc.x + esc.width).toBeLessThanOrEqual(box.x + box.width + 0.5);
+  }
 }, 60000);
 
 test("elapsed timer, shimmer, notices and error states report their transitions", async () => {

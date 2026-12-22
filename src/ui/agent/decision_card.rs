@@ -23,10 +23,11 @@ const CONTENT: &str = "flex min-w-0 flex-col gap-2 p-3";
 const BODY: &str = "font-mono text-[13px] leading-relaxed text-muted-foreground";
 const PREVIEW: &str = "min-w-0 bg-background px-2 py-1.5";
 const OPTIONS: &str = "flex min-w-0 flex-row flex-wrap items-stretch gap-2 px-3";
-const OPTION: &str = "flex min-h-8 min-w-0 flex-1 cursor-pointer flex-row items-center \
+const OPTION: &str = "flex min-h-8 min-w-0 max-w-full flex-auto cursor-pointer flex-row items-center \
     justify-center gap-1.5 rounded-none border px-2.5 py-1.5 font-mono text-[13px] font-bold \
     focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring \
     disabled:pointer-events-none disabled:bg-muted disabled:text-muted-foreground disabled:border-border";
+const OPTION_LABEL: &str = "min-w-0 shrink truncate";
 const OPTION_DEFAULT: &str = "border-border bg-card text-foreground \
     hover:border-foreground hover:bg-secondary hover:text-foreground";
 const OPTION_PRIMARY: &str = "border-foreground bg-foreground text-background \
@@ -38,17 +39,17 @@ const OPTION_DESTRUCTIVE: &str = "border-destructive bg-card text-destructive \
 const OPTION_GHOST: &str = "border-transparent bg-transparent text-muted-foreground \
     hover:border-border hover:bg-secondary hover:text-foreground";
 const OPTION_PICKED: &str = "border-primary bg-secondary text-foreground";
-const KEY: &str = "font-mono text-[11px] font-bold text-muted-foreground";
-const KEY_DARK: &str = "font-mono text-[11px] font-bold text-background";
-const PICKED: &str = "text-accent-foreground";
+const KEY: &str = "shrink-0 font-mono text-[11px] font-bold text-muted-foreground";
+const KEY_DARK: &str = "shrink-0 font-mono text-[11px] font-bold text-background";
+const PICKED: &str = "shrink-0 text-accent-foreground";
 const NOTE: &str = "flex min-w-0 flex-col gap-1 px-3 pt-2";
 const NOTE_LABEL: &str = "font-mono text-[11px] font-bold text-muted-foreground";
-const NOTE_FIELD: &str = "h-9 w-full border border-input bg-card px-2 font-mono text-[13px] \
+const NOTE_FIELD: &str = "h-9 w-full min-w-0 max-w-full border border-input bg-card px-2 font-mono text-[13px] \
     text-foreground outline-none placeholder:text-muted-foreground \
     focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-ring";
 const FOOTER: &str = "flex min-w-0 flex-row flex-wrap items-center justify-between gap-2 \
     px-3 py-2";
-const HINTS: &str = "flex min-w-0 flex-row flex-wrap items-center gap-1.5 font-mono text-[11px] \
+const HINTS: &str = "flex min-w-0 flex-1 flex-row flex-wrap items-center gap-1.5 font-mono text-[11px] \
     text-muted-foreground";
 const STATUS_OK: &str = "font-mono text-[11px] font-bold text-accent-foreground";
 const STATUS_BAD: &str = "font-mono text-[11px] font-bold text-destructive";
@@ -461,7 +462,9 @@ pub fn DecisionCard(props: DecisionCardProps, cx: Scope<DecisionCardEvent>) -> i
                                 },
                             ))),
                         )
-                        .child(text(label_for_child))
+                        .child(
+                            text(label_for_child).app_class(Some(SharedString::from(OPTION_LABEL))),
+                        )
                         .child(dynamic(move || {
                             (picked && status == DecisionStatus::Decided)
                                 .then(|| text("[✓]").app_class(Some(SharedString::from(PICKED))))
@@ -646,6 +649,7 @@ mod tests {
             PREVIEW,
             OPTIONS,
             OPTION,
+            OPTION_LABEL,
             OPTION_DEFAULT,
             OPTION_PRIMARY,
             OPTION_OUTLINE,
