@@ -308,6 +308,7 @@ import {
   checkMotion,
   comboValue,
   command,
+  effort,
   lastCommand,
   nativeSelect,
   notes,
@@ -4364,6 +4365,21 @@ function FormDemo(props: { kind: string }) {
                 accessibilityLabel="Density"
                 onChange={(event) => {
                   if (typeof event.value === "number") slider.set(event.value);
+                }}
+              />
+            </View>
+          </MatrixPanel>
+          <MatrixPanel title="Discrete steps" note="Tick marks, step labels and current-value bubble">
+            <View class="w-full max-w-[420px]" testID="effort-slider">
+              <Slider
+                value={effort()}
+                min={0}
+                max={6}
+                step={1}
+                stepLabels={["AUTO", "LIGHT", "MEDIUM", "HIGH", "EXTRA HIGH", "MAX", "ULTRA"]}
+                accessibilityLabel={`Reasoning effort ${["AUTO", "LIGHT", "MEDIUM", "HIGH", "EXTRA HIGH", "MAX", "ULTRA"][effort()]}`}
+                onChange={(event) => {
+                  if (typeof event.value === "number") effort.set(event.value);
                 }}
               />
             </View>

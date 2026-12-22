@@ -1705,6 +1705,30 @@ export const apiByComponent: Record<string, ApiProp[]> = {
       "event": false
     },
     {
+      "name": "marks",
+      "type": "(SliderMark)[]",
+      "doc": "Labelled tick marks along the track. Horizontal sliders draw ticks on the rail and labels beneath; vertical sliders ignore marks.",
+      "event": false
+    },
+    {
+      "name": "stepLabels",
+      "type": "(string)[]",
+      "doc": "Shorthand labels for each step from `min` to `max`; ignored when `marks` is non-empty.",
+      "event": false
+    },
+    {
+      "name": "valueLabel",
+      "type": "string | null",
+      "doc": "Explicit text for the current-value bubble; overrides matching mark or step labels.",
+      "event": false
+    },
+    {
+      "name": "showValue",
+      "type": "boolean | null",
+      "doc": "Shows the current-value bubble. Defaults to on when marks, step labels or `value_label` are present.",
+      "event": false
+    },
+    {
       "name": "onChange",
       "type": "(event: { value: SliderValue }) => void",
       "doc": "The value changed.",

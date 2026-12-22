@@ -16,6 +16,7 @@ export const tab = signal("tokens");
 export const toggleGroup = signal<string[]>(["grid"]);
 export const otp = signal("");
 export const slider = signal(52);
+export const effort = signal(2);
 export const nativeSelect = signal("core");
 export const page = signal(3);
 export const selectValue = signal("core");
