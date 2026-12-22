@@ -1,0 +1,27 @@
+{
+  "name": "nsh-ascii",
+  "version": "0.1.0",
+  "nsh": ">=0.9",
+  "exports": {
+    "nsh-ascii": "src/index.ts",
+    "nsh-ascii/theme": "src/theme.ts",
+    "nsh-ascii/glyphs": "src/lib/glyphs.ts",
+    "nsh-ascii/partition": "src/components/partition.tsx",
+    "nsh-ascii/rule": "src/components/rule.tsx",
+    "nsh-ascii/label": "src/components/label.tsx",
+    "nsh-ascii/key": "src/components/key.tsx",
+    "nsh-ascii/meter": "src/components/meter.tsx",
+    "nsh-ascii/spark": "src/components/spark.tsx",
+    "nsh-ascii/grid": "src/components/grid.tsx",
+    "nsh-ascii/field": "src/components/field.tsx",
+    "nsh-ascii/tabs": "src/components/tabs.tsx",
+    "nsh-ascii/check": "src/components/check.tsx",
+    "nsh-ascii/choice": "src/components/choice.tsx",
+    "nsh-ascii/status": "src/components/status.tsx",
+    "nsh-ascii/action": "src/components/action.tsx",
+    "nsh-ascii/switch": "src/components/switch.tsx",
+    "nsh-ascii/status-bar": "src/components/status-bar.tsx",
+    "nsh-ascii/log": "src/components/log.tsx",
+    "nsh-ascii/outline": "src/components/outline.tsx"
+  }
+}

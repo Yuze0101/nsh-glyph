@@ -1,0 +1,14 @@
+{
+  "name": "nsh-ascii gallery",
+  "id": "dev.nsh-ascii.gallery",
+  "version": "0.0.0",
+  "build": 1,
+  "appearance": "dark",
+  "theme": "../theme.json",
+  "resolve": {
+    "alias": {
+      "nsh-ascii": "../src/index.ts",
+      "nsh-ascii/theme": "../src/theme.ts"
+    }
+  }
+}
