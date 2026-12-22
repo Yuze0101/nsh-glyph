@@ -101,6 +101,13 @@ pub enum ButtonSize {
 }
 
 impl ButtonSize {
+    fn icon_only(self) -> bool {
+        matches!(
+            self,
+            ButtonSize::Icon | ButtonSize::IconXs | ButtonSize::IconSm | ButtonSize::IconLg
+        )
+    }
+
     fn classes(self, has_icon: bool) -> &'static str {
         match (self, has_icon) {
             (ButtonSize::Default, false) => "h-9 px-4 py-2",
@@ -333,14 +340,19 @@ pub fn Button(props: ButtonProps, cx: Scope<ButtonEvent>) -> impl IntoElement {
             let loading = props.loading.get();
             let variant = props.variant.get();
             let copy = copy_value.get().is_some();
-            let content = if copy && receipt.lit() {
-                Some(
-                    copied_label
-                        .get()
-                        .unwrap_or_else(|| SharedString::from("[OK] Copied")),
-                )
-            } else if copy {
-                Some(label.get().unwrap_or_else(|| SharedString::from("Copy")))
+            let icon_only = props.size.get().icon_only();
+            let content = if copy {
+                if icon_only {
+                    None
+                } else if receipt.lit() {
+                    Some(
+                        copied_label
+                            .get()
+                            .unwrap_or_else(|| SharedString::from("[OK] Copied")),
+                    )
+                } else {
+                    Some(label.get().unwrap_or_else(|| SharedString::from("Copy")))
+                }
             } else {
                 label.get()
             };
