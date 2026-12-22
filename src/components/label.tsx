@@ -4,29 +4,22 @@ import { Text, View } from "nsh";
 import { ink, type Tone } from "../theme";
 import { ROW, type } from "../lib/sizes";
 
-/** A key label's props. */
+/** Label props. */
 export interface LabelProps {
-  /** The text. */
+  /** Text content. */
   children?: JSX.Element;
-  /** The ink: `muted` by default, `faint` for a secondary note, `brand` for the
-   * one line that matters. */
+  /** Text ink. */
   tone?: Tone;
-  /** The step of the type scale: `micro`, `small`, `body` (the default), `title`,
-   * `display`. */
+  /** Type step. @default "body" */
   size?: "micro" | "small" | "body" | "title" | "display";
-  /** Draw the line in the heavy weight, for a heading over a group. */
+  /** Bold weight. */
   bold?: boolean;
 }
 
-/** The type step of each name. */
+/** Font size per type step. */
 const SIZE = { micro: type.micro, small: type.small, body: type.body, title: type.title, display: type.display } as const;
 
-/**
- * One line of interface text, monospace, on the row grid. Labels are the only
- * way text reaches the screen: a component that shows words draws them
- * through `Label`, so every line shares one typeface, one row height and one
- * set of inks.
- */
+/** Monospace text at a type step and ink. */
 export function Label(props: LabelProps) {
   return (
     <Text
@@ -38,7 +31,7 @@ export function Label(props: LabelProps) {
   );
 }
 
-/** A line of text that fills its row and truncates with an ellipsis. */
+/** Growing single-line label truncated with an ellipsis. */
 export function LabelFill(props: LabelProps) {
   return (
     <View style={{ flexGrow: 1, flexShrink: 1, minWidth: 0, flexDirection: "row" }}>

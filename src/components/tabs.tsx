@@ -5,36 +5,33 @@ import { Tab, Tabs as BaseTabs, type TabsProps as BaseTabsProps } from "nsh/base
 import { ink, marks, type Tone } from "../theme";
 import { ROW, type } from "../lib/sizes";
 
-/** One tab of a strip. */
+/** Tab item. */
 export interface TabItem {
-  /** What identifies the tab in `value`. */
+  /** Tab value. */
   value: string;
-  /** The title it shows. */
+  /** Tab title. */
   title: string;
-  /** A count or state after the title, in the faint ink. */
+  /** Optional meta text. */
   meta?: string;
-  /** The tab's own ink while it is not selected. */
+  /** Unselected title ink. @default "muted" */
   tone?: Tone;
 }
 
-/** A tab strip's props: the base tabs, plus the items it draws. */
+/** Tab strip props. */
 export type TabStripProps = Omit<BaseTabsProps, "children"> & {
-  /** The tabs, in order. */
+  /** Tabs in order. */
   items: readonly TabItem[];
-  /** The selected tab's `value`. */
+  /** Selected tab value. */
   value: string;
-  /** A tab was chosen. */
+  /** Selection callback. */
   onValueChange?: (value: string) => void;
-  /** The gap between two tabs, in points (16 by default). */
+  /** Column gap in points. @default 16 */
   gap?: number;
 };
 
 /**
- * A strip of tabs drawn as a terminal names its views: bracketed titles on one
- * row, the current one carrying a caret and the brand ink. Behavior (arrow
- * keys, Home and End, the tab roles) stays in `nsh/base`'s `Tabs` and `Tab`,
- * so the strip is reachable from the keyboard exactly as a native tab list is;
- * this adds the characters.
+ * Wraps `nsh/base` `Tabs` and `Tab`. Selected tab shows `marks().caret` and a
+ * bold `[title]`; unselected shows `[title]` in its tone.
  */
 export function Tabs(props: TabStripProps) {
   const [, rest] = split(props, [
@@ -93,7 +90,7 @@ export function Tabs(props: TabStripProps) {
   );
 }
 
-/** The content of the chosen tab: drawn only while it is the value. */
+/** Renders children while `value === of`. */
 export function TabPanel(props: { value: string; of: string; children?: JSX.Element }) {
   return <If when={props.value === props.of}>{props.children}</If>;
 }

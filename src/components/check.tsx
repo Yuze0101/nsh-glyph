@@ -5,22 +5,21 @@ import { Checkbox as BaseCheckbox, type CheckboxProps as BaseCheckboxProps } fro
 import { ink, marks } from "../theme";
 import { ROW, type } from "../lib/sizes";
 
-/** A check's props: the base checkbox, plus the label's ink. */
+/** Check props: base checkbox props plus custom marks. */
 export type CheckProps = Omit<BaseCheckboxProps, "children" | "indicator"> & {
-  /** The label after the box. */
+  /** Label text. */
   children?: string;
-  /** The box's own marks: `x` when checked, `-` when mixed (the default). */
+  /** Checked mark (default `marks().check`). */
   on?: string;
-  /** The box's mark when nothing is chosen (a blank by default). */
+  /** Unchecked mark (default space). */
   off?: string;
-  /** The mixed mark: a partial selection under a "select all". */
+  /** Indeterminate mark (default `-`). */
   mixed?: string;
 };
 
 /**
- * A checkbox drawn the way a terminal draws one: `[x] verbose`, with the mark
- * of the active fidelity inside the brackets. Presses, the keyboard, the
- * checked/mixed states and the screen reader's value stay in `nsh/base`.
+ * Wraps `nsh/base` `Checkbox`. Outside terminals it draws `[mark]`; on
+ * terminals the base checkbox draws its own mark.
  */
 export function Check(props: CheckProps) {
   const [, rest] = split(props, ["children", "on", "off", "mixed", "class", "checked", "indeterminate", "onChange"]);
@@ -61,20 +60,17 @@ export function Check(props: CheckProps) {
   );
 }
 
-/**
- * A terminal's own checkbox is drawn by `nsh/base` as `[x] ` before the
- * children, so the library adds no mark there and only styles the label.
- */
+/** True on terminal idiom; evaluated at module load. */
 const isTerminal = platform.idiom === "terminal";
 
-/** The marks a check draws with, so a caller can build its own row. */
+/** Mark helper for custom rows. */
 export function checkMark(on: boolean, mixed: boolean, unicode: boolean): string {
   if (mixed) return "-";
   if (on) return unicode ? marks().check : "x";
   return " ";
 }
 
-/** A group of checks under one title, the shape a settings dialog draws. */
+/** Column of checks with an optional title. */
 export function CheckList(props: { title?: string; children?: JSX.Element }) {
   return (
     <View style={{ gap: 0 }}>

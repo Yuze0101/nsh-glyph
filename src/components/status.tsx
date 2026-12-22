@@ -4,25 +4,19 @@ import { Text, View } from "nsh";
 import { ink, marks, type Tone } from "../theme";
 import { ROW, type } from "../lib/sizes";
 
-/** A status word's props. */
+/** Status props. */
 export interface StatusProps {
-  /** The state's name: `online`, `degraded`, `offline`. */
+  /** Status text. */
   children?: JSX.Element;
-  /** What the state means: the colour of its mark and, with `strong`, of the word. */
+  /** Mark and optional text ink. */
   tone?: Tone;
-  /** The mark before the word. `dot` (the default) is filled, `ring` hollow;
-   * `none` leaves it out, for a column that already carries one. */
+  /** Mark style. @default "dot" */
   mark?: "dot" | "ring" | "none";
-  /** The word takes the tone's ink too, not the foreground's. */
+  /** Use tone ink for the text as well. */
   strong?: boolean;
 }
 
-/**
- * A state as an operator reads it: one mark and one word, `● online`. The mark
- * is a glyph of the active fidelity, so a monochrome terminal or a font
- * without the geometric block still shows a readable sign; colour is a second
- * reading and never the only one.
- */
+/** Mark plus status text using `marks().dot` or `marks().ring`. */
 export function Status(props: StatusProps) {
   const kind = () => props.mark ?? "dot";
   const glyph = () => {

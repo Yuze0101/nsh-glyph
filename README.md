@@ -1,21 +1,16 @@
 # nsh-ascii
 
-**An operator interface, drawn on the character grid.** A component library for
-[Native Shell (NSH)](https://nsh.dev): the same TSX draws a native window on
-macOS, a page on iOS, a sheet on Android, HTML on the web, and a character grid
-in a terminal.
+An NSH component library (`nshm`) that draws its interface on a character grid.
+Components are TSX built from `nsh` primitives (`View`, `Text`) and `nsh/base`
+controls (`Button`, `Checkbox`, `Radio`, `Input`, `Switch`, `Tabs`, `Tree`).
 
-nsh-ascii takes the cheapest of those surfaces as its design and lets the richer
-ones follow. A box is box drawing characters rather than a border, a value is a
-glyph as well as a colour, a row is a whole number of terminal cells, and one
-monospace typeface carries the whole interface. What the library gains is not a
-retro look: it is an interface whose alignment, hierarchy and state survive
-being drawn in a terminal, on a phone and on a 2x display without a second
-design.
+The package metadata in [`nsh.json`](nsh.json) declares `version` `0.1.0` and
+`nsh >=0.9`, and maps the `nsh-ascii` entry and its per-component subpath
+exports.
 
 ## Install
 
-nsh-ascii is a TSX `nshm`. In an app with an `nsh.json`:
+In an app with an `nsh.json`:
 
 ```sh
 nsh add --path ../nsh-ascii
@@ -23,7 +18,7 @@ nsh add --path ../nsh-ascii
 
 ```tsx
 import { mount, signal, View } from "nsh";
-import { Grid, Key, KeyHints, Meter, Partition, Status, StatusBar } from "nsh-ascii";
+import { Grid, Meter, Partition, Status, StatusBar } from "nsh-ascii";
 
 const columns = [
   { title: "NAME", width: 14 },
@@ -34,7 +29,7 @@ const columns = [
 function App() {
   const nodes = signal([
     { cells: ["api-1", "online", "12%"] },
-    { cells: ["worker-7", "degraded", "88%"], tone: "warning" as const },
+    { cells: ["worker-7", "degraded", "88%"], tone: "warning" as const, active: true },
   ]);
   return (
     <View class="flex-1 bg-background">
@@ -59,61 +54,86 @@ function App() {
 mount(App);
 ```
 
-That app draws this in a terminal:
+A terminal renders the component characters, schematically:
 
 ```
-╭─ RESOURCES ────────────────────────────────────── 4 / 6 up ─╮
-│cpu ━━━━━━━━━━━━──────── 62%                                 │
-│● all systems nominal                                        │
-╰─────────────────────────────────────────────────────────────╯
-╭─ NODES ─────────────────────────────────────────────────────╮
-│  NAME            STATE         CPU                          │
-│  ────────────────────────────────────────────────────────── │
-│  api-1           online        12%                          │
-│  ▸ worker-7      degraded      88%                          │
-│  [space] toggle · [enter] open                              │
-╰─────────────────────────────────────────────────────────────╯
+╭─ RESOURCES ─────────────────────────────────────── 4 / 6 up ─╮
+│ cpu ━━━━━━━━━━━━──────── 62%                                 │
+│ ● all systems nominal                                        │
+╰──────────────────────────────────────────────────────────────╯
+╭─ NODES ──────────────────────────────────────────────────────╮
+│   NAME            STATE         CPU                          │
+│   ────────────────────────────────────────────────────────── │
+│   api-1           online        12%                          │
+│ ▸ worker-7        degraded      88%                          │
+│   [space] toggle · [enter] open                              │
+╰──────────────────────────────────────────────────────────────╯
 ────────────────────────────────────────────────────────────────
- NORMAL │cpu 62%                                    12:04:33 UTC
+ NORMAL │cpu 62%                                   12:04:33 UTC
 ```
-
-and the same tree in a macOS window, on an iPhone and in a browser, with the
-system's text, input, focus and accessibility underneath.
 
 ## Components
 
+Exported from `nsh-ascii` (`src/index.ts`):
+
 | Family | Components |
 | --- | --- |
-| Grid | `Partition`, `Rule`, `Grid`, `Log`, `StatusBar` |
+| Frame and layout | `Partition`, `Rule`, `StatusBar`, `StatusKeys`, `Log`, `LogLine`, `LogMessage`, `Outline`, `OutlinePane`, `Grid`, `Frame`, `FrameTop`, `FrameBody`, `FrameBottom`, `FrameEdge`, `Line` |
 | Type | `Label`, `LabelFill`, `Key`, `KeyHints`, `Caret` |
 | Readouts | `Meter`, `Spark`, `Status` |
-| Choice | `Check`, `Choice`, `Switch`, `Tabs` |
-| Action | `Action`, `ActionRow`, `Field`, `PromptLine` |
+| Choice | `Check`, `CheckList`, `Choice`, `ChoiceGroup`, `ChoiceRow`, `Switch`, `SwitchRow`, `Tabs`, `TabPanel` |
+| Action and input | `Action`, `ActionRow`, `Field`, `PromptLine` |
+
+Also exported: `checkMark`, text helpers (`width`, `truncate`, `pad`, `rowText`,
+`tableWidth`, `headerText`), size constants and helpers (`ROW`, `COLUMN`,
+`type`, `line`, `gap`, `fixed`, `cells`), and theme/glyph helpers.
+
+`GridHead` and `cellText` are exported from the `nsh-ascii/grid` subpath;
+`STROKES_UNICODE` and `STROKES_ASCII` from `nsh-ascii/theme` and
+`nsh-ascii/glyphs`.
 
 ## Fidelity
 
-`setFidelity("unicode" | "ascii" | "mono")` decides how much of the character
-set the interface may use. `unicode` draws `╭╮╰╯ ─ │`, `✓ ✕ ● ▸` and the block
-gauges; `ascii` replaces all of them with seven bit characters for a font or a
-terminal without them; `mono` also drops the accent colours, so every state is
-carried by a glyph and a word. See [`docs/DESIGN.md`](docs/DESIGN.md) for the
-contract.
+`setFidelity("unicode" | "ascii" | "mono")` sets the `fidelity` signal
+(default `"unicode"`). Components that read `strokes()` and `marks()` at render
+time use:
+
+| Fidelity | Strokes | Marks | `isColoured()` |
+| --- | --- | --- | --- |
+| `unicode` | `╭ ╮ ╰ ╯ ─ │` | `✓ ✕ ● ○ ▸ ▾ › … •`; bars `░ ▒ ▓ █`; spark `▁ ▂ ▃ ▄ ▅ ▆ ▇ █` | `true` |
+| `ascii` | `+ + + + - \|` | `x X * o > v > ... *`; bars `. : + #`; spark `. : ; + * # % @` | `true` |
+| `mono` | same as `ascii` | same as `ascii` | `false` |
+
+`mono` currently falls back to the `ascii` strokes and marks. `isColoured()`
+returns `false` for `mono`, but no component reads it, so colours are unchanged.
+Some glyphs are fixed and do not change with fidelity: `Meter` (`━ ─ █ ░`),
+`Grid` (the `▸` caret, `─` header rule and `…` truncation), `Rule`'s heavy run
+(`━`), `Log`'s tone marks, and brackets/parentheses in `Action`, `Key`, `Check`,
+`Choice`, `Switch` and `Tabs`.
 
 ## Themes
 
-Colors come from the app's `theme.json`: nsh-ascii adds `faint`, `line`,
-`inset` and `brand` beside the roles NSH already knows. [`theme.json`](theme.json)
-is a starting theme (amber-on-paper in light, phosphor-on-dark in dark), and a
-host app's theme replaces it without a line changing in the library.
+[`theme.json`](theme.json) defines `cssVars.theme` (monospace font stack and
+zero radii) and `light` and `dark` palettes in OKLCH. `gallery/nsh.json` points
+NSH at `../theme.json`. Relative to NSH's default tokens, `theme.json` adds
+`brand`, `faint`, `info`, `inset`, `line`, `success`, `surface`, `warning`,
+`media`, `on-media`, `scrim`, `font-sans`, `font-mono`, `radius-md`,
+`radius-lg` and `radius-xl`.
 
-## Roadmap
+`src/theme.ts` maps `Tone` to `ink`, `fill` and `edge` utility classes, and
+`FrameInk` to stroke classes. Components use utility classes rather than colour
+literals. `ink` and `frameInk` are read by components; `fill`, `edge` and
+`surface` are exported maps not currently used by component render code.
 
-The first release covers the operator interface: grid, type, readouts, choice
-and action. The families that follow are `Overlay` (a modal partition drawn
-over one), `Tree` (an outline with the terminal's own disclosure marks),
-`Trace` (a stack of spans on the grid) and `Form` (a field list with the return
-key's chain).
+## Development
 
-## License
+`gallery/` contains sample apps (`App.tsx`, `ascii.tsx`, `outline.tsx`) and
+tests (`App.test.tsx`, `text.test.ts`, `outline.test.tsx`). Run the tests from
+the gallery:
 
-MIT.
+```sh
+cd gallery && nsh test
+```
+
+See [`docs/DESIGN.md`](docs/DESIGN.md) for the implementation notes, component
+behaviour and export map.

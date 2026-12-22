@@ -6,7 +6,7 @@ import { rowText } from "../lib/text";
 import type { Column } from "../lib/text";
 import type { GridRow } from "./grid";
 
-/** One row of a grid: the caret, then the cells padded to their columns. */
+/** One grid row: optional caret column, then padded cells. */
 export function GridLine(props: { row: () => GridRow; columns: readonly Column[]; gap: number; caret: boolean }) {
   return (
     <View style={{ flexDirection: "row" }}>

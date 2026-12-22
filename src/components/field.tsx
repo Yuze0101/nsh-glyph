@@ -5,51 +5,43 @@ import { Input } from "nsh/base";
 import { ink, type Tone } from "../theme";
 import { ROW, type } from "../lib/sizes";
 
-/** A field's props: the input's own, plus the label and the prompt mark. */
+/** Field props: forwarded input props plus label, prompt, hint and tone. */
 export interface FieldProps {
-  /** The `nsh/base` input's props pass straight through: `value`,
-   * `placeholder`, `onChange`, `onSubmit`, the keyboard settings. */
+  /** Controlled input value. */
   value?: string;
-  /** The text at first, while `value` is not set. */
+  /** Initial input value. */
   defaultValue?: string;
-  /** The word before the field, in the muted ink (`name`, `host`). */
+  /** Label before the input. */
   label?: string;
-  /** A mark before the label: `>` for a prompt, `$` for a shell, `?` for a
-   * question. */
+  /** Mark before the label. */
   prompt?: string;
-  /** The reading after the field, in the faint ink (`3 of 12`). */
+  /** Hint after the input. */
   hint?: string;
-  /** The field's state: a rejected field takes the danger ink and says so to
-   * screen readers. */
+  /** Marks the field invalid and uses the danger ink. */
   invalid?: boolean;
-  /** No edits, and the input is dimmed by `nsh/base`. */
+  /** Read-only input. */
   readonly?: boolean;
-  /** The input does not take the keyboard focus, and shows no caret. */
+  /** Disabled input. */
   disabled?: boolean;
-  /** The text was edited. */
+  /** Input edit callback. */
   onChange?: (event: { value: string }) => void;
-  /** Return was pressed. */
+  /** Submit callback. */
   onSubmit?: (event: { text: string }) => void;
-  /** Focused when it appears. */
+  /** Focus on mount. */
   autoFocus?: boolean;
-  /** The keyboard layout of the input. */
+  /** Keyboard type. */
   keyboardType?: "default" | "email-address" | "numeric" | "phone-pad" | "url";
-  /** The label of the return key. */
+  /** Return key label. */
   returnKeyType?: "done" | "go" | "next" | "search" | "send";
-  /** The most characters it takes. */
+  /** Maximum length. */
   maxLength?: number;
-  /** The ink of the field's text; `default` is the foreground. */
+  /** Text ink. */
   tone?: Tone;
-  /** More classes on the row. */
+  /** Classes on the outer row. */
   class?: string;
 }
 
-/**
- * A labelled text field on the character grid: a prompt mark, the field's
- * word, the input, and a hint at the end, `> name ▏▏▏ 3 of 12`. The editing,
- * the keyboard, autofill and the caret stay in `nsh/base`'s `Input`; this puts
- * the grid's marks around it and keeps the caret's cell in the field's ink.
- */
+/** Wraps `nsh/base` `Input` with optional prompt, label and hint. */
 export function Field(props: FieldProps) {
   const [, rest] = split(props, [
     "label",
@@ -115,7 +107,7 @@ export function Field(props: FieldProps) {
   );
 }
 
-/** A prompt line: a caret and a field on one row, the shape a shell leaves. */
+/** Prompt mark before a `Field` on one row. */
 export function PromptLine(props: FieldProps & { children?: JSX.Element }) {
   return (
     <View style={{ flexDirection: "row", alignItems: "center" }}>

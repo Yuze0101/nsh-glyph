@@ -1,11 +1,4 @@
-/**
- * nsh-ascii: an interface drawn on a character grid, on every platform NSH
- * runs on.
- *
- * The parts of the grid come from `theme`: the inks, the strokes and the
- * fidelity switch. The components are the ones an operator interface is made
- * of: partitions, rules, labels, keycaps, meters and prompt lines.
- */
+/** Public entry point for nsh-ascii. */
 
 export {
   type Fidelity,

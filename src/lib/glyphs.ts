@@ -1,15 +1,12 @@
 import { signal } from "nsh";
 
 /**
- * How much of the character set the interface may use. `unicode` draws box
- * drawing, block elements and the geometric marks of a modern terminal font;
- * `ascii` replaces every one of them with seven bit ASCII; `mono` also drops
- * the accent colours, so the interface reads in one ink as a monochrome
- * terminal does.
+ * Character-set fidelity. `unicode` uses box drawing and geometric marks;
+ * `ascii` uses ASCII glyphs; `mono` also reports `isColoured() === false`.
  */
 export type Fidelity = "unicode" | "ascii" | "mono";
 
-/** A mark the components draw, in one fidelity. */
+/** Glyphs for the active fidelity. */
 export interface Marks {
   readonly check: string;
   readonly cross: string;
@@ -20,9 +17,9 @@ export interface Marks {
   readonly arrow: string;
   readonly ellipsis: string;
   readonly bullet: string;
-  /** The steps a bar meter fills with, lightest to solid. */
+  /** Bar glyphs. */
   readonly bars: readonly string[];
-  /** The eight heights a sparkline draws. */
+  /** Sparkline glyphs, lowest to highest. */
   readonly spark: readonly string[];
 }
 
@@ -54,25 +51,25 @@ const asciiMarks: Marks = {
   spark: [".", ":", ";", "+", "*", "#", "%", "@"],
 };
 
-/** The active fidelity, read by every component at draw time. */
+/** Active fidelity signal. */
 export const fidelity = signal<Fidelity>("unicode");
 
-/** Chooses the character set the whole library draws with. */
+/** Sets the active fidelity. */
 export function setFidelity(next: Fidelity): void {
   fidelity.set(next);
 }
 
-/** The marks of the active fidelity: the same shapes, coarser strokes. */
+/** Marks for the active fidelity. */
 export function marks(): Marks {
   return fidelity() === "unicode" ? unicodeMarks : asciiMarks;
 }
 
-/** Whether the active fidelity may use the accent colours. */
+/** False only in `mono`; not currently read by components. */
 export function isColoured(): boolean {
   return fidelity() !== "mono";
 }
 
-/** The box drawing strokes of the active fidelity. */
+/** Box-drawing stroke set. */
 export interface Strokes {
   readonly topLeft: string;
   readonly topRight: string;
@@ -82,7 +79,7 @@ export interface Strokes {
   readonly vertical: string;
 }
 
-/** A font with the box drawing block. */
+/** Unicode box-drawing strokes. */
 export const STROKES_UNICODE: Strokes = {
   topLeft: "╭",
   topRight: "╮",
@@ -92,7 +89,7 @@ export const STROKES_UNICODE: Strokes = {
   vertical: "│",
 };
 
-/** The same box in seven bit ASCII. */
+/** ASCII stroke set. */
 export const STROKES_ASCII: Strokes = {
   topLeft: "+",
   topRight: "+",
@@ -102,12 +99,12 @@ export const STROKES_ASCII: Strokes = {
   vertical: "|",
 };
 
-/** The strokes of the active fidelity. */
+/** Strokes for the active fidelity (`mono` uses ASCII). */
 export function strokes(): Strokes {
   return fidelity() === "unicode" ? STROKES_UNICODE : STROKES_ASCII;
 }
 
-/** `count` copies of `glyph`, for a run of strokes the layout will clip. */
+/** Repeats `glyph` `count` times. */
 export function repeat(glyph: string, count: number): string {
   return Array.from({ length: count }, () => glyph).join("");
 }

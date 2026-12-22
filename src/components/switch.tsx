@@ -5,21 +5,19 @@ import { Switch as BaseSwitch, type SwitchProps as BaseSwitchProps } from "nsh/b
 import { ink } from "../theme";
 import { ROW, type } from "../lib/sizes";
 
-/** A switch's props: the base switch's, plus the label and the words of its two states. */
+/** Switch props: base switch props plus label and state words. */
 export type ToggleProps = Omit<BaseSwitchProps, "children"> & {
-  /** The label after the switch. */
+  /** Label text. */
   children?: string;
-  /** The word a terminal shows while it is on (`on` by default). */
+  /** On-state word. @default "on" */
   onLabel?: string;
-  /** The word a terminal shows while it is off (`off` by default). */
+  /** Off-state word. @default "off" */
   offLabel?: string;
 };
 
 /**
- * A switch: `[on ] notify` in a terminal, a bracketed pair of words on the
- * desktops and the web, where `nsh/base` lets the app draw the track. The
- * behaviour (presses, keyboard, the switch role and its value) stays in
- * `nsh/base`; this only says the words.
+ * Wraps `nsh/base` `Switch`. Outside terminals it draws `[on]`/`[off]` and a
+ * track/thumb; on terminals the base switch draws its own indicator.
  */
 export function Switch(props: ToggleProps) {
   const [, rest] = split(props, ["children", "onLabel", "offLabel", "class", "checked", "onChange", "trackClass", "thumbClass"]);
@@ -50,10 +48,10 @@ export function Switch(props: ToggleProps) {
   );
 }
 
-/** A terminal draws its own `[on ]` / `[off]` before the children. */
+/** True on terminal idiom; evaluated at module load. */
 const isTerminal = platform.idiom === "terminal";
 
-/** A row of switches in a settings block. */
+/** Column of switches. */
 export function SwitchRow(props: { children?: JSX.Element }) {
   return <View style={{ flexDirection: "column", gap: 0 }}>{props.children}</View>;
 }

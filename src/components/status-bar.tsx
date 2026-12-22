@@ -4,35 +4,29 @@ import { Text, View } from "nsh";
 import { ink, repeat, strokes, type Tone } from "../theme";
 import { ROW, type } from "../lib/sizes";
 
-/** One cell of a status bar: a word, its reading, and what it means. */
+/** Status bar item. */
 export interface StatusItem {
-  /** What the cell is about (`cpu`, `mem`, `nodes`). */
+  /** Item label. */
   label: string;
-  /** The reading itself (`62%`, `3 / 6`, `idle`). */
+  /** Item value. */
   value: string;
-  /** The reading's ink; a value out of range takes `warning` or `danger`. */
+  /** Value ink. */
   tone?: Tone;
 }
 
-/** A status bar's props. */
+/** StatusBar props. */
 export interface StatusBarProps {
-  /** The cells, left to right; they share the row and the last one meets the end. */
+  /** Items in row order. */
   items: readonly StatusItem[];
-  /** A segment at the leading edge, in the brand's ink: the app's name, a mode. */
+  /** Leading mode text in brand ink. */
   mode?: string;
-  /** A segment at the trailing edge, over the items: a clock, a session. */
+  /** Trailing text. */
   trailing?: string;
-  /** The bar's edge: a rule above it by default. */
+  /** Draw the rule above the bar. @default true */
   rule?: boolean;
 }
 
-/**
- * The bottom row of an operator interface: the mode at one end, the readings
- * in the middle, the clock at the other, on one line that never wraps. The
- * cells are text, so the bar keeps its shape in a narrow window and in a
- * terminal alike; a reading that matters carries a tone, and the words carry
- * it when colour does not.
- */
+/** Optional top rule, mode segment, items row and trailing text. */
 export function StatusBar(props: StatusBarProps) {
   const current = () => strokes();
   return (
@@ -91,7 +85,7 @@ export function StatusBar(props: StatusBarProps) {
   );
 }
 
-/** The keys a page accepts, on the status bar's own row above it. */
+/** Wrapping row of key hints. */
 export function StatusKeys(props: { children?: JSX.Element }) {
   return <View style={{ flexDirection: "row", flexWrap: "wrap", columnGap: 12 }}>{props.children}</View>;
 }

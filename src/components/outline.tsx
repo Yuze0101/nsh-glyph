@@ -5,21 +5,17 @@ import { Tree, type TreeItem, type TreeProps } from "nsh/base";
 import { ink, marks } from "../theme";
 import { ROW, type } from "../lib/sizes";
 
-/** An outline's props: the base tree's, minus the parts this look draws. */
+/** Outline props: base tree props plus items and tone. */
 export type OutlineProps = Omit<TreeProps, "renderItem" | "itemClass" | "itemStyle"> & {
-  /** The items: each with its id, its label and its children. */
+  /** Tree items. */
   items: TreeItem[];
-  /** The ink of a row's label; `muted` by default so the structure leads. */
+  /** Label ink. @default "muted" */
   tone?: "default" | "muted" | "faint";
 };
 
 /**
- * A tree of items drawn as a terminal draws a file tree: a disclosure mark,
- * the label, one row each, the selected row in the brand's ink. The
- * virtualization, the keyboard (arrows, Home and End, typeahead), the
- * expanded and selected values and the tree role stay in `nsh/base`'s `Tree`;
- * this only says how a row looks outside a terminal, since a terminal already
- * draws its own `▸` and `▾`.
+ * Wraps `nsh/base` `Tree`. Outside terminals rows draw `marks().caret` for
+ * folders; on terminals `renderItem` is omitted so the base tree draws rows.
  */
 export function Outline(props: OutlineProps) {
   const labelInk = () => ink[props.tone ?? "muted"];
@@ -34,7 +30,7 @@ export function Outline(props: OutlineProps) {
   );
 }
 
-/** One row outside a terminal: the disclosure mark, the label. */
+/** Non-terminal outline row. */
 function OutlineRow(props: { entry: { depth: number; label: string; folder: boolean; disabled: boolean }; labelInk: string }) {
   return (
     <View style={{ flexDirection: "row", alignItems: "center" }}>
@@ -52,10 +48,10 @@ function OutlineRow(props: { entry: { depth: number; label: string; folder: bool
   );
 }
 
-/** A terminal's `Tree` already draws `▸ ` and `▾ `, two cells a level. */
+/** True on terminal idiom; evaluated at module load. */
 const isTerminal = platform.idiom === "terminal";
 
-/** The outline's content beside it: a preview pane the app fills. */
+/** Title and optional meta above children. */
 export function OutlinePane(props: { title: string; children?: JSX.Element; meta?: string }) {
   return (
     <View style={{ flexDirection: "column", gap: 0 }}>

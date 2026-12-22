@@ -4,37 +4,35 @@ import { Text, View } from "nsh";
 import { COLUMN, ROW, type } from "../lib/sizes";
 import { ink, type Tone } from "../theme";
 
-/** One line of a log: when it happened, where, and what it said. */
+/** Log entry. */
 export interface LogEntry {
-  /** The time or the step (`12:04:31`, `#12`), drawn in the faint ink. */
+  /** Time/step text in the `at` column. */
   at?: string;
-  /** The source or level (`api`, `warn`), drawn in its own ink. */
+  /** Source/level text in the `source` column. */
   source?: string;
-  /** The message itself; it wraps rather than being cut, since a log line is
-   * read in full. */
+  /** Message text; wraps. */
   message: string;
-  /** What the line means: a warning takes the warning ink, a failure the
-   * danger ink, `faint` a line the reader can skip. */
+  /** Entry ink. */
   tone?: Tone;
-  /** The mark in front of the line; by default one for the tone. */
+  /** Mark glyph (default from `TONE_MARK`). */
   mark?: string;
 }
 
-/** A log's props. */
+/** Log props. */
 export interface LogProps {
-  /** The entries, oldest first. */
+  /** Entries. */
   entries: readonly LogEntry[];
-  /** The width of the `at` column in cells; `0` leaves the column out. */
+  /** `at` column width in cells; `0` omits it. @default 8 */
   atWidth?: number;
-  /** The width of the `source` column in cells; `0` leaves the column out. */
+  /** `source` column width in cells; `0` omits it. @default 8 */
   sourceWidth?: number;
-  /** Whether each line starts with a mark of its tone. */
+  /** Draw the mark column. @default true */
   marks?: boolean;
-  /** A line under the entries: a count, a key. */
+  /** Footer line. */
   footer?: string;
 }
 
-/** The mark a line of each tone carries. */
+/** Default mark per tone. */
 const TONE_MARK: Record<Tone, string> = {
   default: " ",
   muted: " ",
@@ -46,7 +44,7 @@ const TONE_MARK: Record<Tone, string> = {
   danger: "✕",
 };
 
-/** One line of a log: its mark, its time and source columns, its message. */
+/** One log row with optional mark, `at` and `source` columns. */
 export function LogLine(props: { entry: LogEntry; at: number; source: number; marks: boolean }) {
   const tone = () => props.entry.tone ?? "default";
   return (
@@ -82,13 +80,7 @@ export function LogLine(props: { entry: LogEntry; at: number; source: number; ma
   );
 }
 
-/**
- * A block of log lines: time, source, message, one per row, aligned by cells.
- * The shape is the one a terminal gives output, where the message wraps and
- * the columns stay in line; an operator interface reads a log far more often
- * than it reads a card, so this is a first class layout rather than a list of
- * lines the app assembles.
- */
+/** Vertical list of `LogLine` rows with optional footer. */
 export function Log(props: LogProps) {
   const at = () => props.atWidth ?? 8;
   const source = () => props.sourceWidth ?? 8;
@@ -107,7 +99,7 @@ export function Log(props: LogProps) {
   );
 }
 
-/** A log line's message as a paragraph, for a caller drawing its own row. */
+/** Monospace message line for custom rows. */
 export function LogMessage(props: { children?: JSX.Element; tone?: Tone }) {
   return (
     <Text class={`font-mono ${ink[props.tone ?? "default"]}`} style={{ fontSize: type.small, lineHeight: ROW }}>

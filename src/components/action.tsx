@@ -5,28 +5,22 @@ import { Button, type ButtonProps } from "nsh/base";
 import { ink, type Tone } from "../theme";
 import { ROW, type } from "../lib/sizes";
 
-/**
- * The look of an action: a bracketed label, drawn the way a terminal draws a
- * menu entry, `[ SAVE ]`, with the brackets of the active fidelity.
- */
+/** Action variant. */
 export type ActionVariant = "default" | "primary" | "danger" | "quiet";
 
-/** An action's props: the base button's, plus its look's axes. */
+/** Action props: base button props plus variant, glyph and tone. */
 export type ActionProps = Omit<ButtonProps, "children"> & {
-  /** The ink of the action. `primary` is the one commitment of a decision
-   * area, `danger` a destructive one, `quiet` a toolbar's own action.
-   * @default "default"
-   */
+  /** Visual variant. @default "default" */
   variant?: ActionVariant;
-  /** The glyph before the label (`>` for a prompt's own action). */
+  /** Glyph before the label. */
   glyph?: string;
-  /** The label; it is drawn in brackets. */
+  /** Label, drawn in brackets. */
   children?: string;
-  /** The tone of the label when `variant` is not enough (a state's action). */
+  /** Accepted but not currently used for styling. */
   tone?: Tone;
 };
 
-/** The ink class of each variant's label. */
+/** Ink class per variant. */
 const face: Record<ActionVariant, string> = {
   default: "text-foreground",
   primary: "text-brand font-bold",
@@ -34,12 +28,7 @@ const face: Record<ActionVariant, string> = {
   quiet: "text-muted-foreground",
 };
 
-/**
- * A `nsh/base` Button in the library's look: its label in brackets, the
- * brackets and the label dimmed while disabled, the action keeping its shape
- * while the keyboard focus is on it. Behavior, the keyboard, the disabled and
- * the busy states stay in `nsh/base`; this adds the characters and the ink.
- */
+/** Wraps `nsh/base` `Button` with a bracketed label. */
 export function Action(props: ActionProps) {
   const [, rest] = split(props, [
     "class",
@@ -91,7 +80,7 @@ export function Action(props: ActionProps) {
   );
 }
 
-/** A run of actions on one row, with a gap between them. */
+/** Wrapping row of actions. */
 export function ActionRow(props: { children?: JSX.Element; gap?: number }) {
   return (
     <View style={{ flexDirection: "row", flexWrap: "wrap", alignItems: "center", columnGap: props.gap ?? 12 }}>

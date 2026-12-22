@@ -4,28 +4,23 @@ import { Text, View } from "nsh";
 import { ink, marks, type Tone } from "../theme";
 import { ROW, type } from "../lib/sizes";
 
-/** A sparkline's props. */
+/** Spark props. */
 export interface SparkProps {
-  /** The readings, oldest first; they are scaled to the tallest and the lowest. */
+  /** Readings, scaled to floor..ceiling. */
   values: readonly number[];
-  /** The ink of the line. */
+  /** Trace ink. @default "brand" */
   tone?: Tone;
-  /** The line it belongs to, before the trace (`rps`). */
+  /** Label before the trace. */
   label?: string;
-  /** The reading at the end, after the trace. */
+  /** Reading after the trace. */
   reading?: string;
-  /** The value the trace's floor is drawn at; the lowest reading by default. */
+  /** Scale floor. @default min(values) */
   floor?: number;
-  /** The value the trace's ceiling is drawn at; the tallest reading by default. */
+  /** Scale ceiling. @default max(values) */
   ceiling?: number;
 }
 
-/**
- * A sparkline: a small trace of readings, one cell per sample, drawn with the
- * eight block heights of the active fidelity. It is the smallest chart that
- * still shows a shape, which is what an operator interface needs beside a
- * number.
- */
+/** Sparkline using `marks().spark`. */
 export function Spark(props: SparkProps) {
   const heights = () => marks().spark;
   const floor = () => props.floor ?? Math.min(...props.values);

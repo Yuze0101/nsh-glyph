@@ -4,36 +4,29 @@ import { Text, View } from "nsh";
 import { edge, fill, ink, type Tone } from "../theme";
 import { ROW, type } from "../lib/sizes";
 
-/** A meter's props. */
+/** Meter props. */
 export interface MeterProps {
-  /** How full it is, from 0 to 1. */
+  /** Fraction from 0 to 1. */
   value: number;
-  /** How many cells the track takes: the meter's full width. */
+  /** Track width in cells. @default 20 */
   total?: number;
-  /** The ink of the filled cells. */
+  /** Filled-cell ink. @default "brand" */
   tone?: Tone;
-  /** The line it belongs to, before the track (`cpu`). */
+  /** Label before the track. */
   label?: string;
-  /** The reading after the track (`62%`); the caller formats it, so a meter
-   * never guesses what its unit is. */
+  /** Reading after the track. */
   reading?: string;
-  /** Draw the filled part as a bar of block elements (`████░░`) instead of a
-   * heavy rule (`━━━━──`). A terminal's progress is usually the rule. */
+  /** `"rule"` uses `━`/`─` (default); `"blocks"` uses `█`/`░`. */
   style?: "rule" | "blocks";
 }
 
-/** The heavy and light strokes a rule meter is drawn with, and the block pair. */
+/** Fixed meter glyphs. */
 const HEAVY = "━";
 const LIGHT = "─";
 const SOLID = "█";
 const EMPTY = "░";
 
-/**
- * A meter: a labelled reading bar, the shape an operator interface repeats
- * (a CPU share, a queue depth, a download). The filled share is drawn in the
- * tone's colour, and in a heavier glyph than the rest, so the value reads
- * without colour; in a monochrome terminal the glyph carries it alone.
- */
+/** Labelled reading bar; glyphs do not change with fidelity. */
 export function Meter(props: MeterProps) {
   const total = () => props.total ?? 20;
   const filled = () => {

@@ -4,22 +4,18 @@ import { Radio, RadioGroup, type RadioGroupProps, type RadioProps } from "nsh/ba
 import { ink, marks } from "../theme";
 import { ROW, type } from "../lib/sizes";
 
-/**
- * A terminal's own radio is drawn by `nsh/base` as `[●] ` before the children,
- * so the library adds no mark there and only styles the label.
- */
+/** True on terminal idiom; evaluated at module load. */
 const isTerminal = platform.idiom === "terminal";
 
-/** A choice's props: the base radio's, plus the label. */
+/** Choice props: base radio props plus label. */
 export type ChoiceProps = Omit<RadioProps, "children"> & {
-  /** The label after the mark. */
+  /** Label text. */
   children?: string;
 };
 
 /**
- * One option of a set: a dot in brackets, `(●) fast  ( ) careful`, the shape a
- * terminal's settings row takes. Presses, keyboard and the radio role stay in
- * `nsh/base`'s `Radio`, whose group holds the value.
+ * Wraps `nsh/base` `Radio`. Outside terminals it draws `(mark)`; on terminals
+ * the base radio draws its own mark.
  */
 export function Choice(props: ChoiceProps) {
   const [, rest] = split(props, ["children", "class", "checked", "onChange"]);
@@ -54,7 +50,7 @@ export function Choice(props: ChoiceProps) {
   );
 }
 
-/** The set a choice belongs to: one value, arrow keys between the options. */
+/** Wraps `nsh/base` `RadioGroup` with `gap: 0`. */
 export function ChoiceGroup(props: Omit<RadioGroupProps, "children"> & { children?: ReturnType<typeof Choice> | unknown }) {
   return (
     <RadioGroup {...props} class={`${props.class ?? ""}`} style={[{ gap: 0 }, props.style ?? null]}>
@@ -63,7 +59,7 @@ export function ChoiceGroup(props: Omit<RadioGroupProps, "children"> & { childre
   );
 }
 
-/** A run of options side by side on one row. */
+/** Wrapping row of choices. */
 export function ChoiceRow(props: { children?: unknown }) {
   return <View style={{ flexDirection: "row", flexWrap: "wrap", columnGap: 16 }}>{props.children as never}</View>;
 }

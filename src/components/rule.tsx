@@ -3,23 +3,19 @@ import { Text, View } from "nsh";
 import { type FrameInk, frameInk, repeat, strokes } from "../theme";
 import { ROW, type } from "../lib/sizes";
 
-/** A rule's props: its ink, whether it is heavy, and the marks at its ends. */
+/** Rule props. */
 export interface RuleProps {
-  /** Which ink the strokes take: a hairline by default. */
+  /** Stroke ink. @default "quiet" */
   ink?: FrameInk;
-  /** The row is filled twice over, for a boundary between whole sections. */
+  /** Use `━` instead of the fidelity horizontal stroke. */
   heavy?: boolean;
-  /** A short label set into the rule, left of center (a section's name). */
+  /** Label near the leading edge. */
   label?: string;
-  /** A short label at the rule's trailing end. */
+  /** Meta near the trailing edge. */
   meta?: string;
 }
 
-/**
- * A horizontal rule drawn from characters, thinner than a partition and
- * louder than a gap: it separates groups inside a partition (a header from
- * its rows, one block of output from the next) without drawing a box.
- */
+/** Horizontal character rule with optional label and meta. */
 export function Rule(props: RuleProps) {
   const current = () => strokes();
   return (

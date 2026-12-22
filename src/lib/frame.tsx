@@ -4,17 +4,17 @@ import { Text, View } from "nsh";
 import { frameInk, type FrameInk, repeat, strokes, type Strokes } from "../theme";
 import { gap, ROW, type } from "./sizes";
 
-/** A rule of strokes, long enough for any width; the row clips it. */
+/** Horizontal strokes; clipped by the row. */
 function ruleRun(current: Strokes): string {
   return repeat(current.horizontal, 320);
 }
 
-/** A column of strokes, long enough for any height; the box clips it. */
+/** Vertical strokes; clipped by the box. */
 function sideRun(current: Strokes): string {
   return Array.from({ length: 512 }, () => current.vertical).join("\n");
 }
 
-/** One side of a frame: a column of strokes as tall as the rows beside it. */
+/** One vertical edge of a frame. */
 export function FrameEdge(props: { side: "start" | "end"; ink?: FrameInk; strokes: Strokes }) {
   return (
     <View
@@ -37,11 +37,7 @@ export function FrameEdge(props: { side: "start" | "end"; ink?: FrameInk; stroke
   );
 }
 
-/**
- * The top rule: a corner, the title, a run of strokes, the meta, a corner.
- * The run is one text that shrinks, so the box follows whatever width its
- * container gives it.
- */
+/** Top rule: corner, optional title, horizontal run, optional meta, corner. */
 export function FrameTop(props: {
   title?: string;
   meta?: string;
@@ -96,7 +92,7 @@ export function FrameTop(props: {
   );
 }
 
-/** The bottom rule: a corner, a run of strokes, a corner. */
+/** Bottom rule: corner, horizontal run, corner. */
 export function FrameBottom(props: { ink?: FrameInk; strokes: Strokes }) {
   return (
     <View style={{ flexDirection: "row" }}>
@@ -124,7 +120,7 @@ export function FrameBottom(props: { ink?: FrameInk; strokes: Strokes }) {
   );
 }
 
-/** The framed rows, with a stroke down each side. */
+/** Content area with a vertical edge on each side. */
 export function FrameBody(props: {
   ink?: FrameInk;
   strokes: Strokes;
@@ -153,33 +149,29 @@ export function FrameBody(props: {
   );
 }
 
-/** Everything a frame is drawn from. */
+/** Frame props. */
 export interface FrameProps {
-  /** The label in the top rule. */
+  /** Title in the top rule. */
   title?: string;
-  /** A short trailing label in the top rule (a count, a state). */
+  /** Trailing label in the top rule. */
   meta?: string;
-  /** The ink of the strokes. */
+  /** Stroke ink. */
   ink?: FrameInk;
-  /** The ink of the title. */
+  /** Title ink class. */
   titleInk?: string;
-  /** The ink of the meta. */
+  /** Meta ink class. */
   metaInk?: string;
-  /** The gap between the framed rows, in points. */
+  /** Gap between content rows, in points. */
   gap?: number;
-  /** The padding inside each side stroke, in points. */
+  /** Horizontal padding inside the edges, in points. */
   pad?: number;
-  /** More style on the outer box. */
+  /** Style on the outer view. */
   style?: StyleProp<ViewStyle>;
-  /** The framed content. */
+  /** Content. */
   children?: JSX.Element;
 }
 
-/**
- * A box drawn from characters: a top rule carrying its title, a stroke down
- * each side, a bottom rule. The content sets the height and the sides follow
- * it, so the frame fits the rows it is given at any width.
- */
+/** Character frame: top rule, side edges, bottom rule. */
 export function Frame(props: FrameProps) {
   const current = () => strokes();
   return (
@@ -200,7 +192,7 @@ export function Frame(props: FrameProps) {
   );
 }
 
-/** A text line of the interface: one row, monospace, in the given ink. */
+/** Single-line monospace text. */
 export function Line(props: {
   children?: JSX.Element;
   ink?: string;
