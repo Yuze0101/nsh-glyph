@@ -8,6 +8,7 @@ use nsh_core::prelude::*;
 use crate::cn::cn;
 
 const ROOT: &str = "flex w-full min-w-0 flex-wrap gap-3 bg-background font-mono text-foreground";
+const ROWS: &str = "flex w-full min-w-0 flex-row flex-wrap gap-3";
 const CARD: &str = "flex min-w-[210px] max-w-[320px] flex-1 flex-col gap-2 border-0 \
     bg-transparent p-0 text-left font-mono text-foreground \
     focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
@@ -463,7 +464,7 @@ pub fn ThemeSwatches(props: ThemeSwatchesProps, cx: Scope<ThemeSwatchesEvent>) -
             let copy = labels.get();
             let themes = props.themes.get();
             let current = selected.get();
-            let mut row = view().flex_row().flex_wrap().gap_3();
+            let mut row = view().app_class(Some(SharedString::from(ROWS)));
             for theme in themes {
                 let id = theme.id.clone();
                 let disabled = theme.disabled;
@@ -687,6 +688,7 @@ mod tests {
     fn every_class_is_known_to_nsh() {
         let all = cn([
             ROOT,
+            ROWS,
             CARD,
             CARD_OFF,
             THUMB,

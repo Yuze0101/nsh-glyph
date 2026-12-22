@@ -1531,6 +1531,18 @@ export function ThemeSwatchesDemo() {
           />
         </View>
       </Section>
+      <Section title="688px width" note="Three cards wrap without clipping">
+        <View class="w-full max-w-[688px]" testID="theme-swatches-688">
+          <ThemeSwatches
+            themes={[
+              { id: "alpha", name: "Alpha", palette: "asciiLight" },
+              { id: "beta", name: "Beta", palette: "asciiDark" },
+              { id: "gamma", name: "Gamma", palette: "monochromeLight" },
+            ]}
+            value="alpha"
+          />
+        </View>
+      </Section>
       <View class="w-full flex-col gap-4 md:flex-row">
         <Cell label="Narrow" note="Cards wrap to one column">
           <View class="w-full max-w-[260px]">

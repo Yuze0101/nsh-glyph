@@ -50,6 +50,28 @@ test("P1 settings, themes, hints and inserted corrections respond", async () => 
   await app.waitFor("WITHDRAW / m1");
 }, 60000);
 
+test("ThemeSwatches cards wrap inside a 688px column without overflow", async () => {
+  const app = await open("../App.tsx", { platform: "linux" });
+  await app.setViewport(1440, 1000);
+  await openComponent(app, "theme swatches", "Appearance");
+
+  const box = app.layout("id:theme-swatches-688");
+  const alpha = app.layout("role:radio[Alpha, ASCII light, current]");
+  const beta = app.layout("role:radio[Beta, ASCII dark]");
+  const gamma = app.layout("role:radio[Gamma, Monochrome light]");
+  expect(box).not.toBeNull();
+  expect(alpha).not.toBeNull();
+  expect(beta).not.toBeNull();
+  expect(gamma).not.toBeNull();
+  if (box && alpha && beta && gamma) {
+    for (const card of [alpha, beta, gamma]) {
+      expect(card.x).toBeGreaterThanOrEqual(box.x - 0.5);
+      expect(card.x + card.width).toBeLessThanOrEqual(box.x + box.width + 0.5);
+      expect(card.width).toBeGreaterThanOrEqual(210);
+    }
+  }
+}, 60000);
+
 test("Tabs keep inline, overflow and reorder in children order after a middle insert", async () => {
   const app = await open("../App.tsx", { platform: "linux" });
   await app.setViewport(1440, 1000);
