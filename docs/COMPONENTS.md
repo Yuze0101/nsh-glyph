@@ -81,7 +81,7 @@ sections below remain the component-by-component implementation checklist.
 | [x] | `InputOtp` | Fixed-cell one-time code |
 | [x] | `NativeSelect` | Native platform select |
 | [x] | `RadioGroup` / `Radio` | ASCII selection |
-| [x] | `Slider` | Native-adjustable range |
+| [x] | `Slider` | Native-adjustable range; optional `marks`/`stepLabels`, current-value bubble (`valueLabel`/`showValue`), tick marks and labels |
 | [x] | `Switch` | Pixel switch |
 | [x] | `Textarea` | Native multiline field surface: submit behavior, onSubmit, autocorrect, selection/paste/key events, tab-safe rendering and focus ref |
 | [x] | `Composer` | Prompt composition: ASCII prompt, native multiline input, Send/Stop, hint/error, `cancelling`, `fieldTestID`, focus ref and P0 `header`/`queue`/`toolbar` slots, `mode`, ghost suggestion and history; P1 shell/waiting visuals, ghost generation/dismiss and disabled reason |

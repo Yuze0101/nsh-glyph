@@ -82,3 +82,17 @@ test("core demos follow the reference state groups", async () => {
   expect(app.texts()).toContain("File states");
   expect(app.texts()).toContain("Structured file");
 }, 60000);
+
+test("discrete slider shows step labels and the current value bubble", async () => {
+  const app = await open("../App.tsx");
+  await app.setViewport(1440, 1000);
+  await openComponent(app, "slider", "A native range control with a readable value.");
+
+  const box = app.layout("id:effort-slider");
+  expect(box).not.toBeNull();
+  expect(app.texts()).toContain("AUTO");
+  expect(app.texts()).toContain("EXTRA HIGH");
+  expect(app.texts()).toContain("ULTRA");
+  expect(app.texts().filter((value) => value === "MEDIUM").length).toBeGreaterThanOrEqual(2);
+  expect(app.accessibility("role:adjustable[Reasoning effort MEDIUM]")).not.toBeNull();
+}, 60000);

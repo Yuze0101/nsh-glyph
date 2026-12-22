@@ -38,7 +38,7 @@ by the terminal painter rather than imitated.
 | `Progress` | segmented LED view bar | `nsh/base` terminal bar (`━` / `─`) |
 | `Switch` / `Checkbox` | 3×7 dot-matrix track with 3×3 thumb / 3×3 pixel well | `nsh/base` terminal marks (`[✓]` / `[ ]` / `[-]`) |
 | `Radio` | 3×3 pixel well | `nsh/base` terminal mark (`[●]` / `[ ]`), custom mark omitted |
-| `Slider` | 2.5px rail + box thumb | `nsh/base` terminal track (`━` / `─` / `●`), perpendicular root so the track fills |
+| `Slider` | 2.5px rail + box thumb | `nsh/base` terminal track (`━` / `─` / `●`), perpendicular root so the track fills; step labels and current value render as ASCII rows below/above the track |
 | `Tabs` | underline pixel strip, closable tabs and `+N` overflow | selected reversed band from `nsh/base`; custom strip omitted, one-row close/status text and overflow menu kept |
 | `Separator` | 1px filled rule | `─` row / `│` column sized to the Cell grid |
 | `StatusLine` | 8px filled dot | `●` / `○` glyph in the tone's ink |

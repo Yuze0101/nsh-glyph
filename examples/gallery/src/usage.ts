@@ -348,7 +348,17 @@ const examples: Record<string, string> = {
 </RadioGroup>`,
   Slider: `import { Slider } from "nsh-glyph";
 
-<Slider value={density()} min={0} max={100} accessibilityLabel="Density" onChange={(event) => density.set(Number(event.value))} />`,
+<Slider value={density()} min={0} max={100} accessibilityLabel="Density" onChange={(event) => density.set(Number(event.value))} />
+
+<Slider
+  value={effort()}
+  min={0}
+  max={6}
+  step={1}
+  stepLabels={["AUTO", "LIGHT", "MEDIUM", "HIGH", "EXTRA HIGH", "MAX", "ULTRA"]}
+  accessibilityLabel="Reasoning effort"
+  onChange={(event) => effort.set(Number(event.value))}
+/>`,
   Switch: `import { Switch } from "nsh-glyph";
 
 <Switch label="Cursor blink" checked={blink()} onCheckedChange={(event) => blink.set(event.checked)} />`,

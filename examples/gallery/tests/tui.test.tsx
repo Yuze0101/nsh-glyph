@@ -174,6 +174,25 @@ test(
 );
 
 test(
+  "terminal: discrete slider shows step labels and the current value readout",
+  async () => {
+    const app = await openGallery();
+    if (!app) return;
+    await openComponent(
+      app,
+      "Slider",
+      "A native range control with a readable value.",
+    );
+    const content = (await screen(app)).rows.join("\n");
+    expect(content).toContain("AUTO");
+    expect(content).toContain("MEDIUM");
+    expect(content).toContain("ULTRA");
+    expect(content).toContain("●");
+  },
+  120000,
+);
+
+test(
   "terminal: menus and selects show the base marks instead of pixel wells",
   async () => {
     const app = await openGallery();
