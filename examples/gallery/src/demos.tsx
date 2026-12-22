@@ -140,6 +140,7 @@ import {
   Field,
   FieldGroup,
   FieldSet,
+  FileIcon,
   PixelIcon,
   PixelMotion,
   HoverCard,
@@ -875,8 +876,22 @@ function NewComponentDemo(props: { kind: string }) {
                   />
                 </CodeBlockActions>
               </CodeBlockHeader>
-              <CodeBlockContent code={sampleCode} lineNumbers />
+              <CodeBlockContent code={sampleCode} lineNumbers language="rust" />
             </CodeBlock>
+          </MatrixPanel>
+          <MatrixPanel title="No wrap" note="Horizontal scroll inside a fixed width">
+            <View class="w-full max-w-[420px]" testID="codeblock-nowrap">
+              <CodeBlock>
+                <CodeBlockHeader>
+                  <CodeBlockTitle title="client.ts" />
+                </CodeBlockHeader>
+                <CodeBlockContent
+                  code={"const message = \"this line is deliberately long so it must scroll horizontally instead of widening the panel\";\nconsole.log(message);"}
+                  language="typescript"
+                  wrap={false}
+                />
+              </CodeBlock>
+            </View>
           </MatrixPanel>
           <MatrixPanel title="Error output" note="Destructive">
             <CodeBlock variant="destructive">
@@ -7521,6 +7536,49 @@ function renderDemo(name: string) {
             <Text class="font-mono text-xs text-muted-foreground">
               Pixelarticons (704 icons) · Gerrit Halfmann · MIT License · Open the Icons page to browse all
             </Text>
+          </View>
+        </View>
+      );
+    case "FileIcon":
+      return (
+        <View class="gap-5">
+          <View class="flex-row flex-wrap items-center gap-4 border border-border bg-card p-5">
+            {[
+              "src/main.rs",
+              "src/App.tsx",
+              "package.json",
+              "README.md",
+              "styles.css",
+              "index.html",
+              "scripts/run.sh",
+              "app.py",
+              "main.go",
+              "photo.png",
+              "report.pdf",
+              "data.csv",
+              "bundle.zip",
+              "Dockerfile",
+              "LICENSE",
+            ].map((path) => (
+              <View class="flex flex-row items-center gap-2 border border-border bg-background px-2 py-1">
+                <FileIcon path={path} size="sm" tone="muted" />
+                <Text class="font-mono text-[11px] text-foreground">{path}</Text>
+              </View>
+            ))}
+          </View>
+          <View class="flex-row flex-wrap items-center gap-4 border border-border bg-card p-4">
+            <View class="flex flex-row items-center gap-2">
+              <FileIcon path="src" directory size="md" tone="primary" />
+              <Text class="font-mono text-[11px] text-muted-foreground">directory</Text>
+            </View>
+            <View class="flex flex-row items-center gap-2">
+              <FileIcon path="src/main.rs" size="lg" />
+              <Text class="font-mono text-[11px] text-muted-foreground">code</Text>
+            </View>
+            <View class="flex flex-row items-center gap-2">
+              <FileIcon path="photo.png" size="lg" />
+              <Text class="font-mono text-[11px] text-muted-foreground">image</Text>
+            </View>
           </View>
         </View>
       );

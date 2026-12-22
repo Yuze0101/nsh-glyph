@@ -80,6 +80,13 @@ const sourceCatalog: (Omit<CatalogEntry, "family"> & { family: string })[] = [
     "controls",
     ["06"],
   ),
+  entry(
+    "FileIcon",
+    "Foundation",
+    "A file-type icon derived from a path or file name, with directory mode and terminal glyph fallbacks.",
+    "controls",
+    ["06"],
+  ),
 
   entry("Button", "Actions", "Seven treatments, eight sizes, truncating labels and visible press feedback.", "controls", ["01"]),
   entry("ButtonGroup", "Actions", "Joined actions with collapsed interior borders and shared seams.", "controls", ["07"]),
@@ -766,6 +773,7 @@ const referenceFamily: Record<string, Family> = {
   Table: "Basics",
   Stat: "Basics",
   RefreshIndicator: "Basics",
+  FileIcon: "Basics",
   Accordion: "Layout",
   Calendar: "Layout",
   Carousel: "Layout",

@@ -34,6 +34,10 @@ const examples: Record<string, string> = {
   PixelIcon: `import { PixelIcon } from "nsh-glyph";
 
 <PixelIcon name="terminal" size="lg" tone="primary" />`,
+  FileIcon: `import { FileIcon } from "nsh-glyph";
+
+<FileIcon path="src/main.rs" size="sm" tone="muted" />
+<FileIcon path="src" directory size="sm" tone="primary" />`,
   Button: `import { Button } from "nsh-glyph";
 
 <Button
@@ -88,7 +92,11 @@ const examples: Record<string, string> = {
   <CodeBlockHeader>
     <CodeBlockTitle title="main.rs" />
   </CodeBlockHeader>
-  <CodeBlockContent code={"fn main() {\n    run();\n}"} lineNumbers />
+  <CodeBlockContent code={"fn main() {\n    run();\n}"} language="rust" lineNumbers />
+</CodeBlock>
+
+<CodeBlock>
+  <CodeBlockContent code={longLine()} language="typescript" wrap={false} />
 </CodeBlock>`,
   ButtonGroup: `import { Button, ButtonGroup } from "nsh-glyph";
 

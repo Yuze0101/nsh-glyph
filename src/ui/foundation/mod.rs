@@ -6,6 +6,7 @@ pub mod dialect;
 pub mod dither_surface;
 pub mod dot_digits;
 pub mod dot_matrix;
+pub mod file_icon;
 pub(crate) mod matrix;
 pub(crate) mod motion;
 pub mod pixel_grid;
@@ -31,6 +32,7 @@ pub use dot_digits::{
 pub use dot_matrix::{
     DotMatrix, DotMatrixElement, DotMatrixMode, DotMatrixProps, DotMatrixTone, DotRamp,
 };
+pub use file_icon::{FileIcon, FileIconElement, FileIconProps, file_icon_glyph, file_icon_name};
 pub use pixel_grid::{PixelGrid, PixelGridElement, PixelGridProps};
 pub use pixel_icon::{
     PixelIcon, PixelIconElement, PixelIconProps, PixelIconSize, PixelIconTone,
@@ -87,6 +89,11 @@ pub fn pixel_icon(name: impl Into<SharedString>) -> PixelIconElement {
     pixel_icon::pixel_icon().name(name.into())
 }
 
+/// A file-type icon derived from a path or file name.
+pub fn file_icon(path: impl Into<SharedString>) -> FileIconElement {
+    file_icon::file_icon().path(path.into())
+}
+
 #[cfg(test)]
 #[allow(
     dead_code,
@@ -98,6 +105,7 @@ pub(crate) fn register(registry: &mut Registry) {
     dither_surface::register(registry);
     dot_digits::register(registry);
     dot_matrix::register(registry);
+    file_icon::register(registry);
     pixel_grid::register(registry);
     registry.register::<PixelIcon>();
     pixel_motion::register(registry);

@@ -83,6 +83,32 @@ test("core demos follow the reference state groups", async () => {
   expect(app.texts()).toContain("Structured file");
 }, 60000);
 
+test("FileIcon demo covers code, config, docs, image, archive and directory rows", async () => {
+  const app = await open("../App.tsx");
+  await app.setViewport(1440, 1000);
+  await openComponent(app, "file icon", "src/main.rs");
+  expect(app.texts()).toContain("src/main.rs");
+  expect(app.texts()).toContain("package.json");
+  expect(app.texts()).toContain("README.md");
+  expect(app.texts()).toContain("photo.png");
+  expect(app.texts()).toContain("bundle.zip");
+  expect(app.texts()).toContain("directory");
+}, 60000);
+
+test("highlighted CodeBlock keeps a fixed narrow width when wrapping is off", async () => {
+  const app = await open("../App.tsx");
+  await app.setViewport(1440, 1000);
+  await openComponent(app, "code block", "Source");
+  const box = app.layout("id:codeblock-nowrap");
+  expect(box).not.toBeNull();
+  if (box) {
+    expect(box.width).toBeLessThanOrEqual(421);
+  }
+  expect(app.texts().some((value) => value.includes("fn"))).toBe(true);
+  expect(app.texts().some((value) => value.includes("main"))).toBe(true);
+  expect(app.texts().some((value) => value.includes("deliberately long"))).toBe(true);
+}, 60000);
+
 test("discrete slider shows step labels and the current value bubble", async () => {
   const app = await open("../App.tsx");
   await app.setViewport(1440, 1000);

@@ -237,6 +237,38 @@ export const apiByComponent: Record<string, ApiProp[]> = {
       "event": false
     }
   ],
+  "FileIcon": [
+    {
+      "name": "path",
+      "type": "string",
+      "doc": "File path or file name; its extension chooses the icon.",
+      "event": false
+    },
+    {
+      "name": "directory",
+      "type": "boolean",
+      "doc": "Renders a directory row instead of a file.",
+      "event": false
+    },
+    {
+      "name": "size",
+      "type": "PixelIconSize",
+      "doc": "Visual size on pixel surfaces.",
+      "event": false
+    },
+    {
+      "name": "tone",
+      "type": "PixelIconTone",
+      "doc": "Semantic color tone.",
+      "event": false
+    },
+    {
+      "name": "accessibilityLabel",
+      "type": "string | null",
+      "doc": "Spoken name when the icon carries meaning without adjacent text.",
+      "event": false
+    }
+  ],
   "Button": [
     {
       "name": "label",
