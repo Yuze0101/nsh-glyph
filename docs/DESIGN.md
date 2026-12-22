@@ -1,34 +1,9 @@
-# Dot-code UI design baseline — v1.1
+# Dot-code UI design rules
 
-**Status:** definitive baseline for dot-code and for the nsh-glyph components
-used to build its agent surfaces. Confirmed on 2026-12-20.
-
-**Scope:** dot-code on TUI and desktop, with mobile as a later target, and the
-shared nsh-glyph components and tokens those surfaces consume.
-
-This baseline records the owner-confirmed v1.1 execution rules. It merges the
-final design decisions with the v0.4 interaction prototype and calls out every
-later correction so older drafts cannot be mistaken for live requirements.
-The general component-library contract remains [DESIGN.md](../DESIGN.md). Where
-an explicit v1.1 rule below refines that contract, the v1.1 rule wins for
-dot-code surfaces and for the shared components they use.
-
-## Source references
-
-- [`dot-code · UI 设计定稿（DESIGN）`](http://127.0.0.1:3425/a/3taz4a6qmkkysowfhanr3m7ii4/):
-  the v1.0 decision record plus the v1.1/v1.2 owner revisions.
-- [`dot-code · 交互原型 v0.4`](http://127.0.0.1:3425/a/kwksumsuqmkkbxnvisxc6gzg5q/):
-  the interaction, responsive-layout and settings-window reference.
-- [`《归属》 component ownership study`](http://127.0.0.1:3425/a/xiwyyd4juqkrhrw72zfap7u2aq/):
-  the three-question library/project boundary and the 106-item allocation.
-- [`《零件清单》 component-gap study`](http://127.0.0.1:3425/a/tm5kgjzbvwdhjh5uw2zy7tipz4/):
-  the component gaps and interaction reference.
-- [`《工作台解剖》 workbench study`](http://127.0.0.1:3425/a/2lzvvy53vab5z6vxdsd5tmlfga/):
-  the five-column workbench and state-machine reference.
-
-The `127.0.0.1:3425` pages are temporary local artifacts published while the
-baseline was reviewed. They are provenance links, not runtime or build
-dependencies, and may be unavailable on another machine.
+These are the design rules for dot-code and for the nsh-glyph components used
+to build its agent surfaces. The general component-library contract is
+[DESIGN.md](../DESIGN.md). Where a rule below refines that contract, it applies
+to dot-code surfaces and to the shared components they use.
 
 ## 1. Non-negotiable principles
 
@@ -45,15 +20,16 @@ dependencies, and may be unavailable on another machine.
 | P9 | **Hard cuts on a 45ms lattice.** No CSS transitions or interpolation: changes hit at once on the 45ms lattice tick, then cool for 5 ticks through accent → ink → shade → rest; the accent marks only the wavefront (a settled surface never wears it), and dot density (quarter, half, three-quarter or full), never opacity, carries scrims, placeholders and reveals. Nothing slides, scales or reflows: a thumb steps through its detents and only the `Slider` thumb or a dragged surface follows the pointer; Bloom grows Checkbox NONE→SEED→CROSS→FULL, Radio NONE→SEED→CROSS and Switch 3×7 + 3×3 (on 1→2→4, off 2→1→0); Tabs ink a 6-cell rule two cells per tick. Stepped busy frames advance every 90ms (2 ticks), blink is 540ms, at most one looping indicator sits per region, and reduced motion renders a static resting frame. | Hover fade or tweened indicator fails review. |
 | P10 | **Narrow screens collapse; they do not get a second skeleton.** At 768–1200px the inspection pane becomes an overlay. Below 768px the left and right panes become mutually exclusive full-height drawers. | A separate mobile information architecture fails review. |
 
-The 13px component-body rule in P8 supersedes the earlier broad 14px target
-for nsh-glyph components. Larger product prose may still use 14px.
+New nsh-glyph component body copy is 13px; larger product prose may still use
+14px.
 
 ## 2. Token contract
 
 The light (`paper`) and dark (`carbon`) values come from
 `src/theme/themes/ascii/theme.json`. The monochrome theme maps the same roles
-to its black-and-white palette. Components name these theme tokens, never
-literal colors.
+to its black-and-white palette (`background` `#ffffff`, `foreground`
+`#000000`, `primary` `#000000` in light). Components name these theme tokens,
+never literal colors.
 
 The parenthetical names are design aliases used in prose, not extra Tailwind
 classes or theme keys.
@@ -84,11 +60,9 @@ classes or theme keys.
 | info | `foreground` | `[i]` plus a status word |
 | danger / error | `destructive` | `[!]` or `[ERR]` plus a status word |
 
-Success and warning intentionally share the one signal orange. The v1.1 rule
-supersedes the earlier separate green `ok` mapping and the earlier ink-only
-warning treatment: warning must not use an ink-only tone, and success must not
-introduce a second success hue. Symbols and words keep the states distinct in
-grayscale.
+Success and warning share the one signal orange. Warning must not use an
+ink-only tone, and success must not introduce a second success hue. Symbols
+and words keep the states distinct in grayscale.
 
 No component writes hex values, platform checks or one-off icon sets. Use
 semantic tokens and named library roles so the ascii-light, ascii-dark and
@@ -133,19 +107,12 @@ If all three questions pass, it enters nsh-glyph. A new mode of an existing
 component is merged into that component rather than exported as a new name.
 Otherwise it stays in dot-code's project layer.
 
-The ownership study allocates 106 items:
-
-- 38 new nsh-glyph exports: 14 P0, 16 P1 and 8 P2;
-- 25 nsh-glyph enhancements or in-place merges: 12 P0, 10 P1 and 3 P2;
-- 43 dot-code project components: 13 P0, 21 P1 and 9 P2.
-
 ### Boundary guardrails
 
 - Library props never contain dot-code business nouns.
 - Project components import library components; they never flow back into the
   library. The same composition must occur at least three times and still make
   sense without business nouns before it can be nominated for promotion.
-  `ApprovalCard` → `DecisionCard` is the approved example.
 - Typography, dialect and keyboard behavior belong to the library. A project
   component decides when something appears, which data it receives and what an
   action does; it does not write platform branches or literal colors.
@@ -186,15 +153,14 @@ open the shared model dialog.
   pane overlays and the left pane yields. Below 768px the left and right panes
   become mutually exclusive full-height drawers.
 
-## 6. Conversation and visual revisions
-
-The v1.1 revision is authoritative where it differs from older drafts:
+## 6. Conversation rules
 
 - **Single-column transcript.** User messages align right in a bubble with a
-  maximum width of 72%, a quiet surface and a very light border. Assistant work
+  maximum width of 72%, a quiet surface and a very light border (`Bubble`
+  implements the 72% desktop cap and full-width terminal form). Assistant work
   turns and answers align left, including steps, output, answer and feedback
-  icons. The v0.2 two-column “left user / right work” layout is obsolete.
-- **Remove outer frames.** The status bar, navigation rail, queue, checklist
+  icons.
+- **Frameless regions.** The status bar, navigation rail, queue, checklist
   and approval/question areas do not get outer cards or nested frames.
   Structural 1px dividers and the composer outline/focus ring are the
   exceptions. Hierarchy comes from surface value and whitespace.
@@ -263,11 +229,6 @@ editable. Archiving or deleting a session never touches project files.
 | Shift+Enter | New line | New line |
 | Up when input is empty | Retrieve the newest queued message, otherwise the previous sent message | Same |
 
-Until the host supports in-stream correction, Enter during work uses the queue
-path and the queue chip states that the message will be sent after this turn.
-When the host is ready, Enter switches to correction without shipping two
-different interfaces.
-
 Navigation shortcuts:
 
 - `Ctrl+K` command/search palette; `/` filters the rail when input is not
@@ -285,37 +246,38 @@ dock shows only hints useful in the current state.
 
 ## 9. Component baseline
 
-### Owner-confirmed component rules
+### Component rules
 
-| Area | v1.1 rule |
+| Area | Rule |
 |---|---|
-| `Kbd` | A thin flat cap: **1px border**, **18px height**, square corners and no shadow. The earlier “no outer frame” note was a typo; a keycap must keep its 1px border. |
+| `Kbd` | A thin flat cap: **1px border**, **18px height**, square corners and no shadow. |
 | Body text | New component body copy is **13px**. A 12px fallback is rejected because it clips the uppercase `T` crossbar. |
-| Reduced motion | An L1 static frame is accepted as the resting-frame artifact. Determinism comes first; motion behavior is covered by the gallery Motion page and motion tests. |
+| Reduced motion | An L1 static frame is accepted as the resting-frame artifact. Frame schedulers freeze on a resting frame and create no timer; motion behavior is covered by the gallery Motion page and motion tests. |
 | `Resizable` | The collapsed rail shows only `▸` and exposes `Expand Files` as its accessible label. No extra caret label or text is required. |
 | Semantic colors | Success and warning share `primary`; `[OK]` and `[~]` plus words distinguish them. Info uses foreground ink; danger uses destructive red; warning never uses ink as its tone. |
-| Settings alignment | `Switch` uses a 3×7 dot-matrix track with a 3×3 pixel thumb stepping through two detent Bloom frames (on 1→2→4, off 2→1→0). `ToggleGroup` uses ink-filled active segments and exposes disabled reasons. `Input` and `ListPicker` keep hairlines, square corners and explicit disabled reasons. |
+| Settings alignment | `Switch` uses a 3×7 dot-matrix track with a 3×3 pixel thumb stepping through two detent Bloom frames (on 1→2→4, off 2→1→0). `ToggleGroup` uses ink-filled active segments and shows disabled descriptions. `Input` keeps hairlines, square corners and a readable disabled state; `ListPicker` shows explicit disabled reasons. |
 
-### P0 agent-surface behavior
+### Agent-surface component rules
 
 - `QueueList`: waiting rows show `○`; retrieve is `↑` and remove is `×`; the
-  footer states that queued work sends after the current turn. Retrieving keeps
-  order. GUI drag and TUI Alt+↑/↓ edit the same array.
-- `Checklist`: `[x]`, `[~]` and `[ ]` prefixes; `3/7` progress; blocked items
-  show a reason and danger tone; more than five items collapse and a completed
-  list collapses automatically.
-- `DecisionCard`: state dot, title and tone; body or preview; two to four
-  options with the primary action last; optional note; 1–9 key hints. Initial
-  focus rests on the safe option. Danger uses both `!` and words.
+  footer states that queued work sends after the current turn (`:: Sends after
+  this turn`). Retrieving keeps order. GUI drag and TUI Alt+↑/↓ edit the same
+  array.
+- `Checklist`: `[x]`, `[~]` and `[ ]` prefixes (`[!]` for blocked items);
+  `3/7` progress; blocked items show a reason and danger tone; more than five
+  items collapse and a completed list collapses automatically.
+- `DecisionCard`: state dot, title and tone; body or preview; options with the
+  primary action last; optional note; 1–9 key hints. Initial focus rests on the
+  safe option. Danger uses both `!` and words.
 - `QuestionForm`: radio uses `( )` / `(•)`, multi-select uses `[ ]` / `[x]`;
-  supports yes/no, text, multiple steps and Other; skip and cancel are
-  explicit; submit always returns an answers array.
+  supports yes/no, text and multiple steps; skip and cancel are explicit;
+  submit always returns an answers array.
 - `NoticeBanner`: every tone combines a symbol and color: `[!]`, `[~]`, `[i]`
   and `[OK]`. It remains readable without color and wraps actions on narrow
   widths.
-- `ReconnectBar`: maps disconnected, reconnecting, recovered, failed and
-  cancelled truthfully. When retry is unavailable, it is disabled with a
-  reason.
+- `ReconnectBar`: maps disconnected, reconnecting, recovered and abandoned
+  truthfully. Retry is offered only while disconnected or abandoned, and
+  Cancel only while reconnecting.
 - `ReviewFileList`, `Composer`, `Command`, `ToolCall`, `Tree`, `ToggleGroup`
   and `DiffView` keep the state, keyboard and TUI mappings recorded in
   [TUI.md](TUI.md).
@@ -334,9 +296,12 @@ monochrome. Do not treat TUI dark support as not applicable.
 2. **The gallery is the primary UI acceptance surface.** Run
    `examples/gallery/tools/serve-web.sh`, inspect live component pages at
    `http://127.0.0.1:4173/`, and review state matrices, theme switching and
-   interaction. Component pages are `/c/<name>`, family pages are
-   `/components/<family>`, and full compositions are under `/blocks/`.
-   Do not collect a separate screenshot packet for each component.
+   interaction. Component pages are `/c/<name>` (with `/c/<name>/usage` and
+   `/c/<name>/api` for the other tabs), family pages are
+   `/components/<family>`, the motion lab is `/motion`, the icon catalog is
+   `/icons`, and full compositions are under `/blocks/` (for example
+   `/blocks/ai-agent`). Do not collect a separate screenshot packet for each
+   component.
 3. **Keep CI small.** The required gate is Rust formatting, clippy, tests and
    package verification plus `nsh check` for the gallery and blocks examples.
    Do not add L0/L1 snapshot matrices or large suites of UI tests to CI.
@@ -348,7 +313,7 @@ monochrome. Do not treat TUI dark support as not applicable.
 
 Local snapshot checks remain available through
 `python3 examples/snapshots/tools/snapshot.py check`; they are optional review
-tools, not part of the v1.1 CI contract.
+tools, not part of the CI contract.
 
 ### Settings window baseline
 
@@ -360,17 +325,28 @@ on the right; changes apply immediately with no Save button, unavailable
 controls stay disabled with a reason, narrow layouts wrap the navigation
 horizontally, and Shortcuts filters rows live.
 
-`SettingsList` (with `SettingsGroup` and `SettingsRow`) and `ThemeSwatches`
-are delivered in the nsh-glyph P1 wave. dot-code's `SettingsWindow` remains a
-P1 project component and assembles those primitives. The settings-window
-section of the final design artifact cited above is the reference.
+The library provides the primitives a settings window is built from:
+
+- `SettingsList` (with `SettingsGroup` and `SettingsRow`): page title and
+  purpose, grouped rows with name, description, search keywords and a
+  right-side control (switch, segmented, button, link or read-only value),
+  in-page keyword search, disabled reasons, saving and error states, and row
+  change/search events.
+- `ThemeSwatches`: mini-workbench previews of the token palettes with a
+  `[✓] Current` marker, an `[A] Auto` split light/dark preview, hover/focus
+  preview events that commit only on explicit select, disabled reasons and
+  optional localized `labels`.
+
+The dot-code `SettingsWindow` assembles those primitives into the eight-page
+layer described above.
 
 ## 11. Reference routes and review notes
 
 - Web gallery: `examples/gallery/tools/serve-web.sh` →
   `http://127.0.0.1:4173/`.
-- Component page: `/c/<component-name>`.
-- Chat family: `/components/chat`.
+- Component page: `/c/<component-name>` (`/usage`, `/api` tabs).
+- Family page: `/components/<family>`, such as `/components/chat`.
+- Motion lab: `/motion`.
 - Agent composition: `/blocks/ai-agent`.
 - Terminal view: `examples/gallery/tools/preview-tui.sh` or
   `nsh run examples/gallery --target tui`.

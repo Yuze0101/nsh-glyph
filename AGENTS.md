@@ -4,9 +4,11 @@ A dot-pixel and ASCII-art component library for NSH 0.10.x.
 
 ## Read first
 
-- `README.md`: purpose and repository layout.
+- `README.md`: purpose, repository layout, current coverage and run commands.
 - `DESIGN.md`: the visual and interaction contract.
-- `docs/ROADMAP.md`: current phase and open decisions.
+- `docs/DESIGN.md`: the dot-code UI design baseline and acceptance rules.
+- `docs/COMPONENTS.md`: the component inventory by runtime family.
+- `docs/TUI.md`: the terminal (Cell) dialect contract.
 
 ## Conventions
 
@@ -37,6 +39,10 @@ nsh test examples/gallery --target tui --filter "terminal"
 examples/gallery/tools/serve-web.sh
 ```
 
-CI runs the Rust, gallery and blocks checks in `.github/workflows/ci.yml`.
-Manual workflow runs also run the TUI checks; `main` builds and deploys Pages.
-
+CI (`.github/workflows/ci.yml`) runs on pushes to `main`, pull requests and
+manual dispatch. It runs `cargo fmt --all --check`, `cargo clippy --all-targets
+--locked -- -D warnings`, `cargo test --locked` and `cargo package --locked
+--no-verify`, plus `nsh check` for `examples/gallery` and `examples/blocks`.
+Pushes to `main` package the web gallery and deploy it to GitHub Pages. CI does
+not run `nsh test`; those suites and the L0/L1 snapshots are optional local
+checks.

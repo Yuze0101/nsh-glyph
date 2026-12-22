@@ -18,16 +18,19 @@ ui::ascii_rule().label("Fixed").length(18).with_glyph("=");
 
 ## Props and defaults
 
-- `label`: optional centered `[ LABEL ]`.
+- `label`: optional `[ LABEL ]` between the horizontal rule segments, or
+  below the vertical rule.
 - `orientation="horizontal"` or `"vertical"`.
 - `glyph`: `─` horizontally, `│` vertically by default.
 - `length=12`: fixed repeat count (horizontal clamped to 1..60; vertical
   2..16).
 - `stretch=false`: horizontal rules measure the container width through
-  `on_layout`, reserve the label and gaps, and repeat the glyph to fill both
-  sides (safety cap 4096). Vertical stretch uses `length` because the
-  container has no defined height.
+  `on_layout`, reserve the label and gaps, and repeat the glyph on both sides
+  (safety cap 4096). Vertical stretch uses `length` because the container has
+  no defined height.
 - `decorative=true`: hidden from assistive technology.
+
+Rust builders also provide `.with_glyph(...)` and `.vertical()`.
 
 ## TUI dialect
 
@@ -38,11 +41,6 @@ and need no visual fallback.
 
 ## Accessibility
 
-Rules are decorative by default. When `decorative=false`, the label is exposed
-as plain text; the repeated glyph itself is not required to understand the
-section. The optional label is text, not an icon.
-
-## Open questions
-
-- Should a stretched vertical rule follow a measured parent height?
-- Should there be a cap class for intentionally short viewport rules?
+Rules are decorative by default. When `decorative=false`, the rule is exposed
+to assistive technology, including the label text and the repeated glyph; the
+label is text, not an icon.

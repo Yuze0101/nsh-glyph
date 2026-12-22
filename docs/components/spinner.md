@@ -26,6 +26,9 @@ ui::spinner().accessibility_label("Background sync in progress");
   family.
 - `animated=true`: advance frames on the shared fixed frame clock.
 
+Rust builders also provide `.sm()`, `.lg()`, `.matrix()`, `.dots()`, `.led()`
+and `.ascii()`.
+
 ## States and behaviour
 
 - **Animated**: frames advance in a fixed stepped sequence; the indicator
@@ -33,8 +36,8 @@ ui::spinner().accessibility_label("Background sync in progress");
 - **Static / reduced motion**: `animated=false` and platform reduced-motion
   settings hold the complete resting frame. The glyph remains a valid
   indicator, and any visible label stays drawn.
-- **Visible label**: when `label` is set, the text renders beside the frame
-  exactly as before. When `label` is absent, only the frame draws.
+- **Visible label**: when `label` is set, text renders beside the frame; when
+  absent, only the frame draws.
 - **Spoken-only label**: `accessibilityLabel` changes the accessible name
   without adding a visible text child. If neither prop is set, the spoken
   fallback is `Loading`.
@@ -58,8 +61,3 @@ The same Rust component renders the terminal frames: `Matrix`, `Dots` and
 `label` is drawn as Cells beside the frame; `accessibilityLabel` remains
 spoken only. The resting frame and animated clocks match the desktop
 dialect.
-
-## Open questions
-
-- Should a visible label ever be suppressed automatically when adjacent text
-  already contains the same status word, or remain explicit as it is today?

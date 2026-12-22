@@ -260,7 +260,7 @@ pub fn Progress(props: ProgressProps, _cx: Scope<NoEvent>) -> impl IntoElement {
         if budget_active.get() {
             return Some(budget_root(props.clone(), &budget, &budget_label, gui));
         }
-        Some(legacy_progress(props.clone(), glow, previous, head, gui))
+        Some(progress_bar(props.clone(), glow, previous, head, gui))
     }))
 }
 
@@ -274,7 +274,7 @@ struct BudgetView {
     percent: Option<f64>,
 }
 
-fn legacy_progress(
+fn progress_bar(
     props: ProgressProps,
     glow: Glow,
     previous: Signal<f32>,

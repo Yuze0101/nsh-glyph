@@ -12,7 +12,7 @@ async function openComponent(
   await app.waitFor(heading);
 }
 
-test("P2 history search, checks and browser bar respond to host callbacks", async () => {
+test("history search, checks and browser bar respond to host callbacks", async () => {
   const app = await open("../App.tsx", { platform: "linux" });
   await app.setViewport(1440, 1000);
 
@@ -48,7 +48,7 @@ test("P2 history search, checks and browser bar respond to host callbacks", asyn
   expect(app.shows("[!] Address is invalid or empty")).toBe(true);
 }, 90000);
 
-test("P2 shortcut recorder, density switch and file tab strip stay bounded", async () => {
+test("shortcut recorder, density switch and file tab strip stay bounded", async () => {
   const app = await open("../App.tsx", { platform: "linux" });
   await app.setViewport(1440, 1000);
 
@@ -89,7 +89,7 @@ test("P2 shortcut recorder, density switch and file tab strip stay bounded", asy
   await app.waitFor("SINGLE / 1 open tab · no overflow");
 }, 90000);
 
-test("P2 voice button and annotated screenshot complete local flows", async () => {
+test("voice button and annotated screenshot complete local flows", async () => {
   const app = await open("../App.tsx", { platform: "linux" });
   await app.setViewport(1440, 1000);
 

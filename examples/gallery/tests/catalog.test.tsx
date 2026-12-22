@@ -20,7 +20,7 @@ test("every catalog entry has explicit usage and API metadata", () => {
   }
 });
 
-test("the planned catalog is complete with no partial entries", () => {
+test("the catalog is complete with no partial entries", () => {
   expect(catalog.length).toBe(165);
   expect(componentCount).toBe(165);
   expect(componentCount).toBe(catalog.length);

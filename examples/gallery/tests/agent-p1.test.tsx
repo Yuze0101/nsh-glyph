@@ -12,7 +12,7 @@ async function openComponent(
   await app.waitFor(heading);
 }
 
-test("P1 settings, themes, hints and inserted corrections respond", async () => {
+test("settings, themes, hints and inserted corrections respond", async () => {
   const app = await open("../App.tsx", { platform: "linux" });
   await app.setViewport(1440, 1000);
 

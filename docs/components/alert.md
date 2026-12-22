@@ -27,33 +27,38 @@ ui::alert("Credential required")
 ## Parts
 
 `Alert`, `AlertTitle`, `AlertDescription`, `AlertAction`.
-`AlertAction` is the structured action strip inside the alert body: a
-top-hairline flex row that wraps controls, with an optional group label.
-Existing alerts without `AlertAction` are unchanged.
+
+- `Alert` takes `title`, an optional `icon` slot drawn before the title,
+  `tone` (`info` by default, `success`, `warning` or `danger`) and `children`.
+- `AlertTitle` renders a plain title (`title`) plus optional `children`, with
+  no tone prefix, for use beside other callout content.
+- `AlertDescription` renders muted supporting text (`description`) plus
+  optional `children`.
+- `AlertAction` is the structured action strip inside the alert body: a
+  top-hairline flex row that wraps controls, with an optional group label in
+  `accessibilityLabel`.
 
 ## States and semantics
 
-`tone` remains `info` (default), `success`, `warning` or `danger`. Warning
-uses the hollow/`!!` ink treatment rather than a new hue; danger uses the
-destructive token. The state is always carried by the title text and shape,
-not color alone.
+`tone` is `info` (default), `success`, `warning` or `danger`. Each tone sets
+the left rule and title ink and prefixes the title line with an ASCII state
+marker: `[i]` for info, `[OK]` for success, `[~]` for warning and `[!]` for
+danger. Info uses foreground ink, success and warning use the accent ink, and
+danger uses the destructive token. The state is carried by the title text and
+prefix, not color alone. A tone change pulses the left rule through the
+stepped ink ladder; reduced motion leaves it settled.
 
 ## TUI dialect
 
-The alert renders the same bordered Cell panel with a leading rule, icon
-glyph, title and description. `AlertAction` wraps buttons in the same Cell
-row; Enter/Space activation comes from `nsh/base`, so credential prompts work
-without pointer input.
+The alert renders the same bordered Cell panel with a leading rule, optional
+`icon` slot, title prefix and description. `AlertAction` wraps buttons in the
+same Cell row; activation comes from the platform's button behavior, so
+credential prompts work without pointer input.
 
 ## Accessibility
 
-The alert is read as a group containing its title, description and named
-action region. `AlertAction`'s label names the decisions; its child buttons
-remain named controls. Decorative tone glyphs are hidden from assistive
-technology, while the title/description words carry the meaning.
-
-## Open questions
-
-- Should `AlertAction` align left or right when it contains more than two
-  actions?
-- Should an alert expose an explicit `role=alert` when `tone=danger`?
+The title, description and action strip are read in order. `AlertAction` is a
+group named by its optional `accessibilityLabel`; its child buttons remain
+named controls, and the label names their purpose. The ASCII tone marker is
+visible text in the title row, while the title and description words carry
+the meaning.

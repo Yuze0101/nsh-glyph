@@ -373,9 +373,7 @@ mod tests {
         ];
         for path in files {
             let relative = path.strip_prefix(&root).unwrap_or(&path);
-            if relative == Path::new("foundation/dialect.rs")
-                || relative == Path::new("foundation/terminal.rs")
-            {
+            if relative == Path::new("foundation/dialect.rs") {
                 continue;
             }
             let source = std::fs::read_to_string(&path)

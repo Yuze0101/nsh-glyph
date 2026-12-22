@@ -42,8 +42,8 @@ pub struct AlertDialogProps {
     /// Initial open state when uncontrolled.
     #[prop(default)]
     pub default_open: Prop<bool>,
-    /// Optional content that opens it. Prefer an [`AlertDialogTrigger`]
-    /// child; this slot remains for backward compatibility.
+    /// Optional custom content that opens it. Prefer an [`AlertDialogTrigger`]
+    /// child.
     pub trigger: Prop<Option<Slot>>,
     /// The [`AlertDialogTrigger`] and [`AlertDialogContent`] parts.
     #[prop(lazy)]

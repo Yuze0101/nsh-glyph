@@ -13,7 +13,6 @@ pub mod pixel_grid;
 pub mod pixel_icon;
 mod pixel_icon_data;
 pub mod pixel_motion;
-pub(crate) mod terminal;
 
 use nsh_core::prelude::*;
 
