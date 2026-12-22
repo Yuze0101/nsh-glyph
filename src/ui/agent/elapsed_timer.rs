@@ -42,6 +42,12 @@ pub struct ElapsedTimerProps {
     pub paused: Prop<bool>,
     /// Milliseconds after which the readout marks itself timed out.
     pub timeout_ms: Prop<Option<f64>>,
+    /// Wall-clock deadline in milliseconds for a countdown; ticks down on
+    /// the timer clock and takes precedence over elapsed props.
+    pub ends_at_ms: Prop<Option<f64>>,
+    /// Explicit remaining milliseconds; freezes a countdown when set and
+    /// overrides `ends_at_ms`.
+    pub remaining_ms: Prop<Option<f64>>,
     /// Optional label before the time (`Worked for`).
     pub label: Prop<Option<SharedString>>,
     /// Spoken label; defaults to a spoken form of the visible readout.
@@ -74,6 +80,7 @@ pub fn format_elapsed(ms: f64) -> String {
     format!("{hours}h {rem_minutes:02}m")
 }
 
+#[cfg(test)]
 fn spoken_elapsed(ms: f64) -> String {
     let seconds = (ms.max(0.0) / 1000.0).round() as u64;
     if seconds < 60 {
@@ -82,6 +89,77 @@ fn spoken_elapsed(ms: f64) -> String {
         let minutes = seconds / 60;
         let rem = seconds % 60;
         format!("{minutes} minutes {rem} seconds")
+    }
+}
+
+/// Formats a remaining duration as `12s`, `1m 04s` or `1h 02m`, rounding
+/// up to the next whole second so a countdown reaches `0s` only at expiry.
+pub fn format_remaining(ms: f64) -> String {
+    let ms = ms.max(0.0);
+    if ms <= 0.0 {
+        return String::from("0s");
+    }
+    let seconds = (ms / 1000.0).ceil() as u64;
+    if seconds < 60 {
+        return format!("{seconds}s");
+    }
+    let minutes = seconds / 60;
+    let rem = seconds % 60;
+    if minutes < 60 {
+        return format!("{minutes}m {rem:02}s");
+    }
+    let hours = minutes / 60;
+    let rem_minutes = minutes % 60;
+    format!("{hours}h {rem_minutes:02}m")
+}
+
+fn spoken_remaining(ms: f64) -> String {
+    let seconds = (ms.max(0.0) / 1000.0).ceil() as u64;
+    if seconds < 60 {
+        return format!("{seconds} {}", plural_unit(seconds, "second"));
+    }
+    let minutes = seconds / 60;
+    let rem = seconds % 60;
+    if minutes < 60 {
+        if rem == 0 {
+            return format!("{minutes} {}", plural_unit(minutes, "minute"));
+        }
+        return format!(
+            "{minutes} {} {rem} {}",
+            plural_unit(minutes, "minute"),
+            plural_unit(rem, "second")
+        );
+    }
+    let hours = minutes / 60;
+    let rem_minutes = minutes % 60;
+    if rem_minutes == 0 {
+        return format!("{hours} {}", plural_unit(hours, "hour"));
+    }
+    format!(
+        "{hours} {} {rem_minutes} {}",
+        plural_unit(hours, "hour"),
+        plural_unit(rem_minutes, "minute")
+    )
+}
+
+fn plural_unit(value: u64, unit: &str) -> String {
+    if value == 1 {
+        unit.to_owned()
+    } else {
+        format!("{unit}s")
+    }
+}
+
+fn remaining_from(
+    remaining_ms: Option<f64>,
+    ends_at_ms: Option<f64>,
+    now_ms: Option<f64>,
+    clock_ms: f64,
+) -> Option<f64> {
+    if let Some(ms) = remaining_ms {
+        Some(ms.max(0.0))
+    } else {
+        ends_at_ms.map(|ends| (ends - now_ms.unwrap_or(clock_ms)).max(0.0))
     }
 }
 
@@ -96,11 +174,37 @@ pub fn ElapsedTimer(props: ElapsedTimerProps, _cx: Scope<NoEvent>) -> impl IntoE
     let clock = signal(unix_ms());
 
     effect(move || {
+        let countdown = props.remaining_ms.get().is_none() && props.ends_at_ms.get().is_some();
         let live = props.running.get()
             && !paused_now(props.paused.get(), lifecycle())
             && props.now_ms.get().is_none()
-            && props.elapsed_ms.get().is_none()
-            && props.started_at_ms.get().is_some();
+            && (countdown
+                || (props.elapsed_ms.get().is_none() && props.started_at_ms.get().is_some()));
+        if countdown {
+            if !live {
+                untracked(|| {
+                    phase.set(0);
+                    clock.set(unix_ms());
+                });
+                return;
+            }
+            untracked(|| clock.set(unix_ms()));
+            let second = set_interval(Duration::from_millis(1000), move || {
+                untracked(|| clock.set(unix_ms()));
+            });
+            let frame = motion_active(props.animated.get()).then(|| {
+                set_interval(FRAME_INTERVAL, move || {
+                    untracked(|| phase.update(|value| *value = value.wrapping_add(1)));
+                })
+            });
+            cleanup(move || {
+                second.cancel();
+                if let Some(frame) = frame {
+                    frame.cancel();
+                }
+            });
+            return;
+        }
         if !motion_active(live) {
             untracked(|| {
                 phase.set(0);
@@ -125,6 +229,12 @@ pub fn ElapsedTimer(props: ElapsedTimerProps, _cx: Scope<NoEvent>) -> impl IntoE
         .role(AccessibilityRole::Timer)
         .app_class(Some(SharedString::from(ROOT)))
         .child(dynamic(move || {
+            let remaining = remaining_from(
+                props.remaining_ms.get(),
+                props.ends_at_ms.get(),
+                props.now_ms.get(),
+                clock.get(),
+            );
             let elapsed = match (props.elapsed_ms.get(), props.started_at_ms.get()) {
                 (Some(ms), _) => ms.max(0.0),
                 (None, Some(start)) => (props.now_ms.get().unwrap_or(clock.get()) - start).max(0.0),
@@ -132,17 +242,14 @@ pub fn ElapsedTimer(props: ElapsedTimerProps, _cx: Scope<NoEvent>) -> impl IntoE
             };
             let running = props.running.get();
             let paused = paused_now(props.paused.get(), lifecycle());
-            let timed_out = props.timeout_ms.get().is_some_and(|limit| elapsed >= limit);
-            let text_value = format_elapsed(elapsed);
-            let label = props.label.get();
-            let spoken = format!(
-                "{}{}",
-                label
-                    .as_ref()
-                    .map(|label| format!("{label} "))
-                    .unwrap_or_default(),
-                spoken_elapsed(elapsed)
+            let timed_out = remaining.map_or_else(
+                || props.timeout_ms.get().is_some_and(|limit| elapsed >= limit),
+                |remaining| remaining <= 0.0,
             );
+            let text_value = remaining
+                .map(format_remaining)
+                .unwrap_or_else(|| format_elapsed(elapsed));
+            let label = props.label.get();
             let animated = motion_active(props.animated.get());
             let terminal = !Dialect::current().has_pixel();
             let frame = if timed_out {
@@ -189,10 +296,22 @@ pub fn ElapsedTimer(props: ElapsedTimerProps, _cx: Scope<NoEvent>) -> impl IntoE
             row.into_element()
         }))
         .label(move || {
-            props
-                .accessibility_label
-                .get()
-                .unwrap_or_else(|| SharedString::from("Elapsed time"))
+            if let Some(label) = props.accessibility_label.get() {
+                return label;
+            }
+            if let Some(remaining) = remaining_from(
+                props.remaining_ms.get(),
+                props.ends_at_ms.get(),
+                props.now_ms.get(),
+                clock.get(),
+            ) {
+                let base = props
+                    .label
+                    .get()
+                    .unwrap_or_else(|| SharedString::from("Time remaining"));
+                return SharedString::from(format!("{base}: {}", spoken_remaining(remaining)));
+            }
+            SharedString::from("Elapsed time")
         })
 }
 
@@ -223,6 +342,47 @@ mod tests {
     fn spoken_elapsed_reads_whole_seconds() {
         assert_eq!(spoken_elapsed(7_400.0), "7 seconds");
         assert_eq!(spoken_elapsed(64_000.0), "1 minutes 4 seconds");
+    }
+
+    #[test]
+    fn remaining_durations_round_up_to_whole_seconds() {
+        assert_eq!(format_remaining(0.0), "0s");
+        assert_eq!(format_remaining(-500.0), "0s");
+        assert_eq!(format_remaining(1.0), "1s");
+        assert_eq!(format_remaining(12_000.0), "12s");
+        assert_eq!(format_remaining(64_000.0), "1m 04s");
+        assert_eq!(format_remaining(3_720_000.0), "1h 02m");
+    }
+
+    #[test]
+    fn spoken_remaining_uses_readable_units() {
+        assert_eq!(spoken_remaining(0.0), "0 seconds");
+        assert_eq!(spoken_remaining(1_000.0), "1 second");
+        assert_eq!(spoken_remaining(12_000.0), "12 seconds");
+        assert_eq!(spoken_remaining(64_000.0), "1 minute 4 seconds");
+        assert_eq!(spoken_remaining(3_600_000.0), "1 hour");
+        assert_eq!(spoken_remaining(3_720_000.0), "1 hour 2 minutes");
+    }
+
+    #[test]
+    fn countdown_prefers_explicit_remaining_and_clamps_expiry() {
+        assert_eq!(
+            remaining_from(Some(12_000.0), Some(99_000.0), Some(1_000.0), 0.0),
+            Some(12_000.0)
+        );
+        assert_eq!(
+            remaining_from(None, Some(65_000.0), Some(1_000.0), 0.0),
+            Some(64_000.0)
+        );
+        assert_eq!(
+            remaining_from(None, Some(1_000.0), Some(2_000.0), 0.0),
+            Some(0.0)
+        );
+        assert_eq!(
+            remaining_from(None, Some(65_000.0), None, 1_000.0),
+            Some(64_000.0)
+        );
+        assert_eq!(remaining_from(None, None, None, 1_000.0), None);
     }
 
     #[test]

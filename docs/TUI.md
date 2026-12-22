@@ -69,7 +69,8 @@ by the terminal painter rather than imitated.
 | `Checklist` | ASCII boxes, pixel meter, blocked notes | `[x]`/`[~]`/`[ ]`/`[!]`, Braille active frame, character meter |
 | `DecisionCard` | full card with tone line, Kbd number hints and option buttons | compact card, `[!]`/`[~]` tone, digit options and text footer hints |
 | `QuestionForm` | radio/checkbox glyphs, progress marks, underline text field | identical ASCII marks, one-Cell progress and native terminal input |
-| `ElapsedTimer` / `ShimmerLabel` | tabular digits with Braille/shade frames | single-Cell Braille frames, `[OK]`/`[ERR]`/`[-]` settled marks |
+| `ElapsedTimer` / `ShimmerLabel` | tabular digits with Braille/shade frames | single-Cell Braille frames, `[OK]`/`[ERR]`/`[-]` settled marks; countdown values use the same ASCII time units |
+| `Button` copy receipt | copy/check icon and `[OK] Copied` label on the lattice hold | same ASCII label and `[OK]`/`check` fallback, no pixel-only cue |
 | `NoticeBanner` / `ErrorState` | `[i]`/`[OK]`/`[~]`/`[!]` symbol with tone bar | identical symbol + word, wrapped actions and folded details |
 | `ReconnectBar` | status dot, attempt count, Retry/Cancel/Dismiss | `○`/Braille/`[OK]`/`×` markers, same actions and recovery text |
 | `SecretField` | masked field with explicit Show/Hide and validation mark | native terminal input/read-only, `[OK]`/`[ERR]`/Braille status, explicit text buttons |

@@ -933,6 +933,20 @@ function ButtonDemo() {
           <Button icon="arrow-up" variant="secondary" accessibilityLabel="Submit" size="icon-sm" onPress={press} />
         </View>
       </MatrixPanel>
+      <MatrixPanel title="Copy receipt" note="Copies, swaps for the lattice hold, then settles">
+        <View class="flex-row flex-wrap items-center gap-3">
+          <Button label="Copy path" copyValue="src/components/workspace" copyReceiptTicks={90} variant="outline" size="sm" />
+          <Button
+            label="Copy session"
+            copyValue="session-42"
+            copiedLabel="[OK]"
+            copiedAccessibilityLabel="Session copied"
+            copyReceiptTicks={90}
+            variant="outline"
+            size="sm"
+          />
+        </View>
+      </MatrixPanel>
       <MatrixPanel title="Loading" note="Spinner before the label">
         <View class="flex-row flex-wrap items-center gap-3">
           <Button label="Please wait" loading />

@@ -180,6 +180,11 @@ test("elapsed timer, shimmer, notices and error states report their transitions"
   expect(app.texts().some((value) => value.includes("7.4s"))).toBe(true);
   expect(app.texts().some((value) => value.includes("1m 04s"))).toBe(true);
   expect(app.texts().some((value) => value.includes("1h 02m"))).toBe(true);
+  expect(app.texts().some((value) => value.includes("1m 15s"))).toBe(true);
+  expect(app.shows("Expires in")).toBe(true);
+  expect(app.accessibility("role:timer[Expires in: 1 minute 15 seconds]")).not.toBeNull();
+  expect(app.accessibility("role:timer[Expires in: 12 seconds]")).not.toBeNull();
+  expect(app.accessibility("role:timer[Expires in: 0 seconds]")).not.toBeNull();
   await app.press("Pause timer");
   await app.waitFor("PAUSED / focus lost");
   await app.press("Resume timer");

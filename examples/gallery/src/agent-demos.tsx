@@ -537,6 +537,13 @@ export function ElapsedTimerDemo() {
           <Mono>{timerRunning() ? "RUNNING / injectable clock frozen" : "PAUSED / focus lost"}</Mono>
         </View>
       </Section>
+      <Section title="Countdown" note="Deadline or explicit remaining / expiry marks [!]">
+        <View class="flex-row flex-wrap items-center gap-6">
+          <ElapsedTimer endsAtMs={76_000} nowMs={1_000} label="Expires in" />
+          <ElapsedTimer remainingMs={12_000} label="Expires in" compact />
+          <ElapsedTimer endsAtMs={1_000} nowMs={2_000} label="Expires in" />
+        </View>
+      </Section>
       <View class="w-full flex-col gap-4 md:flex-row">
         <Cell label="Paused" note="Freezes on blur">
           <ElapsedTimer elapsedMs={12_400} running paused label="Paused for" />

@@ -1,11 +1,12 @@
 //! A square-cornered button with dot-pixel spacing and optional ASCII chrome.
 
+use nsh_core::LiveRegion;
 use nsh_core::prelude::*;
 
 use crate::cn::cn;
 use crate::ui::actions::button_group::{ButtonGroupContext, joined_classes};
 use crate::ui::display::SpinnerSize;
-use crate::ui::foundation::motion::{Glow, motion_active};
+use crate::ui::foundation::motion::{BLINK_TICKS, Glow, Receipt, motion_active};
 use crate::ui::foundation::pixel_icon::{PixelIconSize, PixelIconTone};
 
 const BASE: &str = "inline-flex select-none items-center justify-center gap-2 \
@@ -15,6 +16,7 @@ const BASE: &str = "inline-flex select-none items-center justify-center gap-2 \
     focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none \
     disabled:border-border disabled:bg-muted disabled:text-muted-foreground";
 const TRUNCATE_LABEL: &str = "min-w-0 shrink truncate text-left";
+const COPY_RECEIPT_TICKS: u32 = BLINK_TICKS * 3;
 
 /// The visual treatment of a button.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, PropEnum)]
@@ -189,6 +191,17 @@ pub struct ButtonProps {
     /// keeping the size's padding.
     #[prop(default)]
     pub truncate: Prop<bool>,
+    /// Text copied to the clipboard on press. When set, the button shows
+    /// the lattice copy receipt and swaps to `copied_label` for the hold.
+    pub copy_value: Prop<Option<SharedString>>,
+    /// Visible label during the copy receipt hold; defaults to `[OK] Copied`.
+    pub copied_label: Prop<Option<SharedString>>,
+    /// Spoken label during the copy receipt hold; defaults to `Copied`.
+    pub copied_accessibility_label: Prop<Option<SharedString>>,
+    /// Icon during the copy receipt hold; defaults to `check`.
+    pub copied_icon: Prop<Option<SharedString>>,
+    /// Lattice ticks the copy receipt stays lit; defaults to 36 (1.62 s).
+    pub copy_receipt_ticks: Prop<Option<u32>>,
     /// Additional content after the label.
     pub children: Prop<Children>,
 }
@@ -206,14 +219,22 @@ pub fn Button(props: ButtonProps, cx: Scope<ButtonEvent>) -> impl IntoElement {
     let label = props.label;
     let icon = props.icon;
     let leading = props.leading;
+    let copy_value = props.copy_value;
+    let copied_label = props.copied_label;
+    let copied_accessibility_label = props.copied_accessibility_label;
+    let copied_icon = props.copied_icon;
     let group = use_context::<ButtonGroupContext>();
     let glow = Glow::new();
+    let receipt = Receipt::new();
     view()
         .role(AccessibilityRole::Button)
         .disabled(move || props.disabled.get() || props.loading.get())
         .cursor_pointer()
         .app_class(move || {
-            let has_icon = icon.get().is_some() || leading.get().is_some() || props.loading.get();
+            let has_icon = icon.get().is_some()
+                || leading.get().is_some()
+                || props.loading.get()
+                || copy_value.get().is_some();
             let classes = button_classes(
                 props.variant.get(),
                 props.size.get(),
@@ -236,13 +257,31 @@ pub fn Button(props: ButtonProps, cx: Scope<ButtonEvent>) -> impl IntoElement {
             has_popup: props.has_popup.get(),
             ..AccessibilityState::default()
         })
+        .accessibility_live_region(move || {
+            if copy_value.get().is_some() {
+                LiveRegion::Polite
+            } else {
+                LiveRegion::None
+            }
+        })
         .optional_hint(props.accessibility_hint)
         .hit_slop(props.hit_slop)
         .label(move || {
+            if copy_value.get().is_some() && receipt.lit() {
+                return copied_accessibility_label
+                    .get()
+                    .unwrap_or_else(|| SharedString::from("Copied"));
+            }
             props
                 .accessibility_label
                 .get()
                 .or_else(|| label.get())
+                .or_else(|| {
+                    copy_value
+                        .get()
+                        .is_some()
+                        .then(|| SharedString::from("Copy"))
+                })
                 .unwrap_or_else(|| {
                     if props.loading.get() {
                         SharedString::from("Loading")
@@ -252,6 +291,17 @@ pub fn Button(props: ButtonProps, cx: Scope<ButtonEvent>) -> impl IntoElement {
                 })
         })
         .on_press(move || {
+            if let Some(value) = copy_value.get_untracked()
+                && !props.disabled.get_untracked()
+                && !props.loading.get_untracked()
+            {
+                drop(nsh_core::element::set_clipboard_text(value.to_string()));
+                let ticks = props
+                    .copy_receipt_ticks
+                    .get_untracked()
+                    .unwrap_or(COPY_RECEIPT_TICKS);
+                receipt.hold(motion_active(true), ticks);
+            }
             glow.pulse(motion_active(true));
             cx.emit(ButtonEvent::Press);
         })
@@ -259,13 +309,24 @@ pub fn Button(props: ButtonProps, cx: Scope<ButtonEvent>) -> impl IntoElement {
             if props.loading.get() {
                 return None;
             }
-            icon.get().map(|name| {
+            let name = if copy_value.get().is_some() {
+                if receipt.lit() {
+                    copied_icon
+                        .get()
+                        .unwrap_or_else(|| SharedString::from("check"))
+                } else {
+                    icon.get().unwrap_or_else(|| SharedString::from("copy"))
+                }
+            } else {
+                icon.get()?
+            };
+            Some(
                 crate::ui::foundation::pixel_icon::pixel_icon()
                     .name(name)
                     .size(props.size.get().pixel_size())
                     .tone(PixelIconTone::Inherit)
-                    .into_element()
-            })
+                    .into_element(),
+            )
         }))
         .child(leading.place(|content| content))
         .child(dynamic(move || {
