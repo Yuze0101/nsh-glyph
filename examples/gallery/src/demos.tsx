@@ -947,6 +947,30 @@ function ButtonDemo() {
           />
         </View>
       </MatrixPanel>
+      <MatrixPanel title="Icon copy receipt" note="Icon-only sizes stay square and swap to check">
+        <View class="flex-row items-center gap-1">
+          <Button
+            label={null}
+            icon="copy"
+            copyValue="icon-copy"
+            copiedLabel="[OK] Copied"
+            copiedAccessibilityLabel="Icon copied"
+            copyReceiptTicks={90}
+            variant="ghost"
+            size="icon-xs"
+            accessibilityLabel="Copy icon"
+            testID="copy-icon-button"
+          />
+          <Button
+            label={null}
+            icon="undo"
+            variant="ghost"
+            size="icon-xs"
+            accessibilityLabel="Undo icon"
+            testID="undo-icon-button"
+          />
+        </View>
+      </MatrixPanel>
       <MatrixPanel title="Loading" note="Spinner before the label">
         <View class="flex-row flex-wrap items-center gap-3">
           <Button label="Please wait" loading />

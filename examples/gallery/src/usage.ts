@@ -868,7 +868,12 @@ import { MessageScroller } from "nsh-glyph";
 <RichEditor content={releaseNotes} placeholder="Write a release note..." />`,
   TextView: `import { TextView } from "nsh-glyph";
 
-<TextView markdown={"# Release notes\\n\\n- Build passed"} selectable />`,
+<TextView markdown={"# Release notes\\n\\n- Build passed"} selectable />
+<TextView
+  markdown={notes()}
+  selectable
+  class="border border-border bg-card p-3"
+/>`,
   DockArea: `import { DockArea } from "nsh-glyph";
 
 <DockArea

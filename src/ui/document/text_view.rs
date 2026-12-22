@@ -18,10 +18,10 @@ pub use nsh_base::text_view::{
     TextViewTaskPressEvent,
 };
 
-const ROOT: &str = "w-full rounded-none border border-border bg-card p-3 \
+const ROOT: &str = "w-full min-w-0 rounded-none bg-transparent p-0 \
     font-mono text-sm text-foreground";
 
-/// A Markdown or HTML text view with a square terminal-paper surface.
+/// A Markdown or HTML text view on a flat, borderless surface by default.
 pub fn text_view() -> TextViewElement {
     nsh_base::text_view().app_class(Some(SharedString::from(ROOT)))
 }
@@ -57,5 +57,13 @@ mod tests {
     fn every_class_is_known_to_nsh() {
         let unknown = crate::cn::unknown_classes(ROOT);
         assert!(unknown.is_empty(), "classes NSH does not know: {unknown:?}");
+    }
+
+    #[test]
+    fn default_root_is_flat_and_borderless() {
+        assert!(!ROOT.contains("border"));
+        assert!(!ROOT.contains("bg-card"));
+        assert!(ROOT.contains("bg-transparent"));
+        assert!(ROOT.contains("p-0"));
     }
 }

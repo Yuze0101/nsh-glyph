@@ -179,7 +179,7 @@ counting as separate top-level catalog entries.
 | [x] | `CodeText` | Selectable code/output text preserving leading whitespace; tab stops expand to ordinary spaces |
 | [x] | `Editor` | Native code editor with highlighting and diagnostics |
 | [x] | `RichEditor` | Schema-driven rich text with plugins and tables |
-| [x] | `TextView` | Markdown and HTML document view |
+| [x] | `TextView` | Markdown and HTML document view; flat borderless/transparent root by default (add `border border-border bg-card p-3` to frame it) |
 | [x] | `DockArea` | Dockable tabs, splits and workspace regions |
 | [x] | `Terminal` | Native VT terminal emulator and input surface |
 

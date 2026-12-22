@@ -48,4 +48,17 @@ test("button copy receipt copies, announces, and settles on the lattice clock", 
   expect(app.clipboard()).toBe("session-42");
   expect(app.shows("[OK]")).toBe(true);
   expect(app.accessibility("role:button[Session copied]")).not.toBeNull();
+
+  const undo = app.layout("id:undo-icon-button");
+  expect(undo).not.toBeNull();
+  await app.press("Copy icon");
+  expect(app.clipboard()).toBe("icon-copy");
+  expect(app.accessibility("role:button[Icon copied]")).not.toBeNull();
+  expect(app.shows("[OK] Copied")).toBe(false);
+  const copyIcon = app.layout("id:copy-icon-button");
+  expect(copyIcon).not.toBeNull();
+  if (copyIcon && undo) {
+    expect(copyIcon.width).toBeLessThanOrEqual(30);
+    expect(copyIcon.x + copyIcon.width).toBeLessThanOrEqual(undo.x + 0.5);
+  }
 }, 60000);
