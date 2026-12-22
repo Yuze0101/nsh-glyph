@@ -15,7 +15,19 @@ const HEADER: &str = "flex flex-row items-center justify-between gap-2 border-b 
     bg-background px-3 py-2";
 const TITLE: &str = "min-w-0 truncate font-mono text-[13px] font-bold text-foreground";
 const ACTIONS: &str = "flex shrink-0 flex-row items-center gap-1";
+use nsh_base::editor::EditorClasses;
+use nsh_base::text_view::{
+    Block as BaseBlock, CodeBlock as BaseCodeBlock, Document, TextViewClasses,
+};
+
 const CONTENT: &str = "min-w-0 flex-col overflow-hidden p-3";
+const HIGHLIGHT_BLOCK: &str = "w-full min-w-0 rounded-none border-0 bg-transparent p-0";
+const HIGHLIGHT_CODE: &str = "p-0 font-mono text-[13px] leading-relaxed text-foreground";
+const HIGHLIGHT_SCROLL: &str = "w-full min-w-0";
+const EDITOR_FLAT: &str = "w-full min-w-0";
+const EDITOR_GUTTER: &str = "bg-transparent pl-2 pr-1";
+const EDITOR_CONTENT: &str = "bg-transparent pl-1 pr-2";
+const EDITOR_LINE_NUMBER: &str = "font-mono text-[11px] text-muted-foreground";
 const CONTENT_SM: &str = "p-2";
 const CODE: &str = "font-mono text-[13px] leading-relaxed text-foreground";
 const CODE_SM: &str = "text-[13px]";
@@ -161,6 +173,9 @@ pub struct CodeBlockContentProps {
     /// A language to highlight the code in (the syntax is only shown when
     /// it is set, and only a string `code` can be highlighted).
     pub language: Prop<Option<SharedString>>,
+    /// Long lines wrap instead of scrolling horizontally (default true).
+    #[prop(default = true)]
+    pub wrap: Prop<bool>,
     /// Rows drawn by the app; used when `code` is not set.
     pub children: Prop<Children>,
 }
@@ -300,13 +315,37 @@ pub fn CodeBlockContent(props: CodeBlockContentProps, _cx: Scope<NoEvent>) -> im
     let numbered = props.line_numbers.get_untracked();
     let start_line = props.start_line.get_untracked();
     let language = props.language;
-    let content_class = move || {
-        Some(cn([
-            block.size.content(),
-            if language.get().is_some() { "p-0" } else { "" },
-        ]))
-    };
+    let wrap = props.wrap;
+    let content_class = move || Some(cn([block.size.content()]));
+    let has_language = language.get_untracked().is_some();
+    let wraps = wrap.get_untracked();
     if numbered {
+        if has_language && start_line == 1 {
+            let editor = nsh_base::editor()
+                .app_class(Some(SharedString::from(EDITOR_FLAT)))
+                .value(move || code.get())
+                .language(move || language.get())
+                .read_only(true)
+                .line_numbers(true)
+                .soft_wrap(move || wrap.get())
+                .folding(false)
+                .auto_close(false)
+                .auto_indent(false)
+                .active_line(false)
+                .indent_guides(false)
+                .highlighting(true)
+                .min_rows(move || {
+                    code.get()
+                        .map(|code| lines_of(code.as_ref()).len().max(1) as u32)
+                })
+                .classes(editor_classes());
+            return view()
+                .app_class(content_class)
+                .role(AccessibilityRole::Group)
+                .child(editor)
+                .child(props.children)
+                .into_element();
+        }
         provide_context(CodeBlockLinesContext { numbered: true });
         return view()
             .app_class(content_class)
@@ -314,6 +353,28 @@ pub fn CodeBlockContent(props: CodeBlockContentProps, _cx: Scope<NoEvent>) -> im
                 code.get()
                     .map(|code| numbered_lines(code.as_ref(), block.size, start_line))
             }))
+            .child(props.children)
+            .into_element();
+    }
+    if has_language || !wraps {
+        let text_view = super::text_view::text_view()
+            .document(move || {
+                let code = code.get()?;
+                let mut block = BaseCodeBlock::new(
+                    language.get().map(|language| language.to_string()),
+                    expand_tabs(code.as_ref(), 4),
+                );
+                block.wrap = wrap.get();
+                Some(Document::new(vec![BaseBlock::CodeBlock(block)]))
+            })
+            .classes(highlighted_classes())
+            .selectable(true)
+            .code_block_language_label(false)
+            .code_block_scrollbar(true);
+        return view()
+            .app_class(content_class)
+            .role(AccessibilityRole::Group)
+            .child(text_view)
             .child(props.children)
             .into_element();
     }
@@ -330,6 +391,23 @@ pub fn CodeBlockContent(props: CodeBlockContentProps, _cx: Scope<NoEvent>) -> im
         }))
         .child(props.children)
         .into_element()
+}
+
+fn highlighted_classes() -> TextViewClasses {
+    TextViewClasses {
+        code_block: Some(SharedString::from(HIGHLIGHT_BLOCK)),
+        code_block_code: Some(SharedString::from(HIGHLIGHT_CODE)),
+        code_block_scroll: Some(SharedString::from(HIGHLIGHT_SCROLL)),
+        ..Default::default()
+    }
+}
+
+fn editor_classes() -> EditorClasses {
+    let mut classes = EditorClasses::default();
+    classes.gutter = Some(SharedString::from(EDITOR_GUTTER));
+    classes.content = Some(SharedString::from(EDITOR_CONTENT));
+    classes.line_number = Some(SharedString::from(EDITOR_LINE_NUMBER));
+    classes
 }
 
 /// The numbered lines, with their gutter.
@@ -444,6 +522,13 @@ mod tests {
         let all = cn([
             ROOT,
             ROOT_DESTRUCTIVE,
+            HIGHLIGHT_BLOCK,
+            HIGHLIGHT_CODE,
+            HIGHLIGHT_SCROLL,
+            EDITOR_FLAT,
+            EDITOR_GUTTER,
+            EDITOR_CONTENT,
+            EDITOR_LINE_NUMBER,
             HEADER,
             TITLE,
             ACTIONS,

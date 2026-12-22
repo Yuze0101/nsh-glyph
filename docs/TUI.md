@@ -50,7 +50,7 @@ by the terminal painter rather than imitated.
 | `AsciiRule` (`stretch`) | fills measured width | fills measured Cell width; label and gaps reserved |
 | `Textarea` / `Composer` | native multiline input | native terminal multiline input; Return submits in `Composer`, Shift+Return adds a line; `cancelling` disables Stop, `fieldTestID` names the native input, and `trailing`/`footer` slots and the focus ref match desktop |
 | `DiffView` | native diff with `maxHeight` cap and parse fallback | native Cell diff; `maxHeight` caps the Cell viewport, and a malformed patch shows the same ASCII `[ERR] DIFF UNAVAILABLE` fallback plus `onParseError` |
-| `CodeText` / `CodeBlock` | selectable monospace text | leading spaces preserved; tabs expanded to ordinary spaces |
+| `CodeText` / `CodeBlock` | selectable monospace text | leading spaces preserved; tabs expanded to ordinary spaces; `language` highlighting uses the shared nsh-base syntax palette on both dialects; `wrap={false}` scrolls horizontally inside the block |
 | `MessageScroller` | native scroll + follow controller | native Cell scroll; same follow state, threshold, jump control and ref |
 | `ToolCall` | card with header, command, changes and output | Cell card, ASCII status/prefixes, bounded scroll output, inline byte readout with compact ASCII meter |
 | `Bubble` | fit-content bubble capped at 80% | full-width fit-content bubble so long text wraps instead of clipping |
@@ -80,6 +80,7 @@ by the terminal painter rather than imitated.
 | `Command` P0 metadata | `/`/`@`/`#` header, source badge, detail and Kbd footer | same text header/badges, Cell key hints, `▸` active row |
 | `ToolCall` P0 | status icon + word, `[BG]`, live timer, re-run, tail preview note | `[OK]`/`[ERR]`/`[~]` + word, `[BG]`, tail preview and truncation note, text re-run |
 | `Tree` file mode | Pixelarticons folder/file, chevrons, status letters and marks | `▸`/`▾`, M/A/D letters, ± counts, `[✓]`/`[ ]`, loading/error text |
+| `FileIcon` | Pixelarticons file categories (`code`, `terminal`, `sliders`, `book-open`, `chart`, `image`, `archive`, `music`, `video`, `file-text`, `file`, `folder`) | one-cell terminal glyph per category (`#`, `>`, `≡`, `▤`, `▥`, `▣`, `♪`, `▸`, `□`, `▰`) |
 | `ToggleGroup` segmented | joined 1px border, ink-filled active segment, optional dot | `[Plan] Act` bracket styling, bold active, same disabled reason |
 | `DiffView` P0 | scope toolbar, reviewed bar, Accept/Reject hunk buttons, summary strip | unified Cells below 80 columns, text tabs/marks/hunk actions, same events |
 

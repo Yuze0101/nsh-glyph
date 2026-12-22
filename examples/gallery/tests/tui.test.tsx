@@ -174,6 +174,33 @@ test(
 );
 
 test(
+  "terminal: CodeBlock language and FileIcon render terminal-safe output",
+  async () => {
+    const app = await openGallery();
+    if (!app) return;
+    await openComponent(
+      app,
+      "Code Block",
+      "A titled code block with a copy button, line numbers and diff line states.",
+    );
+    let content = (await screen(app)).rows.join("\n");
+    expect(content).toContain("fn");
+    expect(content).toContain("main");
+    await openComponent(
+      app,
+      "File Icon",
+      "A file-type icon derived from a path or file name, with directory mode and terminal glyph fallbacks.",
+    );
+    content = (await screen(app)).rows.join("\n");
+    expect(content).toContain("src/main.rs");
+    expect(content).toContain("package.json");
+    expect(content).toContain("#");
+    expect(content).toContain("≡");
+  },
+  120000,
+);
+
+test(
   "terminal: discrete slider shows step labels and the current value readout",
   async () => {
     const app = await openGallery();

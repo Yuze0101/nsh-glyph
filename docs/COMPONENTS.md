@@ -39,6 +39,7 @@ sections below remain the component-by-component implementation checklist.
 | [x] | `PixelMotion` | 5x5 LED frame motion: orbit, scan, wave, flip, dither and blink |
 | [x] | `Cursor` | Blink/static terminal cursor |
 | [x] | `PixelIcon` | Pixelarticons 24×24 pixel icons with one-cell terminal fallbacks |
+| [x] | `FileIcon` | Path-derived file-type icon categories (code, shell, config, docs, data, image, archive, audio, video) with directory mode and terminal glyphs |
 
 ### Actions and basics
 
@@ -175,7 +176,7 @@ counting as separate top-level catalog entries.
 | Status | Component | Notes |
 |---|---|---|
 | [x] | `DiffView` | Native split or unified diff with `maxHeight`, `onParseError` fallback, and P0 scope toolbar, per-file reviewed bar, hunk accept/reject, summary strip and path-correct hunk events |
-| [x] | `CodeBlock` | Titled code block with copy, line numbers, diff line states and `CodeText` whitespace handling |
+| [x] | `CodeBlock` | Titled code block with copy, line numbers, diff line states, `language` syntax highlighting (desktop + TUI) and `wrap`/horizontal scroll |
 | [x] | `CodeText` | Selectable code/output text preserving leading whitespace; tab stops expand to ordinary spaces |
 | [x] | `Editor` | Native code editor with highlighting and diagnostics |
 | [x] | `RichEditor` | Schema-driven rich text with plugins and tables |
@@ -314,6 +315,6 @@ The planned catalog has no remaining PARTIAL entries: wrappers preserve their
 upstream props, events and required ref methods, while app classes and styles
 are applied after the ASCII defaults.
 
-The catalog has **164 entries**: 131 top-level pages (141 selectable variants)
+The catalog has **165 entries**: 132 top-level pages (142 selectable variants)
 and 23 composition-only parts, each with usage and generated API metadata.
 

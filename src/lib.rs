@@ -377,6 +377,7 @@ fn native(registry: &mut Registry) {
     registry.register::<crate::ui::foundation::dither_surface::DitherSurface>();
     registry.register::<crate::ui::foundation::dot_digits::DotDigits>();
     registry.register::<crate::ui::foundation::dot_matrix::DotMatrix>();
+    registry.register::<crate::ui::foundation::file_icon::FileIcon>();
     registry.register::<crate::ui::foundation::pixel_grid::PixelGrid>();
     registry.register::<crate::ui::foundation::pixel_icon::PixelIcon>();
     registry.register::<crate::ui::foundation::pixel_motion::PixelMotion>();

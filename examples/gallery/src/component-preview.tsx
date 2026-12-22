@@ -102,6 +102,7 @@ import {
   NoticeBanner,
   NumberInput,
   PasteChip,
+  FileIcon,
   PixelGrid,
   PixelIcon,
   PixelMotion,
@@ -1208,6 +1209,20 @@ function PreviewBody(props: { name: string }): JSX.Element {
             <Cursor mode="underscore" />
             <Text class="font-mono text-[11px] text-muted-foreground">WAITING_</Text>
           </View>
+        </View>
+      );
+    case "FileIcon":
+      return (
+        <View class="w-full items-center gap-3">
+          <View class="flex-row flex-wrap items-center justify-center gap-4">
+            <FileIcon path="src/main.rs" size="lg" tone="muted" />
+            <FileIcon path="package.json" size="lg" tone="muted" />
+            <FileIcon path="README.md" size="lg" tone="muted" />
+            <FileIcon path="photo.png" size="lg" tone="muted" />
+            <FileIcon path="bundle.zip" size="lg" tone="muted" />
+            <FileIcon path="src" directory size="lg" tone="primary" />
+          </View>
+          <Caption>PATH DERIVED / TERMINAL GLYPHS</Caption>
         </View>
       );
     case "PixelIcon":
