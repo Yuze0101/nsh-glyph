@@ -1422,6 +1422,7 @@ export function SettingsListDemo() {
 const swatchValue = signal("ascii-light");
 const swatchPreview = signal<string | null>(null);
 const swatchLog = signal("THEME / ascii-light");
+const themeFontLog = signal("FONTS / idle");
 const swatchThemes: ThemeOption[] = [
   {
     id: "auto",
@@ -1462,6 +1463,62 @@ const swatchThemes: ThemeOption[] = [
 export function ThemeSwatchesDemo() {
   return (
     <View class="w-full gap-4">
+      <Section title="Runtime font overrides" note="selectTheme(id, fonts) / setFonts / resetFonts">
+        <View class="w-full flex-col gap-2" testID="theme-font-samples">
+          <Text testID="theme-font-mono" class="font-mono text-primary">
+            Mono sample / code 0123
+          </Text>
+          <Text testID="theme-font-display" class="font-display text-lg">
+            Display sample
+          </Text>
+          <Text testID="theme-font-sans" class="font-sans text-sm">
+            Sans sample
+          </Text>
+        </View>
+        <View class="flex-row flex-wrap gap-2">
+          <Button
+            label="Select ASCII theme"
+            size="sm"
+            variant="outline"
+            onPress={() => {
+              Theme.selectTheme("ascii");
+              themeFontLog.set("FONTS / ascii defaults");
+            }}
+          />
+          <Button
+            label="Apply runtime fonts"
+            size="sm"
+            variant="outline"
+            onPress={() => {
+              Theme.selectTheme("ascii", {
+                fontMono: "\"Menlo\", monospace",
+                fontDisplay: "Georgia, serif",
+                fontSans: "system-ui, sans-serif",
+              });
+              themeFontLog.set("FONTS / Menlo + Georgia + system-ui");
+            }}
+          />
+          <Button
+            label="Change mono font"
+            size="sm"
+            variant="outline"
+            onPress={() => {
+              Theme.setFonts({ fontMono: "\"Courier New\", monospace" });
+              themeFontLog.set("FONTS / Courier New, Georgia preserved");
+            }}
+          />
+          <Button
+            label="Reset runtime fonts"
+            size="sm"
+            variant="outline"
+            onPress={() => {
+              Theme.resetFonts();
+              themeFontLog.set("FONTS / reset to selected theme");
+            }}
+          />
+        </View>
+        <Mono>{themeFontLog()}</Mono>
+      </Section>
       <Section title="Appearance" note="Hover previews only · click, Enter or Space selects · ← → moves focus">
         <View class="w-full max-w-[980px]">
           <ThemeSwatches

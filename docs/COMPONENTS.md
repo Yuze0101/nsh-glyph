@@ -358,7 +358,7 @@ themes are theme files read through `Theme` and switched at run time.
 
 | Theme | Notes |
 |---|---|
-| `Theme` module | `themes()`, `currentThemeId()` and `selectTheme(id)` over `set_tokens`; the Rust functions are `select_theme` and `theme_of`. |
+| `Theme` module | `themes()`, `currentThemeId()`, `selectTheme(id, fonts?)`, `setFonts(fonts)`, `resetFonts()` over `set_tokens`; `ThemeFonts` has `fontMono`, `fontDisplay` and `fontSans` CSS family lists and preserves the selected theme colors. Rust functions are `select_theme`, `set_theme_fonts`, `reset_theme_fonts` and `theme_of`. |
 | ASCII Terminal (`ascii`) | Paper and near-black surfaces with a signal orange accent (`#d95d16` light, `#ff7a1a` dark). |
 | Amber Phosphor (`amber`) | A warm amber terminal palette (`#ffb000`). |
 | Monochrome (`monochrome`) | Pure black and white with no chromatic accent. |
