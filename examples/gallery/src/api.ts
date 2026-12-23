@@ -6026,19 +6026,19 @@ export const apiByComponent: Record<string, ApiProp[]> = {
     {
       "name": "markdown",
       "type": "string | null",
-      "doc": "The document as Markdown (CommonMark and GitHub's: tables, task lists, footnotes, alerts; formulas; HTML inside). A reply streamed by an AI model can be passed as it grows (with `options={{ streaming: true }}`): only the blocks that changed are shown again.",
+      "doc": "The document as Markdown. A reply streamed by an AI model can be passed as it grows (with `options={{ streaming: true }}`).",
       "event": false
     },
     {
       "name": "html",
       "type": "string | null",
-      "doc": "The document as HTML (simple markup as a reader shows it: no CSS or scripts), when `markdown` is not given.",
+      "doc": "The document as HTML, when `markdown` is not given.",
       "event": false
     },
     {
       "name": "document",
       "type": "TextViewDocument | null",
-      "doc": "The document as blocks the app made, when neither `markdown` nor `html` is given.",
+      "doc": "The document as blocks, when neither `markdown` nor `html` is given.",
       "event": false
     },
     {
@@ -6050,13 +6050,13 @@ export const apiByComponent: Record<string, ApiProp[]> = {
     {
       "name": "extensions",
       "type": "(MarkdownExtension)[]",
-      "doc": "Syntax of the app's that becomes custom nodes, shown by `renderCustom` (mentions, charts, callouts, ...).",
+      "doc": "Syntax of the app's that becomes custom nodes, shown by `renderCustom`.",
       "event": false
     },
     {
       "name": "classes",
       "type": "TextViewClasses",
-      "doc": "Tailwind classes by part (`{ heading1: \"text-2xl font-bold\", code: \"font-mono bg-muted\" }`), after the part's own styles.",
+      "doc": "Tailwind classes by part, after the part's own styles.",
       "event": false
     },
     {
@@ -6068,31 +6068,31 @@ export const apiByComponent: Record<string, ApiProp[]> = {
     {
       "name": "selectable",
       "type": "boolean",
-      "doc": "Its texts can be selected and copied (a long press, or a drag with a pointer), each block on its own.",
+      "doc": "Its texts can be selected and copied.",
       "event": false
     },
     {
       "name": "searchMatches",
       "type": "(TextViewRange)[]",
-      "doc": "Ranges of its plain text (`TextView.plainText`, in UTF-16 code units) to show as search matches: a background behind their glyphs (the `searchMatch` part, a translucent amber), their text and layout as they are. A find bar's results. Ranges in code blocks, formulas and images count but are not drawn; overlapping ranges keep what the ones before leave. They are the text's they were given with: once the text changes they show no more, until new ones are given.",
+      "doc": "Ranges of its plain text to show as search matches.",
       "event": false
     },
     {
       "name": "currentSearchMatch",
       "type": "number | null",
-      "doc": "The match of `searchMatches` (its place, from 0) the find is on: drawn over its others (the `currentSearchMatch` part, a stronger amber). `revealRange` with its range brings it into view.",
+      "doc": "The search match the find is on.",
       "event": false
     },
     {
       "name": "links",
       "type": "TextViewLinks",
-      "doc": "What a press on a link does: `\"report\"` (the default) reports it (`onLinkPress`) and opens nothing; `\"open\"` also opens a link to another app or site outside the app (`openUrl` of `nsh/device`, under the app's `openUrl` capability; the embedding app may route it), while anchors in the document (`#…`) are only reported.",
+      "doc": "What a press on a link does: `\"report\"` reports it and opens nothing; `\"open\"` also opens an external link through the platform's safe opener; anchors in the document are only reported.",
       "event": false
     },
     {
       "name": "contextMenu",
       "type": "(TextViewMenuItem)[]",
-      "doc": "The items of the menu a right click opens on the desktops, in order. Built in: `{ id: \"openLink\" }` (does what a press on the link does) and `{ id: \"copyLink\" }` (copies its URL), shown over a link; `{ id: \"copy\" }`, the platform's Copy of the selection. Other ids are the app's, shown everywhere in the view. Every choice is reported (`onContextMenuSelect`). A `label` replaces a built-in item's own. The default is the link's two items; `[]` leaves every right click to the platform. Whether the text outside links listens (an item that is not a link's) is read when the view is made.",
+      "doc": "The items of the desktop right-click menu, in order.",
       "event": false
     },
     {
@@ -6104,7 +6104,7 @@ export const apiByComponent: Record<string, ApiProp[]> = {
     {
       "name": "codeBlockLanguageLabel",
       "type": "boolean",
-      "doc": "Whether code blocks name their language where the view shows it: in a terminal, a label above the code (default true). Off where the app names the language itself, around the view (a header of its own over a view that shows only the code); the code is highlighted by its language either way.",
+      "doc": "Whether code blocks name their language where the view shows it.",
       "event": false
     },
     {
@@ -6122,25 +6122,25 @@ export const apiByComponent: Record<string, ApiProp[]> = {
     {
       "name": "renderCustom",
       "type": "(value: TextViewCustomNode) => JSX.Element",
-      "doc": "Shows a custom node (an extension's or the document's): `node.name` tells which. Without it, a custom node shows its content.",
+      "doc": "Shows a custom node.",
       "event": false
     },
     {
       "name": "renderCodeBlock",
       "type": "(value: TextViewCodeBlock) => JSX.Element",
-      "doc": "Shows a code block in place of the default (the code in a horizontal scroll view): syntax highlighting of the app's.",
+      "doc": "Shows a code block in place of the default.",
       "event": false
     },
     {
       "name": "renderCodeBlockAction",
       "type": "(value: TextViewCodeAction) => JSX.Element",
-      "doc": "Content of the app's floating over each code block's top right The icon of a code block's action of the app's (`codeBlockActions`): the button around it (its size, hover and press backgrounds) is the text view's, so every action looks alike. Without it, an action shows its label.",
+      "doc": "The icon of a code block action.",
       "event": false
     },
     {
       "name": "codeBlockActions",
       "type": "(TextViewCodeAction)[]",
-      "doc": "The buttons over each code block's top right corner, in order: `{ id: \"copy\" }` is built in (it copies the code and shows a check for a moment), other ids are the app's (their icon from `renderCodeBlockAction`, a press reported by `onCodeBlockAction`). All are ghost buttons that show while a pointer hovers the block on desktops, always on touch screens.",
+      "doc": "The buttons over each code block's top right corner; `{ id: \"copy\" }` is built in.",
       "event": false
     },
     {
@@ -6152,13 +6152,19 @@ export const apiByComponent: Record<string, ApiProp[]> = {
     {
       "name": "renderMath",
       "type": "(value: TextViewMath) => JSX.Element",
-      "doc": "Shows a formula (`$…$` in text, `$$…$$` blocks); without it, its TeX shows as code. Give a formula in text a `copyText` (its `$…$` source) so that a copy of the text keeps it in place, as the built-in formulas do.",
+      "doc": "Shows a formula (`$…$` in text, `$$…$$` blocks).",
       "event": false
     },
     {
       "name": "renderImage",
       "type": "(value: TextViewImage, context: TextViewImageContext) => JSX.Element",
-      "doc": "Shows an image in place of the default: alone in a paragraph, the image at the size it asks for (`width` / `height`) or its natural size, at most as wide as the text; in a line of text, the size it asks for, else three quarters of a line tall. A press on an image in a link reports the link (`onLinkPress`), on another the image (`onImagePress`). Beside the image it gets what surrounds it: the link it is in (`context.link`), to draw a linked image as a link.",
+      "doc": "Shows an image in place of the default.",
+      "event": false
+    },
+    {
+      "name": "tableLayout",
+      "type": "TextViewTableLayout",
+      "doc": "How tables wider than the view lay out: `\"scroll\"` (the default nsh/base floors) or `\"fit\"` (responsive columns that wrap cells, keeping headers readable in narrow chat columns).",
       "event": false
     },
     {

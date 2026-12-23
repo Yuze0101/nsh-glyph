@@ -158,6 +158,15 @@ fn main() {
 
 const STREAMING_MARKDOWN = "Streaming \\(e^{i";
 
+const TABLE_MARKDOWN = `| Area | Location | Behavior |
+| --- | --- | --- |
+| 系统提示词与启动上下文注入策略，包含 provider 配置、工具说明和会话初始化 | \`crates/core/src/prompt.rs::system_prompt / interactive_system_prompt\` | 负责组装系统提示词，在会话启动时注入，同时兼容多种 provider 配置与历史窗口裁剪 |
+| 交互式历史读取、长上下文裁剪、工具调用记录与回放链路 | \`crates/core/src/history.rs::interactive_history / restore_context\` | 用于交互式对话历史的读取与裁剪，支持长上下文、工具调用记录和流式增量更新 |`;
+
+const tableMarkdown = signal(TABLE_MARKDOWN);
+
+const EXTRA_TABLE_ROW = `\n| 流式追加的会话恢复策略，包含错误重试与退避 | \`crates/core/src/recovery.rs::restore_session\` | 在流式输出过程中增量追加行，同时保持窄聊天列内的三列完整可见与自动换行 |`;
+
 const streamingMarkdown = signal(STREAMING_MARKDOWN);
 
 function DemoFrame(props: { label: string; children: JSX.Element }) {
@@ -318,6 +327,26 @@ function TextDemo() {
           options={{ streaming: true }}
           streamingCaret={<Text class="font-mono text-xs text-primary">▌</Text>}
           class="w-full"
+        />
+      </DemoFrame>
+      <DemoFrame label="Document / narrow chat table">
+        <View class="w-full max-w-[880px] min-w-0" testID="text-view-table-box">
+          <TextView
+            testID="text-view-table"
+            markdown={tableMarkdown()}
+            selectable
+            links="report"
+            tableScrollbar
+            options={{ streaming: true }}
+            tableLayout="fit"
+            class="w-full min-w-0"
+          />
+        </View>
+        <Button
+          label="Append table row"
+          size="sm"
+          variant="outline"
+          onPress={() => tableMarkdown.set(tableMarkdown() + EXTRA_TABLE_ROW)}
         />
       </DemoFrame>
     </View>

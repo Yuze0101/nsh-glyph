@@ -905,6 +905,7 @@ import { MessageScroller } from "nsh-glyph";
   selectable
   links="report"
   options={{ streaming: true }}
+  tableLayout="fit"
   onLinkPress={(event) => openLink(event.url)}
   renderCodeBlock={(block) => (
     <CodeBlockView>
