@@ -1,5 +1,7 @@
 //! A prompt composer composed from the native multiline field.
 
+use std::time::Duration;
+
 use nsh_core::LiveRegion;
 use nsh_core::keymap::When;
 use nsh_core::prelude::*;
@@ -123,8 +125,13 @@ pub struct ComposerProps {
     /// Normal, shell, waiting or invalid.
     #[prop(default)]
     pub mode: Prop<ComposerMode>,
-    /// A muted inline suggestion accepted with Tab.
+    /// A muted inline suggestion accepted with Tab or Right arrow.
     pub ghost_suggestion: Prop<Option<SharedString>>,
+    /// Continues `-`, `*`, `+`, numbered and task list markers after an
+    /// inserted newline on Shift+Enter. Default true; set false for plain
+    /// newlines only.
+    #[prop(default = true)]
+    pub list_continuation: Prop<bool>,
     /// Why the composer is disabled, shown as a quiet muted note.
     pub disabled_reason: Prop<Option<SharedString>>,
     /// Earlier submitted prompts available with Up/Down.
@@ -176,6 +183,121 @@ pub enum ComposerEvent {
     /// the `onChange` of inserted text; images and files are never inserted.
     #[args(event)]
     Paste(PasteEventPayload),
+}
+
+/// A list continuation applied to the value after an inserted newline.
+struct ListEdit {
+    value: String,
+    caret_utf16: u32,
+}
+
+/// After `before` became `after` by inserting one newline, continue an
+/// open bullet, numbered or task list item, unless the line is inside a
+/// fenced code block.
+fn list_continuation(before: &str, after: &str) -> Option<ListEdit> {
+    let mut prefix = before
+        .bytes()
+        .zip(after.bytes())
+        .take_while(|(left, right)| left == right)
+        .count();
+    while prefix > 0 && (!before.is_char_boundary(prefix) || !after.is_char_boundary(prefix)) {
+        prefix -= 1;
+    }
+    let max_suffix = before.len().min(after.len()).saturating_sub(prefix);
+    let mut suffix = 0;
+    while suffix < max_suffix
+        && before.as_bytes()[before.len() - 1 - suffix]
+            == after.as_bytes()[after.len() - 1 - suffix]
+    {
+        suffix += 1;
+    }
+    while suffix > 0
+        && (!before.is_char_boundary(before.len() - suffix)
+            || !after.is_char_boundary(after.len() - suffix))
+    {
+        suffix -= 1;
+    }
+    if &after[prefix..after.len() - suffix] != "\n" {
+        return None;
+    }
+    let before_newline = &after[..prefix];
+    let line_start = before_newline.rfind('\n').map_or(0, |index| index + 1);
+    if inside_fence(&before_newline[..line_start]) {
+        return None;
+    }
+    let line = &before_newline[line_start..];
+    let marker = list_marker(line)?;
+    let insert_at = prefix + 1;
+    let mut value = String::with_capacity(after.len() + marker.len());
+    value.push_str(&after[..insert_at]);
+    value.push_str(&marker);
+    value.push_str(&after[insert_at..]);
+    let caret = value[..insert_at + marker.len()].encode_utf16().count() as u32;
+    Some(ListEdit {
+        value,
+        caret_utf16: caret,
+    })
+}
+
+fn inside_fence(prefix: &str) -> bool {
+    let mut fence: Option<(char, usize)> = None;
+    for line in prefix.lines() {
+        let trimmed = line.trim_start();
+        match fence {
+            Some((ch, len)) => {
+                let run = trimmed.chars().take_while(|&c| c == ch).count();
+                if run >= len && trimmed[run..].trim().is_empty() {
+                    fence = None;
+                }
+            }
+            None => {
+                for ch in ['`', '~'] {
+                    let run = trimmed.chars().take_while(|&c| c == ch).count();
+                    if run >= 3 {
+                        fence = Some((ch, run));
+                        break;
+                    }
+                }
+            }
+        }
+    }
+    fence.is_some()
+}
+
+fn list_marker(line: &str) -> Option<String> {
+    let indent_len = line.len() - line.trim_start_matches([' ', '\t']).len();
+    let indent = &line[..indent_len];
+    let rest = &line[indent_len..];
+    let bytes = rest.as_bytes();
+    if bytes.len() >= 2 && matches!(bytes[0], b'-' | b'*' | b'+') && bytes[1] == b' ' {
+        let after_bullet = &rest[2..];
+        for checkbox in ["[ ] ", "[x] ", "[X] "] {
+            if let Some(content) = after_bullet.strip_prefix(checkbox) {
+                if content.trim().is_empty() {
+                    return None;
+                }
+                return Some(format!("{indent}{} [ ] ", &rest[..1]));
+            }
+        }
+        if after_bullet.trim().is_empty() {
+            return None;
+        }
+        return Some(format!("{indent}{} ", &rest[..1]));
+    }
+    let digits = bytes.iter().take_while(|b| b.is_ascii_digit()).count();
+    if digits > 0
+        && bytes.get(digits).is_some_and(|b| matches!(b, b'.' | b')'))
+        && bytes.get(digits + 1) == Some(&b' ')
+    {
+        let content = &rest[digits + 2..];
+        if content.trim().is_empty() {
+            return None;
+        }
+        let number: u64 = rest[..digits].parse().ok()?;
+        let next = number.checked_add(1)?;
+        return Some(format!("{indent}{next}{} ", &rest[digits..digits + 1],));
+    }
+    None
 }
 
 /// The methods of a [`Composer`]'s ref.
@@ -243,6 +365,7 @@ pub fn Composer(props: ComposerProps, cx: Scope<ComposerEvent>) -> impl IntoElem
     let current = move || props.value.get().unwrap_or_else(|| draft.get()).to_string();
     let field_focused = signal(false);
     let ghost_dismissed = signal(false);
+    let paste_guard = signal(false);
     let last_suggestion = stored(props.ghost_suggestion.get_untracked());
     effect(move || {
         let next = props.ghost_suggestion.get();
@@ -569,6 +692,11 @@ pub fn Composer(props: ComposerProps, cx: Scope<ComposerEvent>) -> impl IntoElem
                         .app_class(Some(SharedString::from(FIELD)))
                         .on_change(move |value: &SharedString| {
                             let before = current();
+                            let pasted = untracked(|| {
+                                let value = paste_guard.get();
+                                paste_guard.set(false);
+                                value
+                            });
                             let enter_shell_now = before.is_empty()
                                 && value.starts_with('!')
                                 && mode_for_change.get() == ComposerMode::Normal
@@ -585,12 +713,36 @@ pub fn Composer(props: ComposerProps, cx: Scope<ComposerEvent>) -> impl IntoElem
                                 cx.emit(ComposerEvent::ModeChange(ComposerMode::Shell));
                                 return;
                             }
+                            let continued = if !pasted
+                                && untracked(|| props.list_continuation.get())
+                                && mode_for_change.get() == ComposerMode::Normal
+                                && !untracked(|| props.disabled.get())
+                            {
+                                list_continuation(&before, value.as_str())
+                            } else {
+                                None
+                            };
+                            let (next, caret) = match continued {
+                                Some(edit) => {
+                                    (SharedString::from(edit.value), Some(edit.caret_utf16))
+                                }
+                                None => (value.clone(), None),
+                            };
                             untracked(|| {
-                                draft.set(value.clone());
+                                draft.set(next.clone());
                                 history_index.set(None);
                                 ghost_dismissed.set(false);
                             });
-                            cx.emit(ComposerEvent::Change(value.clone()));
+                            cx.emit(ComposerEvent::Change(next));
+                            if let Some(caret) = caret {
+                                let handle = field_handle;
+                                set_timeout(Duration::from_millis(0), move || {
+                                    if let Some(api) = handle.api::<TextareaApi>() {
+                                        api.focus();
+                                        api.set_selection(caret, caret);
+                                    }
+                                });
+                            }
                         })
                         .on_submit(move |value: &SharedString| {
                             if untracked(|| props.disabled.get()) {
@@ -606,6 +758,11 @@ pub fn Composer(props: ComposerProps, cx: Scope<ComposerEvent>) -> impl IntoElem
                         })
                         .on_paste(move |event: &PasteEventPayload| {
                             if !untracked(|| props.disabled.get()) {
+                                untracked(|| paste_guard.set(true));
+                                let guard = paste_guard;
+                                set_timeout(Duration::from_millis(0), move || {
+                                    untracked(|| guard.set(false));
+                                });
                                 cx.emit(ComposerEvent::Paste(event.clone()));
                             }
                         })
@@ -659,7 +816,7 @@ pub fn Composer(props: ComposerProps, cx: Scope<ComposerEvent>) -> impl IntoElem
                 view()
                     .app_class(Some(SharedString::from(GHOST_ROW)))
                     .child(text("Tab"))
-                    .child(text("↵"))
+                    .child(text("→"))
                     .child(text(suggestion))
                     .into_element(),
             )
@@ -806,6 +963,33 @@ pub(crate) fn register(registry: &mut Registry) {
 
 #[cfg(test)]
 mod tests {
+    use super::list_continuation;
+
+    #[test]
+    fn list_continuation_follows_bullets_numbers_tasks_and_skips_code() {
+        let edit = list_continuation("- first", "- first\n").expect("bullet continues");
+        assert_eq!(edit.value, "- first\n- ");
+        assert_eq!(
+            edit.caret_utf16,
+            "- first\n- ".encode_utf16().count() as u32
+        );
+
+        let edit = list_continuation("1. first", "1. first\n").expect("number continues");
+        assert_eq!(edit.value, "1. first\n2. ");
+
+        let edit = list_continuation("  - [ ] task", "  - [ ] task\n").expect("task continues");
+        assert_eq!(edit.value, "  - [ ] task\n  - [ ] ");
+
+        let edit = list_continuation("1) one\n2) two", "1) one\n2) two\n")
+            .expect("ordered continues at the end");
+        assert_eq!(edit.value, "1) one\n2) two\n3) ");
+
+        assert!(list_continuation("- ", "- \n").is_none());
+        assert!(list_continuation("```\n- code", "```\n- code\n").is_none());
+        assert!(list_continuation("plain", "plain\n").is_none());
+        assert!(list_continuation("- first", "- first more").is_none());
+    }
+
     #[test]
     fn every_class_is_known_to_nsh() {
         let all = crate::cn::cn([

@@ -118,6 +118,13 @@ impl TextareaApi {
             self.field.focus();
         }
     }
+
+    /// Places the caret or selection (`start`, `end` in UTF-16 code units).
+    pub fn set_selection(&self, start: u32, end: u32) {
+        if !self.disabled.get_untracked() {
+            self.field.set_selection(start, end);
+        }
+    }
 }
 
 /// A native multiline field with pixel edges.

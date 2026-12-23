@@ -109,6 +109,76 @@ test("highlighted CodeBlock keeps a fixed narrow width when wrapping is off", as
   expect(app.texts().some((value) => value.includes("deliberately long"))).toBe(true);
 }, 60000);
 
+test("TextView typesets math, wraps fenced code and copies it", async () => {
+  const app = await open("../App.tsx");
+  await app.setViewport(1440, 1100);
+  await openComponent(app, "text view", "Document / text view");
+  const texts = app.texts();
+  expect(
+    texts.some(
+      (value) => value.includes("Inline math:") && !value.includes("$e^{i"),
+    ),
+  ).toBe(true);
+  expect(
+    texts.some(
+      (value) =>
+        value.includes("Broken formula") &&
+        value.includes("\\definitelynotacommand{"),
+    ),
+  ).toBe(true);
+  expect(texts.some((value) => value.includes("Streaming e^{i"))).toBe(true);
+  const markdown = app.layout("id:text-view-markdown");
+  const codeBox = app.layout("id:text-view-code");
+  expect(markdown).not.toBeNull();
+  expect(codeBox).not.toBeNull();
+  if (markdown && codeBox) {
+    expect(codeBox.width).toBeLessThanOrEqual(markdown.width + 0.5);
+  }
+  expect(app.accessibility("role:button[Copy markdown code]")).not.toBeNull();
+  await app.press("Copy markdown code");
+  expect(app.clipboard()).toContain("long_line");
+}, 60000);
+
+test("composer accepts ghost suggestions with Tab and Right arrow, and continues lists on Shift+Enter", async () => {
+  const app = await open("../App.tsx", { platform: "macos" });
+  await app.setViewport(1440, 1000);
+  await openComponent(app, "composer", "Prompt composer");
+
+  await app.clear("Ghost composer");
+  await app.keyboard.press("right");
+  await app.waitFor("GHOST / accepted or typed · 30 chars");
+  expect(app.value("Ghost composer")).toBe("and update the regression test");
+  expect(app.shows("SUBMITTED")).toBe(false);
+
+  await app.press("Suggestion off");
+  await app.press("Suggestion on");
+  await app.clear("Ghost composer");
+  await app.keyboard.press("tab");
+  await app.waitFor("GHOST / accepted or typed · 30 chars");
+  expect(app.value("Ghost composer")).toBe("and update the regression test");
+
+  await app.clear("id:list-composer");
+  await app.type("id:list-composer", "- first");
+  await app.keyboard.press("shift+enter");
+  expect(app.value("id:list-composer")).toBe("- first\n- ");
+  await app.type("id:list-composer", "second");
+  expect(app.value("id:list-composer")).toBe("- first\n- second");
+
+  await app.clear("id:list-composer");
+  await app.type("id:list-composer", "1. first");
+  await app.keyboard.press("shift+enter");
+  expect(app.value("id:list-composer")).toBe("1. first\n2. ");
+
+  await app.clear("id:list-composer");
+  await app.type("id:list-composer", "- [ ] task");
+  await app.keyboard.press("shift+enter");
+  expect(app.value("id:list-composer")).toBe("- [ ] task\n- [ ] ");
+
+  await app.type("id:list-composer", "done");
+  await app.keyboard.press("enter");
+  await app.waitFor("LIST / SUBMITTED / 21 chars");
+}, 60000);
+
 test("discrete slider shows step labels and the current value bubble", async () => {
   const app = await open("../App.tsx");
   await app.setViewport(1440, 1000);

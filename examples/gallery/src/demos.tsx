@@ -355,6 +355,8 @@ const composerShellLog = signal("SHELL / normal · type ! at the start of an emp
 const composerGhostDraft = signal("");
 const composerGhostEnabled = signal(true);
 const composerGhostLog = signal("GHOST / visible");
+const listDraft = signal("");
+const listLog = signal("LIST / idle");
 const composerWaitingDraft = signal("Keep this draft while the run waits");
 const composerWaitingMode = signal<"waiting" | "normal">("waiting");
 const composerWaitingLog = signal("WAITING / draft kept");
@@ -1320,6 +1322,38 @@ function ComposerDemo() {
               }}
             />
             <Mono>{composerGhostLog()}</Mono>
+          </View>
+        </View>
+      </MatrixPanel>
+      <MatrixPanel
+        title="List continuation"
+        note="Shift+Enter continues bullets, numbers and task lists · fenced code stays literal"
+      >
+        <View class="w-full max-w-[680px] gap-2">
+          <Composer
+            value={listDraft()}
+            placeholder="- item or 1. item"
+            accessibilityLabel="List composer"
+            fieldTestID="list-composer"
+            onChange={(event) => {
+              listDraft.set(event.value);
+              listLog.set(`LIST / ${event.value.length} chars`);
+            }}
+            onSubmit={(event) =>
+              listLog.set(`LIST / SUBMITTED / ${event.value.length} chars`)
+            }
+          />
+          <View class="flex-row flex-wrap items-center gap-2">
+            <Button
+              label="Clear list input"
+              size="xs"
+              variant="ghost"
+              onPress={() => {
+                listDraft.set("");
+                listLog.set("LIST / cleared");
+              }}
+            />
+            <Mono>{listLog()}</Mono>
           </View>
         </View>
       </MatrixPanel>
@@ -6407,7 +6441,7 @@ function NavigationDemo(props: { kind: string }) {
               <ResizablePanel size={320} minSize={160}>
                 <View class="h-full items-start justify-start gap-2 bg-card p-4">
                   <Eyebrow>DETAIL</Eyebrow>
-                  <Mono>{"> Ctrl+Arrow steps 20px / Home/End limits"}</Mono>
+                  <Mono>{"> Arrow steps 20px / Home/End limits"}</Mono>
                 </View>
               </ResizablePanel>
             </ResizablePanelGroup>

@@ -48,7 +48,7 @@ by the terminal painter rather than imitated.
 | `StatusLine` | 8px filled dot | `●` / `○` glyph in the tone's ink |
 | `DropdownMenu` / `ContextMenu` / `Menubar` checkable items | 3×3 pixel well | `nsh/base` menu mark at the row's end (`✓` / `●`) |
 | `Select` / `Combobox` rows | pixel well / render item | `nsh/base` listbox terminal row and mark |
-| `ResizablePanelGroup` | grip dots, collapsible rail, double-click reset | `nsh/base` terminal divider line; Ctrl/Cmd+Arrow group steps and one-cell arrow steps on the terminal divider use the same geometry |
+| `ResizablePanelGroup` | grip dots, collapsible rail, double-click reset | `nsh/base` terminal divider line; Arrow or Ctrl/Cmd+Arrow group steps, Home/End limits, and one-cell arrow steps on the terminal divider use the same geometry |
 | `PixelIcon` | 24×24 SVG | one-cell Unicode/ASCII glyph from `terminal_icon_glyph`, keeping `accessibilityLabel` |
 | `AsciiRule` / `DitherSurface` / `PixelGrid` / `AsciiFrame` / `Cursor` / status chrome | glyph text | unchanged |
 | `AsciiRule` (`stretch`) | fills measured width | fills measured Cell width; label and gaps reserved |
@@ -80,7 +80,7 @@ by the terminal painter rather than imitated.
 | `SecretField` | masked field with explicit Show/Hide and validation mark | native terminal input/read-only, `[OK]`/`[ERR]`/Braille status, explicit text buttons |
 | `ListPicker` | grouped listbox, marker, meta/badge, star and disabled reason | `:: Group` headings, `▸` marker, text meta/reason, glyph icons instead of pixel icons |
 | `ReviewFileList` | M/A/D row, tail-truncated path, ± counts, `[✓]`/`[ ]`, filter/sort | same rows in Cells, tail truncation, same filter/sort and key handling |
-| `Composer` slots | queue/toolbar chips, `! SHELL`, `[~] WAITING`, `[!] INVALID`, ghost/history | same badge text, native multiline input, Tab ghost accept and Up/Down history |
+| `Composer` slots | queue/toolbar chips, `! SHELL`, `[~] WAITING`, `[!] INVALID`, ghost/history | same badge text, native multiline input, Tab/Right ghost accept (never sends), Up/Down history, and Shift+Return list continuation (`listContinuation`, default true) |
 | `Command` metadata | `/`/`@`/`#` header, source badge, detail and Kbd footer | same text header/badges, Cell key hints, `▸` active row |
 | `ToolCall` metadata | status icon + word, `[BG]`, live timer, re-run, tail preview note | `[ ]`/`[~]`/`[OK]`/`[!]`/`[-]` + word, `[BG]`, tail preview and truncation note, text re-run |
 | `Tree` file mode | Pixelarticons folder/file, chevrons, status letters and marks | `▸`/`▾`, M/A/D letters, ± counts, `[✓]`/`[ ]`, loading/error text |

@@ -2117,7 +2117,13 @@ export const apiByComponent: Record<string, ApiProp[]> = {
     {
       "name": "ghostSuggestion",
       "type": "string | null",
-      "doc": "A muted inline suggestion accepted with Tab.",
+      "doc": "A muted inline suggestion accepted with Tab or Right arrow.",
+      "event": false
+    },
+    {
+      "name": "listContinuation",
+      "type": "boolean",
+      "doc": "Continues `-`, `*`, `+`, numbered and task list markers after an inserted newline on Shift+Enter. Default true; set false for plain newlines only.",
       "event": false
     },
     {
@@ -2139,12 +2145,6 @@ export const apiByComponent: Record<string, ApiProp[]> = {
       "event": false
     },
     {
-      "name": "allowEmptySubmit",
-      "type": "boolean",
-      "doc": "Allows submitting while the field is empty, for prompts that carry their payload elsewhere, such as staged attachments.",
-      "event": false
-    },
-    {
       "name": "pasteBehavior",
       "type": "PasteBehavior",
       "doc": "Whether a paste inserts its text (`insert`, default) or only reports it (`report`); files and images are never inserted as text.",
@@ -2154,6 +2154,12 @@ export const apiByComponent: Record<string, ApiProp[]> = {
       "name": "pasteMaxSize",
       "type": "number",
       "doc": "The largest pasted file read, in bytes; larger files reach `onPaste` in `tooLarge` with only their name, MIME type and size. Default: every file is read.",
+      "event": false
+    },
+    {
+      "name": "allowEmptySubmit",
+      "type": "boolean",
+      "doc": "Allows submitting while the field is empty, for prompts that carry their payload elsewhere, such as staged attachments.",
       "event": false
     },
     {
