@@ -26,7 +26,7 @@ pub use resizable::{
     ResizableHandle, ResizableHandleElement, ResizableHandleEvent, ResizableHandleProps,
     ResizableOrientation, ResizablePanel, ResizablePanelElement, ResizablePanelEvent,
     ResizablePanelGroup, ResizablePanelGroupElement, ResizablePanelGroupEvent,
-    ResizablePanelGroupProps, ResizablePanelProps,
+    ResizablePanelGroupProps, ResizablePanelHandleContext, ResizablePanelProps,
 };
 pub use scroll_area::{ScrollArea, ScrollAreaElement, ScrollAreaOrientation, ScrollAreaProps};
 pub use scrollbar::{ScrollBar, Scrollbar, ScrollbarElement, ScrollbarOrientation, ScrollbarProps};

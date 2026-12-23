@@ -6414,6 +6414,57 @@ function NavigationDemo(props: { kind: string }) {
             </ResizablePanelGroup>
           </MatrixPanel>
           <MatrixPanel
+            title="Live handle readout"
+            note="Default readout and renderHandle receive live sizes while dragging"
+          >
+            <View class="w-full flex-col gap-4">
+              <View class="w-[501px]">
+                <ResizablePanelGroup
+                  orientation="horizontal"
+                  withHandle
+                  handleAccessibilityLabel="Resize live panels"
+                  class="h-[140px] w-full"
+                >
+                  <ResizablePanel size={200} minSize={100}>
+                    <View class="h-full items-start justify-start bg-background p-4">
+                      <Mono>{"> left / 200"}</Mono>
+                    </View>
+                  </ResizablePanel>
+                  <ResizablePanel size={300} minSize={100}>
+                    <View class="h-full items-start justify-start bg-card p-4">
+                      <Mono>{"> right / 300"}</Mono>
+                    </View>
+                  </ResizablePanel>
+                </ResizablePanelGroup>
+              </View>
+              <View class="w-[501px]">
+                <ResizablePanelGroup
+                  orientation="horizontal"
+                  handleAccessibilityLabel="Resize custom handle"
+                  renderHandle={(context) => (
+                    <Text class="whitespace-nowrap border border-primary bg-background px-1 font-mono text-[11px] font-bold tabular-nums text-accent-foreground">
+                      {context.dragging
+                        ? `⟨ ${Math.round(context.sizes[context.index + 1] ?? 0)}px ⟩`
+                        : "···"}
+                    </Text>
+                  )}
+                  class="h-[140px] w-full"
+                >
+                  <ResizablePanel size={220} minSize={100}>
+                    <View class="h-full items-start justify-start bg-background p-4">
+                      <Mono>{"> left / 220"}</Mono>
+                    </View>
+                  </ResizablePanel>
+                  <ResizablePanel size={280} minSize={100}>
+                    <View class="h-full items-start justify-start bg-card p-4">
+                      <Mono>{"> right / 280"}</Mono>
+                    </View>
+                  </ResizablePanel>
+                </ResizablePanelGroup>
+              </View>
+            </View>
+          </MatrixPanel>
+          <MatrixPanel
             title="Step / reset / collapse"
             note="step 20 / double-click reset / collapsible rail / remember key"
           >

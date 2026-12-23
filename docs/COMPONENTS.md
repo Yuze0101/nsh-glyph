@@ -159,7 +159,7 @@ The Rust components with no standalone catalog page are listed under
 | `Stepper` | Page | Completed, active and pending process steps. |
 | `Toolbar` | Page | Dense row of related document actions. |
 | `TitleBar` | Page | Square window chrome with title, status and actions. |
-| `Resizable` | Page | Split panes with drag, keyboard steps, Home/End limits, double-click reset, remembered sizes, collapsible panels and narrow-stack layout; the catalog page groups `ResizablePanelGroup`, `ResizablePanel` and `ResizableHandle`, which are the exported component names. |
+| `Resizable` | Page | Split panes with drag, keyboard steps, Home/End limits, double-click reset, remembered sizes, collapsible panels and narrow-stack layout; `withHandle` shows a live drag readout, and `renderHandle` receives a `ResizablePanelHandleContext` with the live panel `sizes` (`index` is the boundary after that visible panel, so the right/after panel is `index + 1`). The catalog page groups `ResizablePanelGroup`, `ResizablePanel` and `ResizableHandle`, which are the exported component names. |
 | `ScrollArea` | Page | Bounded region with native scroll behavior. |
 | `Sidebar` | Page | Composable workspace rail with groups, menu buttons, separator, inset and provider parts. |
 | `Scrollbar` | Page | Square overlay scrollbar for native scroll views. |

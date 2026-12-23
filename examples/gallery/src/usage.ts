@@ -501,7 +501,8 @@ import { NavPage, NavStack, TitleBar } from "nsh-glyph";
   status="Ready"
   trailing={<Button label="Save" size="sm" variant="outline" />}
 />`,
-  Resizable: `import { ResizablePanel, ResizablePanelGroup } from "nsh-glyph";
+  Resizable: `import { Text } from "nsh";
+import { ResizablePanel, ResizablePanelGroup } from "nsh-glyph";
 
 <ResizablePanelGroup
   orientation="horizontal"
@@ -509,6 +510,13 @@ import { NavPage, NavStack, TitleBar } from "nsh-glyph";
   step={20}
   resetOnDoubleClick
   handleAccessibilityLabel="Resize panels"
+  renderHandle={(context) => (
+    <Text>
+      {context.dragging
+        ? "⟨ " + Math.round(context.sizes[context.index + 1] ?? 0) + "px ⟩"
+        : "···"}
+    </Text>
+  )}
 >
   <ResizablePanel size={220} minSize={140} maxSize={420}><View /></ResizablePanel>
   <ResizablePanel size={260} minSize={160}><View /></ResizablePanel>

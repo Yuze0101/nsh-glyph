@@ -151,6 +151,7 @@ impl Default for PanelLimits {
 #[derive(Clone)]
 struct ResizeEnhanceContext {
     sizes: Signal<Option<Vec<f32>>>,
+    live_sizes: Signal<Vec<f32>>,
     next: Rc<Cell<usize>>,
     count: Rc<Cell<usize>>,
     initial: Rc<RefCell<Vec<Option<f32>>>>,
@@ -203,6 +204,10 @@ impl ResizeEnhanceContext {
         if let Some(sizes) = self.sizes.get() {
             return Some(sizes);
         }
+        self.fallback_sizes()
+    }
+
+    fn fallback_sizes(&self) -> Option<Vec<f32>> {
         let count = self.count.get();
         if count == 0 {
             return None;
@@ -227,6 +232,14 @@ impl ResizeEnhanceContext {
                 })
                 .collect(),
         )
+    }
+
+    fn live_sizes(&self) -> Vec<f32> {
+        let live = self.live_sizes.get();
+        if live.iter().any(|size| size.is_finite() && *size > 0.0) {
+            return live;
+        }
+        self.fallback_sizes().unwrap_or_default()
     }
 
     fn nudge(&self, delta: f32) -> Option<Vec<f32>> {
@@ -300,6 +313,21 @@ fn current_axis(
     }
 }
 
+/// Context passed to a custom `ResizablePanelGroup` handle renderer.
+#[derive(Debug, Clone, Default, PartialEq, JsObject)]
+#[non_exhaustive]
+pub struct ResizablePanelHandleContext {
+    /// The boundary after the `index`th visible panel.
+    pub index: u32,
+    /// The orientation the handle resizes along.
+    pub orientation: ResizableOrientation,
+    /// Whether the pointer is dragging this handle.
+    pub dragging: bool,
+    /// Current panel sizes along the orientation in points, in layout order.
+    /// Updated live during a drag.
+    pub sizes: Vec<f32>,
+}
+
 /// Props for `ResizablePanelGroup`.
 #[derive(Debug, Clone, Copy, PartialEq, Props)]
 pub struct ResizablePanelGroupProps {
@@ -309,6 +337,9 @@ pub struct ResizablePanelGroupProps {
     /// Draws a visible grip on each divider.
     #[prop(default)]
     pub with_handle: Prop<bool>,
+    /// Custom handle content, replacing the default grip and drag readout.
+    /// Its context carries the live panel sizes during a drag.
+    pub render_handle: Prop<Option<Renderer<ResizablePanelHandleContext>>>,
     /// Locks the handles.
     #[prop(default)]
     pub disabled: Prop<bool>,
@@ -349,6 +380,7 @@ pub fn ResizablePanelGroup(
         .as_deref()
         .and_then(load_group_sizes);
     let sizes = signal(initial_sizes);
+    let live_sizes = signal(Vec::<f32>::new());
     let next = Rc::new(Cell::new(0));
     let count = Rc::new(Cell::new(0));
     let initial = Rc::new(RefCell::new(Vec::<Option<f32>>::new()));
@@ -359,6 +391,7 @@ pub fn ResizablePanelGroup(
     let reset_on_double_click = signal(props.reset_on_double_click.get_untracked());
     let context = ResizeEnhanceContext {
         sizes,
+        live_sizes,
         next,
         count: count.clone(),
         initial,
@@ -393,6 +426,7 @@ pub fn ResizablePanelGroup(
 
     let key_context = context.clone();
     let with_handle = props.with_handle;
+    let custom_handle = props.render_handle;
     let step = props.step;
     let orientation = props.orientation;
     let stack_below = props.stack_below;
@@ -445,15 +479,34 @@ pub fn ResizablePanelGroup(
                 .handle_class(Some(SharedString::from(HANDLE)))
                 .render_handle(move |handle: &ResizeHandleContext| {
                     let ctx = ctx_for_readout.clone();
-                    let index = handle.index as usize;
+                    let handle_index = handle.index;
+                    let index = handle_index as usize;
                     let state = handle.state;
                     let handle_axis = handle.axis;
                     dynamic(move || {
-                        if state == ResizeHandleState::Dragging {
-                            let size = ctx
-                                .sizes
-                                .get()
-                                .and_then(|sizes| sizes.get(index).copied())
+                        let dragging = state == ResizeHandleState::Dragging;
+                        let orientation = match handle_axis {
+                            Axis::Horizontal => ResizableOrientation::Horizontal,
+                            Axis::Vertical => ResizableOrientation::Vertical,
+                        };
+                        if let Some(render) = custom_handle.get() {
+                            let context = ResizablePanelHandleContext {
+                                index: handle_index,
+                                orientation,
+                                dragging,
+                                sizes: ctx.live_sizes(),
+                            };
+                            return render.render(index.to_string(), context).into_element();
+                        }
+                        if dragging {
+                            let live = ctx.live_sizes();
+                            let size = live
+                                .get(index)
+                                .copied()
+                                .filter(|size| size.is_finite() && *size > 0.0)
+                                .or_else(|| {
+                                    ctx.sizes.get().and_then(|sizes| sizes.get(index).copied())
+                                })
                                 .or_else(|| {
                                     ctx.initial.borrow().get(index).and_then(|value| *value)
                                 });
@@ -601,6 +654,7 @@ pub fn ResizablePanel(
     let title = props.title;
     let context_for_resize = context.clone();
     let context_for_panel = context.clone();
+    let context_for_layout = context.clone();
     let panel_size = move || {
         if collapsible.get() && collapsed.get() {
             return Some(px(24.0));
@@ -655,6 +709,26 @@ pub fn ResizablePanel(
         .child(
             view()
                 .app_class(Some(SharedString::from(PANEL_BODY)))
+                .on_layout(move |frame: &Bounds<Points>| {
+                    let Some(context) = &context_for_layout else {
+                        return;
+                    };
+                    let value = match context.axis.get_untracked() {
+                        Axis::Horizontal => frame.size.width.0,
+                        Axis::Vertical => frame.size.height.0,
+                    };
+                    if !value.is_finite() || value <= 0.0 {
+                        return;
+                    }
+                    let mut live = context.live_sizes.get_untracked();
+                    if live.len() <= index {
+                        live.resize(index + 1, 0.0);
+                    }
+                    if (live[index] - value).abs() > 0.5 {
+                        live[index] = value;
+                        untracked(|| context.live_sizes.set(live));
+                    }
+                })
                 .child(dynamic(move || {
                     if !collapsible.get() {
                         return None;
