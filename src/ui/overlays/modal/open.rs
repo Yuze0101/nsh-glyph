@@ -2,6 +2,7 @@
 
 use std::rc::Rc;
 
+use crate::ui::foundation::style::sx;
 use nsh_core::prelude::*;
 
 #[derive(Clone)]
@@ -90,12 +91,25 @@ impl OpenContext {
 }
 
 /// The square, bordered face of a modal trigger part.
-pub(crate) const TRIGGER: &str = "inline-flex cursor-pointer items-center justify-center gap-2 \
-    rounded-none border border-border bg-card px-3 py-2 font-mono text-[13px] \
-    font-bold text-foreground hover:border-foreground \
-    hover:bg-secondary hover:text-foreground active:translate-y-px focus-visible:outline-none \
-    focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none \
-    disabled:border-border disabled:bg-muted disabled:text-muted-foreground";
+pub(crate) const TRIGGER: &str = sx![
+    "inline-flex cursor-pointer items-center justify-center gap-2",
+    square,
+    "border",
+    line,
+    card_bg,
+    "px-3 py-2",
+    mono,
+    body,
+    "font-bold",
+    ink,
+    hover_surface,
+    "active:translate-y-px",
+    focus_ring,
+    disabled_none,
+    disabled_line,
+    disabled_bg,
+    disabled_ink,
+];
 
 /// The pressable a `DialogTrigger`, `AlertDialogTrigger`, `SheetTrigger` or
 /// `DrawerTrigger` part draws: it toggles the shared open state and reports

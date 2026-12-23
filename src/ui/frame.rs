@@ -3,15 +3,33 @@
 use nsh_core::prelude::*;
 
 use crate::cn::cn;
+use crate::ui::foundation::style::sx;
 
-const BASE: &str = "flex flex-col overflow-hidden rounded-none border bg-card \
-    font-mono text-foreground";
-const BRACKETS_BASE: &str = "flex flex-col overflow-hidden rounded-none border border-border \
-    bg-card font-mono text-foreground";
-const HEADER_BASE: &str = "border-b px-3 py-2 font-mono text-[11px] font-bold";
-const BRACKETS_BAR: &str = "flex flex-row items-center justify-between px-2 py-1 font-mono \
-    text-[11px] font-bold leading-none";
-const BRACKETS_TITLE: &str = "font-mono text-[11px] font-bold";
+const BASE: &str = sx![
+    "flex flex-col overflow-hidden",
+    square,
+    "border",
+    card_bg,
+    mono,
+    ink
+];
+const BRACKETS_BASE: &str = sx![
+    "flex flex-col overflow-hidden",
+    square,
+    "border",
+    line,
+    card_bg,
+    mono,
+    ink
+];
+const HEADER_BASE: &str = sx!["border-b px-3 py-2", mono, meta, "font-bold"];
+const BRACKETS_BAR: &str = sx![
+    "flex flex-row items-center justify-between px-2 py-1",
+    mono,
+    meta,
+    "font-bold leading-none"
+];
+const BRACKETS_TITLE: &str = sx![mono, meta, "font-bold"];
 
 /// The semantic tone of a frame.
 ///
@@ -46,25 +64,25 @@ pub enum AsciiFrameStyle {
 impl AsciiFrameTone {
     fn frame(self) -> &'static str {
         match self {
-            AsciiFrameTone::Default => "border-border",
-            AsciiFrameTone::Accent => "border-primary",
-            AsciiFrameTone::Danger => "border-destructive",
+            AsciiFrameTone::Default => sx![line],
+            AsciiFrameTone::Accent => sx![signal_line],
+            AsciiFrameTone::Danger => sx![danger_line],
         }
     }
 
     fn header(self) -> &'static str {
         match self {
-            AsciiFrameTone::Default => "border-border bg-secondary text-foreground",
-            AsciiFrameTone::Accent => "border-b-2 border-primary bg-card text-foreground",
-            AsciiFrameTone::Danger => "border-destructive bg-destructive text-background",
+            AsciiFrameTone::Default => sx![line, well_bg, ink],
+            AsciiFrameTone::Accent => sx!["border-b-2", signal_line, card_bg, ink],
+            AsciiFrameTone::Danger => sx![danger_line, danger_fill],
         }
     }
 
     fn corner_class(self) -> &'static str {
         match self {
-            AsciiFrameTone::Default => "text-foreground",
-            AsciiFrameTone::Accent => "text-accent-foreground",
-            AsciiFrameTone::Danger => "text-destructive",
+            AsciiFrameTone::Default => sx![ink],
+            AsciiFrameTone::Accent => sx![signal_ink],
+            AsciiFrameTone::Danger => sx![danger_ink],
         }
     }
 }

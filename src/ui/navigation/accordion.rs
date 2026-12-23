@@ -8,15 +8,23 @@ use crate::ui::foundation::dialect::Dialect;
 use crate::ui::foundation::pixel_icon::{PixelIconSize, PixelIconTone, pixel_icon_inline};
 
 use crate::cn::cn;
+use crate::ui::foundation::style::sx;
 
-const ITEM: &str = "border-b border-border last:border-b-0";
+const ITEM: &str = sx!["border-b", line, "last:border-b-0"];
 const HEADER: &str = "flex";
-const TRIGGER: &str = "group flex flex-1 cursor-pointer items-center justify-between gap-3 \
-    py-3 text-left font-mono text-[13px] font-bold text-foreground \
-    hover:bg-secondary hover:text-foreground focus-visible:outline-none focus-visible:ring-2 \
-    focus-visible:ring-ring disabled:pointer-events-none disabled:bg-muted \
-    disabled:text-muted-foreground";
-const PANEL: &str = "overflow-hidden font-mono text-[13px]";
+const TRIGGER: &str = sx![
+    "group flex flex-1 cursor-pointer items-center justify-between gap-3 py-3 text-left",
+    mono,
+    body,
+    "font-bold",
+    ink,
+    hover_well,
+    focus_ring,
+    disabled_none,
+    disabled_bg,
+    disabled_ink,
+];
+const PANEL: &str = sx!["overflow-hidden", mono, body];
 const INNER: &str = "pb-3";
 
 /// Props for [`Accordion`].
@@ -130,9 +138,10 @@ pub fn AccordionTrigger(props: AccordionTriggerProps, _cx: Scope<NoEvent>) -> im
                             )
                             .child(
                                 view()
-                                    .app_class(Some(SharedString::from(
-                                        "hidden group-aria-expanded:flex text-accent-foreground",
-                                    )))
+                                    .app_class(Some(SharedString::from(sx![
+                                        "hidden group-aria-expanded:flex",
+                                        signal_ink
+                                    ])))
                                     .child(pixel_icon_inline(
                                         "chevron-down",
                                         PixelIconSize::Sm,

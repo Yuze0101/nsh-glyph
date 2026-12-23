@@ -45,6 +45,8 @@ marks) while desktop and web keep the pixel-grid presentation.
 ```text
 src/                  Rust component crate, the single implementation
   ui/                 components and their public props/events
+    foundation/       pixel/ASCII primitives and the shared style vocabulary
+                      (`style.rs` holds the sx! roles components compose)
 assets/               fonts shipped by the crate's assets!()
 brand/                repository brand artwork
 examples/gallery/     TSX documentation showcase for visual and interaction review

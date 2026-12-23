@@ -3,13 +3,26 @@
 use nsh_core::prelude::*;
 
 use crate::ui::foundation::dialect::Dialect;
+use crate::ui::foundation::style::sx;
 
-const COMMON: &str = "inline-flex h-[18px] min-w-[18px] items-center justify-center rounded-none \
-    border border-border bg-background px-1 text-foreground";
-const TERMINAL: &str = "inline-flex items-center font-mono text-[11px] font-medium leading-none \
-    text-foreground";
-const ASCII: &str = "font-mono text-[11px] font-medium leading-none";
-const SYMBOL: &str = "font-mono text-[11px] font-medium leading-none";
+const COMMON: &str = sx![
+    "inline-flex h-[18px] min-w-[18px] items-center justify-center",
+    square,
+    "border",
+    line,
+    canvas_bg,
+    "px-1",
+    ink,
+];
+const TERMINAL: &str = sx![
+    "inline-flex items-center",
+    mono,
+    meta,
+    "font-medium leading-none",
+    ink
+];
+const ASCII: &str = sx![mono, meta, "font-medium leading-none"];
+const SYMBOL: &str = sx![mono, meta, "font-medium leading-none"];
 
 /// Props for [`Kbd`].
 #[derive(Debug, Clone, PartialEq, Props)]

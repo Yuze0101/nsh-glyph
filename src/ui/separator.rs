@@ -3,6 +3,7 @@
 use nsh_core::prelude::*;
 
 use crate::ui::foundation::dialect::{Dialect, cell_height};
+use crate::ui::foundation::style::sx;
 
 /// Which way a [`Separator`] runs.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, PropEnum)]
@@ -36,7 +37,7 @@ pub fn Separator(props: SeparatorProps, _cx: Scope<NoEvent>) -> impl IntoElement
                 )))
                 .child(
                     text("─".repeat(400))
-                        .app_class(Some(SharedString::from("font-mono leading-none")))
+                        .app_class(Some(SharedString::from(sx![mono, "leading-none"])))
                         .text_color(|| nsh_base::theme().border),
                 );
         }
@@ -55,7 +56,7 @@ pub fn Separator(props: SeparatorProps, _cx: Scope<NoEvent>) -> impl IntoElement
             })
             .child(
                 text(move || SharedString::from(vec!["│"; rows.get()].join("\n")))
-                    .app_class(Some(SharedString::from("font-mono leading-none")))
+                    .app_class(Some(SharedString::from(sx![mono, "leading-none"])))
                     .text_color(|| nsh_base::theme().border),
             );
     }

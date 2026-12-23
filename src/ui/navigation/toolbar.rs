@@ -1,5 +1,6 @@
 //! A dense toolbar on `nsh_base`'s keyboard behavior.
 
+use crate::ui::foundation::style::sx;
 use nsh_core::geometry::Axis;
 use nsh_core::prelude::*;
 
@@ -85,9 +86,7 @@ pub fn ToolbarSeparator(props: ToolbarSeparatorProps, _cx: Scope<NoEvent>) -> im
             ToolbarOrientation::Horizontal => "│",
             ToolbarOrientation::Vertical => "───",
         })
-        .app_class(Some(SharedString::from(
-            "font-mono text-[11px] text-muted-foreground",
-        ))),
+        .app_class(Some(SharedString::from(sx![mono, meta, muted_ink]))),
     )
 }
 

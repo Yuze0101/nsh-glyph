@@ -8,36 +8,65 @@ use crate::ui::button::{ButtonSize, ButtonVariant, button};
 use crate::ui::display::skeleton as skeleton_element;
 use crate::ui::foundation::dialect::Dialect;
 use crate::ui::foundation::pixel_icon::{PixelIconSize, PixelIconTone, pixel_icon_inline};
+use crate::ui::foundation::style::sx;
 
-const ROOT: &str = "flex min-w-0 max-w-[340px] flex-row items-start gap-3 bg-card p-2.5 \
-    font-mono text-foreground";
-const THUMB: &str = "relative flex h-16 w-16 shrink-0 items-center justify-center \
-    overflow-hidden border border-border bg-secondary font-mono text-[11px] font-bold \
-    text-muted-foreground";
+const ROOT: &str = sx![
+    "flex min-w-0 max-w-[340px] flex-row items-start gap-3",
+    card_bg,
+    "p-2.5",
+    mono,
+    ink
+];
+const THUMB: &str = sx![
+    "relative flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden border",
+    line,
+    well_bg,
+    mono,
+    meta,
+    "font-bold",
+    muted_ink,
+];
 const THUMB_IMAGE: &str = "h-full w-full object-cover";
 const CONTENT: &str = "flex min-w-0 flex-1 flex-col gap-0.5";
-const NAME: &str = "min-w-0 truncate font-mono text-[13px] font-bold text-foreground";
-const META: &str = "min-w-0 truncate font-mono text-[11px] tabular-nums text-muted-foreground";
-const STATUS_OK: &str = "font-mono text-[11px] font-bold text-accent-foreground";
-const STATUS_WARN: &str = "font-mono text-[11px] font-bold text-accent-foreground";
-const STATUS_MUTED: &str = "font-mono text-[11px] text-muted-foreground";
-const STATUS_BAD: &str = "font-mono text-[11px] font-bold text-destructive";
+const NAME: &str = sx!["min-w-0 truncate", mono, body, "font-bold", ink];
+const META: &str = sx!["min-w-0 truncate", mono, meta, "tabular-nums", muted_ink];
+const STATUS_OK: &str = sx![mono, meta, "font-bold", signal_ink];
+const STATUS_WARN: &str = sx![mono, meta, "font-bold", signal_ink];
+const STATUS_MUTED: &str = sx![mono, meta, muted_ink];
+const STATUS_BAD: &str = sx![mono, meta, "font-bold", danger_ink];
 const ACTIONS: &str = "flex shrink-0 flex-row items-center gap-1 self-center";
-const ICON_ACTION: &str = "flex size-6 shrink-0 cursor-pointer items-center justify-center \
-    border-0 bg-transparent text-muted-foreground hover:bg-secondary hover:text-foreground \
-    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
-const PREVIEW_BACKDROP: &str = "fixed inset-0 z-50 bg-background";
+const ICON_ACTION: &str = sx![
+    "flex size-6 shrink-0 cursor-pointer items-center justify-center border-0",
+    clear_bg,
+    muted_ink,
+    hover_well,
+    focus_ring,
+];
+const PREVIEW_BACKDROP: &str = sx!["fixed inset-0 z-50", canvas_bg];
 const PREVIEW_CONTENT: &str = "fixed inset-0 z-50 flex flex-col items-center \
     justify-center p-8";
 const PREVIEW_IMAGE: &str = "h-full w-full object-contain";
-const PREVIEW_CAPTION: &str = "pointer-events-none absolute inset-x-0 bottom-0 z-10 border-t \
-    border-border bg-background px-6 py-3 text-center font-mono text-[13px] \
-    text-muted-foreground";
-const PREVIEW_CLOSE: &str = "absolute right-4 top-4 z-10 inline-flex size-8 cursor-pointer \
-    items-center justify-center border border-border bg-card font-mono text-[13px] font-bold \
-    text-foreground hover:border-foreground hover:bg-secondary hover:text-foreground \
-    active:translate-y-px focus-visible:outline-none focus-visible:ring-2 \
-    focus-visible:ring-ring";
+const PREVIEW_CAPTION: &str = sx![
+    "pointer-events-none absolute inset-x-0 bottom-0 z-10 border-t",
+    line,
+    canvas_bg,
+    "px-6 py-3 text-center",
+    mono,
+    body,
+    muted_ink,
+];
+const PREVIEW_CLOSE: &str = sx![
+    "absolute right-4 top-4 z-10 inline-flex size-8 cursor-pointer items-center justify-center border",
+    line,
+    card_bg,
+    mono,
+    body,
+    "font-bold",
+    ink,
+    hover_surface,
+    "active:translate-y-px",
+    focus_ring,
+];
 
 /// The lifecycle of an [`ImageAttachmentCard`].
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, PropEnum)]

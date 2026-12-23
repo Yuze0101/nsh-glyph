@@ -6,20 +6,52 @@ use crate::cn::cn;
 use crate::ui::foundation::dialect::Dialect;
 use crate::ui::foundation::motion::{Glow, motion_active};
 use crate::ui::foundation::pixel_icon::{PixelIconSize, PixelIconTone, pixel_icon_inline};
+use crate::ui::foundation::style::sx;
 
-const ROOT: &str = "flex h-9 w-full min-w-0 items-center rounded-none border border-input \
-    bg-card font-mono text-foreground focus-within:border-ring focus-within:ring-2 \
-    focus-within:ring-ring disabled:border-border disabled:bg-muted \
-    disabled:text-muted-foreground";
-const INPUT: &str = "h-full min-w-0 flex-1 rounded-none border-0 bg-transparent px-2 text-center \
-    font-mono text-[13px] text-foreground outline-none placeholder:text-muted-foreground \
-    focus-visible:ring-0 disabled:text-muted-foreground";
-const BUTTON: &str = "flex h-full w-8 shrink-0 items-center justify-center rounded-none border-0 \
-    bg-transparent px-0 font-mono text-[13px] font-bold text-foreground hover:bg-secondary \
-    hover:text-foreground focus-visible:outline-none focus-visible:ring-2 \
-    focus-visible:ring-ring disabled:pointer-events-none disabled:bg-muted \
-    disabled:text-muted-foreground";
-const CONTROLS: &str = "flex h-full shrink-0 flex-row items-stretch border-l border-border";
+const ROOT: &str = sx![
+    "flex h-9 w-full min-w-0 items-center",
+    square,
+    "border",
+    input_line,
+    card_bg,
+    mono,
+    ink,
+    focus_within_ring_accent,
+    disabled_line,
+    disabled_bg,
+    disabled_ink,
+];
+const INPUT: &str = sx![
+    "h-full min-w-0 flex-1",
+    square,
+    "border-0",
+    clear_bg,
+    "px-2 text-center",
+    mono,
+    body,
+    ink,
+    "outline-none",
+    placeholder_muted,
+    focus_ring_none,
+    disabled_ink,
+];
+const BUTTON: &str = sx![
+    "flex h-full w-8 shrink-0 items-center justify-center",
+    square,
+    "border-0",
+    clear_bg,
+    "px-0",
+    mono,
+    body,
+    "font-bold",
+    ink,
+    hover_well,
+    focus_ring,
+    disabled_none,
+    disabled_bg,
+    disabled_ink,
+];
+const CONTROLS: &str = sx!["flex h-full shrink-0 flex-row items-stretch border-l", line];
 
 /// Props for [`NumberInput`].
 #[derive(Debug, Clone, PartialEq, Props)]

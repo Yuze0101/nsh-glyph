@@ -1,10 +1,11 @@
 //! A standalone form label.
 
+use crate::ui::foundation::style::sx;
 use nsh_core::prelude::*;
 
-const BASE: &str = "flex flex-col gap-1.5 font-mono text-[13px] font-bold text-foreground";
-const REQUIRED: &str = "text-muted-foreground";
-const DISABLED: &str = "text-muted-foreground";
+const BASE: &str = sx!["flex flex-col gap-1.5", mono, body, "font-bold", ink];
+const REQUIRED: &str = sx![muted_ink];
+const DISABLED: &str = sx![muted_ink];
 
 /// Props for [`Label`].
 #[derive(Debug, Clone, PartialEq, Props)]

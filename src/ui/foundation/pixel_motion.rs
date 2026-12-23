@@ -9,13 +9,14 @@ use crate::ui::foundation::dialect::{Dialect, braille_5x5};
 use crate::ui::foundation::motion::{
     BLINK_INTERVAL, FRAME_INTERVAL, SCAN_INTERVAL, WAVE_INTERVAL, motion_active,
 };
+use crate::ui::foundation::style::sx;
 
 const BASE: &str = "inline-flex shrink-0 items-center justify-center";
 const GRID: &str = "inline-flex shrink-0 flex-col";
-const TERMINAL_FRAME: &str = "whitespace-nowrap font-mono leading-none tracking-normal";
+const TERMINAL_FRAME: &str = sx!["whitespace-nowrap", mono, "leading-none tracking-normal"];
 const ROW: &str = "flex flex-row";
-const CELL: &str = "shrink-0 rounded-none";
-const CELL_OFF: &str = "bg-muted";
+const CELL: &str = sx!["shrink-0", square];
+const CELL_OFF: &str = sx![muted_bg];
 
 const ORBIT_RING: [(usize, usize); 16] = [
     (0, 0),
@@ -163,20 +164,20 @@ pub enum PixelMotionTone {
 impl PixelMotionTone {
     fn on_class(self) -> &'static str {
         match self {
-            PixelMotionTone::Default => "bg-foreground",
-            PixelMotionTone::Accent => "bg-primary",
-            PixelMotionTone::Danger => "bg-destructive",
-            PixelMotionTone::Muted => "bg-muted-foreground",
+            PixelMotionTone::Default => sx![ink_bg],
+            PixelMotionTone::Accent => sx![signal_bg],
+            PixelMotionTone::Danger => sx![danger_bg],
+            PixelMotionTone::Muted => sx![muted_ink_bg],
             PixelMotionTone::Inherit => "bg-current",
         }
     }
 
     fn text_class(self) -> &'static str {
         match self {
-            PixelMotionTone::Default => "text-foreground",
-            PixelMotionTone::Accent => "text-accent-foreground",
-            PixelMotionTone::Danger => "text-destructive",
-            PixelMotionTone::Muted => "text-muted-foreground",
+            PixelMotionTone::Default => sx![ink],
+            PixelMotionTone::Accent => sx![signal_ink],
+            PixelMotionTone::Danger => sx![danger_ink],
+            PixelMotionTone::Muted => sx![muted_ink],
             PixelMotionTone::Inherit => "text-current",
         }
     }

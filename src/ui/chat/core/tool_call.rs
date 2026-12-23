@@ -8,48 +8,75 @@ use crate::ui::button::{ButtonSize, ButtonVariant, button};
 use crate::ui::document::code_text::code_text;
 use crate::ui::foundation::dialect::Dialect;
 use crate::ui::foundation::pixel_icon::{PixelIconSize, PixelIconTone, pixel_icon_inline};
+use crate::ui::foundation::style::sx;
 use crate::ui::progress::{MeterStyle, ascii_meter};
 
-const CARD: &str = "flex w-full min-w-0 flex-col overflow-hidden rounded-none \
-    bg-card font-mono text-[13px] text-foreground";
+const CARD: &str = sx![
+    "flex w-full min-w-0 flex-col overflow-hidden",
+    square,
+    card_bg,
+    mono,
+    body,
+    ink
+];
 const HEADER: &str = "flex min-w-0 flex-row flex-wrap items-center gap-x-2 gap-y-1 px-3 py-2";
 const STATUS_ROW: &str = "flex shrink-0 flex-row items-center gap-1";
-const STATUS: &str = "shrink-0 font-mono text-[11px] font-bold";
-const STATUS_ACCENT: &str = "text-accent-foreground";
-const STATUS_ERROR: &str = "text-destructive";
-const STATUS_MUTED: &str = "text-muted-foreground";
-const BG_BADGE: &str = "shrink-0 border border-primary px-1 py-0.5 font-mono text-[11px] \
-    font-bold text-accent-foreground";
-const NAME: &str = "min-w-0 flex-1 truncate font-mono text-[13px] font-bold text-foreground";
-const META: &str = "shrink-0 font-mono text-[11px] tabular-nums text-muted-foreground";
+const STATUS: &str = sx!["shrink-0", mono, meta, "font-bold"];
+const STATUS_ACCENT: &str = sx![signal_ink];
+const STATUS_ERROR: &str = sx![danger_ink];
+const STATUS_MUTED: &str = sx![muted_ink];
+const BG_BADGE: &str = sx![
+    "shrink-0 border",
+    signal_line,
+    "px-1 py-0.5",
+    mono,
+    meta,
+    "font-bold",
+    signal_ink
+];
+const NAME: &str = sx!["min-w-0 flex-1 truncate", mono, body, "font-bold", ink];
+const META: &str = sx!["shrink-0", mono, meta, "tabular-nums", muted_ink];
 const COMMAND: &str = "flex min-w-0 flex-row items-start gap-2 px-3 py-2";
-const PROMPT: &str = "shrink-0 select-none font-mono text-[13px] font-bold text-muted-foreground";
+const PROMPT: &str = sx!["shrink-0 select-none", mono, body, "font-bold", muted_ink];
 const COMMAND_TEXT: &str = "min-w-0 flex-1";
-const SECTION_HEAD: &str = "flex min-w-0 flex-row items-center gap-2 px-3 py-1.5 \
-    font-mono text-[11px] font-bold text-muted-foreground";
-const SECTION_TITLE: &str = "shrink-0 font-mono text-[11px] font-bold";
-const SECTION_DETAIL: &str = "min-w-0 flex-1 truncate font-mono text-[11px] \
-    text-muted-foreground";
-const CHANGES: &str = "flex min-w-0 flex-col border-b border-border";
-const CHANGE_ROW: &str = "flex min-w-0 flex-row items-center gap-2 border-b border-border \
-    px-3 py-1.5 last:border-b-0";
-const CHANGE_STATUS: &str = "w-24 shrink-0 font-mono text-[11px] font-bold text-foreground";
-const CHANGE_PATH: &str = "min-w-0 flex-1 truncate font-mono text-[13px] text-foreground";
-const CHANGE_COUNTS: &str = "shrink-0 font-mono text-[11px] tabular-nums text-muted-foreground";
+const SECTION_HEAD: &str = sx![
+    "flex min-w-0 flex-row items-center gap-2 px-3 py-1.5",
+    mono,
+    meta,
+    "font-bold",
+    muted_ink
+];
+const SECTION_TITLE: &str = sx!["shrink-0", mono, meta, "font-bold"];
+const SECTION_DETAIL: &str = sx!["min-w-0 flex-1 truncate", mono, meta, muted_ink];
+const CHANGES: &str = sx!["flex min-w-0 flex-col border-b", line];
+const CHANGE_ROW: &str = sx![
+    "flex min-w-0 flex-row items-center gap-2 border-b",
+    line,
+    "px-3 py-1.5 last:border-b-0"
+];
+const CHANGE_STATUS: &str = sx!["w-24 shrink-0", mono, meta, "font-bold", ink];
+const CHANGE_PATH: &str = sx!["min-w-0 flex-1 truncate", mono, body, ink];
+const CHANGE_COUNTS: &str = sx!["shrink-0", mono, meta, "tabular-nums", muted_ink];
 const CHANGE_FOOTER: &str = "flex flex-row flex-wrap items-center gap-2 px-3 py-2";
 const OUTPUT: &str = "flex min-w-0 flex-col";
-const OUTPUT_BODY: &str = "min-w-0 bg-card px-3 py-2";
+const OUTPUT_BODY: &str = sx!["min-w-0", card_bg, "px-3 py-2"];
 const OUTPUT_SCROLL: &str = "max-h-64 w-full";
-const OUTPUT_EMPTY: &str = "font-mono text-[13px] text-muted-foreground";
-const OUTPUT_ERROR: &str = "font-mono text-[13px] font-bold text-destructive";
-const OUTPUT_ERROR_BLOCK: &str = "min-w-0 border-l-2 border-destructive bg-background px-3 py-2";
-const OUTPUT_PREVIEW_NOTE: &str = "border-t border-border px-3 py-1.5 \
-    font-mono text-[11px] text-muted-foreground";
-const OUTPUT_TRUNCATED: &str = "font-mono text-[11px] text-accent-foreground";
-const OUTPUT_FOOTER: &str = "flex min-w-0 flex-row flex-wrap items-center justify-between \
-    gap-2 border-t border-border px-3 py-2";
-const OUTPUT_STATUS: &str = "flex min-w-0 flex-1 flex-row items-center gap-2 \
-    font-mono text-[11px] text-muted-foreground";
+const OUTPUT_EMPTY: &str = sx![mono, body, muted_ink];
+const OUTPUT_ERROR: &str = sx![mono, body, "font-bold", danger_ink];
+const OUTPUT_ERROR_BLOCK: &str = sx!["min-w-0 border-l-2", danger_line, canvas_bg, "px-3 py-2"];
+const OUTPUT_PREVIEW_NOTE: &str = sx!["border-t", line, "px-3 py-1.5", mono, meta, muted_ink];
+const OUTPUT_TRUNCATED: &str = sx![mono, meta, signal_ink];
+const OUTPUT_FOOTER: &str = sx![
+    "flex min-w-0 flex-row flex-wrap items-center justify-between gap-2 border-t",
+    line,
+    "px-3 py-2",
+];
+const OUTPUT_STATUS: &str = sx![
+    "flex min-w-0 flex-1 flex-row items-center gap-2",
+    mono,
+    meta,
+    muted_ink
+];
 const OUTPUT_READOUT: &str = "min-w-0 truncate";
 const OUTPUT_ACTIONS: &str = "flex shrink-0 flex-row flex-wrap items-center gap-2";
 const OUTPUT_METER: &str = "shrink-0 whitespace-nowrap";

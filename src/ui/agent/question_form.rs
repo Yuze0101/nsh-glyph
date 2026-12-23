@@ -5,49 +5,101 @@ use nsh_core::prelude::*;
 
 use crate::cn::cn;
 use crate::ui::button::{ButtonSize, ButtonVariant, button};
+use crate::ui::foundation::style::sx;
 
-const ROOT: &str = "flex w-full min-w-0 flex-col border-l-2 border-l-primary bg-card font-mono \
-    text-foreground";
+const ROOT: &str = sx![
+    "flex w-full min-w-0 flex-col",
+    signal_rule,
+    card_bg,
+    mono,
+    ink
+];
 const HEADER: &str = "flex min-w-0 flex-row flex-wrap items-center gap-2 px-3 py-2";
-const STEP: &str = "shrink-0 font-mono text-[11px] font-bold tabular-nums text-accent-foreground";
-const PROGRESS: &str = "shrink-0 font-mono text-[11px] tracking-normal text-muted-foreground";
-const TITLE: &str = "min-w-0 flex-1 basis-48 font-mono text-[13px] font-bold text-foreground";
+const STEP: &str = sx!["shrink-0", mono, meta, "font-bold tabular-nums", signal_ink];
+const PROGRESS: &str = sx!["shrink-0", mono, meta, "tracking-normal", muted_ink];
+const TITLE: &str = sx!["min-w-0 flex-1 basis-48", mono, body, "font-bold", ink];
 const BODY: &str = "flex min-w-0 flex-col gap-2 p-3";
-const DESC: &str = "font-mono text-[13px] leading-relaxed text-muted-foreground";
+const DESC: &str = sx![mono, body, "leading-relaxed", muted_ink];
 const OPTIONS: &str = "flex min-w-0 flex-col gap-1";
-const OPTION: &str = "flex min-h-7 min-w-0 cursor-pointer flex-row items-center gap-2 \
-    border border-transparent px-1.5 py-1 text-left font-mono text-[13px] text-foreground \
-    hover:border-border hover:bg-accent hover:text-accent-foreground \
-    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring \
-    disabled:pointer-events-none disabled:bg-muted disabled:text-muted-foreground disabled:border-border";
-const OPTION_SELECTED: &str = "border-l-2 border-l-primary bg-secondary text-foreground";
-const OPTION_OFF: &str = "bg-muted text-muted-foreground";
-const MARK: &str = "min-w-6 shrink-0 whitespace-nowrap font-mono text-[13px] font-bold \
-    text-muted-foreground";
-const MARK_SELECTED: &str = "min-w-6 shrink-0 whitespace-nowrap font-mono text-[13px] font-bold \
-    text-accent-foreground";
+const OPTION: &str = sx![
+    "flex min-h-7 min-w-0 cursor-pointer flex-row items-center gap-2 border",
+    clear_line,
+    "px-1.5 py-1 text-left",
+    mono,
+    body,
+    ink,
+    hover_border_line,
+    hover_accent,
+    focus_ring,
+    disabled_none,
+    disabled_bg,
+    disabled_ink,
+    disabled_line,
+];
+const OPTION_SELECTED: &str = sx![signal_rule, well_bg, ink];
+const OPTION_OFF: &str = sx![muted_bg, muted_ink];
+const MARK: &str = sx![
+    "min-w-6 shrink-0 whitespace-nowrap",
+    mono,
+    body,
+    "font-bold",
+    muted_ink
+];
+const MARK_SELECTED: &str = sx![
+    "min-w-6 shrink-0 whitespace-nowrap",
+    mono,
+    body,
+    "font-bold",
+    signal_ink
+];
 const OPTION_TEXT: &str = "min-w-0 flex-1 truncate";
-const OPTION_DESC: &str = "min-w-0 truncate font-mono text-[11px] text-muted-foreground";
-const FIELD: &str = "h-9 w-full border border-input bg-card px-2.5 font-mono text-[13px] \
-    text-foreground outline-none placeholder:text-muted-foreground \
-    focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-ring \
-    disabled:bg-muted disabled:text-muted-foreground disabled:border-border";
-const ERROR: &str = "flex min-w-0 flex-row items-center gap-1.5 border-l-2 border-l-destructive \
-    bg-background px-2 py-1.5 font-mono text-[11px] font-bold text-destructive";
+const OPTION_DESC: &str = sx!["min-w-0 truncate", mono, meta, muted_ink];
+const FIELD: &str = sx![
+    "h-9 w-full border",
+    input_line,
+    card_bg,
+    "px-2.5",
+    mono,
+    body,
+    ink,
+    "outline-none",
+    placeholder_muted,
+    focus_ring_primary,
+    disabled_bg,
+    disabled_ink,
+    disabled_line,
+];
+const ERROR: &str = sx![
+    "flex min-w-0 flex-row items-center gap-1.5 border-l-2",
+    left_danger,
+    canvas_bg,
+    "px-2 py-1.5",
+    mono,
+    meta,
+    "font-bold",
+    danger_ink,
+];
 const FOOTER: &str = "flex min-w-0 flex-row flex-wrap items-center justify-between gap-2 \
     px-3 py-2";
 const LEFT: &str = "flex min-w-0 flex-row flex-wrap items-center gap-2";
 const RIGHT: &str = "flex min-w-0 flex-row flex-wrap items-center gap-2";
-const HINT: &str = "flex min-w-0 flex-row flex-wrap items-center gap-1.5 font-mono \
-    text-[11px] text-muted-foreground";
-const SUBMITTING: &str = "font-mono text-[11px] font-bold text-accent-foreground";
+const HINT: &str = sx![
+    "flex min-w-0 flex-row flex-wrap items-center gap-1.5",
+    mono,
+    meta,
+    muted_ink
+];
+const SUBMITTING: &str = sx![mono, meta, "font-bold", signal_ink];
 const ANSWERED: &str = "flex min-w-0 flex-col";
-const ANSWER_ROW: &str = "flex min-w-0 flex-row items-start gap-2 px-3 py-2 font-mono text-[13px]";
-const ANSWER_DONE: &str = "min-w-6 shrink-0 whitespace-nowrap font-bold text-accent-foreground";
-const ANSWER_TITLE: &str = "min-w-0 flex-1 truncate text-foreground";
-const ANSWER_VALUE: &str = "min-w-0 shrink-0 max-w-[50%] truncate text-muted-foreground";
-const KEY_HINT: &str = "border border-border px-1 font-mono text-[11px] font-bold \
-    text-muted-foreground";
+const ANSWER_ROW: &str = sx![
+    "flex min-w-0 flex-row items-start gap-2 px-3 py-2",
+    mono,
+    body
+];
+const ANSWER_DONE: &str = sx!["min-w-6 shrink-0 whitespace-nowrap font-bold", signal_ink];
+const ANSWER_TITLE: &str = sx!["min-w-0 flex-1 truncate", ink];
+const ANSWER_VALUE: &str = sx!["min-w-0 shrink-0 max-w-[50%] truncate", muted_ink];
+const KEY_HINT: &str = sx!["border", line, "px-1", mono, meta, "font-bold", muted_ink];
 
 /// The kind of answer a question expects.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, PropEnum)]

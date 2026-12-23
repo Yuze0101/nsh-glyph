@@ -6,15 +6,30 @@ use crate::cn::cn;
 use crate::ui::foundation::dialect::Dialect;
 use crate::ui::foundation::matrix::{BLOOM_TICKS, LedTone, checkbox_well, pixel_well_3x3};
 use crate::ui::foundation::motion::{TickRun, motion_active};
+use crate::ui::foundation::style::sx;
 
-const ROOT: &str = "flex flex-row cursor-pointer items-center gap-2.5 border-0 bg-transparent p-0 \
-    font-mono text-[13px] font-medium text-foreground \
-    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring \
-    disabled:pointer-events-none disabled:text-muted-foreground";
-const INDICATOR: &str =
-    "flex size-5 shrink-0 items-center justify-center border border-input bg-secondary";
-const INDICATOR_LIT: &str =
-    "flex size-5 shrink-0 items-center justify-center border border-primary bg-card";
+const ROOT: &str = sx![
+    "flex flex-row cursor-pointer items-center gap-2.5 border-0",
+    clear_bg,
+    "p-0",
+    mono,
+    body,
+    "font-medium",
+    ink,
+    focus_ring,
+    disabled_none,
+    disabled_ink,
+];
+const INDICATOR: &str = sx![
+    "flex size-5 shrink-0 items-center justify-center border",
+    input_line,
+    well_bg
+];
+const INDICATOR_LIT: &str = sx![
+    "flex size-5 shrink-0 items-center justify-center border",
+    signal_line,
+    card_bg
+];
 
 /// Props for [`Checkbox`].
 #[derive(Debug, Clone, PartialEq, Props)]
@@ -98,12 +113,12 @@ pub fn Checkbox(props: CheckboxProps, cx: Scope<CheckboxEvent>) -> impl IntoElem
                 Some(cn([
                     base,
                     if props.disabled.get() {
-                        "border-border bg-muted text-muted-foreground"
+                        sx![line, muted_bg, muted_ink]
                     } else {
                         ""
                     },
                     if props.invalid.get() {
-                        "border-destructive"
+                        sx![danger_line]
                     } else {
                         ""
                     },

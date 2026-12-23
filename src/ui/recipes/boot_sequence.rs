@@ -4,12 +4,19 @@ use nsh_core::prelude::*;
 
 use crate::cn::cn;
 use crate::ui::foundation::pixel_icon::{PixelIconSize, PixelIconTone, pixel_icon_inline};
+use crate::ui::foundation::style::sx;
 
-const ROOT: &str = "flex w-full flex-col gap-3 border border-border bg-card \
-    p-4 font-mono text-foreground";
-const LINE: &str = "flex flex-row items-center gap-2 text-[13px]";
-const LABEL: &str = "w-28 shrink-0 font-bold text-muted-foreground";
-const DOTS: &str = "text-muted-foreground";
+const ROOT: &str = sx![
+    "flex w-full flex-col gap-3 border",
+    line,
+    card_bg,
+    "p-4",
+    mono,
+    ink
+];
+const LINE: &str = sx!["flex flex-row items-center gap-2", body];
+const LABEL: &str = sx!["w-28 shrink-0 font-bold", muted_ink];
+const DOTS: &str = sx![muted_ink];
 const MESSAGE: &str = "font-bold";
 
 /// The state of one boot line.
@@ -32,11 +39,11 @@ pub enum BootState {
 impl BootState {
     fn classes(self) -> &'static str {
         match self {
-            BootState::Ok => "text-accent-foreground",
-            BootState::Active => "text-foreground",
-            BootState::Warning => "text-accent-foreground",
-            BootState::Error => "text-destructive",
-            BootState::Muted => "text-muted-foreground",
+            BootState::Ok => sx![signal_ink],
+            BootState::Active => sx![ink],
+            BootState::Warning => sx![signal_ink],
+            BootState::Error => sx![danger_ink],
+            BootState::Muted => sx![muted_ink],
         }
     }
 

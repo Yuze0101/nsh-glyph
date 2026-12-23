@@ -5,19 +5,39 @@ use std::time::Duration;
 use nsh_core::prelude::*;
 
 use crate::ui::foundation::pixel_icon::{PixelIconSize, PixelIconTone, pixel_icon_inline};
+use crate::ui::foundation::style::sx;
 
-const ROOT: &str = "inline-flex max-w-full min-w-0 flex-row items-center gap-2 \
-    bg-secondary px-2 py-1 font-mono text-[13px] text-foreground";
-const LABEL: &str = "shrink-0 font-mono text-[13px] font-bold text-foreground";
-const SAVED: &str = "shrink-0 font-mono text-[11px] tabular-nums text-muted-foreground";
-const ACTION: &str = "inline-flex h-6 shrink-0 cursor-pointer flex-row items-center gap-1 \
-    border-0 bg-transparent px-1 font-mono text-[11px] font-bold text-foreground \
-    hover:bg-secondary hover:text-foreground focus-visible:outline-none \
-    focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:text-muted-foreground";
-const STATUS: &str = "font-mono text-[11px] font-bold text-accent-foreground";
-const DISMISS: &str = "flex size-6 shrink-0 cursor-pointer items-center justify-center border-0 \
-    bg-transparent text-muted-foreground hover:bg-secondary hover:text-foreground \
-    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
+const ROOT: &str = sx![
+    "inline-flex max-w-full min-w-0 flex-row items-center gap-2",
+    well_bg,
+    "px-2 py-1",
+    mono,
+    body,
+    ink,
+];
+const LABEL: &str = sx!["shrink-0", mono, body, "font-bold", ink];
+const SAVED: &str = sx!["shrink-0", mono, meta, "tabular-nums", muted_ink];
+const ACTION: &str = sx![
+    "inline-flex h-6 shrink-0 cursor-pointer flex-row items-center gap-1 border-0",
+    clear_bg,
+    "px-1",
+    mono,
+    meta,
+    "font-bold",
+    ink,
+    hover_well,
+    focus_ring,
+    disabled_none,
+    disabled_ink,
+];
+const STATUS: &str = sx![mono, meta, "font-bold", signal_ink];
+const DISMISS: &str = sx![
+    "flex size-6 shrink-0 cursor-pointer items-center justify-center border-0",
+    clear_bg,
+    muted_ink,
+    hover_well,
+    focus_ring,
+];
 
 /// Props for [`DraftChip`].
 #[derive(Debug, Clone, PartialEq, Props)]

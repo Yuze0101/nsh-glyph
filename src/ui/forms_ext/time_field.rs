@@ -5,19 +5,44 @@ use nsh_core::prelude::*;
 pub use nsh_base::{HourCycle, TimeFieldSegmentEntry, TimeOfDay, TimePrecision, TimeSegment};
 
 use crate::cn::cn;
+use crate::ui::foundation::style::sx;
 
-const ROOT: &str = "flex h-9 w-fit items-center gap-2 rounded-none border border-input \
-    bg-card px-3 font-mono text-[13px] text-foreground focus-within:border-ring \
-    focus-within:ring-2 focus-within:ring-ring disabled:border-border disabled:bg-muted \
-    disabled:text-muted-foreground";
-const LABEL: &str = "shrink-0 font-mono text-[11px] font-bold \
-    text-muted-foreground";
-const FIELD: &str = "flex flex-row items-center font-mono text-[13px] text-foreground";
-const SEGMENT: &str = "flex h-6 items-center justify-center rounded-none border border-input \
-    bg-background px-1 font-mono text-[13px] font-bold text-foreground focus:border-primary \
-    focus:bg-primary focus:text-primary-foreground disabled:border-border disabled:bg-muted \
-    disabled:text-muted-foreground";
-const SEPARATOR: &str = "px-1 font-mono text-[13px] font-bold text-muted-foreground";
+const ROOT: &str = sx![
+    "flex h-9 w-fit items-center gap-2",
+    square,
+    "border",
+    input_line,
+    card_bg,
+    "px-3",
+    mono,
+    body,
+    ink,
+    focus_within_ring_accent,
+    disabled_line,
+    disabled_bg,
+    disabled_ink,
+];
+const LABEL: &str = sx!["shrink-0", mono, meta, "font-bold", muted_ink];
+const FIELD: &str = sx!["flex flex-row items-center", mono, body, ink];
+const SEGMENT: &str = sx![
+    "flex h-6 items-center justify-center",
+    square,
+    "border",
+    input_line,
+    canvas_bg,
+    "px-1",
+    mono,
+    body,
+    "font-bold",
+    ink,
+    focus_only_border_signal,
+    focus_signal_bg,
+    focus_on_signal,
+    disabled_line,
+    disabled_bg,
+    disabled_ink,
+];
+const SEPARATOR: &str = sx!["px-1", mono, body, "font-bold", muted_ink];
 const DEFAULT_LABEL: &str = "Time";
 const DEFAULT_ACCESSIBILITY_LABEL: &str = "Time";
 

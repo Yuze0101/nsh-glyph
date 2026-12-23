@@ -3,20 +3,34 @@
 use nsh_core::prelude::*;
 
 use crate::ui::foundation::dialect::Dialect;
+use crate::ui::foundation::style::sx;
 
-const ROOT: &str = "inline-flex max-w-full flex-row items-center bg-secondary font-mono \
-    text-[13px] text-foreground hover:bg-accent hover:text-accent-foreground";
-const BODY: &str = "flex min-w-0 cursor-pointer flex-row items-center px-2 py-1 \
-    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
-const AT: &str = "shrink-0 font-bold text-accent-foreground";
+const ROOT: &str = sx![
+    "inline-flex max-w-full flex-row items-center",
+    well_bg,
+    mono,
+    body,
+    ink,
+    hover_accent
+];
+const BODY: &str = sx![
+    "flex min-w-0 cursor-pointer flex-row items-center px-2 py-1",
+    focus_ring
+];
+const AT: &str = sx!["shrink-0 font-bold", signal_ink];
 const LABEL: &str = "min-w-0 max-w-[220px] truncate";
-const RANGE: &str = "shrink-0 text-accent-foreground";
-const NOTE: &str = "shrink-0 text-[11px] text-muted-foreground";
-const ERROR: &str = "shrink-0 text-[11px] font-bold text-destructive";
-const REMOVE: &str = "flex shrink-0 cursor-pointer items-center justify-center border-l \
-    border-border px-2 py-1 text-muted-foreground hover:bg-accent hover:text-accent-foreground \
-    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
-const PLAIN: &str = "inline-flex min-w-4 font-mono text-[13px] text-muted-foreground";
+const RANGE: &str = sx!["shrink-0", signal_ink];
+const NOTE: &str = sx!["shrink-0", meta, muted_ink];
+const ERROR: &str = sx!["shrink-0", meta, "font-bold", danger_ink];
+const REMOVE: &str = sx![
+    "flex shrink-0 cursor-pointer items-center justify-center border-l",
+    line,
+    "px-2 py-1",
+    muted_ink,
+    hover_accent,
+    focus_ring,
+];
+const PLAIN: &str = sx!["inline-flex min-w-4", mono, body, muted_ink];
 
 /// What a reference points at.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, PropEnum)]

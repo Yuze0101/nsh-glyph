@@ -8,42 +8,78 @@ use crate::cn::cn;
 use crate::ui::button::{ButtonSize, ButtonVariant, button};
 use crate::ui::foundation::dialect::Dialect;
 use crate::ui::foundation::pixel_icon::{PixelIconSize, PixelIconTone, pixel_icon_inline};
+use crate::ui::foundation::style::sx;
 use crate::ui::kbd::kbd;
 
-const POPUP: &str = "z-50 w-[420px] max-w-full border border-border bg-popover \
-    font-mono text-popover-foreground";
+const POPUP: &str = sx![
+    "z-50 w-[420px] max-w-full border",
+    line,
+    popover_bg,
+    mono,
+    popover_ink
+];
 const CONTENT: &str = "flex w-full min-w-0 flex-col gap-2 p-2.5";
-const SEARCH_ROW: &str = "flex h-9 min-w-0 flex-row items-center gap-2 border border-input \
-    bg-card px-2.5 focus-within:border-primary focus-within:ring-2 focus-within:ring-ring";
-const SEARCH_PREFIX: &str = "shrink-0 font-mono text-[13px] font-bold text-muted-foreground";
-const SEARCH_INPUT: &str = "h-8 min-w-0 flex-1 border-0 bg-transparent p-0 font-mono text-[13px] \
-    text-foreground outline-none placeholder:text-muted-foreground focus-visible:ring-0";
-const COUNTER: &str = "shrink-0 font-mono text-[11px] font-bold tabular-nums \
-    text-muted-foreground";
-const COUNTER_EMPTY: &str = "shrink-0 font-mono text-[11px] font-bold tabular-nums \
-    text-destructive";
+const SEARCH_ROW: &str = sx![
+    "flex h-9 min-w-0 flex-row items-center gap-2 border",
+    input_line,
+    card_bg,
+    "px-2.5",
+    focus_within_ring,
+];
+const SEARCH_PREFIX: &str = sx!["shrink-0", mono, body, "font-bold", muted_ink];
+const SEARCH_INPUT: &str = sx![
+    "h-8 min-w-0 flex-1 border-0",
+    clear_bg,
+    "p-0",
+    mono,
+    body,
+    ink,
+    "outline-none",
+    placeholder_muted,
+    focus_ring_none,
+];
+const COUNTER: &str = sx!["shrink-0", mono, meta, "font-bold tabular-nums", muted_ink];
+const COUNTER_EMPTY: &str = sx!["shrink-0", mono, meta, "font-bold tabular-nums", danger_ink];
 const LIST: &str = "max-h-[232px] w-full min-w-0";
 const LIST_6: &str = "max-h-[174px] w-full min-w-0";
 const LIST_4: &str = "max-h-[116px] w-full min-w-0";
 const LIST_INNER: &str = "flex w-full min-w-0 flex-col";
-const ROW: &str = "flex min-h-8 w-full min-w-0 shrink-0 cursor-pointer flex-row items-center \
-    gap-2 border-b border-border border-l-2 border-l-transparent px-2 py-1 text-left \
-    font-mono text-[13px] text-foreground hover:bg-secondary hover:text-foreground \
-    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
-const ROW_SELECTED: &str = "border-l-2 border-l-primary bg-secondary text-foreground";
-const ROW_MARKER: &str = "w-2 shrink-0 font-mono text-[11px] font-bold text-accent-foreground";
-const ROW_TEXT: &str = "min-w-0 flex-1 truncate font-mono text-[13px] text-foreground";
-const ROW_TIME: &str = "shrink-0 font-mono text-[11px] tabular-nums text-muted-foreground";
+const ROW: &str = sx![
+    "flex min-h-8 w-full min-w-0 shrink-0 cursor-pointer flex-row items-center gap-2 border-b",
+    line,
+    "border-l-2",
+    left_clear,
+    "px-2 py-1 text-left",
+    mono,
+    body,
+    ink,
+    hover_well,
+    focus_ring,
+];
+const ROW_SELECTED: &str = sx![signal_rule, well_bg, ink];
+const ROW_MARKER: &str = sx!["w-2 shrink-0", mono, meta, "font-bold", signal_ink];
+const ROW_TEXT: &str = sx!["min-w-0 flex-1 truncate", mono, body, ink];
+const ROW_TIME: &str = sx!["shrink-0", mono, meta, "tabular-nums", muted_ink];
 const HIT_PLAIN: &str = "font-normal";
-const HIT_UNSELECTED: &str = "bg-secondary font-bold text-accent-foreground underline";
-const HIT_SELECTED: &str = "bg-primary font-bold text-primary-foreground";
-const EMPTY_ROW: &str = "flex min-h-12 w-full flex-row flex-wrap items-center justify-between \
-    gap-2 px-2 py-2 font-mono text-[11px] text-muted-foreground";
-const EMPTY_TEXT: &str = "font-mono text-[11px] text-muted-foreground";
-const FOOTER: &str = "flex min-w-0 flex-row flex-wrap items-center gap-2 border-t border-border \
-    px-1 pt-2 font-mono text-[11px] text-muted-foreground";
+const HIT_UNSELECTED: &str = sx![well_bg, "font-bold", signal_ink, "underline"];
+const HIT_SELECTED: &str = sx![signal_bg, "font-bold", on_signal];
+const EMPTY_ROW: &str = sx![
+    "flex min-h-12 w-full flex-row flex-wrap items-center justify-between gap-2 px-2 py-2",
+    mono,
+    meta,
+    muted_ink,
+];
+const EMPTY_TEXT: &str = sx![mono, meta, muted_ink];
+const FOOTER: &str = sx![
+    "flex min-w-0 flex-row flex-wrap items-center gap-2 border-t",
+    line,
+    "px-1 pt-2",
+    mono,
+    meta,
+    muted_ink,
+];
 const FOOTER_GROUP: &str = "inline-flex shrink-0 flex-row items-center gap-1";
-const SCOPE: &str = "mr-auto shrink-0 font-mono text-[11px] font-bold text-muted-foreground";
+const SCOPE: &str = sx!["mr-auto shrink-0", mono, meta, "font-bold", muted_ink];
 
 /// One composer input history entry supplied by the host.
 #[derive(Debug, Clone, Default, PartialEq, JsObject)]

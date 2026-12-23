@@ -6,36 +6,66 @@ use crate::cn::cn;
 use crate::ui::foundation::dialect::Dialect;
 use crate::ui::foundation::matrix::{LedTone, segmented_led_bar};
 use crate::ui::foundation::motion::{Glow, Rung, SCAN_INTERVAL, motion_active};
+use crate::ui::foundation::style::sx;
 
-const ROOT: &str = "h-4 w-full overflow-hidden rounded-none border border-border \
-    bg-secondary p-0.5";
-const ROOT_GUI: &str = "flex h-4 w-full min-w-0 flex-row items-center gap-2 rounded-none";
-const BAR_GUI: &str = "h-4 min-w-0 flex-1 overflow-hidden rounded-none border border-border \
-    bg-secondary p-0.5";
-const LABEL_SLOT: &str = "shrink-0 font-mono text-[11px] tabular-nums text-muted-foreground";
+const ROOT: &str = sx![
+    "h-4 w-full overflow-hidden",
+    square,
+    "border",
+    line,
+    well_bg,
+    "p-0.5"
+];
+const ROOT_GUI: &str = sx![
+    "flex h-4 w-full min-w-0 flex-row items-center gap-2",
+    square
+];
+const BAR_GUI: &str = sx![
+    "h-4 min-w-0 flex-1 overflow-hidden",
+    square,
+    "border",
+    line,
+    well_bg,
+    "p-0.5"
+];
+const LABEL_SLOT: &str = sx!["shrink-0", mono, meta, "tabular-nums", muted_ink];
 const TRACK: &str = "hidden";
 const INDICATOR: &str = "hidden";
 const SEGMENTS: usize = 16;
-const METER: &str = "font-mono text-[13px] font-bold tracking-normal text-foreground tabular-nums";
-const BUDGET_ROOT: &str = "flex w-full min-w-0 flex-col gap-1.5 font-mono text-foreground";
+const METER: &str = sx![mono, body, "font-bold tracking-normal", ink, "tabular-nums"];
+const BUDGET_ROOT: &str = sx!["flex w-full min-w-0 flex-col gap-1.5", mono, ink];
 const BUDGET_ROW: &str = "flex min-w-0 flex-row flex-wrap items-center gap-2";
-const BUDGET_BAR: &str = "h-4 min-w-[120px] flex-1 overflow-hidden rounded-none \
-    border border-border bg-secondary p-0.5";
-const BUDGET_BAR_EXCEEDED: &str = "h-4 min-w-[120px] flex-1 overflow-hidden rounded-none \
-    border border-destructive bg-secondary p-0.5";
-const BUDGET_PERCENT: &str = "shrink-0 font-[family-name:Doto,monospace] text-[15px] font-bold leading-none \
-    tabular-nums text-foreground";
-const BUDGET_PERCENT_WARN: &str = "shrink-0 font-[family-name:Doto,monospace] text-[15px] font-bold leading-none \
-    tabular-nums text-accent-foreground";
-const BUDGET_PERCENT_BAD: &str = "shrink-0 font-[family-name:Doto,monospace] text-[15px] font-bold leading-none \
-    tabular-nums text-destructive";
-const BUDGET_COPY: &str = "flex min-w-0 flex-row flex-wrap items-center gap-x-2 gap-y-1 \
-    font-mono text-[13px] tabular-nums text-foreground";
-const BUDGET_MUTED: &str = "font-mono text-[11px] text-muted-foreground";
-const BUDGET_WARN: &str = "font-mono text-[11px] font-bold text-accent-foreground";
-const BUDGET_BAD: &str = "font-mono text-[11px] font-bold text-destructive";
+const BUDGET_BAR: &str = sx![
+    "h-4 min-w-[120px] flex-1 overflow-hidden",
+    square,
+    "border",
+    line,
+    well_bg,
+    "p-0.5"
+];
+const BUDGET_BAR_EXCEEDED: &str = sx![
+    "h-4 min-w-[120px] flex-1 overflow-hidden",
+    square,
+    "border",
+    danger_line,
+    well_bg,
+    "p-0.5"
+];
+const BUDGET_PERCENT: &str = sx!["shrink-0", display_readout, ink];
+const BUDGET_PERCENT_WARN: &str = sx!["shrink-0", display_readout, signal_ink];
+const BUDGET_PERCENT_BAD: &str = sx!["shrink-0", display_readout, danger_ink];
+const BUDGET_COPY: &str = sx![
+    "flex min-w-0 flex-row flex-wrap items-center gap-x-2 gap-y-1",
+    mono,
+    body,
+    "tabular-nums",
+    ink
+];
+const BUDGET_MUTED: &str = sx![mono, meta, muted_ink];
+const BUDGET_WARN: &str = sx![mono, meta, "font-bold", signal_ink];
+const BUDGET_BAD: &str = sx![mono, meta, "font-bold", danger_ink];
 const BUDGET_ACTION: &str = "ml-auto flex shrink-0 flex-row items-center gap-1";
-const BUDGET_DISABLED: &str = "text-muted-foreground";
+const BUDGET_DISABLED: &str = sx![muted_ink];
 
 /// The budget state of a [`Progress`] driven by `used` and `limit`.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, PropEnum)]

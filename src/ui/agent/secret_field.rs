@@ -5,35 +5,89 @@ use nsh_core::{Checked, LiveRegion};
 
 use crate::cn::cn;
 use crate::ui::foundation::dialect::Dialect;
+use crate::ui::foundation::style::sx;
 
-const ROOT: &str = "flex w-full min-w-0 flex-col gap-1.5 font-mono text-foreground";
+const ROOT: &str = sx!["flex w-full min-w-0 flex-col gap-1.5", mono, ink];
 const LABEL_LINE: &str = "flex min-w-0 flex-row flex-wrap items-center gap-2";
-const LABEL: &str = "shrink-0 font-mono text-[11px] font-bold tracking-wide text-foreground";
-const ENV_TAG: &str = "shrink-0 border border-primary px-1 font-mono text-[11px] font-bold \
-    text-accent-foreground";
-const WRAPPER: &str = "flex h-9 w-full min-w-0 flex-row items-stretch border border-input \
-    bg-card focus-within:border-primary focus-within:ring-2 focus-within:ring-ring";
-const WRAPPER_TERMINAL: &str = "flex h-12 w-full min-w-0 flex-row items-stretch border \
-    border-input bg-card focus-within:border-primary focus-within:ring-2 \
-    focus-within:ring-ring";
-const WRAPPER_INVALID: &str = "border-destructive focus-within:border-destructive \
-    focus-within:ring-destructive";
-const WRAPPER_OFF: &str = "border-border bg-muted text-muted-foreground";
-const PREFIX: &str = "flex shrink-0 items-center border-r border-border bg-secondary px-2.5 \
-    font-mono text-[11px] font-bold tracking-wide text-secondary-foreground";
-const PREFIX_ENV: &str = "flex shrink-0 items-center border-r border-border bg-background \
-    px-2.5 font-mono text-[11px] font-bold text-muted-foreground";
-const FIELD: &str = "h-full min-w-0 flex-1 border-0 bg-transparent px-3 font-mono text-[13px] \
-    text-foreground outline-none placeholder:text-muted-foreground focus-visible:ring-0 \
-    disabled:bg-muted disabled:text-muted-foreground";
-const REVEAL: &str = "flex shrink-0 cursor-pointer items-center justify-center border-0 \
-    border-l border-border bg-card px-3 font-mono text-[11px] font-bold text-foreground \
-    hover:bg-secondary hover:text-foreground \
-    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring \
-    disabled:pointer-events-none disabled:bg-muted disabled:text-muted-foreground";
-const STATUS_OK: &str = "min-h-4 font-mono text-[11px] font-bold text-accent-foreground";
-const STATUS_ERR: &str = "min-h-4 font-mono text-[11px] font-bold text-destructive";
-const STATUS_MUTED: &str = "min-h-4 font-mono text-[11px] text-muted-foreground";
+const LABEL: &str = sx!["shrink-0", mono, meta, "font-bold tracking-wide", ink];
+const ENV_TAG: &str = sx![
+    "shrink-0 border",
+    signal_line,
+    "px-1",
+    mono,
+    meta,
+    "font-bold",
+    signal_ink
+];
+const WRAPPER: &str = sx![
+    "flex h-9 w-full min-w-0 flex-row items-stretch border",
+    input_line,
+    card_bg,
+    focus_within_ring
+];
+const WRAPPER_TERMINAL: &str = sx![
+    "flex h-12 w-full min-w-0 flex-row items-stretch border",
+    input_line,
+    card_bg,
+    focus_within_ring,
+];
+const WRAPPER_INVALID: &str = sx![
+    danger_line,
+    focus_within_border_danger,
+    focus_within_ring_danger_ink
+];
+const WRAPPER_OFF: &str = sx![line, muted_bg, muted_ink];
+const PREFIX: &str = sx![
+    "flex shrink-0 items-center border-r",
+    line,
+    well_bg,
+    "px-2.5",
+    mono,
+    meta,
+    "font-bold tracking-wide",
+    secondary_ink,
+];
+const PREFIX_ENV: &str = sx![
+    "flex shrink-0 items-center border-r",
+    line,
+    canvas_bg,
+    "px-2.5",
+    mono,
+    meta,
+    "font-bold",
+    muted_ink,
+];
+const FIELD: &str = sx![
+    "h-full min-w-0 flex-1 border-0",
+    clear_bg,
+    "px-3",
+    mono,
+    body,
+    ink,
+    "outline-none",
+    placeholder_muted,
+    focus_ring_none,
+    disabled_bg,
+    disabled_ink,
+];
+const REVEAL: &str = sx![
+    "flex shrink-0 cursor-pointer items-center justify-center border-0 border-l",
+    line,
+    card_bg,
+    "px-3",
+    mono,
+    meta,
+    "font-bold",
+    ink,
+    hover_well,
+    focus_ring,
+    disabled_none,
+    disabled_bg,
+    disabled_ink,
+];
+const STATUS_OK: &str = sx!["min-h-4", mono, meta, "font-bold", signal_ink];
+const STATUS_ERR: &str = sx!["min-h-4", mono, meta, "font-bold", danger_ink];
+const STATUS_MUTED: &str = sx!["min-h-4", mono, meta, muted_ink];
 
 /// Validation lifecycle of a [`SecretField`].
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, PropEnum)]

@@ -5,14 +5,21 @@ use nsh_core::prelude::*;
 use crate::cn::cn;
 use crate::ui::foundation::motion::{Glow, motion_active};
 use crate::ui::foundation::pixel_icon::{PixelIconSize, PixelIconTone, pixel_icon};
+use crate::ui::foundation::style::sx;
 
-const BASE: &str = "inline-flex w-fit shrink-0 cursor-pointer select-none items-center justify-center \
-    whitespace-nowrap rounded-none border font-mono font-bold \
-    active:translate-y-px \
-    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring \
-    disabled:pointer-events-none disabled:border-border disabled:bg-muted \
-    disabled:text-muted-foreground aria-pressed:border-foreground \
-    aria-pressed:bg-foreground aria-pressed:text-background";
+const BASE: &str = sx![
+    "inline-flex w-fit shrink-0 cursor-pointer select-none items-center justify-center whitespace-nowrap",
+    square,
+    "border",
+    mono,
+    "font-bold active:translate-y-px",
+    focus_ring,
+    disabled_none,
+    disabled_line,
+    disabled_bg,
+    disabled_ink,
+    "aria-pressed:border-foreground aria-pressed:bg-foreground aria-pressed:text-background",
+];
 
 /// Props for [`Toggle`].
 #[derive(Debug, Clone, PartialEq, Props)]
@@ -58,17 +65,19 @@ impl ToggleVariant {
     fn classes(self) -> &'static str {
         match self {
             ToggleVariant::Default => {
-                "border-dashed border-border bg-transparent text-foreground \
-                 hover:border-foreground hover:bg-secondary hover:text-foreground"
+                sx!["border-dashed", line, clear_bg, ink, hover_surface]
             }
             ToggleVariant::Outline => {
-                "border-border bg-card text-foreground hover:border-foreground \
-                 hover:bg-secondary hover:text-foreground"
+                sx![line, card_bg, ink, hover_surface]
             }
             ToggleVariant::Segmented => {
-                "border-border bg-card text-foreground hover:bg-secondary \
-                 hover:text-foreground aria-pressed:border-foreground \
-                 aria-pressed:bg-foreground aria-pressed:text-background"
+                sx![
+                    line,
+                    card_bg,
+                    ink,
+                    hover_well,
+                    "aria-pressed:border-foreground aria-pressed:bg-foreground aria-pressed:text-background",
+                ]
             }
         }
     }
@@ -92,14 +101,14 @@ pub enum ToggleSize {
 impl ToggleSize {
     fn classes(self, has_label: bool) -> &'static str {
         match (self, has_label) {
-            (ToggleSize::Xs, true) => "h-6 min-w-6 gap-1 px-2 text-[11px]",
-            (ToggleSize::Xs, false) => "h-6 min-w-6 gap-1 px-1 text-[11px]",
-            (ToggleSize::Sm, true) => "h-8 min-w-8 gap-1.5 px-2.5 text-[11px]",
-            (ToggleSize::Sm, false) => "h-8 min-w-8 gap-1.5 px-1.5 text-[11px]",
-            (ToggleSize::Md, true) => "h-9 min-w-9 gap-2 px-3 text-[13px]",
-            (ToggleSize::Md, false) => "h-9 min-w-9 gap-2 px-2 text-[13px]",
-            (ToggleSize::Lg, true) => "h-10 min-w-10 gap-2 px-4 text-[13px]",
-            (ToggleSize::Lg, false) => "h-10 min-w-10 gap-2 px-2.5 text-[13px]",
+            (ToggleSize::Xs, true) => sx!["h-6 min-w-6 gap-1 px-2", meta],
+            (ToggleSize::Xs, false) => sx!["h-6 min-w-6 gap-1 px-1", meta],
+            (ToggleSize::Sm, true) => sx!["h-8 min-w-8 gap-1.5 px-2.5", meta],
+            (ToggleSize::Sm, false) => sx!["h-8 min-w-8 gap-1.5 px-1.5", meta],
+            (ToggleSize::Md, true) => sx!["h-9 min-w-9 gap-2 px-3", body],
+            (ToggleSize::Md, false) => sx!["h-9 min-w-9 gap-2 px-2", body],
+            (ToggleSize::Lg, true) => sx!["h-10 min-w-10 gap-2 px-4", body],
+            (ToggleSize::Lg, false) => sx!["h-10 min-w-10 gap-2 px-2.5", body],
         }
     }
 

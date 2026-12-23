@@ -6,19 +6,26 @@ use nsh_core::prelude::*;
 use crate::cn::cn;
 use crate::ui::foundation::dialect::Dialect;
 use crate::ui::foundation::matrix::{matrix_check_well, matrix_radio_well};
+use crate::ui::foundation::style::sx;
 
-pub(crate) const CONTENT: &str =
-    "border border-border bg-popover font-mono text-popover-foreground";
+pub(crate) const CONTENT: &str = sx!["border", line, popover_bg, mono, popover_ink];
 pub(crate) const ITEMS: &str = "flex flex-col p-1";
-const ITEM: &str = "flex w-full cursor-default flex-row items-center gap-2 rounded-none px-2 py-1.5 \
-    font-mono text-[13px] font-bold hover:bg-accent hover:text-accent-foreground \
-    focus:bg-accent focus:text-accent-foreground disabled:pointer-events-none \
-    disabled:text-muted-foreground";
-const DESTRUCTIVE: &str = "text-destructive hover:bg-destructive hover:text-background \
-    focus:bg-destructive focus:text-background";
+const ITEM: &str = sx![
+    "flex w-full cursor-default flex-row items-center gap-2",
+    square,
+    "px-2 py-1.5",
+    mono,
+    body,
+    "font-bold",
+    hover_accent,
+    focus_accent,
+    disabled_none,
+    disabled_ink,
+];
+const DESTRUCTIVE: &str = sx![danger_ink, hover_destructive, focus_danger];
 const INSET: &str = "pl-6";
-const SEPARATOR: &str = "my-1 h-px bg-border";
-const SHORTCUT: &str = "ml-auto font-mono text-[11px] font-bold text-muted-foreground";
+const SEPARATOR: &str = sx!["my-1 h-px", line_bg];
+const SHORTCUT: &str = sx!["ml-auto", mono, meta, "font-bold", muted_ink];
 
 /// How a menu action looks.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, PropEnum)]

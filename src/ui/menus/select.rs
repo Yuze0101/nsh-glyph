@@ -15,26 +15,43 @@ use crate::ui::foundation::dialect::Dialect;
 use crate::ui::foundation::matrix::matrix_radio_well;
 use crate::ui::foundation::motion::Refusal;
 use crate::ui::foundation::pixel_icon::{PixelIconSize, PixelIconTone, pixel_icon_inline};
+use crate::ui::foundation::style::sx;
 use crate::ui::overlays::modal::OpenContext;
 
-const TRIGGER: &str = "flex w-full items-center justify-between gap-2 border \
-    border-input bg-card px-3 font-mono text-[13px] font-bold \
-    text-foreground outline-none focus-visible:border-ring focus-visible:ring-2 \
-    focus-visible:ring-ring disabled:pointer-events-none disabled:border-border \
-    disabled:bg-muted disabled:text-muted-foreground";
-const INVALID: &str = "border-destructive focus-visible:ring-destructive";
-const INVALID_INK: &str =
-    "border-destructive focus-visible:border-destructive focus-visible:ring-destructive";
-const PLACEHOLDER: &str = "text-muted-foreground";
-const CONTENT: &str = "border border-border bg-popover font-mono text-[13px] \
-    text-popover-foreground";
+const TRIGGER: &str = sx![
+    "flex w-full items-center justify-between gap-2 border",
+    input_line,
+    card_bg,
+    "px-3",
+    mono,
+    body,
+    "font-bold",
+    ink,
+    "outline-none",
+    focus_border_ring,
+    focus_ring_2,
+    focus_ring_ring,
+    disabled_none,
+    disabled_line,
+    disabled_bg,
+    disabled_ink,
+];
+const INVALID: &str = sx![danger_line, focus_ring_danger_ink];
+const INVALID_INK: &str = sx![danger_line, focus_border_danger, focus_ring_danger_ink];
+const PLACEHOLDER: &str = sx![muted_ink];
+const CONTENT: &str = sx!["border", line, popover_bg, mono, body, popover_ink];
 const LIST: &str = "p-1";
-const ITEM: &str = "flex w-full cursor-default flex-row items-center gap-2 px-2 py-1.5 \
-    font-mono text-[13px] font-bold hover:bg-accent hover:text-accent-foreground \
-    focus:bg-accent focus:text-accent-foreground disabled:pointer-events-none \
-    disabled:text-muted-foreground";
-const GROUP: &str = "px-2 py-1.5 font-mono text-[11px] font-bold \
-    text-muted-foreground";
+const ITEM: &str = sx![
+    "flex w-full cursor-default flex-row items-center gap-2 px-2 py-1.5",
+    mono,
+    body,
+    "font-bold",
+    hover_accent,
+    focus_accent,
+    disabled_none,
+    disabled_ink,
+];
+const GROUP: &str = sx!["px-2 py-1.5", mono, meta, "font-bold", muted_ink];
 
 /// Trigger size.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, PropEnum)]

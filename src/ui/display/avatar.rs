@@ -9,18 +9,42 @@ use nsh_core::prelude::*;
 
 use crate::cn::cn;
 use crate::ui::foundation::pixel_icon::{PixelIconTone, pixel_icon};
+use crate::ui::foundation::style::sx;
 
-const ROOT: &str = "relative inline-flex shrink-0 overflow-hidden rounded-none \
-    font-mono font-bold select-none";
+const ROOT: &str = sx![
+    "relative inline-flex shrink-0 overflow-hidden",
+    square,
+    mono,
+    "font-bold select-none"
+];
 const IMAGE: &str = "aspect-square size-full object-cover";
-const FALLBACK: &str = "flex size-full items-center justify-center \
-    bg-muted text-[13px] text-muted-foreground";
-const IN_GROUP: &str = "ring-2 ring-background";
-const BADGE: &str = "absolute right-0 bottom-0 z-10 inline-flex items-center justify-center \
-    rounded-none bg-primary text-primary-foreground ring-2 ring-background select-none";
+const FALLBACK: &str = sx![
+    "flex size-full items-center justify-center",
+    muted_bg,
+    body,
+    muted_ink
+];
+const IN_GROUP: &str = sx!["ring-2", ring_canvas];
+const BADGE: &str = sx![
+    "absolute right-0 bottom-0 z-10 inline-flex items-center justify-center",
+    square,
+    signal_fill,
+    "ring-2",
+    ring_canvas,
+    "select-none",
+];
 const GROUP: &str = "flex -space-x-2";
-const GROUP_COUNT: &str = "relative flex size-8 shrink-0 items-center justify-center rounded-none \
-    bg-muted font-mono text-[13px] font-bold text-muted-foreground ring-2 ring-background";
+const GROUP_COUNT: &str = sx![
+    "relative flex size-8 shrink-0 items-center justify-center",
+    square,
+    muted_bg,
+    mono,
+    body,
+    "font-bold",
+    muted_ink,
+    "ring-2",
+    ring_canvas,
+];
 
 /// The size of an [`Avatar`].
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, PropEnum)]
@@ -46,7 +70,7 @@ impl AvatarSize {
 
     fn fallback_classes(self) -> &'static str {
         match self {
-            AvatarSize::Sm => "text-[11px]",
+            AvatarSize::Sm => sx![meta],
             AvatarSize::Md | AvatarSize::Lg => "",
         }
     }
@@ -68,7 +92,7 @@ impl AvatarSize {
 
     fn count_classes(self) -> &'static str {
         match self {
-            AvatarSize::Sm => "size-6 text-[11px]",
+            AvatarSize::Sm => sx!["size-6", meta],
             AvatarSize::Md => "",
             AvatarSize::Lg => "size-10",
         }

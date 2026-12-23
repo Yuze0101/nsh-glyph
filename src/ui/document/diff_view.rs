@@ -15,61 +15,148 @@ use super::diff_patch::validate_patch;
 use crate::cn::cn;
 use crate::ui::button::{ButtonSize, ButtonVariant, button};
 use crate::ui::foundation::dialect::Dialect;
+use crate::ui::foundation::style::sx;
 
-const ROOT: &str = "relative flex w-full min-w-0 flex-col overflow-hidden border border-border \
-    rounded-none bg-card font-mono text-foreground";
-const ROOT_INVALID: &str = "border-destructive";
+const ROOT: &str = sx![
+    "relative flex w-full min-w-0 flex-col overflow-hidden border",
+    line,
+    square,
+    card_bg,
+    mono,
+    ink,
+];
+const ROOT_INVALID: &str = sx![danger_line];
 const VIEW: &str = "min-h-0 w-full flex-auto";
 const ERROR: &str = "flex min-h-0 w-full min-w-0 flex-col gap-2 p-3";
-const ERROR_TITLE: &str = "font-mono text-[13px] font-bold text-destructive";
-const ERROR_BODY: &str = "font-mono text-[13px] leading-relaxed text-foreground";
+const ERROR_TITLE: &str = sx![mono, body, "font-bold", danger_ink];
+const ERROR_BODY: &str = sx![mono, body, "leading-relaxed", ink];
 
-const TOOLBAR: &str = "flex min-w-0 flex-row flex-wrap items-center gap-1.5 border-b \
-    border-border bg-background px-2 py-1.5";
-const SCOPE: &str = "cursor-pointer border border-border bg-card px-2 py-1 font-mono \
-    text-[11px] font-bold text-muted-foreground hover:border-foreground hover:text-foreground \
-    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
-const SCOPE_ON: &str = "cursor-pointer border border-foreground bg-foreground px-2 py-1 \
-    font-mono text-[11px] font-bold text-background \
-    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
-const REVIEW_COUNT: &str = "ml-auto shrink-0 font-mono text-[11px] tabular-nums \
-    text-muted-foreground";
-const CONFLICT: &str = "flex min-w-0 flex-row items-center gap-2 border-b border-border \
-    border-l-2 border-l-destructive bg-background px-3 py-1.5 font-mono text-[11px] \
-    font-bold text-destructive";
-const HEADER: &str = "flex h-6 min-w-0 flex-row items-center gap-0 border-b border-border \
-    bg-secondary";
-const HEADER_MAIN: &str = "flex h-6 min-w-0 flex-1 cursor-pointer flex-row items-center gap-2 \
-    border-0 bg-transparent px-2 text-left font-mono text-[11px] text-foreground \
-    hover:bg-accent hover:text-accent-foreground \
-    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
-const HEADER_TWIST: &str = "w-3 shrink-0 font-mono text-[11px] font-bold text-muted-foreground";
-const HEADER_PATH: &str = "min-w-0 flex-1 truncate font-mono text-[11px] font-bold \
-    text-foreground";
-const HEADER_STATUS: &str = "shrink-0 font-mono text-[11px] font-bold text-accent-foreground";
-const HEADER_ADDED: &str =
-    "shrink-0 font-mono text-[11px] font-bold tabular-nums text-accent-foreground";
-const HEADER_REMOVED: &str = "shrink-0 font-mono text-[11px] font-bold tabular-nums \
-    text-destructive";
-const REVIEW: &str = "flex h-6 shrink-0 cursor-pointer items-center justify-center \
-    border-0 border-l border-border bg-card px-2 font-mono text-[11px] font-bold \
-    text-muted-foreground hover:bg-accent hover:text-accent-foreground \
-    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring \
-    disabled:pointer-events-none disabled:bg-muted disabled:text-muted-foreground";
-const REVIEW_ON: &str = "flex h-6 shrink-0 cursor-pointer items-center justify-center \
-    border-0 border-l border-border bg-secondary px-2 font-mono text-[11px] font-bold \
-    text-accent-foreground hover:bg-accent hover:text-accent-foreground \
-    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring \
-    disabled:pointer-events-none disabled:bg-muted disabled:text-muted-foreground";
-const HUNK_ACTIONS: &str = "flex shrink-0 flex-row items-center gap-1 border-l border-border \
-    bg-background px-1";
-const HUNK_BUTTON: &str = "h-6 px-1.5 text-[11px]";
-const SEPARATOR: &str = "flex h-full min-w-0 flex-row items-center bg-muted px-2 font-mono \
-    text-[11px] text-muted-foreground";
-const SEPARATOR_ACTION: &str = "flex h-full min-w-0 cursor-pointer flex-row items-center \
-    bg-muted px-2 font-mono text-[11px] text-muted-foreground hover:text-foreground";
-const SUMMARY: &str = "flex min-w-0 flex-row flex-wrap items-center gap-2 border-t border-border \
-    bg-background px-3 py-1.5 font-mono text-[11px] text-muted-foreground";
+const TOOLBAR: &str = sx![
+    "flex min-w-0 flex-row flex-wrap items-center gap-1.5 border-b",
+    line,
+    canvas_bg,
+    "px-2 py-1.5"
+];
+const SCOPE: &str = sx![
+    "cursor-pointer border",
+    line,
+    card_bg,
+    "px-2 py-1",
+    mono,
+    meta,
+    "font-bold",
+    muted_ink,
+    hover_border_ink,
+    hover_ink,
+    focus_ring,
+];
+const SCOPE_ON: &str = sx![
+    "cursor-pointer border",
+    ink_line,
+    ink_bg,
+    "px-2 py-1",
+    mono,
+    meta,
+    "font-bold",
+    on_ink,
+    focus_ring,
+];
+const REVIEW_COUNT: &str = sx!["ml-auto shrink-0", mono, meta, "tabular-nums", muted_ink];
+const CONFLICT: &str = sx![
+    "flex min-w-0 flex-row items-center gap-2 border-b",
+    line,
+    "border-l-2",
+    left_danger,
+    canvas_bg,
+    "px-3 py-1.5",
+    mono,
+    meta,
+    "font-bold",
+    danger_ink,
+];
+const HEADER: &str = sx![
+    "flex h-6 min-w-0 flex-row items-center gap-0 border-b",
+    line,
+    well_bg
+];
+const HEADER_MAIN: &str = sx![
+    "flex h-6 min-w-0 flex-1 cursor-pointer flex-row items-center gap-2 border-0",
+    clear_bg,
+    "px-2 text-left",
+    mono,
+    meta,
+    ink,
+    hover_accent,
+    focus_ring,
+];
+const HEADER_TWIST: &str = sx!["w-3 shrink-0", mono, meta, "font-bold", muted_ink];
+const HEADER_PATH: &str = sx!["min-w-0 flex-1 truncate", mono, meta, "font-bold", ink];
+const HEADER_STATUS: &str = sx!["shrink-0", mono, meta, "font-bold", signal_ink];
+const HEADER_ADDED: &str = sx!["shrink-0", mono, meta, "font-bold tabular-nums", signal_ink];
+const HEADER_REMOVED: &str = sx!["shrink-0", mono, meta, "font-bold tabular-nums", danger_ink];
+const REVIEW: &str = sx![
+    "flex h-6 shrink-0 cursor-pointer items-center justify-center border-0 border-l",
+    line,
+    card_bg,
+    "px-2",
+    mono,
+    meta,
+    "font-bold",
+    muted_ink,
+    hover_accent,
+    focus_ring,
+    disabled_none,
+    disabled_bg,
+    disabled_ink,
+];
+const REVIEW_ON: &str = sx![
+    "flex h-6 shrink-0 cursor-pointer items-center justify-center border-0 border-l",
+    line,
+    well_bg,
+    "px-2",
+    mono,
+    meta,
+    "font-bold",
+    signal_ink,
+    hover_accent,
+    focus_ring,
+    disabled_none,
+    disabled_bg,
+    disabled_ink,
+];
+const HUNK_ACTIONS: &str = sx![
+    "flex shrink-0 flex-row items-center gap-1 border-l",
+    line,
+    canvas_bg,
+    "px-1"
+];
+const HUNK_BUTTON: &str = sx!["h-6 px-1.5", meta];
+const SEPARATOR: &str = sx![
+    "flex h-full min-w-0 flex-row items-center",
+    muted_bg,
+    "px-2",
+    mono,
+    meta,
+    muted_ink
+];
+const SEPARATOR_ACTION: &str = sx![
+    "flex h-full min-w-0 cursor-pointer flex-row items-center",
+    muted_bg,
+    "px-2",
+    mono,
+    meta,
+    muted_ink,
+    hover_ink,
+];
+const SUMMARY: &str = sx![
+    "flex min-w-0 flex-row flex-wrap items-center gap-2 border-t",
+    line,
+    canvas_bg,
+    "px-3 py-1.5",
+    mono,
+    meta,
+    muted_ink,
+];
 
 /// The props of [`DiffView`]. All `nsh/base` diff props keep their names,
 /// defaults and meanings; `maxHeight` bounds the viewport and `onParseError`

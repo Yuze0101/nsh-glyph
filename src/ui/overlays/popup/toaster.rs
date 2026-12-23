@@ -23,6 +23,7 @@ use nsh_core::time::{Instant, now};
 use super::toast::{ToastPlacement, ToastTone, tone_mark};
 use crate::cn::cn;
 use crate::ui::foundation::pixel_icon::{PixelIconSize, PixelIconTone, pixel_icon_inline};
+use crate::ui::foundation::style::sx;
 
 /// A toast's id.
 pub type ToastId = u64;
@@ -36,19 +37,42 @@ const TICK: Duration = Duration::from_millis(50);
 const MAX_DURATION_MS: f64 = 86_400_000.0;
 
 const TOASTER: &str = "fixed z-50 flex w-80 flex-col gap-2";
-const TOAST: &str = "flex w-full flex-row items-start gap-2 border border-border bg-popover p-3 \
-    font-mono text-popover-foreground transition";
+const TOAST: &str = sx![
+    "flex w-full flex-row items-start gap-2 border",
+    line,
+    popover_bg,
+    "p-3",
+    mono,
+    popover_ink,
+    "transition",
+];
 const CONTENT: &str = "flex min-w-0 flex-1 flex-col gap-1";
-const TITLE: &str = "font-mono text-[13px] font-bold";
-const DESCRIPTION: &str = "text-[13px] leading-relaxed text-muted-foreground";
+const TITLE: &str = sx![mono, body, "font-bold"];
+const DESCRIPTION: &str = sx![body, "leading-relaxed", muted_ink];
 const ACTIONS: &str = "ml-auto flex shrink-0 flex-row items-center gap-2";
-const ACTION: &str = "cursor-pointer border border-foreground bg-foreground px-2 py-1 \
-    font-mono text-[11px] font-bold text-background transition \
-    hover:border-primary hover:bg-primary hover:text-primary-foreground \
-    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
-const CLOSE: &str = "shrink-0 cursor-pointer font-mono text-[13px] font-bold \
-    text-muted-foreground transition hover:text-foreground \
-    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
+const ACTION: &str = sx![
+    "cursor-pointer border",
+    ink_line,
+    ink_bg,
+    "px-2 py-1",
+    mono,
+    meta,
+    "font-bold",
+    on_ink,
+    "transition",
+    hover_signal,
+    focus_ring,
+];
+const CLOSE: &str = sx![
+    "shrink-0 cursor-pointer",
+    mono,
+    body,
+    "font-bold",
+    muted_ink,
+    "transition",
+    hover_ink,
+    focus_ring,
+];
 const STARTING_BOTTOM: &str = "opacity-0 translate-y-2";
 const ENDING_BOTTOM: &str = "opacity-0 translate-y-2";
 const STARTING_TOP: &str = "opacity-0 -translate-y-2";

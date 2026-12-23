@@ -3,31 +3,58 @@
 use nsh_core::prelude::*;
 
 use crate::ui::foundation::pixel_icon::{PixelIconSize, PixelIconTone, pixel_icon_inline};
+use crate::ui::foundation::style::sx;
 
-const ROOT: &str = "flex w-full min-w-0 flex-col items-start gap-1 font-mono text-foreground";
-const CHIP_ROW: &str =
-    "inline-flex max-w-full min-w-0 flex-row items-center bg-secondary text-[13px]";
-const MAIN: &str = "flex min-w-0 cursor-pointer flex-row items-center gap-1.5 border-0 \
-    bg-transparent px-2 py-1 text-left font-mono text-[13px] text-foreground \
-    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
+const ROOT: &str = sx!["flex w-full min-w-0 flex-col items-start gap-1", mono, ink];
+const CHIP_ROW: &str = sx![
+    "inline-flex max-w-full min-w-0 flex-row items-center",
+    well_bg,
+    body
+];
+const MAIN: &str = sx![
+    "flex min-w-0 cursor-pointer flex-row items-center gap-1.5 border-0",
+    clear_bg,
+    "px-2 py-1 text-left",
+    mono,
+    body,
+    ink,
+    focus_ring,
+];
 const HEADING: &str = "min-w-0 truncate";
-const CHEVRON: &str = "shrink-0 font-mono text-[11px] text-muted-foreground";
-const REMOVE: &str = "flex h-6 w-6 shrink-0 cursor-pointer items-center justify-center \
-    border-0 border-l border-border bg-transparent text-muted-foreground \
-    hover:bg-secondary hover:text-foreground focus-visible:outline-none \
-    focus-visible:ring-2 focus-visible:ring-ring";
-const RAW: &str = "flex w-full min-w-0 flex-col bg-secondary";
+const CHEVRON: &str = sx!["shrink-0", mono, meta, muted_ink];
+const REMOVE: &str = sx![
+    "flex h-6 w-6 shrink-0 cursor-pointer items-center justify-center border-0 border-l",
+    line,
+    clear_bg,
+    muted_ink,
+    hover_well,
+    focus_ring,
+];
+const RAW: &str = sx!["flex w-full min-w-0 flex-col", well_bg];
 const RAW_HEADER: &str = "flex flex-row items-center justify-between gap-2 px-2 py-1";
-const COLLAPSE: &str = "cursor-pointer border-0 bg-transparent p-0 font-mono text-[11px] \
-    font-bold text-accent-foreground hover:text-foreground focus-visible:outline-none \
-    focus-visible:ring-2 focus-visible:ring-ring";
-const RAW_COUNT: &str = "font-mono text-[11px] tabular-nums text-muted-foreground";
+const COLLAPSE: &str = sx![
+    "cursor-pointer border-0",
+    clear_bg,
+    "p-0",
+    mono,
+    meta,
+    "font-bold",
+    signal_ink,
+    hover_ink,
+    focus_ring,
+];
+const RAW_COUNT: &str = sx![mono, meta, "tabular-nums", muted_ink];
 const RAW_SCROLL: &str = "max-h-64 w-full";
 const RAW_LINES: &str = "flex w-full min-w-0 flex-col px-2 py-1";
 const LINE: &str = "flex min-h-4 w-full min-w-0 flex-row items-baseline gap-3";
-const LINE_NO: &str = "w-8 shrink-0 select-none text-right font-mono text-[11px] \
-    tabular-nums text-muted-foreground";
-const LINE_TEXT: &str = "min-w-0 flex-1 font-mono text-[13px] leading-relaxed text-foreground";
+const LINE_NO: &str = sx![
+    "w-8 shrink-0 select-none text-right",
+    mono,
+    meta,
+    "tabular-nums",
+    muted_ink
+];
+const LINE_TEXT: &str = sx!["min-w-0 flex-1", mono, body, "leading-relaxed", ink];
 
 /// Props for [`PasteChip`].
 #[derive(Debug, Clone, PartialEq, Props)]

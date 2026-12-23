@@ -1,14 +1,18 @@
 //! Rich hover preview cards.
 
+use crate::ui::foundation::style::sx;
 use nsh_core::prelude::*;
 
-const POPUP: &str = "z-50 w-72 border border-border bg-popover \
-    font-mono text-popover-foreground";
+const POPUP: &str = sx!["z-50 w-72 border", line, popover_bg, mono, popover_ink];
 const CONTENT: &str = "flex flex-col gap-3 p-4";
 const HEADER: &str = "flex flex-col gap-1";
-const TITLE: &str = "font-mono text-[13px] font-bold";
-const DESCRIPTION: &str = "text-[13px] leading-relaxed text-muted-foreground";
-const FOOTER: &str = "flex flex-row items-center justify-end gap-2 border-t border-border pt-3";
+const TITLE: &str = sx![mono, body, "font-bold"];
+const DESCRIPTION: &str = sx![body, "leading-relaxed", muted_ink];
+const FOOTER: &str = sx![
+    "flex flex-row items-center justify-end gap-2 border-t",
+    line,
+    "pt-3"
+];
 
 /// Props for [`HoverCard`].
 #[derive(Debug, Clone, PartialEq, Props)]

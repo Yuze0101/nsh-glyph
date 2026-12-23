@@ -7,16 +7,24 @@ use nsh_core::prelude::*;
 use crate::cn::cn;
 use crate::ui::foundation::dialect::Dialect;
 use crate::ui::foundation::pixel_icon::{PixelIconSize, PixelIconTone, pixel_icon};
+use crate::ui::foundation::style::sx;
 
-const EMPTY: &str = "flex min-w-0 flex-1 flex-col items-center justify-center gap-6 \
-    rounded-none p-6 text-center text-balance md:p-12 text-[13px]";
+const EMPTY: &str = sx![
+    "flex min-w-0 flex-1 flex-col items-center justify-center gap-6",
+    square,
+    "p-6 text-center text-balance md:p-12",
+    body,
+];
 const HEADER: &str = "flex max-w-sm flex-col items-center gap-2 text-center";
 const HEADER_TERMINAL: &str = "flex w-full max-w-sm flex-col items-center gap-2 text-center";
 const MEDIA: &str = "mb-2 flex shrink-0 items-center justify-center";
 const TITLE: &str = "text-lg font-medium";
-const DESCRIPTION: &str = "text-[13px] leading-relaxed text-muted-foreground";
-const CONTENT: &str =
-    "flex w-full max-w-sm min-w-0 flex-col items-center gap-4 text-[13px] text-balance";
+const DESCRIPTION: &str = sx![body, "leading-relaxed", muted_ink];
+const CONTENT: &str = sx![
+    "flex w-full max-w-sm min-w-0 flex-col items-center gap-4",
+    body,
+    "text-balance"
+];
 
 /// How an empty view's media looks: shadcn's `variant`.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, PropEnum)]
@@ -32,9 +40,14 @@ pub enum EmptyMediaVariant {
 impl EmptyMediaVariant {
     fn classes(self) -> &'static str {
         match self {
-            EmptyMediaVariant::Default => "bg-transparent",
+            EmptyMediaVariant::Default => sx![clear_bg],
             EmptyMediaVariant::Icon => {
-                "flex size-10 shrink-0 items-center justify-center rounded-none bg-muted text-foreground"
+                sx![
+                    "flex size-10 shrink-0 items-center justify-center",
+                    square,
+                    muted_bg,
+                    ink
+                ]
             }
         }
     }

@@ -6,21 +6,45 @@ use super::super::button::{ButtonSize, ButtonVariant, button};
 use super::super::input::{InputEvent, InputProps, input};
 use crate::cn::cn;
 use crate::ui::foundation::motion::Refusal;
+use crate::ui::foundation::style::sx;
 
-const GROUP: &str = "flex w-full min-w-0 items-center border border-input bg-card \
-    focus-within:border-ring focus-within:ring-2 focus-within:ring-ring";
-const GROUP_INVALID: &str =
-    "border-destructive focus-within:border-destructive focus-within:ring-destructive";
-const GROUP_INVALID_INK: &str =
-    "border-destructive focus-within:border-destructive focus-within:ring-destructive";
-const CONTROL: &str = "h-full flex-1 border-0 bg-transparent px-2 shadow-none outline-none \
-    focus-visible:ring-0";
-const CONTROL_TEXTAREA: &str = "flex-1 border-0 bg-transparent px-2 shadow-none outline-none \
-    focus-visible:ring-0";
-const ADDON: &str = "flex shrink-0 items-center gap-2 font-mono text-[11px] font-bold \
-    text-muted-foreground";
-const TEXT: &str = "flex items-center gap-2 font-mono text-[13px] text-muted-foreground";
-const BUTTON: &str = "px-2 text-[11px]";
+const GROUP: &str = sx![
+    "flex w-full min-w-0 items-center border",
+    input_line,
+    card_bg,
+    focus_within_ring_accent
+];
+const GROUP_INVALID: &str = sx![
+    danger_line,
+    focus_within_border_danger,
+    focus_within_ring_danger_ink
+];
+const GROUP_INVALID_INK: &str = sx![
+    danger_line,
+    focus_within_border_danger,
+    focus_within_ring_danger_ink
+];
+const CONTROL: &str = sx![
+    "h-full flex-1 border-0",
+    clear_bg,
+    "px-2 shadow-none outline-none",
+    focus_ring_none
+];
+const CONTROL_TEXTAREA: &str = sx![
+    "flex-1 border-0",
+    clear_bg,
+    "px-2 shadow-none outline-none",
+    focus_ring_none
+];
+const ADDON: &str = sx![
+    "flex shrink-0 items-center gap-2",
+    mono,
+    meta,
+    "font-bold",
+    muted_ink
+];
+const TEXT: &str = sx!["flex items-center gap-2", mono, body, muted_ink];
+const BUTTON: &str = sx!["px-2", meta];
 
 /// Where an addon sits in a [`InputGroup`].
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, PropEnum)]

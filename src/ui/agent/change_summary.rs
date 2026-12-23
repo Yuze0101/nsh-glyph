@@ -4,19 +4,33 @@ use nsh_core::prelude::*;
 
 use crate::cn::cn;
 use crate::ui::foundation::pixel_icon::{PixelIconSize, PixelIconTone, pixel_icon_inline};
+use crate::ui::foundation::style::sx;
 
-const ROOT: &str = "flex w-full min-w-0 flex-row flex-wrap items-center gap-2 \
-    bg-background px-2 font-mono text-[13px] text-foreground";
+const ROOT: &str = sx![
+    "flex w-full min-w-0 flex-row flex-wrap items-center gap-2",
+    canvas_bg,
+    "px-2",
+    mono,
+    body,
+    ink
+];
 const NORMAL: &str = "py-1.5";
-const DENSE: &str = "py-0.5 text-[11px]";
-const FILES: &str = "font-mono font-bold text-foreground";
-const SEP: &str = "font-mono text-muted-foreground";
-const ADDED: &str = "font-mono font-bold tabular-nums text-accent-foreground";
-const REMOVED: &str = "font-mono font-bold tabular-nums text-destructive";
-const UNDO: &str = "inline-flex h-6 shrink-0 cursor-pointer flex-row items-center gap-1 \
-    border-0 bg-transparent px-1 font-mono text-[11px] font-bold text-foreground \
-    hover:bg-secondary hover:text-foreground focus-visible:outline-none \
-    focus-visible:ring-2 focus-visible:ring-ring";
+const DENSE: &str = sx!["py-0.5", meta];
+const FILES: &str = sx![mono, "font-bold", ink];
+const SEP: &str = sx![mono, muted_ink];
+const ADDED: &str = sx![mono, "font-bold tabular-nums", signal_ink];
+const REMOVED: &str = sx![mono, "font-bold tabular-nums", danger_ink];
+const UNDO: &str = sx![
+    "inline-flex h-6 shrink-0 cursor-pointer flex-row items-center gap-1 border-0",
+    clear_bg,
+    "px-1",
+    mono,
+    meta,
+    "font-bold",
+    ink,
+    hover_well,
+    focus_ring,
+];
 const ACTIONS: &str = "ml-auto flex shrink-0 flex-row items-center gap-2";
 
 /// Props for [`ChangeSummary`].

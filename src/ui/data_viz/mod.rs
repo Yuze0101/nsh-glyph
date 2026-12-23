@@ -9,9 +9,10 @@ pub mod tree;
 #[cfg(test)]
 use nsh_core::element::Registry;
 
-pub(crate) const MICRO_LABEL: &str = "font-mono text-[11px] font-bold text-muted-foreground";
-pub(crate) const MICRO_MARK: &str = "font-mono text-[11px] font-bold text-foreground";
+pub(crate) const MICRO_LABEL: &str = sx![mono, meta, "font-bold", muted_ink];
+pub(crate) const MICRO_MARK: &str = sx![mono, meta, "font-bold", ink];
 
+use crate::ui::foundation::style::sx;
 pub use chart::{
     Chart, ChartArea, ChartAreaElement, ChartAreaProps, ChartBar, ChartBarElement, ChartBarProps,
     ChartConfigItem, ChartContainer, ChartElement, ChartEvent, ChartLegend, ChartLegendAlign,

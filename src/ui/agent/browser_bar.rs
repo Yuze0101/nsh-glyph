@@ -8,42 +8,124 @@ use crate::ui::button::{ButtonSize, ButtonVariant, button};
 use crate::ui::forms_ext::toggle::{ToggleSize, ToggleVariant};
 use crate::ui::foundation::dialect::Dialect;
 use crate::ui::foundation::pixel_icon::{PixelIconSize, PixelIconTone, pixel_icon_inline};
+use crate::ui::foundation::style::sx;
 
-const ROOT: &str = "flex w-full min-w-0 flex-col border-y border-border bg-background \
-    font-mono text-foreground";
-const ROOT_OFF: &str = "flex w-full min-w-0 flex-col border-y border-border bg-background \
-    font-mono text-muted-foreground";
+const ROOT: &str = sx![
+    "flex w-full min-w-0 flex-col border-y",
+    line,
+    canvas_bg,
+    mono,
+    ink
+];
+const ROOT_OFF: &str = sx![
+    "flex w-full min-w-0 flex-col border-y",
+    line,
+    canvas_bg,
+    mono,
+    muted_ink
+];
 const ROW: &str = "flex min-w-0 flex-row flex-wrap items-center gap-2 px-2 py-1.5";
-const INPUT: &str = "h-8 min-w-[160px] flex-1 border border-input bg-card px-2 font-mono \
-    text-[13px] text-foreground outline-none placeholder:text-muted-foreground \
-    focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-ring";
-const INPUT_BAD: &str = "h-8 min-w-[160px] flex-1 border border-destructive bg-card px-2 \
-    font-mono text-[13px] text-foreground outline-none placeholder:text-muted-foreground \
-    focus-visible:border-destructive focus-visible:ring-2 focus-visible:ring-destructive";
-const NAV_BUTTON: &str = "inline-flex size-8 shrink-0 cursor-pointer items-center justify-center \
-    border border-border bg-card font-mono text-[13px] font-bold text-foreground \
-    hover:border-foreground hover:bg-secondary hover:text-foreground \
-    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
-const NAV_OFF: &str = "inline-flex size-8 shrink-0 items-center justify-center border \
-    border-border bg-card font-mono text-[13px] font-bold text-muted-foreground";
-const BREAKPOINT: &str = "shrink-0 px-1.5 py-0.5 font-mono text-[11px] font-bold \
-    tabular-nums text-muted-foreground";
-const LOADING: &str = "shrink-0 font-mono text-[11px] font-bold text-accent-foreground";
-const ANNOTATE: &str = "inline-flex h-8 shrink-0 cursor-pointer flex-row items-center gap-1.5 \
-    border border-border bg-card px-2 font-mono text-[11px] font-bold text-foreground \
-    hover:border-foreground hover:bg-secondary hover:text-foreground \
-    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
-const ANNOTATE_ON: &str = "inline-flex h-8 shrink-0 cursor-pointer flex-row items-center gap-1.5 \
-    border border-border border-l-2 border-l-primary bg-secondary px-2 font-mono text-[11px] \
-    font-bold text-accent-foreground hover:border-foreground focus-visible:outline-none \
-    focus-visible:ring-2 focus-visible:ring-ring";
-const ANNOTATE_OFF: &str = "inline-flex h-8 shrink-0 items-center gap-1.5 border border-border \
-    bg-card px-2 font-mono text-[11px] font-bold text-muted-foreground";
-const ERROR: &str = "flex min-w-0 flex-row items-center gap-1 px-2 pb-1.5 font-mono text-[11px] \
-    font-bold text-destructive";
-const REASON: &str = "flex min-w-0 flex-row items-center gap-1 px-2 pb-1.5 font-mono \
-    text-[11px] text-muted-foreground";
-const INLINE_REASON: &str = "shrink-0 font-mono text-[11px] text-muted-foreground";
+const INPUT: &str = sx![
+    "h-8 min-w-[160px] flex-1 border",
+    input_line,
+    card_bg,
+    "px-2",
+    mono,
+    body,
+    ink,
+    "outline-none",
+    placeholder_muted,
+    focus_ring_primary,
+];
+const INPUT_BAD: &str = sx![
+    "h-8 min-w-[160px] flex-1 border",
+    danger_line,
+    card_bg,
+    "px-2",
+    mono,
+    body,
+    ink,
+    "outline-none",
+    placeholder_muted,
+    focus_ring_danger,
+];
+const NAV_BUTTON: &str = sx![
+    "inline-flex size-8 shrink-0 cursor-pointer items-center justify-center border",
+    line,
+    card_bg,
+    mono,
+    body,
+    "font-bold",
+    ink,
+    hover_surface,
+    focus_ring,
+];
+const NAV_OFF: &str = sx![
+    "inline-flex size-8 shrink-0 items-center justify-center border",
+    line,
+    card_bg,
+    mono,
+    body,
+    "font-bold",
+    muted_ink,
+];
+const BREAKPOINT: &str = sx![
+    "shrink-0 px-1.5 py-0.5",
+    mono,
+    meta,
+    "font-bold tabular-nums",
+    muted_ink
+];
+const LOADING: &str = sx!["shrink-0", mono, meta, "font-bold", signal_ink];
+const ANNOTATE: &str = sx![
+    "inline-flex h-8 shrink-0 cursor-pointer flex-row items-center gap-1.5 border",
+    line,
+    card_bg,
+    "px-2",
+    mono,
+    meta,
+    "font-bold",
+    ink,
+    hover_surface,
+    focus_ring,
+];
+const ANNOTATE_ON: &str = sx![
+    "inline-flex h-8 shrink-0 cursor-pointer flex-row items-center gap-1.5 border",
+    line,
+    signal_rule,
+    well_bg,
+    "px-2",
+    mono,
+    meta,
+    "font-bold",
+    signal_ink,
+    hover_border_ink,
+    focus_ring,
+];
+const ANNOTATE_OFF: &str = sx![
+    "inline-flex h-8 shrink-0 items-center gap-1.5 border",
+    line,
+    card_bg,
+    "px-2",
+    mono,
+    meta,
+    "font-bold",
+    muted_ink,
+];
+const ERROR: &str = sx![
+    "flex min-w-0 flex-row items-center gap-1 px-2 pb-1.5",
+    mono,
+    meta,
+    "font-bold",
+    danger_ink
+];
+const REASON: &str = sx![
+    "flex min-w-0 flex-row items-center gap-1 px-2 pb-1.5",
+    mono,
+    meta,
+    muted_ink
+];
+const INLINE_REASON: &str = sx!["shrink-0", mono, meta, muted_ink];
 
 /// The preview viewport width.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, PropEnum)]

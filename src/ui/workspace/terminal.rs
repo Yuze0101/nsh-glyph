@@ -7,14 +7,24 @@ use nsh_core::element::{
 };
 use nsh_core::prelude::*;
 
+use crate::ui::foundation::style::sx;
 pub use nsh_base::{
     TerminalApi, TerminalColor, TerminalCursor, TerminalEmulator, TerminalEmulatorEvent,
     TerminalEmulatorFactory, TerminalEvent, TerminalLine, TerminalModes, TerminalProps,
     TerminalRun, TerminalSize, TerminalStyle, VtEmulator,
 };
 
-const ROOT: &str = "relative grid w-full min-h-48 overflow-hidden rounded-none border \
-    border-border bg-card p-1 font-mono text-[13px] text-foreground";
+const ROOT: &str = sx![
+    "relative grid w-full min-h-48 overflow-hidden",
+    square,
+    "border",
+    line,
+    card_bg,
+    "p-1",
+    mono,
+    body,
+    ink,
+];
 
 /// An `nsh-glyph` terminal element.
 pub type TerminalElement = ComponentElement<Terminal>;

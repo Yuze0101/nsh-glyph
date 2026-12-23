@@ -4,17 +4,35 @@ use nsh_base::MenuEvent;
 use nsh_core::prelude::*;
 
 use super::common::{self, MenuItemVariant};
+use crate::ui::foundation::style::sx;
 
-const ROOT: &str = "flex flex-row items-center gap-1 border border-border bg-card p-1";
-const TITLE: &str = "px-3 py-1.5 font-mono text-[13px] font-bold text-foreground \
-    hover:bg-accent hover:text-accent-foreground \
-    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring \
-    focus-visible:bg-accent focus-visible:text-accent-foreground \
-    aria-expanded:bg-accent aria-expanded:text-accent-foreground";
-const CHECKABLE: &str = "flex w-full cursor-default flex-row items-center gap-2 px-2 py-1.5 \
-    font-mono text-[13px] font-bold hover:bg-accent hover:text-accent-foreground \
-    focus:bg-accent focus:text-accent-foreground disabled:pointer-events-none \
-    disabled:text-muted-foreground";
+const ROOT: &str = sx![
+    "flex flex-row items-center gap-1 border",
+    line,
+    card_bg,
+    "p-1"
+];
+const TITLE: &str = sx![
+    "px-3 py-1.5",
+    mono,
+    body,
+    "font-bold",
+    ink,
+    hover_accent,
+    focus_ring,
+    focus_visible_accent,
+    "aria-expanded:bg-accent aria-expanded:text-accent-foreground",
+];
+const CHECKABLE: &str = sx![
+    "flex w-full cursor-default flex-row items-center gap-2 px-2 py-1.5",
+    mono,
+    body,
+    "font-bold",
+    hover_accent,
+    focus_accent,
+    disabled_none,
+    disabled_ink,
+];
 
 /// Props for [`Menubar`].
 #[derive(Debug, Clone, PartialEq, Props)]
@@ -249,9 +267,13 @@ pub struct MenubarLabelProps {
 /// A section heading inside a menu.
 #[component]
 pub fn MenubarLabel(props: MenubarLabelProps, _cx: Scope<NoEvent>) -> impl IntoElement {
-    text(props.label).app_class(Some(SharedString::from(
-        "px-2 py-1.5 font-mono text-[11px] font-bold text-muted-foreground",
-    )))
+    text(props.label).app_class(Some(SharedString::from(sx![
+        "px-2 py-1.5",
+        mono,
+        meta,
+        "font-bold",
+        muted_ink
+    ])))
 }
 
 /// Props for [`MenubarSeparator`].

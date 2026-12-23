@@ -15,33 +15,81 @@ use crate::cn::cn;
 use crate::ui::foundation::pixel_icon::{PixelIconSize, PixelIconTone, pixel_icon_inline};
 
 use super::common::check_indicator;
+use crate::ui::foundation::style::sx;
 
-const ROOT: &str = "flex h-9 w-full flex-row items-center border border-input \
-    bg-card px-2 font-mono text-[13px] text-foreground focus-within:border-ring \
-    focus-within:ring-2 focus-within:ring-ring";
-const INPUT: &str = "h-full w-full flex-1 border-0 bg-transparent px-1 font-mono text-[13px] \
-    font-bold text-foreground outline-none \
-    placeholder:text-muted-foreground";
-const BUTTON: &str = "flex h-full w-8 shrink-0 items-center justify-center border-0 \
-    bg-transparent font-mono text-[13px] font-bold text-muted-foreground hover:text-foreground \
-    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
-const CONTENT: &str = "border border-border bg-popover font-mono text-popover-foreground";
+const ROOT: &str = sx![
+    "flex h-9 w-full flex-row items-center border",
+    input_line,
+    card_bg,
+    "px-2",
+    mono,
+    body,
+    ink,
+    focus_within_ring_accent,
+];
+const INPUT: &str = sx![
+    "h-full w-full flex-1 border-0",
+    clear_bg,
+    "px-1",
+    mono,
+    body,
+    "font-bold",
+    ink,
+    "outline-none",
+    placeholder_muted,
+];
+const BUTTON: &str = sx![
+    "flex h-full w-8 shrink-0 items-center justify-center border-0",
+    clear_bg,
+    mono,
+    body,
+    "font-bold",
+    muted_ink,
+    hover_ink,
+    focus_ring,
+];
+const CONTENT: &str = sx!["border", line, popover_bg, mono, popover_ink];
 const LIST: &str = "p-1";
-const ITEM: &str = "flex w-full cursor-default flex-row items-center gap-2 px-2 py-1.5 \
-    font-mono text-[13px] font-bold hover:bg-accent hover:text-accent-foreground \
-    focus:bg-accent focus:text-accent-foreground disabled:pointer-events-none \
-    disabled:text-muted-foreground";
-const GROUP: &str = "px-2 py-1.5 font-mono text-[11px] font-bold \
-    text-muted-foreground";
-const EMPTY: &str = "flex w-full items-center justify-center px-3 py-4 text-center font-mono \
-    text-[13px] text-muted-foreground";
+const ITEM: &str = sx![
+    "flex w-full cursor-default flex-row items-center gap-2 px-2 py-1.5",
+    mono,
+    body,
+    "font-bold",
+    hover_accent,
+    focus_accent,
+    disabled_none,
+    disabled_ink,
+];
+const GROUP: &str = sx!["px-2 py-1.5", mono, meta, "font-bold", muted_ink];
+const EMPTY: &str = sx![
+    "flex w-full items-center justify-center px-3 py-4 text-center",
+    mono,
+    body,
+    muted_ink
+];
 const CHIPS: &str = "flex flex-row flex-wrap items-center gap-1";
-const CHIP: &str = "inline-flex flex-row items-center gap-1 border border-border \
-    bg-secondary px-1.5 py-0.5 font-mono text-[11px] font-bold text-secondary-foreground";
-const CHIP_REMOVE: &str = "cursor-pointer border-0 bg-transparent px-0 font-mono text-[11px] \
-    font-bold text-muted-foreground hover:text-destructive focus-visible:outline-none \
-    focus-visible:ring-2 focus-visible:ring-ring";
-const DISABLED: &str = "border-border bg-muted text-muted-foreground";
+const CHIP: &str = sx![
+    "inline-flex flex-row items-center gap-1 border",
+    line,
+    well_bg,
+    "px-1.5 py-0.5",
+    mono,
+    meta,
+    "font-bold",
+    secondary_ink,
+];
+const CHIP_REMOVE: &str = sx![
+    "cursor-pointer border-0",
+    clear_bg,
+    "px-0",
+    mono,
+    meta,
+    "font-bold",
+    muted_ink,
+    hover_danger_ink,
+    focus_ring,
+];
+const DISABLED: &str = sx![line, muted_bg, muted_ink];
 
 /// One registered choice.
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -708,7 +756,7 @@ pub fn ComboboxOption(props: ComboboxOptionProps, _cx: Scope<NoEvent>) -> impl I
                 .child(dynamic(move || {
                     detail.get().map(|value| {
                         text(value)
-                            .app_class(Some(SharedString::from("text-muted-foreground")))
+                            .app_class(Some(SharedString::from(sx![muted_ink])))
                             .into_element()
                     })
                 })),
@@ -716,7 +764,7 @@ pub fn ComboboxOption(props: ComboboxOptionProps, _cx: Scope<NoEvent>) -> impl I
         .child(dynamic(move || {
             note.get().map(|value| {
                 text(value)
-                    .app_class(Some(SharedString::from("text-muted-foreground")))
+                    .app_class(Some(SharedString::from(sx![muted_ink])))
                     .into_element()
             })
         }))

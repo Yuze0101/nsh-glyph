@@ -4,6 +4,7 @@ use nsh_core::prelude::*;
 
 use crate::ui::foundation::dialect::Dialect;
 use crate::ui::foundation::motion::{Glow, Rung, motion_active};
+use crate::ui::foundation::style::sx;
 
 /// The state shown by a [`StatusLine`].
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, PropEnum)]
@@ -25,11 +26,11 @@ pub enum StatusTone {
 impl StatusTone {
     fn dot(self) -> &'static str {
         match self {
-            StatusTone::Active => "bg-foreground",
-            StatusTone::Success => "bg-primary",
-            StatusTone::Warning => "border border-primary bg-background",
-            StatusTone::Danger => "bg-destructive",
-            StatusTone::Muted => "bg-muted-foreground",
+            StatusTone::Active => sx![ink_bg],
+            StatusTone::Success => sx![signal_bg],
+            StatusTone::Warning => sx!["border", signal_line, canvas_bg],
+            StatusTone::Danger => sx![danger_bg],
+            StatusTone::Muted => sx![muted_ink_bg],
         }
     }
 
@@ -42,10 +43,10 @@ impl StatusTone {
 
     fn ink(self) -> &'static str {
         match self {
-            StatusTone::Active => "text-foreground",
-            StatusTone::Success | StatusTone::Warning => "text-accent-foreground",
-            StatusTone::Danger => "text-destructive",
-            StatusTone::Muted => "text-muted-foreground",
+            StatusTone::Active => sx![ink],
+            StatusTone::Success | StatusTone::Warning => sx![signal_ink],
+            StatusTone::Danger => sx![danger_ink],
+            StatusTone::Muted => sx![muted_ink],
         }
     }
 }
@@ -80,7 +81,7 @@ pub fn StatusLine(props: StatusLineProps, _cx: Scope<NoEvent>) -> impl IntoEleme
         .items_center()
         .justify_between()
         .gap_3()
-        .app_class(Some(SharedString::from("font-mono")))
+        .app_class(Some(SharedString::from(sx![mono])))
         .child(
             view()
                 .flex_row()
@@ -93,7 +94,7 @@ pub fn StatusLine(props: StatusLineProps, _cx: Scope<NoEvent>) -> impl IntoEleme
                         let classes = if rung == Rung::Rest {
                             tone.ink().to_owned()
                         } else {
-                            "text-primary".to_owned()
+                            sx![primary_ink].to_owned()
                         };
                         return Some(
                             text(tone.glyph())
@@ -116,7 +117,7 @@ pub fn StatusLine(props: StatusLineProps, _cx: Scope<NoEvent>) -> impl IntoEleme
                 .child(dynamic(move || {
                     label.get().map(|label| {
                         text(label)
-                            .app_class(Some(SharedString::from("text-[11px]")))
+                            .app_class(Some(SharedString::from(sx![meta])))
                             .font_weight(FontWeight::BOLD)
                             .text_color(move || nsh_base::theme().muted_foreground)
                             .into_element()
@@ -126,7 +127,7 @@ pub fn StatusLine(props: StatusLineProps, _cx: Scope<NoEvent>) -> impl IntoEleme
         .child(dynamic(move || {
             value.get().map(|value| {
                 text(value)
-                    .app_class(Some(SharedString::from("text-[13px]")))
+                    .app_class(Some(SharedString::from(sx![body])))
                     .font_weight(FontWeight::BOLD)
                     .into_element()
             })

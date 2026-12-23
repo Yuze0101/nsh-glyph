@@ -3,12 +3,16 @@
 use nsh_core::prelude::*;
 
 use crate::ui::display::card::card;
+use crate::ui::foundation::style::sx;
 use crate::ui::progress::progress;
 use crate::ui::status::{StatusTone, status_line};
 
 const METRICS: &str = "flex flex-col gap-2";
-const FOOTER: &str = "flex flex-row items-center justify-between gap-3 border-t \
-    border-border pt-3";
+const FOOTER: &str = sx![
+    "flex flex-row items-center justify-between gap-3 border-t",
+    line,
+    "pt-3"
+];
 
 /// The tone of a dashboard metric.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, PropEnum)]

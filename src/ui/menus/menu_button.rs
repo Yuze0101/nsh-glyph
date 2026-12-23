@@ -5,14 +5,25 @@ use nsh_core::prelude::*;
 
 use crate::ui::foundation::dialect::Dialect;
 use crate::ui::foundation::pixel_icon::{PixelIconSize, PixelIconTone, pixel_icon_inline};
+use crate::ui::foundation::style::sx;
 
-const TRIGGER: &str = "inline-flex h-9 w-fit cursor-pointer items-center justify-center gap-2 \
-    border border-border bg-card px-3 font-mono text-[13px] font-bold \
-    text-foreground hover:border-foreground hover:bg-secondary hover:text-foreground \
-    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring \
-    disabled:pointer-events-none disabled:border-border disabled:bg-muted \
-    disabled:text-muted-foreground";
-const CHEVRON: &str = "font-mono text-[11px] text-muted-foreground";
+const TRIGGER: &str = sx![
+    "inline-flex h-9 w-fit cursor-pointer items-center justify-center gap-2 border",
+    line,
+    card_bg,
+    "px-3",
+    mono,
+    body,
+    "font-bold",
+    ink,
+    hover_surface,
+    focus_ring,
+    disabled_none,
+    disabled_line,
+    disabled_bg,
+    disabled_ink,
+];
+const CHEVRON: &str = sx![mono, meta, muted_ink];
 
 pub use nsh_base::MenuButtonItem;
 

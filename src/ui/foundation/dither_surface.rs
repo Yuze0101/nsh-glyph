@@ -3,9 +3,19 @@
 use nsh_core::prelude::*;
 
 use crate::cn::cn;
+use crate::ui::foundation::style::sx;
 
-const BASE: &str = "flex flex-col gap-3 overflow-hidden border bg-background p-3 font-mono";
-const PATTERN: &str = "w-full shrink-0 overflow-hidden whitespace-nowrap text-[11px] leading-none";
+const BASE: &str = sx![
+    "flex flex-col gap-3 overflow-hidden border",
+    canvas_bg,
+    "p-3",
+    mono
+];
+const PATTERN: &str = sx![
+    "w-full shrink-0 overflow-hidden whitespace-nowrap",
+    meta,
+    "leading-none"
+];
 
 /// The Unicode / matrix-dot dither pattern.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, PropEnum)]
@@ -60,17 +70,17 @@ pub enum DitherTone {
 impl DitherTone {
     fn border(self) -> &'static str {
         match self {
-            DitherTone::Default => "border-border",
-            DitherTone::Accent => "border-primary",
-            DitherTone::Danger => "border-destructive",
+            DitherTone::Default => sx![line],
+            DitherTone::Accent => sx![signal_line],
+            DitherTone::Danger => sx![danger_line],
         }
     }
 
     fn pattern(self) -> &'static str {
         match self {
-            DitherTone::Default => "text-muted-foreground",
-            DitherTone::Accent => "text-accent-foreground",
-            DitherTone::Danger => "text-destructive",
+            DitherTone::Default => sx![muted_ink],
+            DitherTone::Accent => sx![signal_ink],
+            DitherTone::Danger => sx![danger_ink],
         }
     }
 }

@@ -6,9 +6,18 @@ use crate::cn::cn;
 use crate::ui::foundation::dialect::Dialect;
 use crate::ui::foundation::motion::{Glow, motion_active};
 use crate::ui::foundation::pixel_icon::{PixelIconSize, PixelIconTone, pixel_icon};
+use crate::ui::foundation::style::sx;
 
-const BASE: &str = "inline-flex w-fit shrink-0 items-center justify-center gap-1 rounded-none \
-    border border-transparent px-2 py-0.5 font-mono text-[11px] font-medium leading-4 whitespace-nowrap";
+const BASE: &str = sx![
+    "inline-flex w-fit shrink-0 items-center justify-center gap-1",
+    square,
+    "border",
+    clear_line,
+    "px-2 py-0.5",
+    mono,
+    meta,
+    "font-medium leading-4 whitespace-nowrap",
+];
 const SIGNAL_DOT: &str = "size-1.5 shrink-0";
 
 /// The tone of a [`Badge`].
@@ -35,36 +44,36 @@ pub enum BadgeVariant {
 impl BadgeVariant {
     fn classes(self) -> &'static str {
         match self {
-            BadgeVariant::Default => "bg-foreground text-background",
-            BadgeVariant::Secondary => "bg-secondary text-secondary-foreground",
-            BadgeVariant::Destructive => "bg-destructive text-background",
-            BadgeVariant::Outline => "bg-transparent text-foreground",
-            BadgeVariant::Ghost => "bg-transparent text-foreground",
+            BadgeVariant::Default => sx![reverse_video],
+            BadgeVariant::Secondary => sx![quiet_fill],
+            BadgeVariant::Destructive => sx![danger_fill],
+            BadgeVariant::Outline => sx![clear_bg, ink],
+            BadgeVariant::Ghost => sx![clear_bg, ink],
             BadgeVariant::Link => {
-                "bg-transparent text-accent-foreground underline underline-offset-4"
+                sx![clear_bg, signal_ink, "underline underline-offset-4"]
             }
-            BadgeVariant::Accent => "bg-primary text-primary-foreground",
+            BadgeVariant::Accent => sx![signal_fill],
         }
     }
 
     fn border(self, invalid: bool) -> &'static str {
         if invalid {
-            return "border-destructive";
+            return sx![danger_line];
         }
         match self {
-            BadgeVariant::Outline => "border-border",
-            _ => "border-transparent",
+            BadgeVariant::Outline => sx![line],
+            _ => sx![clear_line],
         }
     }
 
     fn dot_tone(self) -> &'static str {
         match self {
-            BadgeVariant::Default => "bg-background",
+            BadgeVariant::Default => sx![canvas_bg],
             BadgeVariant::Secondary => "bg-secondary-foreground",
-            BadgeVariant::Destructive => "bg-background",
-            BadgeVariant::Outline | BadgeVariant::Ghost => "bg-foreground",
-            BadgeVariant::Link => "bg-primary",
-            BadgeVariant::Accent => "bg-primary-foreground",
+            BadgeVariant::Destructive => sx![canvas_bg],
+            BadgeVariant::Outline | BadgeVariant::Ghost => sx![ink_bg],
+            BadgeVariant::Link => sx![signal_bg],
+            BadgeVariant::Accent => sx![on_signal_bg],
         }
     }
 }

@@ -8,6 +8,7 @@
 use nsh_core::prelude::*;
 
 use crate::ui::foundation::pixel_icon::{PixelIconSize, PixelIconTone, pixel_icon_inline};
+use crate::ui::foundation::style::sx;
 
 #[cfg(test)]
 use super::open::TRIGGER;
@@ -16,17 +17,33 @@ use crate::cn::cn;
 
 pub(crate) const OVERLAY: &str = "fixed inset-0 z-50 bg-muted-foreground/50";
 pub(crate) const CENTER: &str = "fixed inset-0 z-50 flex items-center justify-center p-4";
-const CONTENT: &str = "relative z-50 flex w-full flex-col gap-4 rounded-none border \
-    border-border bg-background p-6 font-mono text-foreground outline-none \
-    max-h-full min-h-0 overflow-hidden sm:max-w-lg";
-const CLOSE: &str = "absolute right-4 top-4 h-8 w-8 cursor-pointer items-center justify-center \
-    border border-border bg-card font-mono text-[13px] font-semibold text-foreground \
-    hover:border-foreground hover:bg-secondary hover:text-foreground active:translate-y-px \
-    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
+const CONTENT: &str = sx![
+    "relative z-50 flex w-full flex-col gap-4",
+    square,
+    "border",
+    line,
+    canvas_bg,
+    "p-6",
+    mono,
+    ink,
+    "outline-none max-h-full min-h-0 overflow-hidden sm:max-w-lg",
+];
+const CLOSE: &str = sx![
+    "absolute right-4 top-4 h-8 w-8 cursor-pointer items-center justify-center border",
+    line,
+    card_bg,
+    mono,
+    body,
+    "font-semibold",
+    ink,
+    hover_surface,
+    "active:translate-y-px",
+    focus_ring,
+];
 const HEADER: &str = "flex shrink-0 flex-col gap-1 pr-10";
 const FOOTER: &str = "flex shrink-0 flex-row flex-wrap items-center justify-end gap-2 pt-2";
-const TITLE: &str = "font-[family-name:Doto,monospace] text-lg font-bold tracking-tight";
-const DESCRIPTION: &str = "text-[13px] leading-relaxed text-muted-foreground";
+const TITLE: &str = sx![display, "text-lg font-bold tracking-tight"];
+const DESCRIPTION: &str = sx![body, "leading-relaxed", muted_ink];
 const BODY_ROOT: &str = "flex min-h-0 w-full flex-none flex-col";
 const BODY_SCROLL: &str = "min-h-0 w-full";
 const BODY_CONTENT: &str = "flex w-full flex-col gap-3";

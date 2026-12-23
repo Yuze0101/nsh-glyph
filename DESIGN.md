@@ -228,10 +228,36 @@ page follows the same rule: every lab settles immediately and renders its
 resting frame. An L1 static frame is accepted as the resting-frame artifact;
 motion behavior itself is covered by the gallery Motion page and motion tests.
 
+## Style foundation
+
+`src/ui/foundation/style.rs` is the single home for design-token classes.
+Components do not write raw color, typography, focus, disabled, hover or
+radius classes; they compose the named roles from that module.
+
+- **Static class lists** use the compile-time `sx!` composer, which expands
+  role idents (`mono`, `body`, `meta`, `ink`, `card_bg`, `line`, `focus_ring`,
+  `disabled_none`, `square` and the rest of the vocabulary) together with
+  layout literals into one `&'static str`. Runtime lists join the exported
+  role constants with `cn`.
+- **One role per decision.** Typography roles hold the 13px body size and the
+  11px meta floor; surface roles hold the matte token steps; state roles pair
+  hover, focus, disabled and selection backgrounds with their readable text
+  color; `square` holds `rounded-none`; `display` holds the `font-display`
+  token so the dot face is never named as a literal family.
+- **Tests enforce the boundary.** `style.rs` checks every role against NSH's
+  Tailwind parser with the library's default theme. Source tests reject raw
+  design tokens, sub-11px and 12px text (glyph-pitch classes stay exempt),
+  non-square radii, elevation, literal colors and literal font families
+  outside `style.rs`, and the contrast test expands `sx!` groups before
+  checking state background/text pairs.
+- **Adding a role.** Define its classes once in `style.rs` and add it to the
+  role table; then use the role ident in components. A new shared visual
+  decision never starts as an inline component string.
+
 ## Component layers
 
-1. **Foundation**: tokens, spacing, typography, ASCII glyphs, focus and press
-   behavior, motion guards.
+1. **Foundation**: tokens, the shared style vocabulary (`style.rs`), spacing,
+   typography, ASCII glyphs, focus and press behavior, motion guards.
 2. **Primitives**: `AsciiFrame`, `AsciiRule`, `PixelGrid`, `DitherSurface`,
    `Cursor`, `PixelIcon`, `FileIcon`, `StatusLine`.
 3. **Controls**: Button (including its icon-only `icon_button` form), Badge,

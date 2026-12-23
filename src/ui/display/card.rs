@@ -1,19 +1,35 @@
 //! A hard-edged content card.
 
+use crate::ui::foundation::style::sx;
 use nsh_core::prelude::*;
 
-const BASE: &str = "flex flex-col overflow-hidden rounded-none border border-border \
-    bg-card font-mono text-card-foreground";
-const HEADER: &str = "flex flex-col gap-1 border-b border-border bg-card px-5 py-4";
+const BASE: &str = sx![
+    "flex flex-col overflow-hidden",
+    square,
+    "border",
+    line,
+    card_bg,
+    mono,
+    card_ink
+];
+const HEADER: &str = sx!["flex flex-col gap-1 border-b", line, card_bg, "px-5 py-4"];
 const HEADER_TEXT: &str = "flex min-w-0 flex-col gap-1";
-const PARTS_HEADER: &str =
-    "flex flex-row items-start gap-3 border-b border-border bg-card px-5 py-4";
-const EYEBROW: &str = "font-mono text-[11px] font-medium text-muted-foreground";
+const PARTS_HEADER: &str = sx![
+    "flex flex-row items-start gap-3 border-b",
+    line,
+    card_bg,
+    "px-5 py-4"
+];
+const EYEBROW: &str = sx![mono, meta, "font-medium", muted_ink];
 const TITLE: &str = "text-base font-semibold leading-none";
-const DESCRIPTION: &str = "text-[13px] leading-relaxed text-muted-foreground";
+const DESCRIPTION: &str = sx![body, "leading-relaxed", muted_ink];
 const ACTION: &str = "ml-auto shrink-0";
 const CONTENT: &str = "flex flex-col gap-3 p-5";
-const FOOTER: &str = "flex flex-wrap items-center gap-2 border-t border-border px-5 py-3";
+const FOOTER: &str = sx![
+    "flex flex-wrap items-center gap-2 border-t",
+    line,
+    "px-5 py-3"
+];
 
 /// Props for [`Card`].
 #[derive(Debug, Clone, PartialEq, Props)]

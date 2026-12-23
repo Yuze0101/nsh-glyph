@@ -7,24 +7,52 @@ use crate::cn::cn;
 use crate::ui::foundation::dialect::Dialect;
 use crate::ui::foundation::motion::Refusal;
 use crate::ui::foundation::pixel_icon::{PixelIconSize, PixelIconTone, pixel_icon_inline};
+use crate::ui::foundation::style::sx;
 
 const ROOT: &str = "relative inline-flex w-full min-w-40 items-center";
-const TRIGGER: &str = "flex h-9 w-full items-center justify-between border border-input \
-    bg-card px-3 font-mono text-[13px] font-bold text-foreground \
-    focus-within:border-ring focus-within:ring-2 focus-within:ring-ring \
-    disabled:pointer-events-none disabled:border-border disabled:bg-muted \
-    disabled:text-muted-foreground";
-const INVALID: &str =
-    "border-destructive focus-within:border-destructive focus-within:ring-destructive";
-const INVALID_INK: &str =
-    "border-destructive focus-within:border-destructive focus-within:ring-destructive";
-const POPUP: &str = "min-w-48 border border-border bg-popover p-1 font-mono text-[13px] \
-    text-popover-foreground";
-const OPTION: &str = "flex w-full items-center px-2 py-1.5 text-[13px] \
-    focus:bg-accent focus:text-accent-foreground disabled:pointer-events-none \
-    disabled:bg-muted disabled:text-muted-foreground";
-const GROUP: &str = "px-2 py-1 text-[11px] font-bold \
-    text-muted-foreground";
+const TRIGGER: &str = sx![
+    "flex h-9 w-full items-center justify-between border",
+    input_line,
+    card_bg,
+    "px-3",
+    mono,
+    body,
+    "font-bold",
+    ink,
+    focus_within_ring_accent,
+    disabled_none,
+    disabled_line,
+    disabled_bg,
+    disabled_ink,
+];
+const INVALID: &str = sx![
+    danger_line,
+    focus_within_border_danger,
+    focus_within_ring_danger_ink
+];
+const INVALID_INK: &str = sx![
+    danger_line,
+    focus_within_border_danger,
+    focus_within_ring_danger_ink
+];
+const POPUP: &str = sx![
+    "min-w-48 border",
+    line,
+    popover_bg,
+    "p-1",
+    mono,
+    body,
+    popover_ink
+];
+const OPTION: &str = sx![
+    "flex w-full items-center px-2 py-1.5",
+    body,
+    focus_accent,
+    disabled_none,
+    disabled_bg,
+    disabled_ink,
+];
+const GROUP: &str = sx!["px-2 py-1", meta, "font-bold", muted_ink];
 
 /// Props for [`NativeSelect`].
 #[derive(Debug, Clone, PartialEq, Props)]
@@ -112,7 +140,7 @@ pub fn NativeSelect(props: NativeSelectProps, cx: Scope<NativeSelectEvent>) -> i
             Some(cn([
                 TRIGGER,
                 if props.size.get() == NativeSelectSize::Sm {
-                    "h-8 text-[11px]"
+                    sx!["h-8", meta]
                 } else {
                     ""
                 },

@@ -4,20 +4,40 @@ use nsh_core::prelude::*;
 
 use crate::cn::cn;
 use crate::ui::button::{ButtonSize, ButtonVariant, button};
+use crate::ui::foundation::style::sx;
 
-const ROOT: &str = "flex w-full flex-row items-start gap-3 rounded-none border-l-2 \
-    bg-card px-3 py-2.5 font-mono text-foreground";
-const SYMBOL: &str = "mt-0.5 shrink-0 font-mono text-[13px] font-bold";
+const ROOT: &str = sx![
+    "flex w-full flex-row items-start gap-3",
+    square,
+    "border-l-2",
+    card_bg,
+    "px-3 py-2.5",
+    mono,
+    ink,
+];
+const SYMBOL: &str = sx!["mt-0.5 shrink-0", mono, body, "font-bold"];
 const CONTENT: &str = "flex min-w-0 flex-1 flex-col gap-1";
-const TITLE: &str = "font-mono text-[13px] font-bold text-foreground";
-const BODY: &str = "font-mono text-[13px] leading-relaxed text-muted-foreground";
+const TITLE: &str = sx![mono, body, "font-bold", ink];
+const BODY: &str = sx![mono, body, "leading-relaxed", muted_ink];
 const ACTIONS: &str = "ml-auto flex shrink-0 flex-row flex-wrap items-center gap-2";
-const TOGGLE: &str = "cursor-pointer font-mono text-[11px] font-bold text-muted-foreground \
-    hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
-const DETAILS: &str = "pt-2 font-mono text-[11px] text-muted-foreground";
-const CLOSE: &str = "flex size-6 shrink-0 cursor-pointer items-center justify-center \
-    font-mono text-[13px] text-muted-foreground hover:text-foreground \
-    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
+const TOGGLE: &str = sx![
+    "cursor-pointer",
+    mono,
+    meta,
+    "font-bold",
+    muted_ink,
+    hover_ink,
+    focus_ring
+];
+const DETAILS: &str = sx!["pt-2", mono, meta, muted_ink];
+const CLOSE: &str = sx![
+    "flex size-6 shrink-0 cursor-pointer items-center justify-center",
+    mono,
+    body,
+    muted_ink,
+    hover_ink,
+    focus_ring,
+];
 
 /// The semantic tone of a [`NoticeBanner`].
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, PropEnum)]
@@ -46,10 +66,10 @@ impl NoticeTone {
 
     fn classes(self) -> (&'static str, &'static str) {
         match self {
-            NoticeTone::Info => ("border-l-foreground", "text-foreground"),
-            NoticeTone::Success => ("border-l-primary", "text-accent-foreground"),
-            NoticeTone::Warning => ("border-l-primary", "text-accent-foreground"),
-            NoticeTone::Danger => ("border-l-destructive", "text-destructive"),
+            NoticeTone::Info => (sx![left_ink], sx![ink]),
+            NoticeTone::Success => (sx![left_signal], sx![signal_ink]),
+            NoticeTone::Warning => (sx![left_signal], sx![signal_ink]),
+            NoticeTone::Danger => (sx![left_danger], sx![danger_ink]),
         }
     }
 }

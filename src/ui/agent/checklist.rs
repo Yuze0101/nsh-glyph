@@ -6,49 +6,72 @@ use nsh_core::prelude::*;
 use crate::cn::cn;
 use crate::ui::foundation::dialect::Dialect;
 use crate::ui::foundation::motion::{FRAME_INTERVAL, motion_active};
+use crate::ui::foundation::style::sx;
 
-const ROOT: &str = "flex w-full min-w-0 flex-col bg-card font-mono text-foreground";
+const ROOT: &str = sx!["flex w-full min-w-0 flex-col", card_bg, mono, ink];
 const HEADER: &str = "flex min-h-7 min-w-0 flex-row flex-wrap items-center gap-2 \
     px-2.5 py-1.5";
-const TOGGLE: &str = "flex size-6 shrink-0 cursor-pointer items-center justify-center border-0 \
-    bg-transparent p-0 font-mono text-[13px] text-muted-foreground hover:text-foreground \
-    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring \
-    disabled:pointer-events-none disabled:bg-muted disabled:text-muted-foreground";
-const TITLE: &str = "min-w-0 flex-1 truncate font-mono text-[11px] font-bold text-foreground";
-const COUNT: &str = "shrink-0 font-mono text-[11px] font-bold tabular-nums text-muted-foreground";
-const COUNT_DONE: &str =
-    "shrink-0 font-mono text-[11px] font-bold tabular-nums text-accent-foreground";
-const COUNT_BLOCKED: &str = "shrink-0 font-mono text-[11px] font-bold tabular-nums \
-    text-destructive";
-const METER_TEXT: &str = "shrink-0 font-mono text-[11px] leading-none text-accent-foreground";
+const TOGGLE: &str = sx![
+    "flex size-6 shrink-0 cursor-pointer items-center justify-center border-0",
+    clear_bg,
+    "p-0",
+    mono,
+    body,
+    muted_ink,
+    hover_ink,
+    focus_ring,
+    disabled_none,
+    disabled_bg,
+    disabled_ink,
+];
+const TITLE: &str = sx!["min-w-0 flex-1 truncate", mono, meta, "font-bold", ink];
+const COUNT: &str = sx!["shrink-0", mono, meta, "font-bold tabular-nums", muted_ink];
+const COUNT_DONE: &str = sx!["shrink-0", mono, meta, "font-bold tabular-nums", signal_ink];
+const COUNT_BLOCKED: &str = sx!["shrink-0", mono, meta, "font-bold tabular-nums", danger_ink];
+const METER_TEXT: &str = sx!["shrink-0", mono, meta, "leading-none", signal_ink];
 const METER_GUI: &str = "flex shrink-0 flex-row items-center gap-0.5";
 const METER_BLOCK: &str = "h-1 w-2 shrink-0";
-const METER_ON: &str = "bg-primary";
-const METER_OFF: &str = "bg-muted";
+const METER_ON: &str = sx![signal_bg];
+const METER_OFF: &str = sx![muted_bg];
 const BODY: &str = "flex min-w-0 flex-col";
-const ROW: &str = "flex min-h-7 min-w-0 flex-row items-center gap-2 \
-    px-2.5 py-1.5 hover:bg-accent hover:text-accent-foreground \
-    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring \
-    disabled:pointer-events-none";
-const ROW_DISABLED: &str = "bg-muted text-muted-foreground";
+const ROW: &str = sx![
+    "flex min-h-7 min-w-0 flex-row items-center gap-2 px-2.5 py-1.5",
+    hover_accent,
+    focus_ring,
+    disabled_none,
+];
+const ROW_DISABLED: &str = sx![muted_bg, muted_ink];
 const MARK_WIDTH_GUI: &str = "w-8";
 const MARK_WIDTH_TUI: &str = "w-16";
-const MARK: &str = "shrink-0 font-mono text-[13px] font-bold text-muted-foreground";
-const MARK_DONE: &str = "shrink-0 font-mono text-[13px] font-bold text-accent-foreground";
-const MARK_ACTIVE: &str = "shrink-0 font-mono text-[13px] font-bold text-accent-foreground";
-const MARK_BLOCKED: &str = "shrink-0 font-mono text-[13px] font-bold text-destructive";
-const LABEL: &str = "min-w-0 flex-1 truncate font-mono text-[13px] text-foreground";
-const LABEL_DONE: &str = "min-w-0 flex-1 truncate font-mono text-[13px] line-through \
-    text-muted-foreground";
-const LABEL_BLOCKED: &str = "min-w-0 flex-1 truncate font-mono text-[13px] text-destructive";
-const NOTE: &str = "shrink-0 font-mono text-[11px] text-muted-foreground";
-const NOTE_BLOCKED: &str = "min-w-0 shrink truncate font-mono text-[11px] text-destructive";
+const MARK: &str = sx!["shrink-0", mono, body, "font-bold", muted_ink];
+const MARK_DONE: &str = sx!["shrink-0", mono, body, "font-bold", signal_ink];
+const MARK_ACTIVE: &str = sx!["shrink-0", mono, body, "font-bold", signal_ink];
+const MARK_BLOCKED: &str = sx!["shrink-0", mono, body, "font-bold", danger_ink];
+const LABEL: &str = sx!["min-w-0 flex-1 truncate", mono, body, ink];
+const LABEL_DONE: &str = sx![
+    "min-w-0 flex-1 truncate",
+    mono,
+    body,
+    "line-through",
+    muted_ink
+];
+const LABEL_BLOCKED: &str = sx!["min-w-0 flex-1 truncate", mono, body, danger_ink];
+const NOTE: &str = sx!["shrink-0", mono, meta, muted_ink];
+const NOTE_BLOCKED: &str = sx!["min-w-0 shrink truncate", mono, meta, danger_ink];
 const FOOTER: &str = "flex flex-row flex-wrap items-center justify-between gap-2 \
     px-2.5 py-1.5";
-const SUMMARY: &str = "min-w-0 truncate font-mono text-[11px] text-muted-foreground";
-const SHOW_ALL: &str = "cursor-pointer border-0 bg-transparent p-0 font-mono text-[11px] \
-    font-bold text-accent-foreground hover:text-foreground focus-visible:outline-none \
-    focus-visible:ring-2 focus-visible:ring-ring";
+const SUMMARY: &str = sx!["min-w-0 truncate", mono, meta, muted_ink];
+const SHOW_ALL: &str = sx![
+    "cursor-pointer border-0",
+    clear_bg,
+    "p-0",
+    mono,
+    meta,
+    "font-bold",
+    signal_ink,
+    hover_ink,
+    focus_ring,
+];
 
 const BRAILLE_FRAMES: [&str; 10] = ["⠋", "⠙", "⠹", "⠸", "⠼", "⠴", "⠦", "⠧", "⠇", "⠏"];
 const DEFAULT_MAX_VISIBLE: u32 = 5;

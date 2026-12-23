@@ -1,11 +1,17 @@
 //! Unicode box-drawing and ASCII rule lines.
 
+use crate::ui::foundation::style::sx;
 use nsh_core::prelude::*;
 
 const HORIZONTAL: &str = "flex w-full flex-row items-center gap-2 overflow-hidden";
 const VERTICAL: &str = "flex flex-col items-center gap-1";
-const LINE: &str = "shrink-0 font-mono text-xs leading-none tracking-normal text-muted-foreground";
-const LABEL: &str = "shrink-0 font-mono text-[11px] font-bold text-foreground";
+const LINE: &str = sx![
+    "shrink-0",
+    mono,
+    "text-xs leading-none tracking-normal",
+    muted_ink
+];
+const LABEL: &str = sx!["shrink-0", mono, meta, "font-bold", ink];
 
 /// The direction of an [`AsciiRule`].
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, PropEnum)]

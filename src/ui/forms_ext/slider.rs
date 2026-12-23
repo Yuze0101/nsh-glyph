@@ -7,39 +7,62 @@ use nsh_core::prelude::*;
 use crate::cn::cn;
 use crate::ui::foundation::dialect::Dialect;
 use crate::ui::foundation::motion::{Glow, Rung, motion_active};
+use crate::ui::foundation::style::sx;
 
-const ROOT: &str = "flex w-full items-center select-none disabled:text-muted-foreground";
+const ROOT: &str = sx!["flex w-full items-center select-none", disabled_ink];
 const ROOT_VERTICAL: &str = "h-full min-h-44 w-auto flex-col";
 const ROOT_TERMINAL: &str = "flex w-full flex-col select-none";
 const ROOT_VERTICAL_TERMINAL: &str = "flex h-full flex-row select-none";
 const ROOT_COLUMN: &str = "flex w-full min-w-0 select-none flex-col gap-1";
 const TRACK_WRAP: &str = "relative w-full min-w-0";
 const TICKS: &str = "pointer-events-none absolute inset-0";
-const TICK: &str = "absolute h-3 w-px -translate-y-1/2 bg-background";
-const TICK_ACTIVE: &str = "bg-foreground";
+const TICK: &str = sx!["absolute h-3 w-px -translate-y-1/2", canvas_bg];
+const TICK_ACTIVE: &str = sx![ink_bg];
 const LABELS: &str = "relative h-5 w-full";
-const LABEL: &str = "absolute top-0 max-w-[72px] truncate whitespace-nowrap font-mono text-[10px]";
-const LABEL_MUTED: &str = "text-muted-foreground";
-const LABEL_ACTIVE: &str = "font-bold text-foreground";
-const VALUE_BUBBLE: &str = "pointer-events-none absolute -translate-x-1/2 whitespace-nowrap \
-    border border-border bg-card px-1.5 py-0.5 font-mono text-[10px] font-bold text-foreground";
-const VALUE_TERMINAL: &str = "font-mono text-[11px] font-bold text-foreground";
+const LABEL: &str = sx![
+    "absolute top-0 max-w-[72px] truncate whitespace-nowrap",
+    mono,
+    meta
+];
+const LABEL_MUTED: &str = sx![muted_ink];
+const LABEL_ACTIVE: &str = sx!["font-bold", ink];
+const VALUE_BUBBLE: &str = sx![
+    "pointer-events-none absolute -translate-x-1/2 whitespace-nowrap border",
+    line,
+    card_bg,
+    "px-1.5 py-0.5",
+    mono,
+    meta,
+    "font-bold",
+    ink,
+];
+const VALUE_TERMINAL: &str = sx![mono, meta, "font-bold", ink];
 const TRACK: &str = "flex flex-1 items-center";
 const TRACK_VERTICAL: &str = "flex-col self-stretch";
-const RAIL: &str = "relative grow border border-input bg-secondary \
-    disabled:border-border disabled:bg-muted disabled:text-muted-foreground";
+const RAIL: &str = sx![
+    "relative grow border",
+    input_line,
+    well_bg,
+    disabled_line,
+    disabled_bg,
+    disabled_ink
+];
 const RAIL_HORIZONTAL: &str = "h-2.5 w-full";
 const RAIL_VERTICAL: &str = "h-full w-2.5";
-const RANGE: &str = "absolute bg-primary disabled:bg-muted disabled:text-muted-foreground";
+const RANGE: &str = sx!["absolute", signal_bg, disabled_bg, disabled_ink];
 const RANGE_HORIZONTAL: &str = "h-full";
 const RANGE_VERTICAL: &str = "w-full";
-const THUMB_BASE: &str = "block h-5 w-3 shrink-0 border \
-    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring \
-    disabled:border-border disabled:bg-muted disabled:text-muted-foreground";
-const THUMB: &str = "border-foreground bg-card";
-const THUMB_HOT: &str = "border-primary bg-primary";
-const THUMB_LIT: &str = "border-foreground bg-foreground";
-const THUMB_COOL: &str = "border-muted-foreground bg-muted";
+const THUMB_BASE: &str = sx![
+    "block h-5 w-3 shrink-0 border",
+    focus_ring,
+    disabled_line,
+    disabled_bg,
+    disabled_ink
+];
+const THUMB: &str = sx![ink_line, card_bg];
+const THUMB_HOT: &str = sx![signal_line, signal_bg];
+const THUMB_LIT: &str = sx![ink_line, ink_bg];
+const THUMB_COOL: &str = sx![muted_line, muted_bg];
 
 /// The direction of a [`Slider`].
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, PropEnum)]

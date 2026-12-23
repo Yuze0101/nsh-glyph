@@ -6,23 +6,43 @@ use crate::cn::cn;
 use crate::ui::actions::button_group::{ButtonGroupContext, input_joined_classes};
 use crate::ui::foundation::motion::Refusal;
 use crate::ui::foundation::pixel_icon::{PixelIconSize, PixelIconTone, pixel_icon_inline};
+use crate::ui::foundation::style::sx;
 
 const WRAPPER: &str = "relative flex w-full shrink flex-row items-center";
-const INPUT: &str = "h-9 w-full shrink rounded-none border border-input bg-card \
-    px-3 font-mono text-[13px] text-foreground outline-none placeholder:text-muted-foreground \
-    focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-ring";
+const INPUT: &str = sx![
+    "h-9 w-full shrink",
+    square,
+    "border",
+    input_line,
+    card_bg,
+    "px-3",
+    mono,
+    body,
+    ink,
+    "outline-none",
+    placeholder_muted,
+    focus_ring_primary,
+];
 const MASKED_PADDING: &str = "pr-10";
-const REVEAL_BUTTON: &str = "absolute right-0 top-0 bottom-0 flex w-10 cursor-pointer items-center \
-    justify-center text-muted-foreground hover:text-foreground disabled:pointer-events-none \
-    disabled:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 \
-    focus-visible:ring-ring";
-const INVALID: &str =
-    "border-destructive focus-visible:border-destructive focus-visible:ring-destructive";
+const REVEAL_BUTTON: &str = sx![
+    "absolute right-0 top-0 bottom-0 flex w-10 cursor-pointer items-center justify-center",
+    muted_ink,
+    hover_ink,
+    disabled_none,
+    disabled_ink,
+    focus_ring,
+];
+const INVALID: &str = sx![danger_line, focus_border_danger, focus_ring_danger_ink];
 /// The invalid border's hot frame before it settles on destructive.
-const INVALID_INK: &str = "border-primary focus-visible:border-primary focus-visible:ring-primary";
-const READONLY: &str = "border-border bg-muted text-foreground";
-const DISABLED: &str =
-    "pointer-events-none border-border bg-muted text-muted-foreground opacity-100";
+const INVALID_INK: &str = sx![signal_line, focus_border_signal, focus_ring_primary_ink];
+const READONLY: &str = sx![line, muted_bg, ink];
+const DISABLED: &str = sx![
+    "pointer-events-none",
+    line,
+    muted_bg,
+    muted_ink,
+    "opacity-100"
+];
 
 /// What an input's value is for autofill and system suggestions.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, PropEnum)]

@@ -4,19 +4,41 @@ use nsh_core::prelude::*;
 
 use crate::cn::cn;
 use crate::ui::foundation::motion::{Glow, Rung, motion_active};
+use crate::ui::foundation::style::sx;
 
-const TABLE: &str = "flex w-full flex-col overflow-hidden rounded-none border \
-    border-border bg-card font-mono text-foreground";
-const HEADER: &str = "border-b border-border bg-muted text-muted-foreground";
+const TABLE: &str = sx![
+    "flex w-full flex-col overflow-hidden",
+    square,
+    "border",
+    line,
+    card_bg,
+    mono,
+    ink
+];
+const HEADER: &str = sx!["border-b", line, muted_bg, muted_ink];
 const BODY: &str = "flex flex-col";
-const FOOTER: &str = "border-t border-border bg-secondary";
-const ROW: &str = "flex flex-row border-b border-l-2 border-l-transparent border-border \
-    hover:bg-secondary hover:text-foreground";
-const ROW_SELECTED: &str = "border-l-2 border-l-primary bg-secondary text-foreground";
-const HEAD: &str = "flex-1 items-center justify-start border-r border-border px-3 py-2 \
-    text-[11px] font-bold";
-const CELL: &str = "flex-1 items-center justify-start border-r border-border px-3 py-2 text-[13px]";
-const CAPTION: &str = "border-t border-border px-3 py-2 text-[11px] text-muted-foreground";
+const FOOTER: &str = sx!["border-t", line, well_bg];
+const ROW: &str = sx![
+    "flex flex-row border-b border-l-2",
+    left_clear,
+    line,
+    hover_well
+];
+const ROW_SELECTED: &str = sx![signal_rule, well_bg, ink];
+const HEAD: &str = sx![
+    "flex-1 items-center justify-start border-r",
+    line,
+    "px-3 py-2",
+    meta,
+    "font-bold"
+];
+const CELL: &str = sx![
+    "flex-1 items-center justify-start border-r",
+    line,
+    "px-3 py-2",
+    body
+];
+const CAPTION: &str = sx!["border-t", line, "px-3 py-2", meta, muted_ink];
 
 /// Props for [`Table`].
 #[derive(Debug, Clone, PartialEq, Props)]

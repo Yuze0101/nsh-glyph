@@ -13,31 +13,55 @@ use crate::ui::forms_ext::toggle::{ToggleSize, ToggleVariant, toggle_classes};
 use crate::ui::foundation::dialect::Dialect;
 use crate::ui::foundation::motion::{Glow, motion_active};
 use crate::ui::foundation::pixel_icon::{PixelIconTone, pixel_icon};
+use crate::ui::foundation::style::sx;
 
 const GROUP: &str = "flex w-fit max-w-full items-center";
 const GROUP_HORIZONTAL: &str = "flex-row";
 const GROUP_VERTICAL: &str = "flex-col";
-const GROUP_SEGMENTED: &str = "inline-flex w-fit max-w-full flex-wrap items-stretch \
-    border border-border bg-card";
+const GROUP_SEGMENTED: &str = sx![
+    "inline-flex w-fit max-w-full flex-wrap items-stretch border",
+    line,
+    card_bg
+];
 const GROUP_SEGMENTED_TERMINAL: &str = "inline-flex w-fit max-w-full flex-wrap items-center gap-2";
-const SEGMENT_BASE: &str = "inline-flex shrink-0 cursor-pointer select-none items-center gap-1 \
-    justify-center whitespace-nowrap rounded-none border-0 border-r border-border font-mono \
-    font-bold last:border-r-0 focus-visible:outline-none focus-visible:ring-2 \
-    focus-visible:ring-ring disabled:pointer-events-none disabled:bg-muted \
-    disabled:text-muted-foreground";
-const SEGMENT_ON: &str = "bg-foreground text-background";
-const SEGMENT_OFF: &str = "bg-transparent text-foreground hover:bg-secondary hover:text-foreground";
-const SEGMENT_TERMINAL_BASE: &str = "inline-flex h-5 shrink-0 cursor-pointer select-none gap-1 \
-    items-center justify-center whitespace-nowrap rounded-none border-0 bg-transparent px-1 \
-    font-mono text-[11px] focus-visible:outline-none focus-visible:ring-2 \
-    focus-visible:ring-ring disabled:pointer-events-none disabled:text-muted-foreground";
-const SEGMENT_TERMINAL_ON: &str = "font-bold text-foreground";
-const SEGMENT_TERMINAL_OFF: &str = "text-muted-foreground hover:text-foreground";
-const DOT: &str = "shrink-0 font-mono text-[11px] text-accent-foreground";
-const DISABLED_REASON: &str =
-    "ml-1 min-w-0 truncate font-mono text-[11px] font-normal text-muted-foreground";
+const SEGMENT_BASE: &str = sx![
+    "inline-flex shrink-0 cursor-pointer select-none items-center gap-1 justify-center whitespace-nowrap",
+    square,
+    "border-0 border-r",
+    line,
+    mono,
+    "font-bold last:border-r-0",
+    focus_ring,
+    disabled_none,
+    disabled_bg,
+    disabled_ink,
+];
+const SEGMENT_ON: &str = sx![reverse_video];
+const SEGMENT_OFF: &str = sx![clear_bg, ink, hover_well];
+const SEGMENT_TERMINAL_BASE: &str = sx![
+    "inline-flex h-5 shrink-0 cursor-pointer select-none gap-1 items-center justify-center whitespace-nowrap",
+    square,
+    "border-0",
+    clear_bg,
+    "px-1",
+    mono,
+    meta,
+    focus_ring,
+    disabled_none,
+    disabled_ink,
+];
+const SEGMENT_TERMINAL_ON: &str = sx!["font-bold", ink];
+const SEGMENT_TERMINAL_OFF: &str = sx![muted_ink, hover_ink];
+const DOT: &str = sx!["shrink-0", mono, meta, signal_ink];
+const DISABLED_REASON: &str = sx![
+    "ml-1 min-w-0 truncate",
+    mono,
+    meta,
+    "font-normal",
+    muted_ink
+];
 const DESCRIPTION_WRAP: &str = "flex w-fit max-w-full flex-col gap-1";
-const DESCRIPTION_LINE: &str = "font-mono text-[11px] leading-relaxed text-muted-foreground";
+const DESCRIPTION_LINE: &str = sx![mono, meta, "leading-relaxed", muted_ink];
 
 /// Whether one or any number of items can be pressed.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, PropEnum)]
@@ -99,14 +123,14 @@ impl ToggleGroupSpacing {
 
 fn segmented_size(size: ToggleSize, has_label: bool) -> &'static str {
     match (size, has_label) {
-        (ToggleSize::Xs, true) => "h-6 min-w-6 gap-1 px-2 text-[11px]",
-        (ToggleSize::Xs, false) => "h-6 min-w-6 gap-1 px-1 text-[11px]",
-        (ToggleSize::Sm, true) => "h-8 min-w-8 gap-1.5 px-2.5 text-[11px]",
-        (ToggleSize::Sm, false) => "h-8 min-w-8 gap-1.5 px-1.5 text-[11px]",
-        (ToggleSize::Md, true) => "h-9 min-w-9 gap-2 px-3 text-[13px]",
-        (ToggleSize::Md, false) => "h-9 min-w-9 gap-2 px-2 text-[13px]",
-        (ToggleSize::Lg, true) => "h-10 min-w-10 gap-2 px-4 text-[13px]",
-        (ToggleSize::Lg, false) => "h-10 min-w-10 gap-2 px-2.5 text-[13px]",
+        (ToggleSize::Xs, true) => sx!["h-6 min-w-6 gap-1 px-2", meta],
+        (ToggleSize::Xs, false) => sx!["h-6 min-w-6 gap-1 px-1", meta],
+        (ToggleSize::Sm, true) => sx!["h-8 min-w-8 gap-1.5 px-2.5", meta],
+        (ToggleSize::Sm, false) => sx!["h-8 min-w-8 gap-1.5 px-1.5", meta],
+        (ToggleSize::Md, true) => sx!["h-9 min-w-9 gap-2 px-3", body],
+        (ToggleSize::Md, false) => sx!["h-9 min-w-9 gap-2 px-2", body],
+        (ToggleSize::Lg, true) => sx!["h-10 min-w-10 gap-2 px-4", body],
+        (ToggleSize::Lg, false) => sx!["h-10 min-w-10 gap-2 px-2.5", body],
     }
 }
 

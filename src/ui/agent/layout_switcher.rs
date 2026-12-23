@@ -5,13 +5,20 @@ use nsh_core::prelude::*;
 
 use crate::ui::actions::{ToggleGroupType, toggle_group, toggle_group_item};
 use crate::ui::forms_ext::toggle::{ToggleSize, ToggleVariant, toggle};
+use crate::ui::foundation::style::sx;
 use crate::ui::kbd::kbd;
 
-const ROOT: &str = "flex w-full min-w-0 flex-row flex-wrap items-center gap-2 border-y \
-    border-border bg-background px-2 py-1.5 font-mono text-foreground";
+const ROOT: &str = sx![
+    "flex w-full min-w-0 flex-row flex-wrap items-center gap-2 border-y",
+    line,
+    canvas_bg,
+    "px-2 py-1.5",
+    mono,
+    ink,
+];
 const GROUP: &str = "shrink-0";
 const TOGGLES: &str = "flex min-w-0 flex-row flex-wrap items-center gap-2";
-const DISABLED_REASON: &str = "min-w-0 basis-full font-mono text-[11px] text-muted-foreground";
+const DISABLED_REASON: &str = sx!["min-w-0 basis-full", mono, meta, muted_ink];
 const KBD_ROW: &str = "inline-flex items-center";
 
 /// The workspace layout mode.

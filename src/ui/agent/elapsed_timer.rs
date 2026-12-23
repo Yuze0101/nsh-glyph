@@ -8,20 +8,28 @@ use nsh_core::time::unix_ms;
 
 use crate::ui::foundation::dialect::Dialect;
 use crate::ui::foundation::motion::{FRAME_INTERVAL, motion_active};
+use crate::ui::foundation::style::sx;
 
-const ROOT: &str =
-    "inline-flex flex-row items-center gap-1.5 font-mono text-[13px] text-foreground";
-const FRAME: &str = "shrink-0 font-mono text-[13px] font-bold text-foreground";
-const TIMEOUT_FRAME: &str = "shrink-0 font-mono text-[13px] font-bold text-accent-foreground";
-const PAUSED_FRAME: &str = "shrink-0 font-mono text-[13px] font-bold text-muted-foreground";
-const LABEL: &str = "font-mono text-[13px] text-muted-foreground";
-const VALUE: &str = "font-mono text-lg font-bold leading-none tabular-nums text-foreground";
-const VALUE_TIMEOUT: &str =
-    "font-mono text-lg font-bold leading-none tabular-nums text-foreground underline";
-const VALUE_COMPACT: &str =
-    "font-mono text-[11px] font-bold leading-none tabular-nums text-muted-foreground";
-const VALUE_COMPACT_TIMEOUT: &str = "font-mono text-[11px] font-bold leading-none \
-    tabular-nums text-accent-foreground underline";
+const ROOT: &str = sx!["inline-flex flex-row items-center gap-1.5", mono, body, ink];
+const FRAME: &str = sx!["shrink-0", mono, body, "font-bold", ink];
+const TIMEOUT_FRAME: &str = sx!["shrink-0", mono, body, "font-bold", signal_ink];
+const PAUSED_FRAME: &str = sx!["shrink-0", mono, body, "font-bold", muted_ink];
+const LABEL: &str = sx![mono, body, muted_ink];
+const VALUE: &str = sx![mono, "text-lg font-bold leading-none tabular-nums", ink];
+const VALUE_TIMEOUT: &str = sx![
+    mono,
+    "text-lg font-bold leading-none tabular-nums",
+    ink,
+    "underline"
+];
+const VALUE_COMPACT: &str = sx![mono, meta, "font-bold leading-none tabular-nums", muted_ink];
+const VALUE_COMPACT_TIMEOUT: &str = sx![
+    mono,
+    meta,
+    "font-bold leading-none tabular-nums",
+    signal_ink,
+    "underline"
+];
 
 const BRAILLE_FRAMES: [&str; 10] = ["⠋", "⠙", "⠹", "⠸", "⠼", "⠴", "⠦", "⠧", "⠇", "⠏"];
 

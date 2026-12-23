@@ -10,42 +10,102 @@ use nsh_base::{CommandEntry, CommandGroup, CommandItem};
 use nsh_core::prelude::*;
 
 use crate::ui::foundation::pixel_icon::{PixelIconSize, PixelIconTone, pixel_icon_inline};
+use crate::ui::foundation::style::sx;
 use crate::ui::kbd::kbd;
 
-const ROOT: &str = "flex w-full flex-col overflow-hidden border border-border \
-    bg-popover font-mono text-popover-foreground";
-const INNER: &str = "flex w-full flex-col border-0 bg-popover font-mono text-popover-foreground";
-const TRIGGER_HEADER: &str = "flex min-h-7 flex-row items-center gap-2 border-b border-border \
-    bg-popover px-3 py-1 font-mono text-[11px] font-bold text-foreground";
-const TRIGGER: &str = "border border-primary px-1.5 py-0.5 font-mono text-[11px] font-bold \
-    text-accent-foreground";
-const TRIGGER_TITLE: &str = "min-w-0 flex-1 truncate text-muted-foreground";
-const FOOTER: &str = "flex min-w-0 flex-row flex-wrap items-center gap-2 border-t border-border \
-    bg-popover px-3 py-1.5 font-mono text-[11px] text-muted-foreground";
+const ROOT: &str = sx![
+    "flex w-full flex-col overflow-hidden border",
+    line,
+    popover_bg,
+    mono,
+    popover_ink
+];
+const INNER: &str = sx![
+    "flex w-full flex-col border-0",
+    popover_bg,
+    mono,
+    popover_ink
+];
+const TRIGGER_HEADER: &str = sx![
+    "flex min-h-7 flex-row items-center gap-2 border-b",
+    line,
+    popover_bg,
+    "px-3 py-1",
+    mono,
+    meta,
+    "font-bold",
+    ink,
+];
+const TRIGGER: &str = sx![
+    "border",
+    signal_line,
+    "px-1.5 py-0.5",
+    mono,
+    meta,
+    "font-bold",
+    signal_ink
+];
+const TRIGGER_TITLE: &str = sx!["min-w-0 flex-1 truncate", muted_ink];
+const FOOTER: &str = sx![
+    "flex min-w-0 flex-row flex-wrap items-center gap-2 border-t",
+    line,
+    popover_bg,
+    "px-3 py-1.5",
+    mono,
+    meta,
+    muted_ink,
+];
 const FOOTER_HINT: &str = "min-w-0";
-const ROW_MARKER: &str = "w-3 shrink-0 font-mono text-[11px] font-bold text-accent-foreground";
-const ROW_MARKER_OFF: &str = "w-3 shrink-0 font-mono text-[11px] font-bold text-muted-foreground";
-const ROW_CHECK: &str = "text-accent-foreground";
+const ROW_MARKER: &str = sx!["w-3 shrink-0", mono, meta, "font-bold", signal_ink];
+const ROW_MARKER_OFF: &str = sx!["w-3 shrink-0", mono, meta, "font-bold", muted_ink];
+const ROW_CHECK: &str = sx![signal_ink];
 const ROW_COPY: &str = "min-w-0 flex-row items-center gap-2 flex-1";
-const ROW_DETAIL: &str = "min-w-0 flex-1 truncate text-right font-mono text-[11px] \
-    font-normal text-muted-foreground";
-const ROW_SOURCE: &str = "shrink-0 border border-border px-1 font-mono text-[11px] font-bold \
-    text-muted-foreground";
-const SEARCH_BAR: &str = "flex h-11 flex-row items-center gap-2 border-b border-border px-3";
-const SEARCH: &str = "h-9 flex-1 border-0 bg-transparent font-mono text-[13px] text-foreground \
-    outline-none placeholder:text-muted-foreground";
+const ROW_DETAIL: &str = sx![
+    "min-w-0 flex-1 truncate text-right",
+    mono,
+    meta,
+    "font-normal",
+    muted_ink
+];
+const ROW_SOURCE: &str = sx![
+    "shrink-0 border",
+    line,
+    "px-1",
+    mono,
+    meta,
+    "font-bold",
+    muted_ink
+];
+const SEARCH_BAR: &str = sx![
+    "flex h-11 flex-row items-center gap-2 border-b",
+    line,
+    "px-3"
+];
+const SEARCH: &str = sx![
+    "h-9 flex-1 border-0",
+    clear_bg,
+    mono,
+    body,
+    ink,
+    "outline-none",
+    placeholder_muted
+];
 const LIST: &str = "max-h-[320px] p-1";
-const ITEM: &str = "group flex w-full cursor-default flex-row items-center gap-2 px-2 py-2 \
-    font-mono text-[13px] font-bold hover:bg-accent hover:text-accent-foreground \
-    focus:bg-accent focus:text-accent-foreground disabled:pointer-events-none \
-    disabled:text-muted-foreground";
-const GROUP: &str = "px-2 py-1.5 font-mono text-[11px] font-bold \
-    text-muted-foreground";
-const SEPARATOR: &str = "my-1 h-px bg-border";
-const SHORTCUT: &str = "ml-auto font-mono text-[11px] font-bold";
-const EMPTY: &str = "block px-3 py-8 text-center font-mono text-[13px] text-muted-foreground";
-const EMPTY_SUGGESTION: &str = "mt-1 block px-3 pb-5 text-center font-mono text-[11px] \
-    text-muted-foreground";
+const ITEM: &str = sx![
+    "group flex w-full cursor-default flex-row items-center gap-2 px-2 py-2",
+    mono,
+    body,
+    "font-bold",
+    hover_accent,
+    focus_accent,
+    disabled_none,
+    disabled_ink,
+];
+const GROUP: &str = sx!["px-2 py-1.5", mono, meta, "font-bold", muted_ink];
+const SEPARATOR: &str = sx!["my-1 h-px", line_bg];
+const SHORTCUT: &str = sx!["ml-auto", mono, meta, "font-bold"];
+const EMPTY: &str = sx!["block px-3 py-8 text-center", mono, body, muted_ink];
+const EMPTY_SUGGESTION: &str = sx!["mt-1 block px-3 pb-5 text-center", mono, meta, muted_ink];
 
 /// Additional presentation metadata for a command id.
 #[derive(Debug, Clone, Default, PartialEq, JsObject)]
@@ -388,7 +448,7 @@ pub fn CommandRow(props: CommandRowProps, _cx: Scope<NoEvent>) -> impl IntoEleme
                 .child(dynamic(move || {
                     detail.get().map(|value| {
                         text(value)
-                            .app_class(Some(SharedString::from("text-muted-foreground")))
+                            .app_class(Some(SharedString::from(sx![muted_ink])))
                             .into_element()
                     })
                 })),
@@ -396,7 +456,7 @@ pub fn CommandRow(props: CommandRowProps, _cx: Scope<NoEvent>) -> impl IntoEleme
         .child(dynamic(move || {
             note.get().map(|value| {
                 text(value)
-                    .app_class(Some(SharedString::from("text-muted-foreground")))
+                    .app_class(Some(SharedString::from(sx![muted_ink])))
                     .into_element()
             })
         }))

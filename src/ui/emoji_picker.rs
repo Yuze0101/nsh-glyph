@@ -6,13 +6,19 @@ use nsh_core::element::{Component, Element, IntoElement, Scope, SharedString};
 
 use crate::ui::base_component::base_component;
 
+use crate::ui::foundation::style::sx;
 pub use nsh_base::{
     EmojiAnnotation, EmojiEntry, EmojiGroup, EmojiGroupId, EmojiGroupLabels, EmojiPickerApi,
     EmojiPickerElement, EmojiPickerEvent, EmojiPickerProps, EmojiSkinTone, emoji_picker,
 };
 
-const ROOT: &str = "flex h-[360px] w-full flex-col overflow-hidden border border-border \
-    bg-popover font-mono text-popover-foreground";
+const ROOT: &str = sx![
+    "flex h-[360px] w-full flex-col overflow-hidden border",
+    line,
+    popover_bg,
+    mono,
+    popover_ink
+];
 
 /// An emoji picker with a square terminal frame.
 pub fn emoji_picker_view() -> EmojiPickerElement {

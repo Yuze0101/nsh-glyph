@@ -6,27 +6,51 @@ use nsh_base::{SelectItem, toolbar};
 use nsh_core::{geometry::Axis, keymap::When, prelude::*};
 
 use crate::cn::cn;
+use crate::ui::foundation::style::sx;
 
-const ROOT: &str = "relative flex max-w-full flex-row flex-wrap items-center gap-1 border \
-    border-border bg-card p-1";
+const ROOT: &str = sx![
+    "relative flex max-w-full flex-row flex-wrap items-center gap-1 border",
+    line,
+    card_bg,
+    "p-1"
+];
 const LIST: &str = "flex flex-row flex-wrap items-center gap-1";
 const ITEM: &str = "flex";
-const TRIGGER: &str = "relative flex h-8 cursor-pointer items-center border-b-2 border-transparent \
-    px-3 py-1.5 font-mono text-[13px] font-bold text-foreground \
-    hover:bg-accent hover:text-accent-foreground \
-    focus-visible:bg-accent focus-visible:text-accent-foreground \
-    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring \
-    disabled:pointer-events-none disabled:text-muted-foreground";
-const TRIGGER_OPEN: &str = "border-b-primary bg-accent text-accent-foreground hover:bg-accent hover:text-accent-foreground focus-visible:bg-accent focus-visible:text-accent-foreground";
-const CONTENT: &str = "w-72 border border-border bg-popover p-1 font-mono text-popover-foreground";
-const HEADING: &str = "px-2 py-1 font-mono text-[11px] font-bold \
-    text-muted-foreground";
+const TRIGGER: &str = sx![
+    "relative flex h-8 cursor-pointer items-center border-b-2",
+    clear_line,
+    "px-3 py-1.5",
+    mono,
+    body,
+    "font-bold",
+    ink,
+    hover_accent,
+    focus_visible_accent,
+    focus_ring,
+    disabled_none,
+    disabled_ink,
+];
+const TRIGGER_OPEN: &str = sx![
+    "border-b-primary",
+    accent_fill,
+    hover_accent,
+    focus_visible_accent
+];
+const CONTENT: &str = sx!["w-72 border", line, popover_bg, "p-1", mono, popover_ink];
+const HEADING: &str = sx!["px-2 py-1", mono, meta, "font-bold", muted_ink];
 const PANEL: &str = "flex w-full flex-col gap-0.5";
-const LINK: &str = "flex w-full cursor-pointer flex-row items-center px-2 py-1.5 font-mono \
-    text-[13px] font-bold text-foreground hover:bg-accent hover:text-accent-foreground \
-    focus-visible:bg-accent focus-visible:text-accent-foreground \
-    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring \
-    disabled:pointer-events-none disabled:text-muted-foreground";
+const LINK: &str = sx![
+    "flex w-full cursor-pointer flex-row items-center px-2 py-1.5",
+    mono,
+    body,
+    "font-bold",
+    ink,
+    hover_accent,
+    focus_visible_accent,
+    focus_ring,
+    disabled_none,
+    disabled_ink,
+];
 
 /// One top-level entry of a [`NavigationMenu`].
 #[derive(Debug, Clone, Default, PartialEq, JsObject)]

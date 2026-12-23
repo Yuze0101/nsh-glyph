@@ -6,22 +6,40 @@ use nsh_core::prelude::*;
 
 use crate::cn::cn;
 use crate::ui::foundation::motion::Refusal;
+use crate::ui::foundation::style::sx;
 
 const ROOT: &str = "flex w-fit max-w-full flex-wrap items-center gap-1 sm:gap-2";
 const GROUP: &str = "flex flex-wrap items-center gap-1 sm:gap-2";
-const CELL: &str = "flex h-9 w-9 items-center justify-center border border-input \
-    bg-card font-mono text-[13px] font-bold text-foreground disabled:pointer-events-none \
-    disabled:border-border disabled:bg-muted disabled:text-muted-foreground";
-const COMPACT_CELL: &str = "flex h-8 w-7 items-center justify-center border border-input \
-    bg-card font-mono text-[13px] font-bold text-foreground disabled:pointer-events-none \
-    disabled:border-border disabled:bg-muted disabled:text-muted-foreground";
-const FOCUS: &str = "focus-visible:outline-none focus-visible:border-primary \
-    focus-visible:ring-2 focus-visible:ring-ring";
-const INVALID: &str = "border-destructive focus-visible:outline-none \
-    focus-visible:border-destructive focus-visible:ring-2 focus-visible:ring-destructive";
-const INVALID_INK: &str = "border-destructive focus-visible:outline-none \
-    focus-visible:border-destructive focus-visible:ring-2 focus-visible:ring-destructive";
-const CARET: &str = "h-4 w-0.5 bg-primary";
+const CELL: &str = sx![
+    "flex h-9 w-9 items-center justify-center border",
+    input_line,
+    card_bg,
+    mono,
+    body,
+    "font-bold",
+    ink,
+    disabled_none,
+    disabled_line,
+    disabled_bg,
+    disabled_ink,
+];
+const COMPACT_CELL: &str = sx![
+    "flex h-8 w-7 items-center justify-center border",
+    input_line,
+    card_bg,
+    mono,
+    body,
+    "font-bold",
+    ink,
+    disabled_none,
+    disabled_line,
+    disabled_bg,
+    disabled_ink,
+];
+const FOCUS: &str = sx![focus_outline_none, focus_ring_primary];
+const INVALID: &str = sx![danger_line, focus_outline_none, focus_ring_danger];
+const INVALID_INK: &str = sx![danger_line, focus_outline_none, focus_ring_danger];
+const CARET: &str = sx!["h-4 w-0.5", signal_bg];
 
 /// Props for [`InputOtp`].
 #[derive(Debug, Clone, PartialEq, Props)]
@@ -90,10 +108,11 @@ pub fn InputOtp(props: InputOtpProps, cx: Scope<InputOtpEvent>) -> impl IntoElem
         .app_class(move || Some(cn([ROOT, if invalid.get() { refusal.nudge() } else { "" }])))
         .group_class(move || {
             if separators.get() {
-                Some(SharedString::from(
-                    "flex items-center gap-2 border-r border-border pr-2 \
-                     last:border-r-0 last:pr-0",
-                ))
+                Some(SharedString::from(sx![
+                    "flex items-center gap-2 border-r",
+                    line,
+                    "pr-2 last:border-r-0 last:pr-0"
+                ]))
             } else {
                 Some(SharedString::from(GROUP))
             }

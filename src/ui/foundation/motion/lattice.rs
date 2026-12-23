@@ -3,6 +3,7 @@
 use nsh_core::prelude::*;
 
 use super::{BLINK_INTERVAL, LATTICE_TICK, motion_active};
+use crate::ui::foundation::style::sx;
 
 /// How many ticks a pulse takes to cool back to rest.
 pub(crate) const RELEASE_TICKS: u32 = 5;
@@ -52,19 +53,19 @@ impl Rung {
     /// The fill of a dot cell; `Rest` is the field's quiet dot.
     pub(crate) const fn cell(self) -> &'static str {
         match self {
-            Rung::Hot => "bg-primary",
-            Rung::Lit => "bg-foreground",
-            Rung::Cool => "bg-muted-foreground",
-            Rung::Rest => "bg-border",
+            Rung::Hot => sx![signal_bg],
+            Rung::Lit => sx![ink_bg],
+            Rung::Cool => sx![muted_ink_bg],
+            Rung::Rest => sx![line_bg],
         }
     }
 
     /// The surface fill of a row or readout cell.
     pub(crate) const fn surface(self) -> &'static str {
         match self {
-            Rung::Hot => "bg-primary",
-            Rung::Lit => "bg-foreground",
-            Rung::Cool => "bg-muted",
+            Rung::Hot => sx![signal_bg],
+            Rung::Lit => sx![ink_bg],
+            Rung::Cool => sx![muted_bg],
             Rung::Rest => "",
         }
     }
@@ -73,9 +74,9 @@ impl Rung {
     /// own text color.
     pub(crate) const fn ink(self) -> &'static str {
         match self {
-            Rung::Hot => "text-primary-foreground",
-            Rung::Lit => "text-background",
-            Rung::Cool => "text-foreground",
+            Rung::Hot => sx![on_signal],
+            Rung::Lit => sx![on_ink],
+            Rung::Cool => sx![ink],
             Rung::Rest => "",
         }
     }

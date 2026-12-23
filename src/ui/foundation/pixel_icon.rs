@@ -10,6 +10,7 @@ use crate::cn::cn;
 
 use super::dialect::Dialect;
 use super::pixel_icon_data::PIXEL_ICONS;
+use crate::ui::foundation::style::sx;
 
 const BASE: &str = "inline-flex shrink-0 items-center justify-center";
 
@@ -212,11 +213,11 @@ pub enum PixelIconTone {
 impl PixelIconTone {
     fn class(self) -> &'static str {
         match self {
-            PixelIconTone::Default => "text-foreground",
+            PixelIconTone::Default => sx![ink],
             PixelIconTone::Inherit => "",
-            PixelIconTone::Muted => "text-muted-foreground",
-            PixelIconTone::Primary => "text-accent-foreground",
-            PixelIconTone::Danger => "text-destructive",
+            PixelIconTone::Muted => sx![muted_ink],
+            PixelIconTone::Primary => sx![signal_ink],
+            PixelIconTone::Danger => sx![danger_ink],
         }
     }
 }

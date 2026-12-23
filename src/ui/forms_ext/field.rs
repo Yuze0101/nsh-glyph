@@ -3,13 +3,19 @@
 use nsh_core::prelude::*;
 
 use crate::ui::foundation::pixel_icon::{PixelIconSize, PixelIconTone, pixel_icon_inline};
+use crate::ui::foundation::style::sx;
 
 const ROOT: &str = "flex flex-col gap-2";
-const LABEL: &str = "flex flex-row items-center gap-1 font-mono text-[13px] font-bold \
-    text-foreground";
-const DESCRIPTION: &str = "font-mono text-[13px] leading-relaxed text-muted-foreground";
-const ERROR: &str = "font-mono text-[13px] font-bold text-destructive";
-const REQUIRED: &str = "text-muted-foreground";
+const LABEL: &str = sx![
+    "flex flex-row items-center gap-1",
+    mono,
+    body,
+    "font-bold",
+    ink
+];
+const DESCRIPTION: &str = sx![mono, body, "leading-relaxed", muted_ink];
+const ERROR: &str = sx![mono, body, "font-bold", danger_ink];
+const REQUIRED: &str = sx![muted_ink];
 const ROW: &str = "flex w-full flex-row items-start gap-3";
 const COLUMN: &str = "flex min-w-0 flex-1 flex-col gap-2";
 
@@ -79,7 +85,7 @@ pub fn FieldSet(props: FieldGroupProps, _cx: Scope<NoEvent>) -> impl IntoElement
 pub fn FieldLegend(props: FieldTextProps, _cx: Scope<NoEvent>) -> impl IntoElement {
     let label = props.text;
     view()
-        .app_class(Some(SharedString::from("font-mono text-[13px] font-bold")))
+        .app_class(Some(SharedString::from(sx![mono, body, "font-bold"])))
         .child(dynamic(move || {
             label.get().map(|value| text(value).into_element())
         }))
@@ -121,7 +127,7 @@ pub fn FieldLabel(props: FieldTextProps, _cx: Scope<NoEvent>) -> impl IntoElemen
 pub fn FieldTitle(props: FieldTextProps, _cx: Scope<NoEvent>) -> impl IntoElement {
     let label = props.text;
     view()
-        .app_class(Some(SharedString::from("font-mono text-[13px] font-bold")))
+        .app_class(Some(SharedString::from(sx![mono, body, "font-bold"])))
         .child(dynamic(move || {
             label.get().map(|value| text(value).into_element())
         }))
@@ -169,7 +175,7 @@ pub fn FieldError(props: FieldTextProps, _cx: Scope<NoEvent>) -> impl IntoElemen
 pub fn FieldSeparator(_props: FieldPartProps, _cx: Scope<NoEvent>) -> impl IntoElement {
     view()
         .accessibility_elements_hidden(true)
-        .app_class(Some(SharedString::from("h-px w-full bg-border")))
+        .app_class(Some(SharedString::from(sx!["h-px w-full", line_bg])))
 }
 
 /// A labelled form row with description and error messages.

@@ -6,16 +6,22 @@ use nsh_core::Checked;
 use nsh_core::prelude::*;
 
 use crate::cn::cn;
+use crate::ui::foundation::style::sx;
 
-const ROOT: &str = "flex w-full min-w-0 flex-wrap gap-3 bg-background font-mono text-foreground";
+const ROOT: &str = sx!["flex w-full min-w-0 flex-wrap gap-3", canvas_bg, mono, ink];
 const ROWS: &str = "flex w-full min-w-0 flex-row flex-wrap gap-3";
-const CARD: &str = "flex min-w-[210px] max-w-[320px] flex-1 flex-col gap-2 border-0 \
-    bg-transparent p-0 text-left font-mono text-foreground \
-    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
+const CARD: &str = sx![
+    "flex min-w-[210px] max-w-[320px] flex-1 flex-col gap-2 border-0",
+    clear_bg,
+    "p-0 text-left",
+    mono,
+    ink,
+    focus_ring,
+];
 const CARD_OFF: &str = "cursor-default";
 const THUMB: &str = "flex h-[76px] w-full min-w-0 flex-col overflow-hidden border";
-const THUMB_CURRENT: &str = "border border-primary";
-const THUMB_IDLE: &str = "border-border hover:border-foreground";
+const THUMB_CURRENT: &str = sx!["border", signal_line];
+const THUMB_IDLE: &str = sx![line, hover_border_ink];
 const THUMB_TOP: &str = "flex h-4 shrink-0 flex-row items-center gap-1 border-b px-1.5";
 const THUMB_BODY: &str = "flex min-w-0 flex-1 flex-col justify-center gap-1 px-2";
 const THUMB_LINE: &str = "h-1 w-3/4";
@@ -27,13 +33,20 @@ const THUMB_BUTTON: &str = "flex h-4 w-9 items-center justify-center";
 const THUMB_BUTTON_LINE: &str = "h-1 w-5";
 const THUMB_SPLIT: &str = "flex w-full min-w-0 flex-row";
 const HEAD: &str = "flex min-w-0 flex-row flex-wrap items-baseline gap-2";
-const NAME: &str = "min-w-0 font-mono text-[13px] font-bold text-foreground";
-const NAME_OFF: &str = "min-w-0 font-mono text-[13px] font-bold text-muted-foreground";
-const CURRENT: &str = "shrink-0 font-mono text-[11px] font-bold text-accent-foreground";
-const BADGE: &str = "shrink-0 border border-border px-1 font-mono text-[11px] font-bold \
-    text-muted-foreground";
-const DESCRIPTION: &str = "line-clamp-2 font-mono text-[13px] leading-snug text-muted-foreground";
-const REASON: &str = "font-mono text-[11px] text-muted-foreground";
+const NAME: &str = sx!["min-w-0", mono, body, "font-bold", ink];
+const NAME_OFF: &str = sx!["min-w-0", mono, body, "font-bold", muted_ink];
+const CURRENT: &str = sx!["shrink-0", mono, meta, "font-bold", signal_ink];
+const BADGE: &str = sx![
+    "shrink-0 border",
+    line,
+    "px-1",
+    mono,
+    meta,
+    "font-bold",
+    muted_ink
+];
+const DESCRIPTION: &str = sx!["line-clamp-2", mono, body, "leading-snug", muted_ink];
+const REASON: &str = sx![mono, meta, muted_ink];
 
 /// The palette a [`ThemeOption`] previews without embedding literal colors.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, PropEnum)]

@@ -4,39 +4,75 @@ use nsh_core::prelude::*;
 
 use crate::cn::cn;
 use crate::ui::foundation::dialect::Dialect;
+use crate::ui::foundation::style::sx;
 
-const ROOT: &str = "flex w-full min-w-0 flex-col gap-2 font-mono text-foreground";
+const ROOT: &str = sx!["flex w-full min-w-0 flex-col gap-2", mono, ink];
 const LIST: &str = "flex min-w-0 flex-row flex-wrap items-stretch gap-2";
 const LIST_TERMINAL: &str = "flex min-w-0 flex-col gap-1";
-const EMPTY: &str = "flex min-h-9 w-full items-center bg-background px-3 font-mono \
-    text-[11px] text-muted-foreground";
-const ITEM: &str = "relative flex min-h-12 min-w-0 max-w-[260px] flex-row items-center gap-2 \
-    border-l-2 border-l-transparent bg-secondary px-2 py-1.5 hover:bg-accent \
-    hover:text-accent-foreground focus-within:border-l-primary";
-const ITEM_TERMINAL: &str = "relative flex min-h-12 w-full min-w-0 flex-row items-center gap-2 \
-    border-l-2 border-l-transparent bg-secondary px-2 py-1.5 focus-within:border-l-primary";
-const ITEM_ACTIVE: &str = "border-l-primary";
-const ITEM_REJECTED: &str = "border-l-destructive";
-const ITEM_OFF: &str = "bg-muted text-muted-foreground";
-const THUMB: &str = "flex size-10 shrink-0 items-center justify-center bg-background \
-    font-mono text-[11px] font-bold text-secondary-foreground";
-const THUMB_TERMINAL: &str = "flex h-8 w-20 shrink-0 items-center justify-center \
-    bg-background font-mono text-[11px] font-bold text-secondary-foreground";
+const EMPTY: &str = sx![
+    "flex min-h-9 w-full items-center",
+    canvas_bg,
+    "px-3",
+    mono,
+    meta,
+    muted_ink
+];
+const ITEM: &str = sx![
+    "relative flex min-h-12 min-w-0 max-w-[260px] flex-row items-center gap-2 border-l-2",
+    left_clear,
+    well_bg,
+    "px-2 py-1.5",
+    hover_accent,
+    focus_within_left_signal,
+];
+const ITEM_TERMINAL: &str = sx![
+    "relative flex min-h-12 w-full min-w-0 flex-row items-center gap-2 border-l-2",
+    left_clear,
+    well_bg,
+    "px-2 py-1.5",
+    focus_within_left_signal,
+];
+const ITEM_ACTIVE: &str = sx![left_signal];
+const ITEM_REJECTED: &str = sx![left_danger];
+const ITEM_OFF: &str = sx![muted_bg, muted_ink];
+const THUMB: &str = sx![
+    "flex size-10 shrink-0 items-center justify-center",
+    canvas_bg,
+    mono,
+    meta,
+    "font-bold",
+    secondary_ink,
+];
+const THUMB_TERMINAL: &str = sx![
+    "flex h-8 w-20 shrink-0 items-center justify-center",
+    canvas_bg,
+    mono,
+    meta,
+    "font-bold",
+    secondary_ink,
+];
 const THUMB_IMAGE: &str = "h-full w-full object-cover";
 const CONTENT: &str = "flex min-w-0 flex-1 flex-col gap-0.5";
-const NAME: &str = "min-w-0 truncate font-mono text-[13px] font-bold text-foreground";
-const META: &str = "truncate font-mono text-[11px] tabular-nums text-muted-foreground";
-const WARN: &str = "font-mono text-[11px] font-bold text-destructive";
-const DETAIL: &str = "font-mono text-[11px] tabular-nums text-accent-foreground";
-const REMOVE: &str = "flex size-6 shrink-0 cursor-pointer items-center justify-center \
-    border-0 bg-transparent font-mono text-sm text-muted-foreground \
-    hover:bg-secondary hover:text-foreground \
-    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring \
-    disabled:pointer-events-none disabled:bg-transparent disabled:text-muted-foreground";
+const NAME: &str = sx!["min-w-0 truncate", mono, body, "font-bold", ink];
+const META: &str = sx!["truncate", mono, meta, "tabular-nums", muted_ink];
+const WARN: &str = sx![mono, meta, "font-bold", danger_ink];
+const DETAIL: &str = sx![mono, meta, "tabular-nums", signal_ink];
+const REMOVE: &str = sx![
+    "flex size-6 shrink-0 cursor-pointer items-center justify-center border-0",
+    clear_bg,
+    mono,
+    "text-sm",
+    muted_ink,
+    hover_well,
+    focus_ring,
+    disabled_none,
+    disabled_clear,
+    disabled_ink,
+];
 const FOOTER: &str = "flex min-w-0 flex-row flex-wrap items-center gap-2";
 const ADD: &str = "min-w-0";
-const HINT: &str = "font-mono text-[11px] tabular-nums text-muted-foreground";
-const HINT_WARN: &str = "font-mono text-[11px] font-bold text-destructive";
+const HINT: &str = sx![mono, meta, "tabular-nums", muted_ink];
+const HINT_WARN: &str = sx![mono, meta, "font-bold", danger_ink];
 const ADDING: &str = "min-w-0";
 
 const DEFAULT_MAX_COUNT: u32 = 8;

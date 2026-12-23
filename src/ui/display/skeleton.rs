@@ -1,5 +1,6 @@
 //! A stepped dither placeholder block for loading content.
 
+use crate::ui::foundation::style::sx;
 use nsh_core::prelude::*;
 
 #[cfg(test)]
@@ -7,11 +8,22 @@ use crate::cn::cn;
 use crate::ui::foundation::dialect::{Dialect, cell_height};
 use crate::ui::foundation::motion::{BLINK_INTERVAL, motion_active};
 
-const SKELETON: &str = "relative flex flex-col overflow-hidden bg-muted font-mono \
-    text-[8px] leading-[8px] text-muted-foreground select-none";
+const SKELETON: &str = sx![
+    "relative flex flex-col overflow-hidden",
+    muted_bg,
+    mono,
+    "text-[8px] leading-[8px]",
+    muted_ink,
+    "select-none",
+];
 const LINE: &str = "h-[8px] w-full shrink-0 overflow-hidden whitespace-nowrap";
-const SKELETON_TERMINAL: &str = "relative flex flex-col overflow-hidden bg-muted font-mono \
-    text-muted-foreground select-none";
+const SKELETON_TERMINAL: &str = sx![
+    "relative flex flex-col overflow-hidden",
+    muted_bg,
+    mono,
+    muted_ink,
+    "select-none"
+];
 const LINE_TERMINAL: &str = "w-full shrink-0 overflow-hidden whitespace-nowrap";
 /// Dither density levels; the cycle steps one level per slow blink and
 /// rests on the dense frame under reduced motion.

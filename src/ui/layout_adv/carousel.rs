@@ -4,6 +4,7 @@ use nsh_core::geometry::Axis;
 use nsh_core::prelude::*;
 
 use crate::cn::cn;
+use crate::ui::foundation::style::sx;
 
 const ROOT: &str = "relative flex flex-col gap-3";
 const VIEWPORT: &str = "w-full overflow-hidden";
@@ -11,20 +12,43 @@ const CONTENT_HORIZONTAL: &str = "flex w-full -ml-4";
 const CONTENT_VERTICAL: &str = "flex w-full -mt-4 flex-col";
 const ITEM_HORIZONTAL: &str = "min-w-0 shrink-0 grow-0 basis-full pl-4";
 const ITEM_VERTICAL: &str = "min-w-0 shrink-0 grow-0 basis-full pt-4";
-const CONTROL: &str = "flex h-8 min-w-8 cursor-pointer items-center justify-center rounded-none \
-    border border-border bg-card px-2 font-mono text-[13px] font-bold \
-    text-foreground hover:border-foreground hover:bg-secondary hover:text-foreground \
-    active:bg-secondary active:text-foreground \
-    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring \
-    disabled:pointer-events-none disabled:bg-muted disabled:text-muted-foreground \
-    disabled:border-border";
+const CONTROL: &str = sx![
+    "flex h-8 min-w-8 cursor-pointer items-center justify-center",
+    square,
+    "border",
+    line,
+    card_bg,
+    "px-2",
+    mono,
+    body,
+    "font-bold",
+    ink,
+    hover_surface,
+    "active:bg-secondary active:text-foreground",
+    focus_ring,
+    disabled_none,
+    disabled_bg,
+    disabled_ink,
+    disabled_line,
+];
 const PAGINATION: &str = "flex flex-row items-center justify-center gap-1";
-const PAGINATION_ITEM: &str = "flex h-6 w-6 cursor-pointer items-center justify-center \
-    rounded-none border border-border bg-card font-mono text-[11px] font-bold \
-    text-foreground hover:border-foreground hover:bg-secondary hover:text-foreground \
-    active:bg-secondary active:text-foreground selected:border-primary \
-    selected:bg-primary selected:text-primary-foreground disabled:pointer-events-none \
-    disabled:bg-muted disabled:text-muted-foreground disabled:border-border";
+const PAGINATION_ITEM: &str = sx![
+    "flex h-6 w-6 cursor-pointer items-center justify-center",
+    square,
+    "border",
+    line,
+    card_bg,
+    mono,
+    meta,
+    "font-bold",
+    ink,
+    hover_surface,
+    "active:bg-secondary active:text-foreground selected:border-primary selected:bg-primary selected:text-primary-foreground",
+    disabled_none,
+    disabled_bg,
+    disabled_ink,
+    disabled_line,
+];
 
 /// Direction of a `Carousel`.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, PropEnum)]

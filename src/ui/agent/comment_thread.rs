@@ -3,33 +3,57 @@
 use nsh_core::prelude::*;
 
 use crate::cn::cn;
+use crate::ui::foundation::style::sx;
 
-const ROOT: &str = "flex w-full min-w-0 flex-col gap-2 border-l-2 py-1 pl-3 \
-    font-mono text-foreground";
-const PENDING_EDGE: &str = "border-l-primary";
+const ROOT: &str = sx![
+    "flex w-full min-w-0 flex-col gap-2 border-l-2 py-1 pl-3",
+    mono,
+    ink
+];
+const PENDING_EDGE: &str = sx![left_signal];
 const RESOLVED_EDGE: &str = "border-l-border";
 const ANCHOR_ROW: &str = "flex min-w-0 flex-row flex-wrap items-center gap-2";
-const ANCHOR: &str = "font-mono text-[11px] font-bold text-foreground";
-const EXCERPT: &str = "min-w-0 flex-1 truncate font-mono text-[11px] text-muted-foreground";
+const ANCHOR: &str = sx![mono, meta, "font-bold", ink];
+const EXCERPT: &str = sx!["min-w-0 flex-1 truncate", mono, meta, muted_ink];
 const COMMENT: &str = "flex min-w-0 flex-col gap-1";
 const COMMENT_HEADER: &str = "flex min-w-0 flex-row flex-wrap items-center gap-2";
-const AUTHOR: &str = "font-mono text-[13px] font-bold text-foreground";
-const TIME: &str = "font-mono text-[11px] tabular-nums text-muted-foreground";
-const PENDING: &str = "font-mono text-[11px] font-bold text-accent-foreground";
-const RESOLVED: &str = "font-mono text-[11px] font-bold text-muted-foreground";
-const DRIFT: &str = "font-mono text-[11px] text-accent-foreground";
-const BODY: &str = "font-mono text-[13px] leading-relaxed text-foreground";
+const AUTHOR: &str = sx![mono, body, "font-bold", ink];
+const TIME: &str = sx![mono, meta, "tabular-nums", muted_ink];
+const PENDING: &str = sx![mono, meta, "font-bold", signal_ink];
+const RESOLVED: &str = sx![mono, meta, "font-bold", muted_ink];
+const DRIFT: &str = sx![mono, meta, signal_ink];
+const BODY: &str = sx![mono, body, "leading-relaxed", ink];
 const ACTIONS: &str = "flex flex-row flex-wrap items-center gap-2";
-const ACTION: &str = "inline-flex h-6 shrink-0 cursor-pointer flex-row items-center gap-1 \
-    border-0 bg-transparent px-1 font-mono text-[11px] font-bold text-muted-foreground \
-    hover:bg-secondary hover:text-foreground focus-visible:outline-none \
-    focus-visible:ring-2 focus-visible:ring-ring";
-const INPUT_ROW: &str = "flex min-w-0 flex-row items-center gap-2 border-b border-border py-1";
-const PLUS: &str = "shrink-0 font-mono text-[13px] font-bold text-muted-foreground";
-const INPUT: &str = "h-8 min-w-0 flex-1 border-0 bg-transparent px-1 font-mono text-[13px] \
-    text-foreground outline-none placeholder:text-muted-foreground \
-    focus-visible:ring-2 focus-visible:ring-ring";
-const READONLY: &str = "font-mono text-[11px] text-muted-foreground";
+const ACTION: &str = sx![
+    "inline-flex h-6 shrink-0 cursor-pointer flex-row items-center gap-1 border-0",
+    clear_bg,
+    "px-1",
+    mono,
+    meta,
+    "font-bold",
+    muted_ink,
+    hover_well,
+    focus_ring,
+];
+const INPUT_ROW: &str = sx![
+    "flex min-w-0 flex-row items-center gap-2 border-b",
+    line,
+    "py-1"
+];
+const PLUS: &str = sx!["shrink-0", mono, body, "font-bold", muted_ink];
+const INPUT: &str = sx![
+    "h-8 min-w-0 flex-1 border-0",
+    clear_bg,
+    "px-1",
+    mono,
+    body,
+    ink,
+    "outline-none",
+    placeholder_muted,
+    focus_ring_2,
+    focus_ring_ring,
+];
+const READONLY: &str = sx![mono, meta, muted_ink];
 
 /// One comment anchored to a line or file range.
 #[derive(Debug, Clone, Default, PartialEq, JsObject)]
