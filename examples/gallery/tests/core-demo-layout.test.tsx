@@ -119,6 +119,8 @@ test("TextView typesets math, wraps fenced code and copies it", async () => {
       (value) => value.includes("Inline math:") && !value.includes("$e^{i"),
     ),
   ).toBe(true);
+  expect(texts.some((value) => value.includes("Direct environment:"))).toBe(true);
+  expect(texts.some((value) => value.includes("\\begin{aligned}"))).toBe(false);
   expect(
     texts.some(
       (value) =>
