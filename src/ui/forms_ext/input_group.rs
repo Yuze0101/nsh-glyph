@@ -281,6 +281,7 @@ pub fn InputGroupTextarea(
         .return_key_type(props.return_key_type)
         .submit_behavior(props.submit_behavior)
         .paste_behavior(props.paste_behavior)
+        .paste_max_size(props.paste_max_size)
         .auto_focus(props.auto_focus)
         .select_text_on_focus(props.select_text_on_focus)
         .caret(props.caret)
@@ -300,8 +301,8 @@ pub fn InputGroupTextarea(
                 ));
             }
         })
-        .on_paste(move |text: &SharedString| {
-            cx.emit(super::textarea::TextareaEvent::Paste(text.clone()))
+        .on_paste(move |event: &super::paste::PasteEventPayload| {
+            cx.emit(super::textarea::TextareaEvent::Paste(event.clone()))
         })
         .on_key_press(move |key: &SharedString| {
             cx.emit(super::textarea::TextareaEvent::KeyPress(key.clone()))

@@ -7,6 +7,7 @@ pub mod input_group;
 pub mod input_otp;
 pub mod native_select;
 pub mod number_input;
+pub mod paste;
 pub mod radio;
 pub mod slider;
 pub mod switch;
@@ -45,6 +46,7 @@ pub use native_select::{
 };
 pub use nsh_base::{ColorChannel, ColorFormat, ColorSpace};
 pub use number_input::{NumberInput, NumberInputElement, NumberInputEvent, NumberInputProps};
+pub use paste::PasteEventPayload;
 pub use radio::{
     Radio, RadioElement, RadioEvent, RadioGroup, RadioGroupElement, RadioGroupEvent,
     RadioGroupItem, RadioGroupOrientation, RadioGroupProps, RadioProps,

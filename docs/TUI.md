@@ -52,7 +52,7 @@ by the terminal painter rather than imitated.
 | `PixelIcon` | 24×24 SVG | one-cell Unicode/ASCII glyph from `terminal_icon_glyph`, keeping `accessibilityLabel` |
 | `AsciiRule` / `DitherSurface` / `PixelGrid` / `AsciiFrame` / `Cursor` / status chrome | glyph text | unchanged |
 | `AsciiRule` (`stretch`) | fills measured width | fills measured Cell width; label and gaps reserved |
-| `Textarea` / `Composer` | native multiline input | native terminal multiline input; Return submits in `Composer`, Shift+Return adds a line; `cancelling` disables Stop, `fieldTestID` names the native input, and `trailing`/`footer` slots and the focus ref match desktop |
+| `Textarea` / `Composer` | native multiline input | native terminal multiline input; Return submits in `Composer`, Shift+Return adds a line; `cancelling` disables Stop, `fieldTestID` names the native input, and `trailing`/`footer` slots and the focus ref match desktop; `onPaste` reports terminal text and keeps file/URI fields empty without crashing (a real terminal clipboard stays text-only) |
 | `DiffView` | native diff with `maxHeight` cap and parse fallback | native Cell diff; `maxHeight` caps the Cell viewport, and a malformed patch shows the same ASCII `[ERR] DIFF UNAVAILABLE` fallback plus the `ParseError` event (`onParseError` in TSX) |
 | `CodeText` / `CodeBlock` | selectable monospace text | leading spaces preserved; tabs expanded to ordinary spaces; `language` highlighting uses the shared nsh-base syntax palette on both dialects; `wrap={false}` scrolls horizontally inside the block |
 | `MessageScroller` | native scroll + follow controller | native Cell scroll; same follow state, threshold, jump control and ref |
@@ -68,7 +68,7 @@ by the terminal painter rather than imitated.
 | Component | GUI dialect | Terminal dialect |
 |---|---|---|
 | `RefChip` | `@path#range` chip with × remove | middle-truncated path with `@path#range`, `[!]`/`…` state and Backspace removal |
-| `AttachmentStrip` | thumbnail/file tiles with optimized sizes and × | `[IMG]`/`[TXT]`/`[PDF]` tiles, byte readings, `[!]` rejection reason and × |
+| `AttachmentStrip` | thumbnail/file tiles with optimized sizes and × | `[IMG]`/`[TXT]`/`[PDF]` tiles (thumbnail data URLs fall back to the kind glyph), byte readings, `[!]` rejection reason and × |
 | `QueueList` | action rows with ↑ Take back / × Delete and drag reorder | `>` + `○`/`●` rows, text actions, Alt+↑↓ reorder, same collapse footer |
 | `Checklist` | ASCII boxes, pixel meter, blocked notes | `[x]`/`[~]`/`[ ]`/`[!]`, Braille active frame, character meter |
 | `DecisionCard` | card with tone line, Kbd number hints and option buttons | same card in Cells, text Kbd hints, digit options and text footer hints |

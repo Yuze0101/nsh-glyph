@@ -358,6 +358,29 @@ const composerGhostLog = signal("GHOST / visible");
 const composerWaitingDraft = signal("Keep this draft while the run waits");
 const composerWaitingMode = signal<"waiting" | "normal">("waiting");
 const composerWaitingLog = signal("WAITING / draft kept");
+const pasteDraft = signal("");
+const pasteOrder = signal("");
+const pasteLog = signal("PASTE / idle");
+const pasteSubmitLog = signal("SUBMIT / idle");
+const pasteLimitedDraft = signal("");
+const pasteLimitedLog = signal("LIMITED / idle");
+
+type PasteEventView = {
+  text: string;
+  files: File[];
+  tooLarge: { name: string; type: string; size: number }[];
+  uris: string[];
+};
+
+function pasteSummary(event: PasteEventView) {
+  const files = event.files
+    .map((file) => `${file.name}:${file.type}:${file.size}:${file instanceof File}`)
+    .join(",");
+  const tooLarge = event.tooLarge
+    .map((file) => `${file.name}:${file.type}:${file.size}`)
+    .join(",");
+  return `PASTE / ${event.text} / files:${files} / too:${tooLarge} / uris:${event.uris.join(",")}`;
+}
 const traceShowAll = signal(false);
 const reviewCount = signal(2);
 const reviewTotal = signal(3);
@@ -1298,6 +1321,47 @@ function ComposerDemo() {
             />
             <Mono>{composerGhostLog()}</Mono>
           </View>
+        </View>
+      </MatrixPanel>
+      <MatrixPanel title="Paste intake" note="Text, files, file URLs and oversize files">
+        <View class="w-full max-w-[680px] gap-2">
+          <Composer
+            value={pasteDraft()}
+            placeholder="Paste text or files..."
+            accessibilityLabel="Paste composer"
+            fieldTestID="paste-composer"
+            pasteMaxSize={1_000_000}
+            onPaste={(event) => {
+              pasteOrder.set(`${pasteOrder()}P`);
+              pasteLog.set(pasteSummary(event));
+            }}
+            onChange={(event) => {
+              pasteDraft.set(event.value);
+              pasteOrder.set(`${pasteOrder()}C`);
+            }}
+            onSubmit={(event) => pasteSubmitLog.set(`SUBMIT / ${event.value}`)}
+          />
+          <Mono>{pasteLog()}</Mono>
+          <Mono>{`ORDER / ${pasteOrder()}`}</Mono>
+          <Mono>{pasteSubmitLog()}</Mono>
+        </View>
+        <View class="w-full max-w-[680px] gap-2">
+          <Composer
+            value={pasteLimitedDraft()}
+            placeholder="Paste a small file..."
+            accessibilityLabel="Limited paste composer"
+            fieldTestID="paste-limited"
+            pasteMaxSize={100}
+            onPaste={(event) => {
+              pasteLimitedLog.set(
+                `LIMITED / files:${event.files.length} / too:${event.tooLarge
+                  .map((file) => `${file.name}:${file.type}:${file.size}`)
+                  .join(",")}`,
+              );
+            }}
+            onChange={(event) => pasteLimitedDraft.set(event.value)}
+          />
+          <Mono>{pasteLimitedLog()}</Mono>
         </View>
       </MatrixPanel>
       <MatrixPanel

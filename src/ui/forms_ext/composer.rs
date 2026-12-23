@@ -5,6 +5,7 @@ use nsh_core::keymap::When;
 use nsh_core::prelude::*;
 
 use super::super::button::{ButtonSize, ButtonVariant, button};
+use super::paste::PasteEventPayload;
 use super::textarea::{Textarea, TextareaApi, textarea};
 use crate::cn::cn;
 use crate::ui::foundation::dialect::Dialect;
@@ -132,6 +133,15 @@ pub struct ComposerProps {
     /// Enables Up/Down history navigation.
     #[prop(default)]
     pub history_search: Prop<bool>,
+    /// Whether a paste inserts its text (`insert`, default) or only reports
+    /// it (`report`); files and images are never inserted as text.
+    #[prop(default)]
+    pub paste_behavior: Prop<PasteBehavior>,
+    /// The largest pasted file read, in bytes; larger files reach `onPaste`
+    /// in `tooLarge` with only their name, MIME type and size. Default: every
+    /// file is read.
+    #[prop(default = u64::MAX)]
+    pub paste_max_size: Prop<u64>,
 }
 
 /// Events emitted by [`Composer`].
@@ -157,6 +167,11 @@ pub enum ComposerEvent {
     /// The user pressed the background key in shell mode.
     #[args(value)]
     Background(SharedString),
+    /// The user pasted into the field: text, images/files as `File`s, local
+    /// `file:` URLs, or files too large for `pasteMaxSize`. Reported before
+    /// the `onChange` of inserted text; images and files are never inserted.
+    #[args(event)]
+    Paste(PasteEventPayload),
 }
 
 /// The methods of a [`Composer`]'s ref.
@@ -534,6 +549,8 @@ pub fn Composer(props: ComposerProps, cx: Scope<ComposerEvent>) -> impl IntoElem
                         .disabled(props.disabled)
                         .invalid(is_invalid)
                         .auto_correct(false)
+                        .paste_behavior(props.paste_behavior)
+                        .paste_max_size(props.paste_max_size)
                         .submit_behavior(SubmitBehavior::Submit)
                         .return_key_type(ReturnKeyType::Send)
                         .accessibility_label(props.accessibility_label)
@@ -581,6 +598,11 @@ pub fn Composer(props: ComposerProps, cx: Scope<ComposerEvent>) -> impl IntoElem
                             }
                             if untracked(can_submit) && !value.trim().is_empty() {
                                 cx.emit(ComposerEvent::Submit(value.clone()));
+                            }
+                        })
+                        .on_paste(move |event: &PasteEventPayload| {
+                            if !untracked(|| props.disabled.get()) {
+                                cx.emit(ComposerEvent::Paste(event.clone()));
                             }
                         })
                         .on_key_press(move |key: &SharedString| {

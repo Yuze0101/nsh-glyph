@@ -22,6 +22,7 @@ const THUMB: &str = "flex size-10 shrink-0 items-center justify-center bg-backgr
     font-mono text-[11px] font-bold text-secondary-foreground";
 const THUMB_TERMINAL: &str = "flex h-8 w-20 shrink-0 items-center justify-center \
     bg-background font-mono text-[11px] font-bold text-secondary-foreground";
+const THUMB_IMAGE: &str = "h-full w-full object-cover";
 const CONTENT: &str = "flex min-w-0 flex-1 flex-col gap-0.5";
 const NAME: &str = "min-w-0 truncate font-mono text-[13px] font-bold text-foreground";
 const META: &str = "truncate font-mono text-[11px] tabular-nums text-muted-foreground";
@@ -108,6 +109,10 @@ pub struct AttachmentItem {
     /// Why an item was rejected or cannot be sent.
     #[prop(skip_none)]
     pub reason: Option<SharedString>,
+    /// A pixel URL or data URL for the image thumbnail; the terminal keeps
+    /// the kind glyph.
+    #[prop(skip_none)]
+    pub thumbnail: Option<SharedString>,
 }
 
 impl AttachmentItem {
@@ -126,6 +131,7 @@ impl AttachmentItem {
             optimized_bytes: None,
             state: AttachmentItemState::Ready,
             reason: None,
+            thumbnail: None,
         }
     }
 
@@ -315,6 +321,15 @@ pub fn AttachmentStrip(
                     let kind_glyph = item.kind.glyph();
                     let name = item.name.clone();
                     let meta = size_line(&item);
+                    let thumb_content = if terminal {
+                        text(kind_glyph).into_element()
+                    } else if let Some(src) = item.thumbnail.clone() {
+                        image(src)
+                            .app_class(Some(SharedString::from(THUMB_IMAGE)))
+                            .into_element()
+                    } else {
+                        text(kind_glyph).into_element()
+                    };
                     let thumb = view()
                         .accessibility_elements_hidden(true)
                         .app_class(Some(SharedString::from(if terminal {
@@ -322,7 +337,7 @@ pub fn AttachmentStrip(
                         } else {
                             THUMB
                         })))
-                        .child(text(kind_glyph));
+                        .child(thumb_content);
                     row = row.child(thumb).child(
                         view()
                             .app_class(Some(SharedString::from(CONTENT)))
@@ -515,6 +530,7 @@ mod tests {
             ITEM_OFF,
             THUMB,
             THUMB_TERMINAL,
+            THUMB_IMAGE,
             CONTENT,
             NAME,
             META,
