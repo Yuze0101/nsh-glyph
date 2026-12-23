@@ -102,7 +102,7 @@ The Rust components with no standalone catalog page are listed under
 | `Slider` | Page | Native-adjustable range with optional `marks`/`stepLabels`, current-value bubble (`valueLabel`/`showValue`), tick marks and labels. |
 | `Switch` | Page | Binary setting with a 3×7 dot-matrix track and 3×3 pixel thumb stepping through two detents. |
 | `Textarea` | Page | Native multiline field surface with submit behavior, selection, `onPaste` stating the full `PasteEvent` (`text`, `File`s, `tooLarge`, local `file:` URLs) plus `pasteMaxSize`/`pasteBehavior`, key events, tab-safe rendering and focus ref. |
-| `Composer` | Page | Prompt composition with an ASCII prompt, native multiline input, Send/Stop, `onPaste` full paste payload with `pasteMaxSize`/`pasteBehavior`, hint/error, `cancelling`, `fieldTestID`, focus ref, `header`/`queue`/`toolbar` slots, `mode`, ghost suggestion, history and disabled reason. |
+| `Composer` | Page | Prompt composition with an ASCII prompt, native multiline input, Send/Stop, `onPaste` full paste payload with `pasteMaxSize`/`pasteBehavior`, `allowEmptySubmit` (submit with an empty field for attachment-only prompts), hint/error, `cancelling`, `fieldTestID`, focus ref, `header`/`queue`/`toolbar` slots, `mode`, ghost suggestion, history and disabled reason. |
 | `NumberInput` | Page | Numeric field with ASCII step controls and clamped values. |
 | `DatePicker` | Page | Calendar picker for dates, ranges and optional time. |
 | `TimeField` | Page | Segment-based time editing with 12/24-hour cycles. |
