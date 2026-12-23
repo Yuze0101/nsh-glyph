@@ -2,6 +2,7 @@
 
 use nsh_core::prelude::*;
 
+use super::paste::PasteEventPayload;
 use crate::cn::cn;
 use crate::ui::foundation::motion::Refusal;
 use crate::ui::input::InputAutoFill;
@@ -58,6 +59,11 @@ pub struct TextareaProps {
     /// Whether a paste inserts its text or only reports it.
     #[prop(default)]
     pub paste_behavior: Prop<PasteBehavior>,
+    /// The largest pasted file read, in bytes; larger files reach `onPaste`
+    /// in `tooLarge` with only their name, MIME type and size. Default: every
+    /// file is read.
+    #[prop(default = u64::MAX)]
+    pub paste_max_size: Prop<u64>,
     /// Focuses the field when it appears.
     #[prop(default)]
     pub auto_focus: Prop<bool>,
@@ -85,9 +91,9 @@ pub enum TextareaEvent {
     /// The selection or caret moved, in UTF-16 code units.
     #[args(start, end)]
     SelectionChange(u32, u32),
-    /// Text was pasted.
-    #[args(text)]
-    Paste(SharedString),
+    /// Text, files and local `file:` URLs pasted into the field.
+    #[args(event)]
+    Paste(PasteEventPayload),
     /// A key was pressed.
     #[args(key)]
     KeyPress(SharedString),
@@ -150,6 +156,7 @@ pub fn Textarea(props: TextareaProps, cx: Scope<TextareaEvent>) -> impl IntoElem
         .return_key_type(props.return_key_type)
         .submit_behavior(props.submit_behavior)
         .paste_behavior(props.paste_behavior)
+        .paste_max_size(props.paste_max_size)
         .auto_focus(props.auto_focus)
         .select_text_on_focus(props.select_text_on_focus)
         .caret(move || props.caret.get() && !props.disabled.get())
@@ -192,9 +199,11 @@ pub fn Textarea(props: TextareaProps, cx: Scope<TextareaEvent>) -> impl IntoElem
                 selection.end,
             ));
         })
-        .on_paste(move |event: &PasteEvent| {
-            if !props.disabled.get_untracked() {
-                cx.emit(TextareaEvent::Paste(SharedString::from(event.text.clone())));
+        .__forward_paste(cx, move |event: &nsh_core::PasteEvent| {
+            if props.disabled.get_untracked() {
+                None
+            } else {
+                Some(TextareaEvent::Paste(PasteEventPayload::from_native(event)))
             }
         })
         .on_key_press(move |key: &str| {

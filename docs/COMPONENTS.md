@@ -101,8 +101,8 @@ The Rust components with no standalone catalog page are listed under
 | `RadioGroup` | Page | One choice from a visible, keyboard-native group, with `Radio` and `RadioGroupItem`. |
 | `Slider` | Page | Native-adjustable range with optional `marks`/`stepLabels`, current-value bubble (`valueLabel`/`showValue`), tick marks and labels. |
 | `Switch` | Page | Binary setting with a 3×7 dot-matrix track and 3×3 pixel thumb stepping through two detents. |
-| `Textarea` | Page | Native multiline field surface with submit behavior, selection, paste, key events, tab-safe rendering and focus ref. |
-| `Composer` | Page | Prompt composition with an ASCII prompt, native multiline input, Send/Stop, hint/error, `cancelling`, `fieldTestID`, focus ref, `header`/`queue`/`toolbar` slots, `mode`, ghost suggestion, history and disabled reason. |
+| `Textarea` | Page | Native multiline field surface with submit behavior, selection, `onPaste` stating the full `PasteEvent` (`text`, `File`s, `tooLarge`, local `file:` URLs) plus `pasteMaxSize`/`pasteBehavior`, key events, tab-safe rendering and focus ref. |
+| `Composer` | Page | Prompt composition with an ASCII prompt, native multiline input, Send/Stop, `onPaste` full paste payload with `pasteMaxSize`/`pasteBehavior`, hint/error, `cancelling`, `fieldTestID`, focus ref, `header`/`queue`/`toolbar` slots, `mode`, ghost suggestion, history and disabled reason. |
 | `NumberInput` | Page | Numeric field with ASCII step controls and clamped values. |
 | `DatePicker` | Page | Calendar picker for dates, ranges and optional time. |
 | `TimeField` | Page | Segment-based time editing with 12/24-hour cycles. |
@@ -179,7 +179,7 @@ The Rust components with no standalone catalog page are listed under
 | `ToolCall` | Page | Tool call card with status, live duration, background mark, re-run, command, changed files and a bounded lazy output viewer. |
 | `ToolCallHeader`, `ToolCallCommand`, `ToolCallChanges`, `ToolCallFile`, `ToolCallOutput` | Parts of `ToolCall` | Tool name/status/duration/exit header, selectable command, bounded changed-file list and row, and bounded output preview with expansion, lazy-load progress and open-file action. |
 | `RefChip` | Page | Removable `@` reference with path, range, preview loading/failure, plain-text write-back and Backspace removal. |
-| `AttachmentStrip` | Page | Staged attachments with size budget, optimization toggle, rejection reasons, adding/empty states and removal. |
+| `AttachmentStrip` | Page | Staged attachments with size budget, optimization toggle, rejection reasons, adding/empty states, removal and optional pixel image `thumbnail` (pixel dialects; terminal keeps the kind glyph). |
 | `QueueList` | Page | Queued follow-ups with take-back, delete, drag/Alt+Arrow reorder, collapse, editing state, numbered inserted corrections, withdraw event and reduced-motion fade. |
 | `Checklist` | Page | Data-decoupled tasks with ASCII `[x]`/`[~]`/`[ ]`/`[!]` marks, progress meter, notes, folding and blocked rows. |
 | `DecisionCard` | Page | Approval card with risk tone, preview, default-safe options, number/Enter/Esc keys, note, submitting/decided/expired states. |

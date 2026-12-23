@@ -201,6 +201,33 @@ test(
 );
 
 test(
+  "terminal: composer reports pasted text and keeps file paste degraded cleanly",
+  async () => {
+    const app = await openGallery();
+    if (!app) return;
+    await openComponent(app, "Composer", "Prompt composer");
+    await app.paste("id:paste-composer", {
+      text: "terminal ",
+      files: ["examples/gallery/icon.png"],
+      uris: ["file:///tmp/shot.png"],
+    });
+    await app.waitFor("ORDER / PC");
+    expect(app.value("id:paste-composer")).toContain("terminal ");
+    expect(
+      app
+        .texts()
+        .some((value) => value.includes("PASTE / terminal  / files: / too: / uris:")),
+    ).toBe(true);
+
+    await openComponent(app, "Attachment Strip", "Staged attachments");
+    const attachmentRows = (await screen(app)).rows.join("\n");
+    expect(attachmentRows).toContain("screenshot.png");
+    expect(attachmentRows).toContain("[IMG]");
+  },
+  120000,
+);
+
+test(
   "terminal: discrete slider shows step labels and the current value readout",
   async () => {
     const app = await openGallery();

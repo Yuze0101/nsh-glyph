@@ -932,6 +932,12 @@ import { Button, Composer } from "nsh-glyph";
     </Text>
   }
   onChange={(event) => draft.set(event.value)}
+  onPaste={(event) => {
+    for (const file of event.files) attachFile(file);
+    for (const uri of event.uris) attachFileUri(uri);
+    for (const file of event.tooLarge) showTooLarge(file);
+  }}
+  pasteMaxSize={20 * 1024 * 1024}
   onSubmit={(event) => send(event.value)}
   onStop={stop}
 />
@@ -1006,7 +1012,7 @@ import { Button, Composer } from "nsh-glyph";
   AttachmentStrip: `import { AttachmentStrip } from "nsh-glyph";
 
 <AttachmentStrip
-  items={files()}
+  items={[{ id: "a1", name: "screenshot.png", kind: "image", sizeBytes: 5400000, thumbnail: "data:image/png;base64,..." }]}
   adding={uploading()}
   maxCount={8}
   maxBytes={20 * 1024 * 1024}

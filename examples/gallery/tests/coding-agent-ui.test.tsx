@@ -88,6 +88,47 @@ test("composer exposes fieldTestID and a cancelling state that keeps editing but
   expect(app.accessibility("role:button[Stop]")).toBeNull();
 }, 60000);
 
+test("composer reports pasted text, files, file URLs and oversize files before onChange", async () => {
+  const app = await open("../App.tsx", { platform: "macos" });
+  await app.setViewport(1440, 1000);
+  await openComponent(app, "composer", "Prompt composer");
+
+  await app.paste("id:paste-composer", {
+    text: "hello ",
+    files: ["examples/gallery/icon.png"],
+    uris: ["file:///tmp/shot.png"],
+  });
+  await app.waitFor("ORDER / PC");
+  expect(
+    app
+      .texts()
+      .some(
+        (value) =>
+          value.includes("PASTE / hello") &&
+          value.includes("files:icon.png:image/png:37555:true"),
+      ),
+  ).toBe(true);
+  expect(
+    app.texts().some((value) => value.includes("uris:file:///tmp/shot.png")),
+  ).toBe(true);
+  expect(app.value("id:paste-composer")).toContain("hello ");
+  await app.keyboard.press("enter");
+  await app.waitFor("SUBMIT / hello ");
+
+  await app.clear("id:paste-composer");
+  await app.paste("id:paste-composer", { files: ["examples/gallery/icon.png"] });
+  expect(app.value("id:paste-composer")).toBe("");
+  await app.paste("id:paste-composer", { uris: ["file:///tmp/shot.png"] });
+  expect(app.value("id:paste-composer")).toBe("");
+
+  await app.paste("id:paste-limited", {
+    text: "big ",
+    files: ["examples/gallery/icon.png"],
+  });
+  await app.waitFor("LIMITED / files:0 / too:icon.png:image/png:37555");
+  expect(app.value("id:paste-limited")).toBe("big ");
+}, 60000);
+
 test("diff view bounds its viewport and reports malformed patches", async () => {
   const app = await open("../App.tsx", { platform: "macos" });
   await app.setViewport(1440, 900);

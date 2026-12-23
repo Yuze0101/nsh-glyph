@@ -119,6 +119,8 @@ const attachmentItems = signal<AttachmentItem[]>([
     sizeBytes: 5_400_000,
     optimizedBytes: 3_900_000,
     state: "optimized" as const,
+    thumbnail:
+      "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=",
   },
   { id: "a2", name: "notes.md", kind: "text" as const, sizeBytes: 18_400, state: "ready" as const },
   {

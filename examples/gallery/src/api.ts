@@ -1909,6 +1909,12 @@ export const apiByComponent: Record<string, ApiProp[]> = {
       "event": false
     },
     {
+      "name": "pasteMaxSize",
+      "type": "number",
+      "doc": "The largest pasted file read, in bytes; larger files reach `onPaste` in `tooLarge` with only their name, MIME type and size. Default: every file is read.",
+      "event": false
+    },
+    {
       "name": "autoFocus",
       "type": "boolean",
       "doc": "Focuses the field when it appears.",
@@ -1958,8 +1964,8 @@ export const apiByComponent: Record<string, ApiProp[]> = {
     },
     {
       "name": "onPaste",
-      "type": "(event: { text: string }) => void",
-      "doc": "Text was pasted.",
+      "type": "(event: PasteEvent) => void",
+      "doc": "Text, files and local `file:` URLs pasted into the field.",
       "event": true
     },
     {
@@ -2133,6 +2139,18 @@ export const apiByComponent: Record<string, ApiProp[]> = {
       "event": false
     },
     {
+      "name": "pasteBehavior",
+      "type": "PasteBehavior",
+      "doc": "Whether a paste inserts its text (`insert`, default) or only reports it (`report`); files and images are never inserted as text.",
+      "event": false
+    },
+    {
+      "name": "pasteMaxSize",
+      "type": "number",
+      "doc": "The largest pasted file read, in bytes; larger files reach `onPaste` in `tooLarge` with only their name, MIME type and size. Default: every file is read.",
+      "event": false
+    },
+    {
       "name": "onChange",
       "type": "(event: { value: string }) => void",
       "doc": "The text changed.",
@@ -2172,6 +2190,12 @@ export const apiByComponent: Record<string, ApiProp[]> = {
       "name": "onBackground",
       "type": "(event: { value: string }) => void",
       "doc": "The user pressed the background key in shell mode.",
+      "event": true
+    },
+    {
+      "name": "onPaste",
+      "type": "(event: PasteEvent) => void",
+      "doc": "The user pasted into the field: text, images/files as `File`s, local `file:` URLs, or files too large for `pasteMaxSize`. Reported before the `onChange` of inserted text; images and files are never inserted.",
       "event": true
     }
   ],
