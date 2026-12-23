@@ -1,4 +1,4 @@
-import { expect, open, test, type App } from "nsh/test";
+import { expect, open, test, type App, type LayoutTreeNode } from "nsh/test";
 
 async function openComponent(app: App, query: string, title: string) {
   if (query === "Progress") {
@@ -108,6 +108,63 @@ test("highlighted CodeBlock keeps a fixed narrow width when wrapping is off", as
   expect(app.texts().some((value) => value.includes("main"))).toBe(true);
   expect(app.texts().some((value) => value.includes("deliberately long"))).toBe(true);
 }, 60000);
+
+test("TextView tableLayout fit wraps long Chinese and inline code inside a narrow chat column", async () => {
+  const app = await open("../App.tsx");
+  await app.setViewport(1440, 1000);
+  await openComponent(app, "text view", "Document / text view");
+  const box = app.layout("id:text-view-table-box");
+  expect(box).not.toBeNull();
+  if (!box) return;
+
+  const inside = (text: string) => {
+    const cell = app.layout(`text:${text}`);
+    expect(cell).not.toBeNull();
+    if (!cell) return;
+    expect(cell.x).toBeGreaterThanOrEqual(box.x - 0.5);
+    expect(cell.x + cell.width).toBeLessThanOrEqual(box.x + box.width + 0.5);
+  };
+  const findNode = (nodes: LayoutTreeNode[], testID: string): LayoutTreeNode | null => {
+    for (const node of nodes) {
+      if (node.testID === testID) return node;
+      const found = findNode(node.children, testID);
+      if (found) return found;
+    }
+    return null;
+  };
+  const findScroll = (node: LayoutTreeNode): LayoutTreeNode | null => {
+    if (node.type === "scroll") return node;
+    for (const child of node.children) {
+      const found = findScroll(child);
+      if (found) return found;
+    }
+    return null;
+  };
+  const scrollWidth = () => {
+    const root = findNode(app.layoutTree(), "text-view-table");
+    expect(root).not.toBeNull();
+    if (!root) return 0;
+    const scroll = findScroll(root);
+    expect(scroll).not.toBeNull();
+    return scroll?.children[0]?.frame.width ?? 0;
+  };
+
+  expect(scrollWidth()).toBeLessThanOrEqual(box.width + 0.5);
+  inside("系统提示词与启动上下文注入策略，包含 provider 配置、工具说明和会话初始化");
+  inside("负责组装系统提示词，在会话启动时注入，同时兼容多种 provider 配置与历史窗口裁剪");
+  expect(app.texts()).toContain(
+    "crates/core/src/prompt.rs::system_prompt / interactive_system_prompt",
+  );
+
+  await app.press("Append table row");
+  await app.waitFor(
+    "流式追加的会话恢复策略，包含错误重试与退避",
+    { timeout: 5000 },
+  );
+  expect(scrollWidth()).toBeLessThanOrEqual(box.width + 0.5);
+  inside("流式追加的会话恢复策略，包含错误重试与退避");
+  inside("在流式输出过程中增量追加行，同时保持窄聊天列内的三列完整可见与自动换行");
+});
 
 test("TextView typesets math, wraps fenced code and copies it", async () => {
   const app = await open("../App.tsx");

@@ -2,24 +2,142 @@
 
 use std::borrow::Cow;
 
+use nsh_base::text_view::TextViewRange;
 #[cfg(test)]
 use nsh_core::element::Registry;
-use nsh_core::element::{Component, Element, IntoElement, Prop, Scope, SharedString};
+use nsh_core::prelude::*;
 
+use crate::ui::foundation::dialect::Dialect;
+
+pub use native::TextView;
 pub use nsh_base::text_view::{
     Alert as TextViewAlert, Block, CodeBlock, CodeHighlighter, ColumnAlign, CustomNode, Document,
     Footnote, Image, ImageLength, Inline, ListItem, MarkdownExtension, MarkdownOptions,
     MarkdownPlugin, MarkdownPlugins, MarkdownStream, PartStyle, Table as TextViewTable,
-    TableCell as TextViewTableCell, TextSelectionFormat, TextSelectionOptions, TextView,
-    TextViewApi, TextViewClasses, TextViewCodeAction, TextViewCodeActionEvent,
-    TextViewContextMenuSelectEvent, TextViewElement, TextViewEvent, TextViewImageContext,
-    TextViewImageLink, TextViewLinkPressEvent, TextViewLinks, TextViewMath, TextViewMenuItem,
-    TextViewPart, TextViewParts, TextViewProps, TextViewSelectionEvent, TextViewStyles,
-    TextViewTaskPressEvent,
+    TableCell as TextViewTableCell, TextSelectionFormat, TextSelectionOptions, TextViewApi,
+    TextViewClasses, TextViewCodeAction, TextViewCodeActionEvent, TextViewContextMenuSelectEvent,
+    TextViewElement, TextViewEvent, TextViewImageContext, TextViewImageLink,
+    TextViewLinkPressEvent, TextViewLinks, TextViewMath, TextViewMenuItem, TextViewPart,
+    TextViewParts, TextViewSelectionEvent, TextViewStyles, TextViewTaskPressEvent,
 };
 
 const ROOT: &str = "w-full min-w-0 rounded-none bg-transparent p-0 \
     font-mono text-sm text-foreground";
+
+const FIT_TABLE_GRID: &str = "min-w-0 grid-cols-none auto-cols-fr";
+const FIT_TABLE_CELL: &str = "min-w-0";
+const FIT_TABLE_HEADER_CELL: &str = "bg-muted";
+
+/// How a [`TextView`] lays out a table wider than the view.
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, PropEnum)]
+#[non_exhaustive]
+pub enum TextViewTableLayout {
+    /// Keep nsh/base's column floors and scroll horizontally past them.
+    #[default]
+    Scroll,
+    /// Share the view's width between each table's columns and wrap their
+    /// cells; headers keep their background on the cells. On the desktop
+    /// this also disables the row-chunk streaming cache for tables only
+    /// (text, code, lists, math and caret streaming stay incremental).
+    Fit,
+}
+
+fn default_context_menu() -> Vec<TextViewMenuItem> {
+    vec![
+        TextViewMenuItem::new(TextViewMenuItem::OPEN_LINK),
+        TextViewMenuItem::new(TextViewMenuItem::COPY_LINK),
+    ]
+}
+
+/// The props of [`TextView`].
+#[derive(Debug, Clone, Copy, PartialEq, Props)]
+pub struct TextViewProps {
+    /// The document as Markdown. A reply streamed by an AI model can be
+    /// passed as it grows (with `options={{ streaming: true }}`).
+    pub markdown: Prop<Option<SharedString>>,
+    /// The document as HTML, when `markdown` is not given.
+    pub html: Prop<Option<SharedString>>,
+    /// The document as blocks, when neither `markdown` nor `html` is given.
+    pub document: Prop<Option<Document>>,
+    /// The Markdown syntax read beyond CommonMark and GitHub's.
+    #[prop(default)]
+    pub options: Prop<MarkdownOptions>,
+    /// Syntax of the app's that becomes custom nodes, shown by `renderCustom`.
+    #[prop(default)]
+    pub extensions: Prop<Vec<MarkdownExtension>>,
+    /// Tailwind classes by part, after the part's own styles.
+    #[prop(default)]
+    pub classes: Prop<TextViewClasses>,
+    /// Inline styles by part, over their classes.
+    #[prop(default)]
+    pub styles: Prop<TextViewStyles>,
+    /// Its texts can be selected and copied.
+    #[prop(default)]
+    pub selectable: Prop<bool>,
+    /// Ranges of its plain text to show as search matches.
+    #[prop(default)]
+    pub search_matches: Prop<Vec<TextViewRange>>,
+    /// The search match the find is on.
+    pub current_search_match: Prop<Option<u32>>,
+    /// What a press on a link does: `"report"` reports it and opens nothing;
+    /// `"open"` also opens an external link through the platform's safe
+    /// opener; anchors in the document are only reported.
+    #[prop(default)]
+    pub links: Prop<TextViewLinks>,
+    /// The items of the desktop right-click menu, in order.
+    #[prop(default = default_context_menu())]
+    pub context_menu: Prop<Vec<TextViewMenuItem>>,
+    /// Whether code blocks show the scroll indicator of their horizontal
+    /// scroll view (default true).
+    #[prop(default = true)]
+    pub code_block_scrollbar: Prop<bool>,
+    /// Whether code blocks name their language where the view shows it.
+    #[prop(default = true)]
+    pub code_block_language_label: Prop<bool>,
+    /// Whether tables show the scroll indicator of their horizontal scroll
+    /// view (default true).
+    #[prop(default = true)]
+    pub table_scrollbar: Prop<bool>,
+    /// Shown inline at the end of the last block (a streaming reply's caret).
+    pub streaming_caret: Prop<Option<Slot>>,
+    /// Shows a custom node.
+    pub render_custom: Prop<Option<Renderer<CustomNode>>>,
+    /// Shows a code block in place of the default.
+    pub render_code_block: Prop<Option<Renderer<CodeBlock>>>,
+    /// The icon of a code block action.
+    pub render_code_block_action: Prop<Option<Renderer<TextViewCodeAction>>>,
+    /// The buttons over each code block's top right corner; `{ id: "copy" }`
+    /// is built in.
+    #[prop(default)]
+    pub code_block_actions: Prop<Vec<TextViewCodeAction>>,
+    /// Content of the app's above each table (a copy or export button).
+    pub render_table_actions: Prop<Option<Renderer<TextViewTable>>>,
+    /// Shows a formula (`$…$` in text, `$$…$$` blocks).
+    pub render_math: Prop<Option<Renderer<TextViewMath>>>,
+    /// Shows an image in place of the default.
+    pub render_image: Prop<Option<Renderer<InContext<Image, TextViewImageContext>>>>,
+    /// How tables wider than the view lay out: `"scroll"` (the default
+    /// nsh/base floors) or `"fit"` (responsive columns that wrap cells,
+    /// keeping headers readable in narrow chat columns).
+    #[prop(default)]
+    pub table_layout: Prop<TextViewTableLayout>,
+}
+
+fn append_class(slot: &mut Option<SharedString>, extra: &str) {
+    let combined = match slot.as_deref() {
+        Some(existing) if !existing.is_empty() => format!("{existing} {extra}"),
+        _ => extra.to_owned(),
+    };
+    *slot = Some(SharedString::from(combined));
+}
+
+fn prepend_class(slot: &mut Option<SharedString>, extra: &str) {
+    let combined = match slot.as_deref() {
+        Some(existing) if !existing.is_empty() => format!("{extra} {existing}"),
+        _ => extra.to_owned(),
+    };
+    *slot = Some(SharedString::from(combined));
+}
 
 /// A Markdown or HTML text view on a flat, borderless surface by default.
 pub fn text_view() -> TextViewElement {
@@ -30,7 +148,7 @@ pub(crate) mod native {
     use super::*;
 
     #[derive(Debug, Default, Clone, Copy)]
-    pub(crate) struct TextView;
+    pub struct TextView;
 
     impl Component for TextView {
         type Props = TextViewProps;
@@ -39,9 +157,37 @@ pub(crate) mod native {
         const DOC: &'static str = "A square terminal Markdown and HTML text view with the parsing, \
              selection, links and accessibility behavior of nsh/base.";
 
-        fn view(mut props: Self::Props, cx: Scope<Self::Event>) -> impl IntoElement {
+        fn view(props: Self::Props, cx: Scope<Self::Event>) -> impl IntoElement {
             let markdown = props.markdown;
-            props.markdown = Prop::bind(move || {
+            let classes = props.classes;
+            let table_actions = props.render_table_actions;
+            let table_layout = props.table_layout;
+            let mut base_props = nsh_base::TextViewProps {
+                markdown: props.markdown,
+                html: props.html,
+                document: props.document,
+                options: props.options,
+                extensions: props.extensions,
+                classes: props.classes,
+                styles: props.styles,
+                selectable: props.selectable,
+                search_matches: props.search_matches,
+                current_search_match: props.current_search_match,
+                links: props.links,
+                context_menu: props.context_menu,
+                code_block_scrollbar: props.code_block_scrollbar,
+                code_block_language_label: props.code_block_language_label,
+                table_scrollbar: props.table_scrollbar,
+                streaming_caret: props.streaming_caret,
+                render_custom: props.render_custom,
+                render_code_block: props.render_code_block,
+                render_code_block_action: props.render_code_block_action,
+                code_block_actions: props.code_block_actions,
+                render_table_actions: props.render_table_actions,
+                render_math: props.render_math,
+                render_image: props.render_image,
+            };
+            base_props.markdown = Prop::bind(move || {
                 markdown
                     .get()
                     .map(|text| match normalize_direct_environments(text.as_ref()) {
@@ -49,7 +195,27 @@ pub(crate) mod native {
                         Cow::Owned(out) => SharedString::from(out),
                     })
             });
-            <nsh_base::TextView as Component>::element(props)
+            if Dialect::current().has_pixel() {
+                base_props.classes = Prop::bind(move || {
+                    let mut classes = classes.get();
+                    if table_layout.get() == TextViewTableLayout::Fit {
+                        append_class(&mut classes.table_grid, FIT_TABLE_GRID);
+                        append_class(&mut classes.table_cell, FIT_TABLE_CELL);
+                        prepend_class(&mut classes.table_header_cell, FIT_TABLE_HEADER_CELL);
+                    }
+                    classes
+                });
+                let noop_actions = Renderer::new(|_: &TextViewTable| view());
+                base_props.render_table_actions = Prop::bind(move || {
+                    let action = table_actions.get();
+                    if table_layout.get() == TextViewTableLayout::Fit {
+                        action.or_else(|| Some(noop_actions.clone()))
+                    } else {
+                        action
+                    }
+                });
+            }
+            <nsh_base::TextView as Component>::element(base_props)
                 .on_event(move |event: &TextViewEvent| cx.emit(event.clone()))
                 .app_class(Some(SharedString::from(ROOT)))
         }
@@ -180,6 +346,14 @@ mod tests {
     #[test]
     fn every_class_is_known_to_nsh() {
         let unknown = crate::cn::unknown_classes(ROOT);
+        assert!(unknown.is_empty(), "classes NSH does not know: {unknown:?}");
+    }
+
+    #[test]
+    fn fit_table_classes_are_known_to_nsh() {
+        let unknown = crate::cn::unknown_classes(&format!(
+            "{FIT_TABLE_GRID} {FIT_TABLE_CELL} {FIT_TABLE_HEADER_CELL}"
+        ));
         assert!(unknown.is_empty(), "classes NSH does not know: {unknown:?}");
     }
 

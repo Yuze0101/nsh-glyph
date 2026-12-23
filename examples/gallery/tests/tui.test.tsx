@@ -241,6 +241,10 @@ test(
     expect(content).toContain("Release notes");
     expect(content).toContain("Inline math");
     expect(content).toContain("fn main");
+    expect(app.texts()).toContain(
+      "系统提示词与启动上下文注入策略，包含 provider 配置、工具说明和会话初始化",
+    );
+    expect(content).toContain("┌");
   },
   120000,
 );

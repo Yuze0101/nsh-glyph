@@ -158,7 +158,7 @@ mod tests {
         let expected = [
             ("Editor", 39, 18),
             ("RichEditor", 24, 11),
-            ("TextView", 23, 6),
+            ("TextView", 24, 6),
         ];
         for (export, props, events) in expected {
             let spec = ours
@@ -167,12 +167,31 @@ mod tests {
                 .find(|spec| spec.export == export)
                 .expect("the wrapper");
             assert_eq!((spec.props.len(), spec.events.len()), (props, events));
-            assert_eq!(
-                surface(&ours, export),
-                surface(&upstream, export),
-                "{export} differs from nsh/base"
-            );
+            if export != "TextView" {
+                assert_eq!(
+                    surface(&ours, export),
+                    surface(&upstream, export),
+                    "{export} differs from nsh/base"
+                );
+            }
         }
+
+        let (ours_props, ours_events) = surface(&ours, "TextView");
+        let (upstream_props, upstream_events) = surface(&upstream, "TextView");
+        assert_eq!(
+            ours_props[..upstream_props.len()],
+            upstream_props[..],
+            "TextView's upstream props changed"
+        );
+        assert_eq!(
+            ours_props[upstream_props.len()..]
+                .iter()
+                .map(|prop| prop.0.as_str())
+                .collect::<Vec<_>>(),
+            vec!["tableLayout"],
+            "TextView adds only tableLayout"
+        );
+        assert_eq!(ours_events, upstream_events);
 
         let (ours_props, ours_events) = surface(&ours, "DiffView");
         let (upstream_props, upstream_events) = surface(&upstream, "DiffView");
