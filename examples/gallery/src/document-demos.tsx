@@ -3,6 +3,12 @@ import { signal, Text, untracked, View } from "nsh";
 import {
   Badge,
   Button,
+  CodeBlockActions,
+  CodeBlockContent,
+  CodeBlockCopyButton,
+  CodeBlockHeader,
+  CodeBlockTitle,
+  CodeBlockView,
   DiffView,
   DockArea,
   Editor,
@@ -117,12 +123,35 @@ const MARKDOWN = `# Release notes
 
 The terminal-paper document family is ready.
 
+Inline math: $e^{i\\pi} + 1 = 0$ and \\(a^2 + b^2 = c^2\\).
+
+$$
+\\int_0^1 x\\,dx = \\frac{1}{2}
+$$
+
+\\[
+\\sum_{i=1}^n i = \\frac{n(n+1)}{2}
+\\]
+
+Broken formula: $\\definitelynotacommand{$ still shows its TeX source.
+
 ## Checks
 
 - Rust tests pass
 - TSX declarations emitted
 - Web bundle ready
+
+\`\`\`rust
+fn main() {
+    let long_line = "a deliberately long code line that should wrap inside the narrow markdown column instead of forcing horizontal overflow";
+    println!("{long_line}");
+}
+\`\`\`
 `;
+
+const STREAMING_MARKDOWN = "Streaming \\(e^{i";
+
+const streamingMarkdown = signal(STREAMING_MARKDOWN);
 
 function DemoFrame(props: { label: string; children: JSX.Element }) {
   return (
@@ -242,9 +271,49 @@ function RichEditorDemo() {
 
 function TextDemo() {
   return (
-    <DemoFrame label="Document / text view">
-      <TextView markdown={MARKDOWN} selectable />
-    </DemoFrame>
+    <View class="w-full gap-5">
+      <DemoFrame label="Document / text view">
+        <TextView
+          testID="text-view-markdown"
+          markdown={MARKDOWN}
+          selectable
+          links="report"
+          options={{ streaming: true }}
+          class="w-full"
+          renderCodeBlock={(block) => (
+            <View testID="text-view-code" class="w-full min-w-0">
+              <CodeBlockView>
+                <CodeBlockHeader>
+                  <CodeBlockTitle title={block.language ?? "code"} />
+                  <CodeBlockActions>
+                    <CodeBlockCopyButton
+                      value={block.code}
+                      accessibilityLabel="Copy markdown code"
+                    />
+                  </CodeBlockActions>
+                </CodeBlockHeader>
+                <CodeBlockContent
+                  code={block.code}
+                  language={block.language}
+                  wrap
+                />
+              </CodeBlockView>
+            </View>
+          )}
+        />
+      </DemoFrame>
+      <DemoFrame label="Document / streaming math">
+        <TextView
+          testID="text-view-streaming"
+          markdown={streamingMarkdown()}
+          selectable
+          links="report"
+          options={{ streaming: true }}
+          streamingCaret={<Text class="font-mono text-xs text-primary">▌</Text>}
+          class="w-full"
+        />
+      </DemoFrame>
+    </View>
   );
 }
 

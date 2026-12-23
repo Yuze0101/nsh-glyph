@@ -102,7 +102,7 @@ The Rust components with no standalone catalog page are listed under
 | `Slider` | Page | Native-adjustable range with optional `marks`/`stepLabels`, current-value bubble (`valueLabel`/`showValue`), tick marks and labels. |
 | `Switch` | Page | Binary setting with a 3×7 dot-matrix track and 3×3 pixel thumb stepping through two detents. |
 | `Textarea` | Page | Native multiline field surface with submit behavior, selection, `onPaste` stating the full `PasteEvent` (`text`, `File`s, `tooLarge`, local `file:` URLs) plus `pasteMaxSize`/`pasteBehavior`, key events, tab-safe rendering and focus ref. |
-| `Composer` | Page | Prompt composition with an ASCII prompt, native multiline input, Send/Stop, `onPaste` full paste payload with `pasteMaxSize`/`pasteBehavior`, `allowEmptySubmit` (submit with an empty field for attachment-only prompts), hint/error, `cancelling`, `fieldTestID`, focus ref, `header`/`queue`/`toolbar` slots, `mode`, ghost suggestion, history and disabled reason. |
+| `Composer` | Page | Prompt composition with an ASCII prompt, native multiline input, Send/Stop, `onPaste` full paste payload with `pasteMaxSize`/`pasteBehavior`, `allowEmptySubmit` (submit with an empty field for attachment-only prompts), hint/error, `cancelling`, `fieldTestID`, focus ref, `header`/`queue`/`toolbar` slots, `mode`, ghost suggestion (Tab or Right arrow; never sends), `listContinuation` (default true: Shift+Enter continues `-`/`*`/`+`, numbered and task lists), history and disabled reason. |
 | `NumberInput` | Page | Numeric field with ASCII step controls and clamped values. |
 | `DatePicker` | Page | Calendar picker for dates, ranges and optional time. |
 | `TimeField` | Page | Segment-based time editing with 12/24-hour cycles. |
@@ -232,7 +232,7 @@ See [PLOT_SCENARIOS.md](PLOT_SCENARIOS.md) for the chart scenario contract.
 | `CodeBlock` | Page | Composable code block family: the exported root is `CodeBlockView` (the gallery demo aliases it as `CodeBlock`), with `CodeBlockHeader`, `CodeBlockTitle`, `CodeBlockActions`, `CodeBlockCopyButton`, `CodeBlockContent`, `CodeBlockLine` and `CodeBlockFooter`; copy, line numbers, diff line states, `language` syntax highlighting in desktop and TUI, and `wrap`/horizontal scroll. |
 | `CodeText` | Page | Selectable code/output text preserving leading whitespace, with tab stops expanded to ordinary spaces. |
 | `Editor` | Page | Native code editor with language highlighting, folding, search and diagnostics. |
-| `TextView` | Page | Markdown and HTML document view; flat borderless/transparent root by default (add `border border-border bg-card p-3` to frame it). |
+| `TextView` | Page | Markdown and HTML document view; flat borderless/transparent root by default (add `border border-border bg-card p-3` to frame it). Math (`$…$`, `$$…$$`, `\(…\)`, `\[…\]`, fenced `math`) typesets on desktop and falls back to TeX for malformed formulas; `options.streaming` repairs open Markdown while streaming; fenced code highlights by language, with `codeBlockActions` (`copy`) and `renderCodeBlock` for per-block wrap/content; supports `renderMath`/`renderImage`/`renderCustom` and `onLinkPress`. |
 | `RichEditor` | Page | Schema-driven rich text with plugins, tables and native input. |
 
 The document, workspace and data-table components wrap `nsh/base` while

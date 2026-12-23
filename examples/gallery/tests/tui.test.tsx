@@ -219,10 +219,28 @@ test(
         .some((value) => value.includes("PASTE / terminal  / files: / too: / uris:")),
     ).toBe(true);
 
+    await app.type("id:list-composer", "- tui");
+    await app.keyboard.press("shift+enter");
+    expect(app.value("id:list-composer")).toBe("- tui\n- ");
+
     await openComponent(app, "Attachment Strip", "Staged attachments");
     const attachmentRows = (await screen(app)).rows.join("\n");
     expect(attachmentRows).toContain("screenshot.png");
     expect(attachmentRows).toContain("[IMG]");
+  },
+  120000,
+);
+
+test(
+  "terminal: TextView renders math and fenced code without dropping content",
+  async () => {
+    const app = await openGallery();
+    if (!app) return;
+    await openComponent(app, "Text View", "Document / text view");
+    const content = (await screen(app)).rows.join("\n");
+    expect(content).toContain("Release notes");
+    expect(content).toContain("Inline math");
+    expect(content).toContain("fn main");
   },
   120000,
 );

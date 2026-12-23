@@ -133,12 +133,28 @@ fn store_panel_size(key: &str, size: f32) {
     }
 }
 
+#[derive(Clone, Copy, Debug)]
+struct PanelLimits {
+    min_size: f32,
+    max_size: Option<f32>,
+}
+
+impl Default for PanelLimits {
+    fn default() -> Self {
+        Self {
+            min_size: DEFAULT_MIN_SIZE,
+            max_size: None,
+        }
+    }
+}
+
 #[derive(Clone)]
 struct ResizeEnhanceContext {
     sizes: Signal<Option<Vec<f32>>>,
     next: Rc<Cell<usize>>,
     count: Rc<Cell<usize>>,
     initial: Rc<RefCell<Vec<Option<f32>>>>,
+    limits: Rc<RefCell<Vec<PanelLimits>>>,
     container_width: Signal<f32>,
     container_height: Signal<f32>,
     axis: Signal<Axis>,
@@ -159,7 +175,28 @@ impl ResizeEnhanceContext {
         if values[index].is_none() {
             values[index] = initial;
         }
+        let mut limits = self.limits.borrow_mut();
+        if limits.len() <= index {
+            limits.resize(index + 1, PanelLimits::default());
+        }
         index
+    }
+
+    fn set_limits(&self, index: usize, limits: PanelLimits) {
+        let mut current = self.limits.borrow_mut();
+        if current.len() <= index {
+            current.resize(index + 1, PanelLimits::default());
+        }
+        current[index] = limits;
+    }
+
+    fn current_limits(&self) -> Vec<PanelLimits> {
+        let count = self.count.get();
+        let mut limits = self.limits.borrow().clone();
+        if limits.len() < count {
+            limits.resize(count, PanelLimits::default());
+        }
+        limits
     }
 
     fn current_sizes(&self) -> Option<Vec<f32>> {
@@ -194,27 +231,59 @@ impl ResizeEnhanceContext {
 
     fn nudge(&self, delta: f32) -> Option<Vec<f32>> {
         let mut sizes = self.current_sizes()?;
-        nudge_sizes(&mut sizes, delta).then_some(sizes)
+        let limits = self.current_limits();
+        nudge_sizes(&mut sizes, delta, &limits).then_some(sizes)
+    }
+
+    fn edge(&self, start: bool) -> Option<Vec<f32>> {
+        let mut sizes = self.current_sizes()?;
+        let limits = self.current_limits();
+        edge_sizes(&mut sizes, start, &limits).then_some(sizes)
     }
 }
 
-fn nudge_sizes(sizes: &mut [f32], delta: f32) -> bool {
+fn pair_bounds(sizes: &[f32], limits: &[PanelLimits]) -> Option<(f32, f32)> {
     if sizes.len() < 2 {
-        return false;
+        return None;
     }
-    let min = DEFAULT_MIN_SIZE;
-    let a = sizes[0];
-    let b = sizes[1];
-    if a + b <= min * 2.0 {
-        return false;
+    let total = sizes[0] + sizes[1];
+    if !total.is_finite() || total <= 0.0 {
+        return None;
     }
-    let next_a = (a + delta).clamp(min, a + b - min);
-    let change = next_a - a;
+    let a = limits.first().copied().unwrap_or_default();
+    let b = limits.get(1).copied().unwrap_or_default();
+    let min_a = a.min_size.max(0.0);
+    let min_b = b.min_size.max(0.0);
+    let low = min_a.max(b.max_size.map_or(0.0, |max| total - max));
+    let high = a
+        .max_size
+        .map_or(total - min_b, |max| max.min(total - min_b));
+    (low <= high).then_some((low, high))
+}
+
+fn nudge_sizes(sizes: &mut [f32], delta: f32, limits: &[PanelLimits]) -> bool {
+    let Some((low, high)) = pair_bounds(sizes, limits) else {
+        return false;
+    };
+    let next = (sizes[0] + delta).clamp(low, high);
+    apply_pair(sizes, next)
+}
+
+fn edge_sizes(sizes: &mut [f32], start: bool, limits: &[PanelLimits]) -> bool {
+    let Some((low, high)) = pair_bounds(sizes, limits) else {
+        return false;
+    };
+    apply_pair(sizes, if start { low } else { high })
+}
+
+fn apply_pair(sizes: &mut [f32], next_a: f32) -> bool {
+    let total = sizes[0] + sizes[1];
+    let change = next_a - sizes[0];
     if change.abs() < f32::EPSILON {
         return false;
     }
     sizes[0] = next_a;
-    sizes[1] = b - change;
+    sizes[1] = total - next_a;
     true
 }
 
@@ -283,6 +352,7 @@ pub fn ResizablePanelGroup(
     let next = Rc::new(Cell::new(0));
     let count = Rc::new(Cell::new(0));
     let initial = Rc::new(RefCell::new(Vec::<Option<f32>>::new()));
+    let limits = Rc::new(RefCell::new(Vec::<PanelLimits>::new()));
     let container_width = signal(0.0_f32);
     let container_height = signal(0.0_f32);
     let axis = signal(props.orientation.get_untracked().axis());
@@ -292,6 +362,7 @@ pub fn ResizablePanelGroup(
         next,
         count: count.clone(),
         initial,
+        limits,
         container_width,
         container_height,
         axis,
@@ -339,10 +410,7 @@ pub fn ResizablePanelGroup(
         .focusable(move || !props.disabled.get())
         .app_class(Some(SharedString::from(GROUP)))
         .on_key_down(move |event: &KeyEvent| {
-            if event.is_composing
-                || props.disabled.get_untracked()
-                || !(event.modifiers.ctrl || event.modifiers.cmd)
-            {
+            if event.is_composing || props.disabled.get_untracked() {
                 return;
             }
             let effective = current_axis(
@@ -352,14 +420,16 @@ pub fn ResizablePanelGroup(
                 context_for_keys.count.get(),
             );
             let amount = step.get_untracked().max(1.0);
-            let delta = match (effective, event.key.as_str()) {
-                (Axis::Horizontal, "ArrowLeft") => -amount,
-                (Axis::Horizontal, "ArrowRight") => amount,
-                (Axis::Vertical, "ArrowUp") => -amount,
-                (Axis::Vertical, "ArrowDown") => amount,
-                _ => return,
+            let next = match (effective, event.key.as_str()) {
+                (_, "Home") => context_for_keys.edge(true),
+                (_, "End") => context_for_keys.edge(false),
+                (Axis::Horizontal, "ArrowLeft") => context_for_keys.nudge(-amount),
+                (Axis::Horizontal, "ArrowRight") => context_for_keys.nudge(amount),
+                (Axis::Vertical, "ArrowUp") => context_for_keys.nudge(-amount),
+                (Axis::Vertical, "ArrowDown") => context_for_keys.nudge(amount),
+                _ => None,
             };
-            let Some(next) = context_for_keys.nudge(delta) else {
+            let Some(next) = next else {
                 return;
             };
             untracked(|| context_for_keys.sizes.set(Some(next.clone())));
@@ -492,6 +562,21 @@ pub fn ResizablePanel(
         .unwrap_or_else(|| props.default_collapsed.get_untracked());
     let own_collapsed = signal(initial_collapsed);
     let collapsed = computed(move || props.collapsed.get().unwrap_or_else(|| own_collapsed.get()));
+    if let Some(context) = &context {
+        let context_for_limits = context.clone();
+        effect(move || {
+            let is_collapsed = props.collapsible.get() && collapsed.get();
+            let min_size = if is_collapsed {
+                24.0
+            } else {
+                props.min_size.get().max(0.0)
+            };
+            let max_size = props.max_size.get().map(|max| max.max(0.0));
+            untracked(|| {
+                context_for_limits.set_limits(index, PanelLimits { min_size, max_size });
+            });
+        });
+    }
     let remember_key = props.remember_key;
     let remembered = signal(
         remember_key
@@ -692,9 +777,6 @@ pub fn ResizableHandle(
                         if event.is_composing || props.disabled.get_untracked() {
                             return;
                         }
-                        if !(event.modifiers.ctrl || event.modifiers.cmd) {
-                            return;
-                        }
                         let delta = match (props.orientation.get_untracked(), event.key.as_str()) {
                             (ResizableOrientation::Horizontal, "ArrowLeft") => {
                                 -step.get_untracked()
@@ -755,15 +837,38 @@ mod tests {
 
     #[test]
     fn step_nudge_keeps_both_panels_above_the_minimum() {
+        let limits = [PanelLimits::default(), PanelLimits::default()];
         let mut moved = vec![180.0, 200.0];
-        assert!(nudge_sizes(&mut moved, 20.0));
+        assert!(nudge_sizes(&mut moved, 20.0, &limits));
         assert_eq!(moved, vec![200.0, 180.0]);
         let mut clamped = vec![180.0, 200.0];
-        assert!(nudge_sizes(&mut clamped, 500.0));
+        assert!(nudge_sizes(&mut clamped, 500.0, &limits));
         assert_eq!(clamped[0], 280.0);
         assert_eq!(clamped[1], 100.0);
         let mut single = vec![180.0];
-        assert!(!nudge_sizes(&mut single, 20.0));
+        assert!(!nudge_sizes(&mut single, 20.0, &limits));
+    }
+
+    #[test]
+    fn home_and_end_respect_declared_panel_limits() {
+        let limits = [
+            PanelLimits {
+                min_size: 140.0,
+                max_size: Some(260.0),
+            },
+            PanelLimits {
+                min_size: 120.0,
+                max_size: Some(320.0),
+            },
+        ];
+        let mut sizes = vec![200.0, 260.0];
+        assert!(edge_sizes(&mut sizes, true, &limits));
+        assert_eq!(sizes, vec![140.0, 320.0]);
+        assert!(edge_sizes(&mut sizes, false, &limits));
+        assert_eq!(sizes, vec![260.0, 200.0]);
+        let mut narrow = vec![180.0, 200.0];
+        assert!(edge_sizes(&mut narrow, true, &limits));
+        assert_eq!(narrow, vec![140.0, 240.0]);
     }
 
     #[test]

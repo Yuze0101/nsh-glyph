@@ -66,4 +66,46 @@ mod tests {
         assert!(ROOT.contains("bg-transparent"));
         assert!(ROOT.contains("p-0"));
     }
+
+    #[test]
+    fn markdown_parses_dollar_and_tex_delimiters_with_math_enabled() {
+        assert!(!nsh_base::MATH_FONTS.is_empty());
+        let doc = nsh_base::text_view::Parser::new()
+            .markdown("Inline $x^2$ and \\(y^2\\).\n\n$$\nz^2\n$$\n\n\\[\nw^2\n\\]");
+        let blocks = doc
+            .blocks
+            .iter()
+            .filter(|block| matches!(block, Block::Math { .. }))
+            .count();
+        let inline = doc
+            .blocks
+            .iter()
+            .filter_map(|block| match block {
+                Block::Paragraph { content, .. } => Some(content),
+                _ => None,
+            })
+            .flatten()
+            .filter(|inline| matches!(inline, Inline::Math { .. }))
+            .count();
+        assert_eq!(blocks, 2);
+        assert_eq!(inline, 2);
+
+        let streaming = nsh_base::text_view::Parser::new()
+            .options(MarkdownOptions {
+                streaming: true,
+                ..MarkdownOptions::default()
+            })
+            .markdown("Streaming \\(e^{i");
+        let inline = streaming
+            .blocks
+            .iter()
+            .filter_map(|block| match block {
+                Block::Paragraph { content, .. } => Some(content),
+                _ => None,
+            })
+            .flatten()
+            .filter(|inline| matches!(inline, Inline::Math { .. }))
+            .count();
+        assert_eq!(inline, 1);
+    }
 }

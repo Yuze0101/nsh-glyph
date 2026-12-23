@@ -503,9 +503,15 @@ import { NavPage, NavStack, TitleBar } from "nsh-glyph";
 />`,
   Resizable: `import { ResizablePanel, ResizablePanelGroup } from "nsh-glyph";
 
-<ResizablePanelGroup orientation="horizontal" withHandle handleAccessibilityLabel="Resize panels">
-  <ResizablePanel size={220}><View /></ResizablePanel>
-  <ResizablePanel size={260}><View /></ResizablePanel>
+<ResizablePanelGroup
+  orientation="horizontal"
+  withHandle
+  step={20}
+  resetOnDoubleClick
+  handleAccessibilityLabel="Resize panels"
+>
+  <ResizablePanel size={220} minSize={140} maxSize={420}><View /></ResizablePanel>
+  <ResizablePanel size={260} minSize={160}><View /></ResizablePanel>
 </ResizablePanelGroup>`,
   ScrollArea: `import { ScrollArea } from "nsh-glyph";
 
@@ -884,9 +890,34 @@ import { MessageScroller } from "nsh-glyph";
   RichEditor: `import { RichEditor } from "nsh-glyph";
 
 <RichEditor content={releaseNotes} placeholder="Write a release note..." />`,
-  TextView: `import { TextView } from "nsh-glyph";
+  TextView: `import {
+  CodeBlockActions,
+  CodeBlockContent,
+  CodeBlockCopyButton,
+  CodeBlockHeader,
+  CodeBlockTitle,
+  CodeBlockView,
+  TextView,
+} from "nsh-glyph";
 
-<TextView markdown={"# Release notes\\n\\n- Build passed"} selectable />
+<TextView
+  markdown={"Inline $e^{i\\\\pi}+1=0$\\n\\n\\\\(a^2+b^2=c^2\\\\)\\n\\n\`\`\`rust\\nfn main() { run(); }\\n\`\`\`"}
+  selectable
+  links="report"
+  options={{ streaming: true }}
+  onLinkPress={(event) => openLink(event.url)}
+  renderCodeBlock={(block) => (
+    <CodeBlockView>
+      <CodeBlockHeader>
+        <CodeBlockTitle title={block.language ?? "code"} />
+        <CodeBlockActions>
+          <CodeBlockCopyButton value={block.code} accessibilityLabel="Copy code" />
+        </CodeBlockActions>
+      </CodeBlockHeader>
+      <CodeBlockContent code={block.code} language={block.language} wrap />
+    </CodeBlockView>
+  )}
+/>
 <TextView
   markdown={notes()}
   selectable
@@ -916,6 +947,8 @@ import { Button, Composer } from "nsh-glyph";
   placeholder="Ask the agent to make a change..."
   fieldTestID="agent-prompt"
   hint="Enter sends / Shift+Enter adds a line"
+  ghostSuggestion={suggestion()} // Tab or Right arrow accepts; Enter still sends
+  listContinuation // default true: - / 1. / - [ ] continue on Shift+Enter
   running={running()}
   cancelling={cancelling()}
   trailing={
