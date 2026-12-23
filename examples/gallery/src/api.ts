@@ -2139,6 +2139,12 @@ export const apiByComponent: Record<string, ApiProp[]> = {
       "event": false
     },
     {
+      "name": "allowEmptySubmit",
+      "type": "boolean",
+      "doc": "Allows submitting while the field is empty, for prompts that carry their payload elsewhere, such as staged attachments.",
+      "event": false
+    },
+    {
       "name": "pasteBehavior",
       "type": "PasteBehavior",
       "doc": "Whether a paste inserts its text (`insert`, default) or only reports it (`report`); files and images are never inserted as text.",

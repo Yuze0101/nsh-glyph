@@ -142,6 +142,10 @@ pub struct ComposerProps {
     /// file is read.
     #[prop(default = u64::MAX)]
     pub paste_max_size: Prop<u64>,
+    /// Allows submitting while the field is empty, for prompts that carry
+    /// their payload elsewhere, such as staged attachments.
+    #[prop(default)]
+    pub allow_empty_submit: Prop<bool>,
 }
 
 /// Events emitted by [`Composer`].
@@ -395,7 +399,7 @@ pub fn Composer(props: ComposerProps, cx: Scope<ComposerEvent>) -> impl IntoElem
             && !props.disabled.get()
             && !props.running.get()
             && !props.cancelling.get()
-            && !current().trim().is_empty()
+            && (props.allow_empty_submit.get() || !current().trim().is_empty())
     };
     let terminal = !Dialect::current().has_pixel();
     view()
@@ -596,7 +600,7 @@ pub fn Composer(props: ComposerProps, cx: Scope<ComposerEvent>) -> impl IntoElem
                                 cx.emit(ComposerEvent::Answer(value.clone()));
                                 return;
                             }
-                            if untracked(can_submit) && !value.trim().is_empty() {
+                            if untracked(can_submit) {
                                 cx.emit(ComposerEvent::Submit(value.clone()));
                             }
                         })
