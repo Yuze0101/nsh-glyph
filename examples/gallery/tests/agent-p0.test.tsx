@@ -425,6 +425,15 @@ test("diff review toolbar, tree file mode, resizable rail and segmented toggles 
   await app.waitFor("Collapse Files");
   expect(app.shows("> collapse rail / drag / keyboard")).toBe(true);
 
+  await app.scroll("Live handle readout", 900);
+  await app.waitFor("label:Resize live panels");
+  await app.dragAndHold("label:Resize live panels", { x: 80 });
+  await app.waitFor("⟨ 280px ⟩");
+  await app.drop();
+  await app.dragAndHold("label:Resize custom handle", { x: 80 });
+  await app.waitFor("⟨ 200px ⟩");
+  await app.drop();
+
   await openComponent(app, "toggle group", "Multiple selection");
   await app.waitFor("Segmented single mode");
   expect(app.shows("MODE / plan")).toBe(true);
