@@ -7,11 +7,17 @@ use crate::ui::display::table::{
     table, table_body, table_cell, table_head, table_header, table_row,
 };
 use crate::ui::foundation::pixel_icon::{PixelIconSize, PixelIconTone, pixel_icon_inline};
+use crate::ui::foundation::style::sx;
 use crate::ui::progress::progress;
 
 const ROOT: &str = "flex w-full flex-col gap-2";
-const META: &str = "flex flex-row items-center justify-between px-1 font-mono text-[11px] \
-    font-bold text-muted-foreground";
+const META: &str = sx![
+    "flex flex-row items-center justify-between px-1",
+    mono,
+    meta,
+    "font-bold",
+    muted_ink
+];
 const PID: &str = "flex-none w-14";
 const NAME: &str = "flex-1 min-w-0 truncate";
 const STATE: &str = "flex-none w-28";

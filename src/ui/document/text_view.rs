@@ -2,6 +2,7 @@
 
 use std::borrow::Cow;
 
+use crate::ui::foundation::style::sx;
 use nsh_base::text_view::TextViewRange;
 #[cfg(test)]
 use nsh_core::element::Registry;
@@ -21,12 +22,19 @@ pub use nsh_base::text_view::{
     TextViewParts, TextViewSelectionEvent, TextViewStyles, TextViewTaskPressEvent,
 };
 
-const ROOT: &str = "w-full min-w-0 rounded-none bg-transparent p-0 \
-    font-mono text-sm text-foreground";
+const ROOT: &str = sx![
+    "w-full min-w-0",
+    square,
+    clear_bg,
+    "p-0",
+    mono,
+    "text-sm",
+    ink
+];
 
 const FIT_TABLE_GRID: &str = "min-w-0 grid-cols-none auto-cols-fr";
 const FIT_TABLE_CELL: &str = "min-w-0";
-const FIT_TABLE_HEADER_CELL: &str = "bg-muted";
+const FIT_TABLE_HEADER_CELL: &str = sx![muted_bg];
 
 /// How a [`TextView`] lays out a table wider than the view.
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq, PropEnum)]

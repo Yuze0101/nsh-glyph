@@ -10,43 +10,85 @@ use crate::ui::button::{ButtonSize, ButtonVariant, button};
 use crate::ui::forms_ext::switch::switch;
 use crate::ui::forms_ext::toggle::{ToggleSize, ToggleVariant};
 use crate::ui::foundation::pixel_icon::{PixelIconSize, PixelIconTone, pixel_icon_inline};
+use crate::ui::foundation::style::sx;
 
-const ROOT: &str = "flex w-full min-w-0 flex-col gap-4 bg-background font-mono text-foreground";
+const ROOT: &str = sx!["flex w-full min-w-0 flex-col gap-4", canvas_bg, mono, ink];
 const HEADER: &str = "flex min-w-0 flex-col gap-1";
-const TITLE: &str = "font-mono text-[20px] leading-tight font-bold text-foreground";
-const PURPOSE: &str = "font-mono text-[13px] leading-relaxed text-muted-foreground";
+const TITLE: &str = sx![mono, "text-[20px] leading-tight font-bold", ink];
+const PURPOSE: &str = sx![mono, body, "leading-relaxed", muted_ink];
 const SEARCH_WRAP: &str = "relative flex w-full min-w-0 flex-row items-center";
 const SEARCH_ICON: &str = "pointer-events-none absolute left-2 z-10 flex items-center";
-const SEARCH_INPUT: &str = "h-8 w-full min-w-0 border border-input bg-card px-2 pl-7 pr-8 \
-    font-mono text-[13px] text-foreground outline-none placeholder:text-muted-foreground \
-    focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-ring";
-const SEARCH_CLEAR: &str = "absolute right-1 z-10 flex size-6 cursor-pointer items-center \
-    justify-center border-0 bg-transparent text-muted-foreground hover:text-foreground \
-    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
+const SEARCH_INPUT: &str = sx![
+    "h-8 w-full min-w-0 border",
+    input_line,
+    card_bg,
+    "px-2 pl-7 pr-8",
+    mono,
+    body,
+    ink,
+    "outline-none",
+    placeholder_muted,
+    focus_ring_primary,
+];
+const SEARCH_CLEAR: &str = sx![
+    "absolute right-1 z-10 flex size-6 cursor-pointer items-center justify-center border-0",
+    clear_bg,
+    muted_ink,
+    hover_ink,
+    focus_ring,
+];
 const GROUPS: &str = "flex min-w-0 flex-col gap-4";
 const GROUP: &str = "flex min-w-0 flex-col";
-const GROUP_TITLE: &str = "pb-1 font-mono text-[11px] font-bold uppercase tracking-[0.12em] \
-    text-muted-foreground";
+const GROUP_TITLE: &str = sx![
+    "pb-1",
+    mono,
+    meta,
+    "font-bold uppercase tracking-[0.12em]",
+    muted_ink
+];
 const ROWS: &str = "flex min-w-0 flex-col";
-const ROW: &str = "flex min-w-0 flex-col gap-2 border-b border-border py-2.5 \
-    last:border-b-0 sm:flex-row sm:items-center sm:justify-between sm:gap-4";
-const ROW_OFF: &str = "text-muted-foreground";
+const ROW: &str = sx![
+    "flex min-w-0 flex-col gap-2 border-b",
+    line,
+    "py-2.5 last:border-b-0 sm:flex-row sm:items-center sm:justify-between sm:gap-4",
+];
+const ROW_OFF: &str = sx![muted_ink];
 const LEFT: &str = "flex min-w-0 flex-1 flex-col gap-0.5";
-const LABEL: &str = "min-w-0 font-mono text-[13px] leading-snug text-foreground";
-const LABEL_OFF: &str = "min-w-0 font-mono text-[13px] leading-snug text-muted-foreground";
-const DESCRIPTION: &str = "min-w-0 max-h-10 overflow-hidden font-mono text-[13px] leading-snug \
-    text-muted-foreground";
-const REASON: &str = "min-w-0 font-mono text-[11px] text-muted-foreground";
-const ERROR: &str = "min-w-0 font-mono text-[11px] font-bold text-destructive";
-const SAVING: &str = "min-w-0 font-mono text-[11px] text-accent-foreground";
+const LABEL: &str = sx!["min-w-0", mono, body, "leading-snug", ink];
+const LABEL_OFF: &str = sx!["min-w-0", mono, body, "leading-snug", muted_ink];
+const DESCRIPTION: &str = sx![
+    "min-w-0 max-h-10 overflow-hidden",
+    mono,
+    body,
+    "leading-snug",
+    muted_ink
+];
+const REASON: &str = sx!["min-w-0", mono, meta, muted_ink];
+const ERROR: &str = sx!["min-w-0", mono, meta, "font-bold", danger_ink];
+const SAVING: &str = sx!["min-w-0", mono, meta, signal_ink];
 const CONTROL: &str = "flex shrink-0 flex-row flex-wrap items-center gap-2 sm:justify-end";
-const VALUE: &str = "font-mono text-[11px] tabular-nums text-muted-foreground";
-const LINK: &str = "inline-flex h-6 shrink-0 cursor-pointer flex-row items-center gap-1 \
-    border-0 bg-transparent px-1 font-mono text-[11px] font-bold text-accent-foreground \
-    hover:text-foreground focus-visible:outline-none focus-visible:ring-2 \
-    focus-visible:ring-ring disabled:pointer-events-none disabled:text-muted-foreground";
-const EMPTY: &str = "flex min-w-0 flex-row flex-wrap items-center gap-2 border-t border-border \
-    px-1 py-3 font-mono text-[13px] text-muted-foreground";
+const VALUE: &str = sx![mono, meta, "tabular-nums", muted_ink];
+const LINK: &str = sx![
+    "inline-flex h-6 shrink-0 cursor-pointer flex-row items-center gap-1 border-0",
+    clear_bg,
+    "px-1",
+    mono,
+    meta,
+    "font-bold",
+    signal_ink,
+    hover_ink,
+    focus_ring,
+    disabled_none,
+    disabled_ink,
+];
+const EMPTY: &str = sx![
+    "flex min-w-0 flex-row flex-wrap items-center gap-2 border-t",
+    line,
+    "px-1 py-3",
+    mono,
+    body,
+    muted_ink,
+];
 
 /// The right-hand control rendered for a [`SettingsRow`].
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, PropEnum)]

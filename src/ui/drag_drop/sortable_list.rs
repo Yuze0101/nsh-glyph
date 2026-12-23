@@ -12,34 +12,68 @@ use crate::ui::foundation::pixel_icon::{PixelIconSize, PixelIconTone, pixel_icon
 use crate::ui::layout_adv::resizable::matrix_grip;
 
 use super::{SORTABLE_KIND, accepts, drag_payload, payload_id};
+use crate::ui::foundation::style::sx;
 
-const ROOT: &str = "flex w-full flex-col border border-border bg-card font-mono text-foreground";
-const ROW: &str = "relative flex flex-row items-center gap-3 border-b border-border \
-    px-3 py-2 font-mono text-[13px] last:border-b-0 \
-    data-dragging:border-dashed data-dragging:border-primary \
-    data-dragging:bg-secondary data-dragging:text-foreground";
-const ROW_REST: &str = "bg-background text-foreground hover:bg-accent hover:text-accent-foreground";
-const ROW_DISABLED: &str = "bg-muted text-muted-foreground";
-const INDEX: &str = "w-6 shrink-0 font-mono text-[11px] font-bold";
+const ROOT: &str = sx!["flex w-full flex-col border", line, card_bg, mono, ink];
+const ROW: &str = sx![
+    "relative flex flex-row items-center gap-3 border-b",
+    line,
+    "px-3 py-2",
+    mono,
+    body,
+    "last:border-b-0 data-dragging:border-dashed data-dragging:border-primary data-dragging:bg-secondary data-dragging:text-foreground",
+];
+const ROW_REST: &str = sx![canvas_bg, ink, hover_accent];
+const ROW_DISABLED: &str = sx![muted_bg, muted_ink];
+const INDEX: &str = sx!["w-6 shrink-0", mono, meta, "font-bold"];
 const GRIP: &str = "flex shrink-0 items-center";
 const CONTENT: &str = "flex min-w-0 flex-1 flex-col gap-0.5";
-const LABEL: &str = "truncate font-mono text-[13px] font-bold";
-const DETAIL: &str = "truncate font-mono text-[11px]";
+const LABEL: &str = sx!["truncate", mono, body, "font-bold"];
+const DETAIL: &str = sx!["truncate", mono, meta];
 const ACTIONS: &str = "flex shrink-0 flex-row items-center gap-0.5";
-const MOVE: &str = "flex size-6 shrink-0 cursor-pointer items-center justify-center \
-    border border-transparent \
-    hover:border-border hover:bg-card hover:text-foreground \
-    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
-const MOVE_OFF: &str = "flex size-6 shrink-0 items-center justify-center \
-    border border-transparent text-muted-foreground";
-const LINE_TOP: &str = "pointer-events-none absolute left-0 right-0 top-0 h-[2px] bg-primary";
-const LINE_BOTTOM: &str = "pointer-events-none absolute left-0 right-0 bottom-0 h-[2px] bg-primary";
-const LINE_OFF: &str = "pointer-events-none absolute left-0 right-0 top-0 h-[2px] bg-transparent";
-const PREVIEW: &str = "flex w-fit flex-row items-center gap-2 border border-primary \
-    bg-background px-2.5 py-1.5 font-mono text-[13px] font-bold text-foreground";
-const PREVIEW_INDEX: &str = "font-mono text-[11px] font-bold text-muted-foreground";
-const EMPTY: &str = "flex min-h-16 w-full items-center justify-center p-4 \
-    font-mono text-[11px] font-bold text-muted-foreground";
+const MOVE: &str = sx![
+    "flex size-6 shrink-0 cursor-pointer items-center justify-center border",
+    clear_line,
+    hover_border_line,
+    hover_bg_card,
+    hover_ink,
+    focus_ring,
+];
+const MOVE_OFF: &str = sx![
+    "flex size-6 shrink-0 items-center justify-center border",
+    clear_line,
+    muted_ink
+];
+const LINE_TOP: &str = sx![
+    "pointer-events-none absolute left-0 right-0 top-0 h-[2px]",
+    signal_bg
+];
+const LINE_BOTTOM: &str = sx![
+    "pointer-events-none absolute left-0 right-0 bottom-0 h-[2px]",
+    signal_bg
+];
+const LINE_OFF: &str = sx![
+    "pointer-events-none absolute left-0 right-0 top-0 h-[2px]",
+    clear_bg
+];
+const PREVIEW: &str = sx![
+    "flex w-fit flex-row items-center gap-2 border",
+    signal_line,
+    canvas_bg,
+    "px-2.5 py-1.5",
+    mono,
+    body,
+    "font-bold",
+    ink,
+];
+const PREVIEW_INDEX: &str = sx![mono, meta, "font-bold", muted_ink];
+const EMPTY: &str = sx![
+    "flex min-h-16 w-full items-center justify-center p-4",
+    mono,
+    meta,
+    "font-bold",
+    muted_ink
+];
 
 /// The classes of a row settled on its resting rung, or glowing through the
 /// afterglow ladder.
@@ -304,9 +338,8 @@ pub fn SortableList(props: SortableListProps, cx: Scope<SortableListEvent>) -> i
                         moved(from, slot);
                     })
                     .child(
-                        text(move || format!("{:02}", index.get() + 1)).app_class(move || {
-                            Some(cn([INDEX, ink(row_rung(), "text-muted-foreground")]))
-                        }),
+                        text(move || format!("{:02}", index.get() + 1))
+                            .app_class(move || Some(cn([INDEX, ink(row_rung(), sx![muted_ink])]))),
                     )
                     .child(
                         view()
@@ -319,9 +352,9 @@ pub fn SortableList(props: SortableListProps, cx: Scope<SortableListEvent>) -> i
                             .app_class(Some(SharedString::from(CONTENT)))
                             .child(text(label()).app_class(move || {
                                 let quiet = if disabled.get() {
-                                    "text-muted-foreground"
+                                    sx![muted_ink]
                                 } else {
-                                    "text-foreground"
+                                    sx![ink]
                                 };
                                 Some(cn([LABEL, ink(row_rung(), quiet)]))
                             }))
@@ -329,10 +362,7 @@ pub fn SortableList(props: SortableListProps, cx: Scope<SortableListEvent>) -> i
                                 entry.get().detail.map(|detail| {
                                     text(detail)
                                         .app_class(move || {
-                                            Some(cn([
-                                                DETAIL,
-                                                ink(row_rung(), "text-muted-foreground"),
-                                            ]))
+                                            Some(cn([DETAIL, ink(row_rung(), sx![muted_ink])]))
                                         })
                                         .into_element()
                                 })
@@ -350,7 +380,7 @@ pub fn SortableList(props: SortableListProps, cx: Scope<SortableListEvent>) -> i
                                         let live = !disabled.get() && can_up();
                                         Some(cn([
                                             if live { MOVE } else { MOVE_OFF },
-                                            ink(row_rung(), "text-muted-foreground"),
+                                            ink(row_rung(), sx![muted_ink]),
                                         ]))
                                     })
                                     .child(move_glyph("chevron-up", "↑"));
@@ -378,7 +408,7 @@ pub fn SortableList(props: SortableListProps, cx: Scope<SortableListEvent>) -> i
                                         let live = !disabled.get() && can_down();
                                         Some(cn([
                                             if live { MOVE } else { MOVE_OFF },
-                                            ink(row_rung(), "text-muted-foreground"),
+                                            ink(row_rung(), sx![muted_ink]),
                                         ]))
                                     })
                                     .child(move_glyph("chevron-down", "↓"));

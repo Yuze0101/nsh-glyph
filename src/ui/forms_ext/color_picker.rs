@@ -9,37 +9,68 @@ use nsh_core::prelude::*;
 
 use crate::ui::base_component::base_component;
 
+use crate::ui::foundation::style::sx;
 pub use nsh_base::{
     ColorAreaElement, ColorAreaProps, ColorEyeDropperElement, ColorEyeDropperEvent,
     ColorEyeDropperProps, ColorFieldElement, ColorFieldProps, ColorSliderElement, ColorSliderProps,
     ColorSwatchElement, ColorSwatchEvent, ColorSwatchProps,
 };
 
-const ROOT: &str = "flex w-72 flex-col gap-2 border border-border bg-popover p-3 \
-    font-mono text-popover-foreground";
-const HEADER: &str = "flex flex-row items-center justify-between gap-3 border-b \
-    border-border pb-2";
-const LABEL: &str = "font-mono text-[11px] font-bold text-muted-foreground";
-const VALUE: &str = "font-mono text-[13px] font-bold text-foreground";
-const AREA: &str = "h-24 w-full border border-input";
+const ROOT: &str = sx![
+    "flex w-72 flex-col gap-2 border",
+    line,
+    popover_bg,
+    "p-3",
+    mono,
+    popover_ink
+];
+const HEADER: &str = sx![
+    "flex flex-row items-center justify-between gap-3 border-b",
+    line,
+    "pb-2"
+];
+const LABEL: &str = sx![mono, meta, "font-bold", muted_ink];
+const VALUE: &str = sx![mono, body, "font-bold", ink];
+const AREA: &str = sx!["h-24 w-full border", input_line];
 const AREA_PANEL: &str = "absolute inset-0";
-const AREA_THUMB: &str = "size-3 border border-foreground bg-card";
+const AREA_THUMB: &str = sx!["size-3 border", ink_line, card_bg];
 const ROW: &str = "flex flex-row items-center gap-2";
-const CHANNEL: &str = "w-12 shrink-0 whitespace-nowrap font-mono text-[11px] font-bold \
-    text-muted-foreground";
+const CHANNEL: &str = sx![
+    "w-12 shrink-0 whitespace-nowrap",
+    mono,
+    meta,
+    "font-bold",
+    muted_ink
+];
 const SLIDER: &str = "relative flex h-6 flex-1 flex-row items-center px-2";
-const TRACK: &str = "h-2 w-full border border-input";
-const THUMB: &str = "size-3 border border-foreground bg-card";
-const FIELD: &str = "h-9 w-full border border-input bg-background px-2 font-mono text-[13px] \
-    text-foreground focus-visible:outline-none focus-visible:ring-2 \
-    focus-visible:ring-ring";
-const SWATCH: &str = "size-8 shrink-0 border border-border bg-card";
-const EYEDROPPER: &str = "inline-flex h-8 w-8 items-center justify-center border \
-    border-border bg-card font-mono text-[13px] font-bold text-foreground \
-    hover:border-foreground hover:bg-secondary hover:text-foreground \
-    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring \
-    disabled:pointer-events-none disabled:border-border disabled:bg-muted \
-    disabled:text-muted-foreground";
+const TRACK: &str = sx!["h-2 w-full border", input_line];
+const THUMB: &str = sx!["size-3 border", ink_line, card_bg];
+const FIELD: &str = sx![
+    "h-9 w-full border",
+    input_line,
+    canvas_bg,
+    "px-2",
+    mono,
+    body,
+    ink,
+    focus_ring
+];
+const SWATCH: &str = sx!["size-8 shrink-0 border", line, card_bg];
+const EYEDROPPER: &str = sx![
+    "inline-flex h-8 w-8 items-center justify-center border",
+    line,
+    card_bg,
+    mono,
+    body,
+    "font-bold",
+    ink,
+    hover_surface,
+    focus_ring,
+    disabled_none,
+    disabled_line,
+    disabled_bg,
+    disabled_ink,
+];
 
 fn color_value_text(color: Hsla) -> SharedString {
     SharedString::from(color.to_hex())

@@ -6,6 +6,7 @@ use nsh_core::element::{Component, Element, IntoElement, Scope, SharedString};
 
 use crate::ui::base_component::base_component;
 
+use crate::ui::foundation::style::sx;
 pub use nsh_base::editor::{
     Editor, EditorApi, EditorBlock, EditorBlockPlacement, EditorBounds, EditorClasses,
     EditorCodeActionRequest, EditorCommand, EditorCompletionAcceptEvent, EditorCompletionItem,
@@ -21,8 +22,15 @@ pub use nsh_base::editor::{
     register_language,
 };
 
-const ROOT: &str = "relative w-full min-h-48 overflow-hidden rounded-none border \
-    border-border bg-card font-mono text-foreground";
+const ROOT: &str = sx![
+    "relative w-full min-h-48 overflow-hidden",
+    square,
+    "border",
+    line,
+    card_bg,
+    mono,
+    ink
+];
 
 /// A code editor with a square terminal-paper surface.
 pub fn editor() -> EditorElement {

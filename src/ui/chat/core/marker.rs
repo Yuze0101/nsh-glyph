@@ -5,6 +5,7 @@ use nsh_core::prelude::*;
 
 use crate::cn::cn;
 use crate::ui::foundation::pixel_icon;
+use crate::ui::foundation::style::sx;
 
 /// How a marker looks: shadcn's `variant`.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, PropEnum)]
@@ -19,12 +20,16 @@ pub enum MarkerVariant {
     Border,
 }
 
-const MARKER: &str = "group/marker relative flex min-h-4 w-full items-center gap-2 text-left \
-    font-mono text-[13px] text-muted-foreground";
-const LINK: &str = "underline underline-offset-3 hover:text-foreground";
-const FOCUS: &str = "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
-const RULE_BEFORE: &str = "mr-1 h-px min-w-0 flex-1 bg-border";
-const RULE_AFTER: &str = "ml-1 h-px min-w-0 flex-1 bg-border";
+const MARKER: &str = sx![
+    "group/marker relative flex min-h-4 w-full items-center gap-2 text-left",
+    mono,
+    body,
+    muted_ink
+];
+const LINK: &str = sx!["underline underline-offset-3", hover_ink];
+const FOCUS: &str = sx![focus_ring];
+const RULE_BEFORE: &str = sx!["mr-1 h-px min-w-0 flex-1", line_bg];
+const RULE_AFTER: &str = sx!["ml-1 h-px min-w-0 flex-1", line_bg];
 const ICON: &str = "size-4 shrink-0";
 const CONTENT: &str = "min-w-0 group-data-variant-separator/marker:flex-none \
     group-data-variant-separator/marker:text-center";
@@ -33,7 +38,7 @@ impl MarkerVariant {
     fn classes(self) -> &'static str {
         match self {
             MarkerVariant::Default | MarkerVariant::Separator => "",
-            MarkerVariant::Border => "border-b border-border pb-2",
+            MarkerVariant::Border => sx!["border-b", line, "pb-2"],
         }
     }
 }

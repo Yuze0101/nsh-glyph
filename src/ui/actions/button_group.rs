@@ -3,12 +3,23 @@
 use nsh_core::prelude::*;
 
 use crate::cn::cn;
+use crate::ui::foundation::style::sx;
 
 const ROOT: &str = "flex w-fit items-stretch";
-const TEXT: &str = "flex items-center gap-2 rounded-none border border-border bg-muted px-3 \
-    font-mono text-[11px] font-bold text-muted-foreground";
-const SEPARATOR_VERTICAL: &str = "w-px shrink-0 self-stretch -ml-px bg-border";
-const SEPARATOR_HORIZONTAL: &str = "h-px w-full shrink-0 -mt-px bg-border";
+const TEXT: &str = sx![
+    "flex items-center gap-2",
+    square,
+    "border",
+    line,
+    muted_bg,
+    "px-3",
+    mono,
+    meta,
+    "font-bold",
+    muted_ink,
+];
+const SEPARATOR_VERTICAL: &str = sx!["w-px shrink-0 self-stretch -ml-px", line_bg];
+const SEPARATOR_HORIZONTAL: &str = sx!["h-px w-full shrink-0 -mt-px", line_bg];
 
 /// The direction of a [`ButtonGroup`].
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, PropEnum)]

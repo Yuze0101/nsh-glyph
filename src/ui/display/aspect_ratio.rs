@@ -1,8 +1,15 @@
 //! A fixed-ratio content surface.
 
+use crate::ui::foundation::style::sx;
 use nsh_core::prelude::*;
 
-const BASE: &str = "relative w-full overflow-hidden rounded-none border border-border bg-card";
+const BASE: &str = sx![
+    "relative w-full overflow-hidden",
+    square,
+    "border",
+    line,
+    card_bg
+];
 
 /// Props for [`AspectRatio`].
 #[derive(Debug, Clone, PartialEq, Props)]

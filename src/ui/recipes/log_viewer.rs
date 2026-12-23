@@ -4,19 +4,38 @@ use nsh_core::prelude::*;
 
 use crate::cn::cn;
 use crate::ui::foundation::pixel_icon::{PixelIconSize, PixelIconTone, pixel_icon_inline};
+use crate::ui::foundation::style::sx;
 
-const ROOT: &str = "flex w-full flex-col overflow-hidden border border-border \
-    bg-card font-mono text-foreground";
-const HEADER: &str = "flex flex-row items-center justify-between border-b \
-    border-border bg-foreground px-3 py-2 text-background";
+const ROOT: &str = sx![
+    "flex w-full flex-col overflow-hidden border",
+    line,
+    card_bg,
+    mono,
+    ink
+];
+const HEADER: &str = sx![
+    "flex flex-row items-center justify-between border-b",
+    line,
+    ink_bg,
+    "px-3 py-2",
+    on_ink
+];
 const HEADER_GROUP: &str = "inline-flex flex-row items-center gap-1.5";
-const HEADER_TITLE: &str = "font-mono text-[11px] font-bold";
-const ROW: &str = "flex flex-row items-start gap-3 border-b border-border px-3 py-1.5";
-const TIME: &str = "w-20 shrink-0 font-mono text-[11px] text-muted-foreground";
-const LEVEL: &str = "inline-flex w-16 shrink-0 flex-row items-center gap-1 font-mono \
-    text-[11px] font-bold";
-const MESSAGE: &str = "min-w-0 flex-1 font-mono text-[13px]";
-const EMPTY: &str = "p-5 font-mono text-[13px] text-muted-foreground";
+const HEADER_TITLE: &str = sx![mono, meta, "font-bold"];
+const ROW: &str = sx![
+    "flex flex-row items-start gap-3 border-b",
+    line,
+    "px-3 py-1.5"
+];
+const TIME: &str = sx!["w-20 shrink-0", mono, meta, muted_ink];
+const LEVEL: &str = sx![
+    "inline-flex w-16 shrink-0 flex-row items-center gap-1",
+    mono,
+    meta,
+    "font-bold"
+];
+const MESSAGE: &str = sx!["min-w-0 flex-1", mono, body];
+const EMPTY: &str = sx!["p-5", mono, body, muted_ink];
 
 /// The level of a log entry.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, PropEnum)]
@@ -38,11 +57,11 @@ pub enum LogLevel {
 impl LogLevel {
     fn classes(self) -> &'static str {
         match self {
-            LogLevel::Info => "text-muted-foreground",
-            LogLevel::Success => "text-accent-foreground",
-            LogLevel::Warning => "text-accent-foreground",
-            LogLevel::Error => "text-destructive",
-            LogLevel::Debug => "text-accent-foreground",
+            LogLevel::Info => sx![muted_ink],
+            LogLevel::Success => sx![signal_ink],
+            LogLevel::Warning => sx![signal_ink],
+            LogLevel::Error => sx![danger_ink],
+            LogLevel::Debug => sx![signal_ink],
         }
     }
 

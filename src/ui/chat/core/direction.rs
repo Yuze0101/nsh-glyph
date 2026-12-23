@@ -4,8 +4,9 @@ use nsh_core::prelude::*;
 
 use crate::ui::foundation::dialect::Dialect;
 use crate::ui::foundation::pixel_icon::{PixelIconSize, PixelIconTone, pixel_icon_inline};
+use crate::ui::foundation::style::sx;
 
-const MARKER: &str = "shrink-0 pt-0.5 font-mono text-[13px] font-bold text-accent-foreground";
+const MARKER: &str = sx!["shrink-0 pt-0.5", mono, body, "font-bold", signal_ink];
 
 /// The direction of a chat message.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, PropEnum)]

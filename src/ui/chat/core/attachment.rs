@@ -5,20 +5,36 @@ use nsh_core::prelude::*;
 
 use crate::cn::cn;
 use crate::ui::foundation::pixel_icon::{PixelIconSize, PixelIconTone, pixel_icon_inline};
+use crate::ui::foundation::style::sx;
 
-const BASE: &str =
-    "flex w-full flex-row items-center gap-3 rounded-none border bg-background p-3 font-mono";
-const BASE_VERTICAL: &str = "flex w-40 flex-col items-start gap-2 rounded-none border \
-    bg-background p-2 font-mono";
-const GLYPH: &str = "flex h-10 w-12 shrink-0 items-center justify-center border \
-    font-mono text-[11px] font-bold";
+const BASE: &str = sx![
+    "flex w-full flex-row items-center gap-3",
+    square,
+    "border",
+    canvas_bg,
+    "p-3",
+    mono
+];
+const BASE_VERTICAL: &str = sx![
+    "flex w-40 flex-col items-start gap-2",
+    square,
+    "border",
+    canvas_bg,
+    "p-2",
+    mono
+];
+const GLYPH: &str = sx![
+    "flex h-10 w-12 shrink-0 items-center justify-center border",
+    mono,
+    meta,
+    "font-bold"
+];
 const CONTENT: &str = "flex min-w-0 flex-1 flex-col gap-1";
-const NAME: &str = "truncate font-mono text-[13px] font-bold";
-const META: &str = "truncate font-mono text-[11px] text-muted-foreground";
-const STATUS: &str = "font-mono text-[11px] font-bold";
+const NAME: &str = sx!["truncate", mono, body, "font-bold"];
+const META: &str = sx!["truncate", mono, meta, muted_ink];
+const STATUS: &str = sx![mono, meta, "font-bold"];
 const ACTIONS: &str = "flex shrink-0 flex-row items-center gap-2";
-const FOCUS: &str = "cursor-pointer focus-visible:outline-none focus-visible:ring-2 \
-    focus-visible:ring-ring";
+const FOCUS: &str = sx!["cursor-pointer", focus_ring];
 
 /// The lifecycle state of an [`Attachment`].
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, PropEnum)]
@@ -60,20 +76,18 @@ pub enum AttachmentSize {
 impl AttachmentStatus {
     fn classes(self) -> (&'static str, &'static str, &'static str) {
         match self {
-            AttachmentStatus::Ready => (
-                "border-foreground",
-                "border-foreground bg-foreground text-background",
-                "text-muted-foreground",
-            ),
+            AttachmentStatus::Ready => {
+                (sx![ink_line], sx![ink_line, reverse_video], sx![muted_ink])
+            }
             AttachmentStatus::Uploading => (
-                "border-primary",
-                "border-primary bg-secondary text-accent-foreground",
-                "text-accent-foreground",
+                sx![signal_line],
+                sx![signal_line, well_bg, signal_ink],
+                sx![signal_ink],
             ),
             AttachmentStatus::Error => (
-                "border-destructive",
-                "border-destructive bg-destructive text-background",
-                "text-destructive",
+                sx![danger_line],
+                sx![danger_line, danger_fill],
+                sx![danger_ink],
             ),
         }
     }
@@ -148,8 +162,8 @@ pub fn Attachment(props: AttachmentProps, _cx: Scope<NoEvent>) -> impl IntoEleme
                 border,
                 match props.size.get() {
                     AttachmentSize::Default => "",
-                    AttachmentSize::Sm => "gap-2 p-2 text-[13px]",
-                    AttachmentSize::Xs => "gap-1.5 p-1.5 text-[11px]",
+                    AttachmentSize::Sm => sx!["gap-2 p-2", body],
+                    AttachmentSize::Xs => sx!["gap-1.5 p-1.5", meta],
                 },
             ]))
         })

@@ -15,35 +15,67 @@ use nsh_core::element::{RowAccessor, Rows};
 use nsh_core::prelude::*;
 
 use crate::cn::cn;
+use crate::ui::foundation::style::sx;
 
-const CHART_ROOT: &str = "relative flex min-h-56 w-full flex-col justify-center \
-    border border-border bg-card p-3 font-mono text-[13px] text-foreground";
-const PLOT: &str = "relative min-h-40 w-full flex-1 font-mono text-foreground";
-const TICK: &str = "pt-2 text-[11px] font-bold text-muted-foreground";
-const Y_TICK: &str = "pr-2 text-[11px] font-bold text-muted-foreground";
+const CHART_ROOT: &str = sx![
+    "relative flex min-h-56 w-full flex-col justify-center border",
+    line,
+    card_bg,
+    "p-3",
+    mono,
+    body,
+    ink,
+];
+const PLOT: &str = sx!["relative min-h-40 w-full flex-1", mono, ink];
+const TICK: &str = sx!["pt-2", meta, "font-bold", muted_ink];
+const Y_TICK: &str = sx!["pr-2", meta, "font-bold", muted_ink];
 const GRID: &str = "stroke-border";
-const CURSOR_BAND: &str = "bg-muted";
-const CURSOR_LINE: &str = "h-full w-px bg-border";
+const CURSOR_BAND: &str = sx![muted_bg];
+const CURSOR_LINE: &str = sx!["h-full w-px", line_bg];
 const HOVER_DOT: &str = "size-2";
 
-const SPARK_ROOT: &str = "flex flex-col gap-3 border border-border bg-card p-3 \
-    font-mono text-foreground";
+const SPARK_ROOT: &str = sx![
+    "flex flex-col gap-3 border",
+    line,
+    card_bg,
+    "p-3",
+    mono,
+    ink
+];
 const SPARK_ROW: &str = "flex flex-row items-center gap-3";
-const SPARK_LABEL: &str = "w-24 shrink-0 truncate text-[11px] font-bold";
+const SPARK_LABEL: &str = sx!["w-24 shrink-0 truncate", meta, "font-bold"];
 const SPARK: &str = "min-w-0 flex-1 whitespace-nowrap text-xs";
-const SPARK_VALUE: &str = "w-12 shrink-0 text-right text-[13px] font-bold";
+const SPARK_VALUE: &str = sx!["w-12 shrink-0 text-right", body, "font-bold"];
 
-const LEGEND: &str = "flex flex-row flex-wrap items-center justify-center gap-4 font-mono \
-    text-[11px] font-bold text-muted-foreground";
+const LEGEND: &str = sx![
+    "flex flex-row flex-wrap items-center justify-center gap-4",
+    mono,
+    meta,
+    "font-bold",
+    muted_ink
+];
 const LEGEND_ITEM: &str = "flex items-center gap-1.5";
-const LEGEND_SWATCH: &str = "h-2 w-3 shrink-0 border border-foreground";
+const LEGEND_SWATCH: &str = sx!["h-2 w-3 shrink-0 border", ink_line];
 
-const TOOLTIP: &str = "grid w-fit min-w-[8rem] items-start gap-1.5 border border-border \
-    bg-popover p-2 font-mono text-[13px] text-popover-foreground";
+const TOOLTIP: &str = sx![
+    "grid w-fit min-w-[8rem] items-start gap-1.5 border",
+    line,
+    popover_bg,
+    "p-2",
+    mono,
+    body,
+    popover_ink,
+];
 const TOOLTIP_ROW: &str = "flex w-full flex-wrap items-stretch gap-2";
 const TOOLTIP_TEXT: &str = "flex flex-1 items-center justify-between leading-none";
-const SINGLE_VALUE_TOOLTIP: &str = "flex w-fit flex-col gap-1 border border-border bg-popover \
-    p-2 font-mono text-popover-foreground";
+const SINGLE_VALUE_TOOLTIP: &str = sx![
+    "flex w-fit flex-col gap-1 border",
+    line,
+    popover_bg,
+    "p-2",
+    mono,
+    popover_ink
+];
 
 /// The semantic tone of a chart series.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, PropEnum)]
@@ -73,10 +105,10 @@ impl ChartTone {
 
     fn text_class(self) -> &'static str {
         match self {
-            ChartTone::Default => "text-foreground",
-            ChartTone::Accent => "text-accent-foreground",
-            ChartTone::Muted => "text-muted-foreground",
-            ChartTone::Danger => "text-destructive",
+            ChartTone::Default => sx![ink],
+            ChartTone::Accent => sx![signal_ink],
+            ChartTone::Muted => sx![muted_ink],
+            ChartTone::Danger => sx![danger_ink],
         }
     }
 }
@@ -205,7 +237,7 @@ impl ChartTooltipIndicator {
             ChartTooltipIndicator::Dot => "h-2 w-2",
             ChartTooltipIndicator::Line => "min-h-3 w-1",
             ChartTooltipIndicator::Dashed => {
-                "min-h-3 w-0 border-[1.5px] border-dashed bg-transparent"
+                sx!["min-h-3 w-0 border-[1.5px] border-dashed", clear_bg]
             }
         }
     }
@@ -990,20 +1022,22 @@ pub fn ChartTooltip(props: ChartTooltipProps, _cx: Scope<NoEvent>) -> impl IntoE
                 let mut body = view().gap_1();
                 if let Some(title) = title.get() {
                     body = body.child(
-                        text(title).app_class(Some(SharedString::from("text-[11px] font-bold"))),
+                        text(title).app_class(Some(SharedString::from(sx![meta, "font-bold"]))),
                     );
                 }
                 if let Some(value) = value.get() {
                     body =
                         body.child(text(value).app_class(Some(cn([
-                            "text-[13px] font-bold",
+                            sx![body, "font-bold"],
                             tone.get().text_class(),
                         ]))));
                 }
                 if let Some(description) = description.get() {
-                    body = body.child(text(description).app_class(Some(SharedString::from(
-                        "text-[11px] leading-relaxed text-muted-foreground",
-                    ))));
+                    body = body.child(text(description).app_class(Some(SharedString::from(sx![
+                        meta,
+                        "leading-relaxed",
+                        muted_ink
+                    ]))));
                 }
                 return body.into_element();
             }
@@ -1020,9 +1054,11 @@ pub fn ChartTooltip(props: ChartTooltipProps, _cx: Scope<NoEvent>) -> impl IntoE
             if !props.hide_label.get()
                 && let Some(label) = props.label.get()
             {
-                body = body.child(text(label).app_class(Some(SharedString::from(
-                    "text-[11px] font-bold text-muted-foreground",
-                ))));
+                body = body.child(text(label).app_class(Some(SharedString::from(sx![
+                    meta,
+                    "font-bold",
+                    muted_ink
+                ]))));
             }
             for item in &items {
                 let color = item_color(item, &config);
@@ -1035,18 +1071,18 @@ pub fn ChartTooltip(props: ChartTooltipProps, _cx: Scope<NoEvent>) -> impl IntoE
                 if !props.hide_indicator.get() {
                     row = row.child(view().app_class(Some(indicator_classes(indicator, &color))));
                 }
-                row = row.child(
-                    view()
-                        .app_class(Some(SharedString::from(TOOLTIP_TEXT)))
-                        .child(text(item.name.clone()).app_class(Some(SharedString::from(
-                            "text-[11px] text-muted-foreground",
-                        ))))
-                        .child(
-                            text(format_value(item.value)).app_class(Some(SharedString::from(
-                                "font-mono text-[13px] font-bold tabular-nums text-foreground",
+                row =
+                    row.child(
+                        view()
+                            .app_class(Some(SharedString::from(TOOLTIP_TEXT)))
+                            .child(
+                                text(item.name.clone())
+                                    .app_class(Some(SharedString::from(sx![meta, muted_ink]))),
+                            )
+                            .child(text(format_value(item.value)).app_class(Some(
+                                SharedString::from(sx![mono, body, "font-bold tabular-nums", ink]),
                             ))),
-                        ),
-                );
+                    );
                 body = body.child(row);
             }
             body.into_element()
@@ -1080,27 +1116,31 @@ pub fn ChartTooltipContent(props: ChartTooltipProps, _cx: Scope<NoEvent>) -> imp
             let configured = config.get();
             let mut body = view().gap_1();
             if let Some(label) = label.get().filter(|_| !hide_label.get()) {
-                body = body.child(text(label).app_class(Some(SharedString::from(
-                    "text-[11px] font-bold text-muted-foreground",
-                ))));
+                body = body.child(text(label).app_class(Some(SharedString::from(sx![
+                    meta,
+                    "font-bold",
+                    muted_ink
+                ]))));
             }
             if rows.is_empty() {
                 if let Some(title) = title.get() {
                     body = body.child(
-                        text(title).app_class(Some(SharedString::from("text-[11px] font-bold"))),
+                        text(title).app_class(Some(SharedString::from(sx![meta, "font-bold"]))),
                     );
                 }
                 if let Some(value) = value.get() {
                     body =
                         body.child(text(value).app_class(Some(cn([
-                            "text-[13px] font-bold",
+                            sx![body, "font-bold"],
                             tone.get().text_class(),
                         ]))));
                 }
                 if let Some(description) = description.get() {
-                    body = body.child(text(description).app_class(Some(SharedString::from(
-                        "text-[11px] leading-relaxed text-muted-foreground",
-                    ))));
+                    body = body.child(text(description).app_class(Some(SharedString::from(sx![
+                        meta,
+                        "leading-relaxed",
+                        muted_ink
+                    ]))));
                 }
                 return body.into_element();
             }
@@ -1111,12 +1151,16 @@ pub fn ChartTooltipContent(props: ChartTooltipProps, _cx: Scope<NoEvent>) -> imp
                     .items_center()
                     .gap_2()
                     .child(view().app_class(Some(indicator_classes(indicator.get(), &color))));
-                row = row.child(text(item.name.clone()).app_class(Some(SharedString::from(
-                    "text-[11px] text-muted-foreground",
-                ))));
                 row = row.child(
-                    text(format_value(item.value))
-                        .app_class(Some(SharedString::from("ml-auto text-[13px] font-bold"))),
+                    text(item.name.clone())
+                        .app_class(Some(SharedString::from(sx![meta, muted_ink]))),
+                );
+                row = row.child(
+                    text(format_value(item.value)).app_class(Some(SharedString::from(sx![
+                        "ml-auto",
+                        body,
+                        "font-bold"
+                    ]))),
                 );
                 body = body.child(row);
             }

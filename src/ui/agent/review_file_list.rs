@@ -5,61 +5,130 @@ use nsh_core::prelude::*;
 
 use crate::cn::cn;
 use crate::ui::foundation::dialect::Dialect;
+use crate::ui::foundation::style::sx;
 
-const ROOT: &str = "flex w-full min-w-0 flex-col bg-card font-mono text-foreground";
+const ROOT: &str = sx!["flex w-full min-w-0 flex-col", card_bg, mono, ink];
 const HEADER: &str = "flex min-h-7 min-w-0 flex-row flex-wrap items-center gap-2 \
     px-2.5 py-1.5";
-const TITLE: &str = "min-w-0 flex-1 truncate font-mono text-[11px] font-bold text-foreground";
-const COUNT: &str = "shrink-0 font-mono text-[11px] tabular-nums text-muted-foreground";
-const COUNT_DONE: &str = "shrink-0 font-mono text-[11px] font-bold tabular-nums \
-    text-accent-foreground";
+const TITLE: &str = sx!["min-w-0 flex-1 truncate", mono, meta, "font-bold", ink];
+const COUNT: &str = sx!["shrink-0", mono, meta, "tabular-nums", muted_ink];
+const COUNT_DONE: &str = sx!["shrink-0", mono, meta, "font-bold tabular-nums", signal_ink];
 const TOOLBAR: &str = "flex min-w-0 flex-row flex-wrap items-center gap-1.5 \
     px-2.5 py-1.5";
-const FILTER: &str = "cursor-pointer border border-border bg-card px-1.5 py-0.5 font-mono \
-    text-[11px] font-bold text-muted-foreground hover:text-foreground \
-    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
-const FILTER_ON: &str = "cursor-pointer border border-foreground bg-foreground px-1.5 py-0.5 \
-    font-mono text-[11px] font-bold text-background";
-const SORT: &str = "ml-auto cursor-pointer border-0 bg-transparent p-0 font-mono text-[11px] \
-    font-bold text-muted-foreground hover:text-foreground \
-    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
-const SORT_ON: &str = "ml-auto cursor-pointer border-0 bg-transparent p-0 font-mono \
-    text-[11px] font-bold text-accent-foreground hover:text-foreground \
-    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
+const FILTER: &str = sx![
+    "cursor-pointer border",
+    line,
+    card_bg,
+    "px-1.5 py-0.5",
+    mono,
+    meta,
+    "font-bold",
+    muted_ink,
+    hover_ink,
+    focus_ring,
+];
+const FILTER_ON: &str = sx![
+    "cursor-pointer border",
+    ink_line,
+    ink_bg,
+    "px-1.5 py-0.5",
+    mono,
+    meta,
+    "font-bold",
+    on_ink
+];
+const SORT: &str = sx![
+    "ml-auto cursor-pointer border-0",
+    clear_bg,
+    "p-0",
+    mono,
+    meta,
+    "font-bold",
+    muted_ink,
+    hover_ink,
+    focus_ring,
+];
+const SORT_ON: &str = sx![
+    "ml-auto cursor-pointer border-0",
+    clear_bg,
+    "p-0",
+    mono,
+    meta,
+    "font-bold",
+    signal_ink,
+    hover_ink,
+    focus_ring,
+];
 const LIST: &str = "flex min-w-0 flex-col";
-const ROW: &str = "flex min-h-7 min-w-0 flex-row items-center gap-1.5 \
-    bg-transparent px-2.5 py-1.5 hover:bg-accent hover:text-accent-foreground \
-    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
-const ROW_SELECTED: &str = "border-l-2 border-l-primary bg-secondary";
-const ROW_CURRENT: &str = "bg-secondary";
-const ROW_OFF: &str = "bg-muted text-muted-foreground";
-const CURSOR: &str = "w-3 shrink-0 font-mono text-[11px] font-bold text-accent-foreground";
-const STATUS: &str = "w-3 shrink-0 font-mono text-[11px] font-bold";
-const STATUS_M: &str = "text-accent-foreground";
-const STATUS_A: &str = "text-foreground";
-const STATUS_D: &str = "text-destructive";
-const MAIN: &str = "flex min-w-0 flex-1 cursor-pointer flex-row items-center gap-2 \
-    border-0 bg-transparent p-0 text-left focus-visible:outline-none";
-const PATH: &str = "min-w-0 flex-1 truncate font-mono text-[13px] text-foreground";
-const ADDED: &str = "shrink-0 font-mono text-[11px] font-bold tabular-nums text-accent-foreground";
-const REMOVED: &str = "shrink-0 font-mono text-[11px] tabular-nums text-destructive";
-const REVIEW: &str = "flex h-6 shrink-0 cursor-pointer items-center justify-center border \
-    border-border bg-card px-1.5 font-mono text-[11px] font-bold text-muted-foreground \
-    hover:border-foreground hover:text-foreground \
-    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring \
-    disabled:pointer-events-none disabled:bg-muted disabled:text-muted-foreground \
-    disabled:border-border";
-const REVIEW_ON: &str = "flex h-6 shrink-0 cursor-pointer items-center justify-center border \
-    border-primary bg-secondary px-1.5 font-mono text-[11px] font-bold text-accent-foreground \
-    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring \
-    disabled:pointer-events-none disabled:bg-muted disabled:text-muted-foreground \
-    disabled:border-border";
-const EMPTY: &str = "flex min-h-12 items-center justify-center px-3 py-3 font-mono text-[11px] \
-    text-muted-foreground";
-const SKELETON_ROW: &str = "flex min-h-7 items-center gap-2 border-b border-border px-2.5 \
-    last:border-b-0";
-const SKELETON_BLOCK: &str = "h-2 flex-1 bg-muted";
-const SKELETON_BLOCK_SHORT: &str = "h-2 w-12 shrink-0 bg-muted";
+const ROW: &str = sx![
+    "flex min-h-7 min-w-0 flex-row items-center gap-1.5",
+    clear_bg,
+    "px-2.5 py-1.5",
+    hover_accent,
+    focus_ring,
+];
+const ROW_SELECTED: &str = sx![signal_rule, well_bg];
+const ROW_CURRENT: &str = sx![well_bg];
+const ROW_OFF: &str = sx![muted_bg, muted_ink];
+const CURSOR: &str = sx!["w-3 shrink-0", mono, meta, "font-bold", signal_ink];
+const STATUS: &str = sx!["w-3 shrink-0", mono, meta, "font-bold"];
+const STATUS_M: &str = sx![signal_ink];
+const STATUS_A: &str = sx![ink];
+const STATUS_D: &str = sx![danger_ink];
+const MAIN: &str = sx![
+    "flex min-w-0 flex-1 cursor-pointer flex-row items-center gap-2 border-0",
+    clear_bg,
+    "p-0 text-left",
+    focus_outline_none,
+];
+const PATH: &str = sx!["min-w-0 flex-1 truncate", mono, body, ink];
+const ADDED: &str = sx!["shrink-0", mono, meta, "font-bold tabular-nums", signal_ink];
+const REMOVED: &str = sx!["shrink-0", mono, meta, "tabular-nums", danger_ink];
+const REVIEW: &str = sx![
+    "flex h-6 shrink-0 cursor-pointer items-center justify-center border",
+    line,
+    card_bg,
+    "px-1.5",
+    mono,
+    meta,
+    "font-bold",
+    muted_ink,
+    hover_border_ink,
+    hover_ink,
+    focus_ring,
+    disabled_none,
+    disabled_bg,
+    disabled_ink,
+    disabled_line,
+];
+const REVIEW_ON: &str = sx![
+    "flex h-6 shrink-0 cursor-pointer items-center justify-center border",
+    signal_line,
+    well_bg,
+    "px-1.5",
+    mono,
+    meta,
+    "font-bold",
+    signal_ink,
+    focus_ring,
+    disabled_none,
+    disabled_bg,
+    disabled_ink,
+    disabled_line,
+];
+const EMPTY: &str = sx![
+    "flex min-h-12 items-center justify-center px-3 py-3",
+    mono,
+    meta,
+    muted_ink
+];
+const SKELETON_ROW: &str = sx![
+    "flex min-h-7 items-center gap-2 border-b",
+    line,
+    "px-2.5 last:border-b-0"
+];
+const SKELETON_BLOCK: &str = sx!["h-2 flex-1", muted_bg];
+const SKELETON_BLOCK_SHORT: &str = sx!["h-2 w-12 shrink-0", muted_bg];
 const SHIMMER: &str = "shrink-0";
 
 /// How a file changed, supplied by the host.
@@ -379,9 +448,10 @@ pub fn ReviewFileList(
                             view()
                                 .accessibility_elements_hidden(true)
                                 .app_class(Some(SharedString::from(SKELETON_ROW)))
-                                .child(view().app_class(Some(SharedString::from(
-                                    "h-2 w-3 shrink-0 bg-muted",
-                                ))))
+                                .child(view().app_class(Some(SharedString::from(sx![
+                                    "h-2 w-3 shrink-0",
+                                    muted_bg
+                                ]))))
                                 .child(view().app_class(Some(SharedString::from(SKELETON_BLOCK))))
                                 .child(
                                     view()

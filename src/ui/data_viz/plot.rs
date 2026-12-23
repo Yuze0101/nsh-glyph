@@ -43,6 +43,7 @@ use nsh_core::element::{Component, Element, IntoElement, NoEvent, Scope, SharedS
 
 use super::{MICRO_LABEL, MICRO_MARK};
 
+use crate::ui::foundation::style::sx;
 pub use nsh_base::plot::{
     AppearKey, Arc, ArcElement, ArcProps, Area, AreaElement, AreaProps, AreaY0, AxisLabelPlacement,
     AxisLabelStyle, AxisPlacement, BandScale, Bar, BarBase, BarCornerRadii, BarElement,
@@ -66,8 +67,16 @@ pub type Axis = PlotAxis;
 /// A Rust-friendly name for [`PlotLabel`].
 pub type Label = PlotLabel;
 
-const PLOT_ROOT: &str = "relative w-full min-h-40 rounded-none border border-border \
-     bg-card font-mono text-[13px] text-foreground";
+const PLOT_ROOT: &str = sx![
+    "relative w-full min-h-40",
+    square,
+    "border",
+    line,
+    card_bg,
+    mono,
+    body,
+    ink
+];
 const AXIS_TEXT: &str = MICRO_LABEL;
 const MARK_TEXT: &str = MICRO_MARK;
 const LINE: &str = "fill-none stroke-2";
@@ -77,10 +86,10 @@ const GRID: &str = "stroke-border stroke-1";
 const RULE_MARK: &str = "stroke-2";
 const RADIAL_LINE: &str = "fill-none stroke-foreground stroke-2";
 const RADIAL_GRID: &str = "stroke-border stroke-1";
-const PIE: &str = "stroke-background stroke-1 font-mono text-[11px] font-bold";
+const PIE: &str = sx!["stroke-background stroke-1", mono, meta, "font-bold"];
 const ARC: &str = "stroke-background stroke-2";
-const TREEMAP: &str = "stroke-background stroke-1 font-mono text-[11px] font-bold";
-const SANKEY: &str = "stroke-background font-mono text-[11px] font-bold";
+const TREEMAP: &str = sx!["stroke-background stroke-1", mono, meta, "font-bold"];
+const SANKEY: &str = sx!["stroke-background", mono, meta, "font-bold"];
 
 /// A plot with the terminal-paper surface and square default marks.
 ///

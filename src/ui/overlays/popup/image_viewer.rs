@@ -10,19 +10,33 @@ use nsh_core::prelude::*;
 
 use crate::ui::foundation::pixel_icon::{PixelIconSize, PixelIconTone, pixel_icon_inline};
 
+use crate::ui::foundation::style::sx;
 use crate::ui::overlays::modal::OpenContext;
 
-const BACKDROP: &str = "fixed inset-0 z-50 bg-background";
+const BACKDROP: &str = sx!["fixed inset-0 z-50", canvas_bg];
 const CONTENT: &str = "fixed inset-0 z-50 flex flex-col items-center justify-center p-8";
 const IMAGE: &str = "h-full w-full object-contain";
-const CAPTION: &str = "pointer-events-none absolute inset-x-0 bottom-0 z-10 border-t \
-    border-border bg-background px-6 py-3 text-center font-mono text-[11px] \
-    text-muted-foreground";
-const CLOSE: &str = "absolute right-4 top-4 z-10 inline-flex size-8 cursor-pointer \
-    items-center justify-center border border-border bg-card font-mono text-[13px] \
-    font-bold text-foreground hover:border-foreground hover:bg-secondary hover:text-foreground \
-    active:translate-y-px focus-visible:outline-none focus-visible:ring-2 \
-    focus-visible:ring-ring";
+const CAPTION: &str = sx![
+    "pointer-events-none absolute inset-x-0 bottom-0 z-10 border-t",
+    line,
+    canvas_bg,
+    "px-6 py-3 text-center",
+    mono,
+    meta,
+    muted_ink,
+];
+const CLOSE: &str = sx![
+    "absolute right-4 top-4 z-10 inline-flex size-8 cursor-pointer items-center justify-center border",
+    line,
+    card_bg,
+    mono,
+    body,
+    "font-bold",
+    ink,
+    hover_surface,
+    "active:translate-y-px",
+    focus_ring,
+];
 
 /// Props for [`ImageViewer`].
 #[derive(Debug, Clone, PartialEq, Props)]

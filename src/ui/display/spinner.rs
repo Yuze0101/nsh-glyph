@@ -13,9 +13,13 @@ use crate::ui::foundation::pixel_motion::{
     PixelMotionPattern, PixelMotionSize, PixelMotionTone, pixel_motion_frame,
     pixel_motion_mask_frame, single_dot_orbit_mask,
 };
+use crate::ui::foundation::style::sx;
 
-const BASE: &str = "inline-flex shrink-0 items-center justify-center \
-    font-mono font-bold text-current";
+const BASE: &str = sx![
+    "inline-flex shrink-0 items-center justify-center",
+    mono,
+    "font-bold text-current"
+];
 const INDICATOR: &str = "inline-flex shrink-0 items-center justify-center";
 const FRAME: &str = "tabular-nums leading-none";
 const LABEL: &str = "leading-none";
@@ -76,7 +80,7 @@ impl SpinnerSize {
 
     fn label_classes(self) -> &'static str {
         match self {
-            SpinnerSize::Sm | SpinnerSize::Md | SpinnerSize::Lg => "text-[13px]",
+            SpinnerSize::Sm | SpinnerSize::Md | SpinnerSize::Lg => sx![body],
         }
     }
 

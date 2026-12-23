@@ -6,6 +6,7 @@ use nsh_core::element::{Component, Element, IntoElement, Scope, SharedString};
 
 use crate::ui::base_component::base_component;
 
+use crate::ui::foundation::style::sx;
 pub use nsh_base::rich_editor::view::{
     DispatchTransaction, EditorSession, EventListener, MarkView, NodeView, NodeViewCx,
     NodeViewEvent, NodeViews, PartStyles, RichEditor, RichEditorApi, RichEditorChange,
@@ -15,8 +16,15 @@ pub use nsh_base::rich_editor::view::{
     SessionJs, Subscriber, SubscriptionId, ViewGeometry, ViewRequest, set_session_js,
 };
 
-const ROOT: &str = "relative w-full min-h-48 overflow-hidden rounded-none border \
-    border-border bg-card font-mono text-foreground";
+const ROOT: &str = sx![
+    "relative w-full min-h-48 overflow-hidden",
+    square,
+    "border",
+    line,
+    card_bg,
+    mono,
+    ink
+];
 
 /// A rich text editor with a square terminal-paper surface.
 pub fn rich_editor() -> RichEditorElement {

@@ -1,12 +1,13 @@
 //! A hard-edged native scroll region.
 
+use crate::ui::foundation::style::sx;
 use nsh_base::{ScrollbarMode, ScrollbarTarget};
 use nsh_core::geometry::Axis;
 use nsh_core::prelude::*;
 
 const ROOT: &str = "relative overflow-hidden";
 const VIEWPORT: &str = "h-full w-full";
-const THUMB: &str = "relative flex-1 rounded-none bg-muted-foreground";
+const THUMB: &str = sx!["relative flex-1", square, muted_ink_bg];
 const VERTICAL_TRACK: &str = "absolute inset-y-0 right-0 flex h-full w-1.5 p-px select-none";
 const HORIZONTAL_TRACK: &str = "absolute inset-x-0 bottom-0 flex h-1.5 flex-col p-px select-none";
 

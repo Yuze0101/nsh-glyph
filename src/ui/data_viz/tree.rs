@@ -5,33 +5,49 @@ use nsh_core::prelude::*;
 
 use crate::ui::foundation::dialect::Dialect;
 use crate::ui::foundation::pixel_icon::{PixelIconSize, PixelIconTone, pixel_icon_inline};
+use crate::ui::foundation::style::sx;
 
-const ROOT: &str = "min-h-48 bg-card p-1.5 font-mono text-foreground";
-const ITEM: &str = "group flex min-h-7 w-full cursor-default flex-row items-center gap-1.5 px-2 py-1.5 \
-    font-mono text-[13px] font-medium text-foreground \
-    hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground \
-    selected:bg-accent selected:text-accent-foreground \
-    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring \
-    disabled:pointer-events-none disabled:bg-muted disabled:text-muted-foreground";
+const ROOT: &str = sx!["min-h-48", card_bg, "p-1.5", mono, ink];
+const ITEM: &str = sx![
+    "group flex min-h-7 w-full cursor-default flex-row items-center gap-1.5 px-2 py-1.5",
+    mono,
+    body,
+    "font-medium",
+    ink,
+    hover_accent,
+    focus_accent,
+    "selected:bg-accent selected:text-accent-foreground",
+    focus_ring,
+    disabled_none,
+    disabled_bg,
+    disabled_ink,
+];
 const CHEVRON: &str = "flex size-4 shrink-0 items-center justify-center \
     group-aria-expanded:rotate-90";
-const CHEVRON_TEXT: &str = "w-3 shrink-0 font-mono text-[11px] font-bold text-muted-foreground";
+const CHEVRON_TEXT: &str = sx!["w-3 shrink-0", mono, meta, "font-bold", muted_ink];
 const LABEL: &str = "min-w-0 flex-1 truncate";
-const FILE_STATUS_MUTED: &str =
-    "w-3 shrink-0 font-mono text-[11px] font-bold text-muted-foreground";
-const FILE_STATUS_MODIFIED: &str =
-    "w-3 shrink-0 font-mono text-[11px] font-bold text-accent-foreground";
-const FILE_STATUS_DELETED: &str = "w-3 shrink-0 font-mono text-[11px] font-bold text-destructive";
-const FILE_ADDED: &str = "shrink-0 font-mono text-[11px] tabular-nums text-accent-foreground";
-const FILE_REMOVED: &str = "shrink-0 font-mono text-[11px] tabular-nums text-destructive";
-const FILE_REVIEWED: &str = "shrink-0 font-mono text-[11px] font-bold text-accent-foreground";
-const FILE_UNREVIEWED: &str = "shrink-0 font-mono text-[11px] font-bold text-muted-foreground";
-const FILE_MUTED: &str = "text-muted-foreground";
-const FILE_ERROR: &str =
-    "min-w-0 max-w-[45%] truncate font-mono text-[11px] font-bold text-destructive";
-const FILE_LOADING: &str = "shrink-0 font-mono text-[11px] text-muted-foreground";
-const EMPTY_TEXT: &str = "flex min-h-16 items-center justify-center px-3 font-mono text-[13px] \
-    text-muted-foreground";
+const FILE_STATUS_MUTED: &str = sx!["w-3 shrink-0", mono, meta, "font-bold", muted_ink];
+const FILE_STATUS_MODIFIED: &str = sx!["w-3 shrink-0", mono, meta, "font-bold", signal_ink];
+const FILE_STATUS_DELETED: &str = sx!["w-3 shrink-0", mono, meta, "font-bold", danger_ink];
+const FILE_ADDED: &str = sx!["shrink-0", mono, meta, "tabular-nums", signal_ink];
+const FILE_REMOVED: &str = sx!["shrink-0", mono, meta, "tabular-nums", danger_ink];
+const FILE_REVIEWED: &str = sx!["shrink-0", mono, meta, "font-bold", signal_ink];
+const FILE_UNREVIEWED: &str = sx!["shrink-0", mono, meta, "font-bold", muted_ink];
+const FILE_MUTED: &str = sx![muted_ink];
+const FILE_ERROR: &str = sx![
+    "min-w-0 max-w-[45%] truncate",
+    mono,
+    meta,
+    "font-bold",
+    danger_ink
+];
+const FILE_LOADING: &str = sx!["shrink-0", mono, meta, muted_ink];
+const EMPTY_TEXT: &str = sx![
+    "flex min-h-16 items-center justify-center px-3",
+    mono,
+    body,
+    muted_ink
+];
 
 /// The git-style change status of a file row.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, PropEnum)]

@@ -18,17 +18,16 @@ use nsh_core::prelude::*;
 
 use super::chart::{ChartEvent, ChartTone, format_value};
 use super::plot::{bar, cell, grid, plot, plot_axis, radial_grid, radial_line, rule};
+use crate::ui::foundation::style::sx;
 
-const CROSS_BAND: &str = "w-full bg-muted";
+const CROSS_BAND: &str = sx!["w-full", muted_bg];
 const FUNNEL_BAR: &str = "stroke-none fill-chart-1";
-const FUNNEL_VALUE: &str = "font-mono text-[11px] font-bold text-foreground";
-const HEAT_LABEL: &str = "font-mono text-[11px] font-bold text-foreground";
+const FUNNEL_VALUE: &str = sx![mono, meta, "font-bold", ink];
+const HEAT_LABEL: &str = sx![mono, meta, "font-bold", ink];
 const HEAT_HOVER: &str = "outline outline-1 outline-foreground";
-const RADAR_LABEL: &str = "bg-background px-1 py-0.5 font-mono text-[11px] font-bold \
-    text-muted-foreground";
-const RADAR_LEGEND: &str = "font-mono text-[11px] font-bold \
-    text-muted-foreground";
-const RADAR_SWATCH: &str = "h-2 w-3 border border-foreground";
+const RADAR_LABEL: &str = sx![canvas_bg, "px-1 py-0.5", mono, meta, "font-bold", muted_ink];
+const RADAR_LEGEND: &str = sx![mono, meta, "font-bold", muted_ink];
+const RADAR_SWATCH: &str = sx!["h-2 w-3 border", ink_line];
 
 fn color_class(prefix: &str, color: &str) -> String {
     let color = color.trim();
@@ -894,8 +893,9 @@ fn radar_classes(color: &str) -> String {
 
 fn radar_dot(color: &str) -> String {
     format!(
-        "size-2 {} border border-background",
-        color_class("bg", color)
+        "size-2 {} {}",
+        color_class("bg", color),
+        sx!["border", border_canvas]
     )
 }
 

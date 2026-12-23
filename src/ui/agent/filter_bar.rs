@@ -9,21 +9,48 @@ use crate::ui::button::{ButtonSize, ButtonVariant, button};
 use crate::ui::forms_ext::toggle::{ToggleSize, ToggleVariant};
 use crate::ui::foundation::dialect::Dialect;
 use crate::ui::foundation::pixel_icon::{PixelIconSize, PixelIconTone, pixel_icon_inline};
+use crate::ui::foundation::style::sx;
 
-const ROOT: &str = "flex w-full min-w-0 flex-col gap-2 border-b border-border \
-    bg-background px-3 py-2 font-mono text-foreground";
+const ROOT: &str = sx![
+    "flex w-full min-w-0 flex-col gap-2 border-b",
+    line,
+    canvas_bg,
+    "px-3 py-2",
+    mono,
+    ink
+];
 const ROW: &str = "flex min-w-0 flex-row flex-wrap items-center gap-2";
-const LABEL: &str = "shrink-0 font-mono text-[11px] font-bold text-muted-foreground";
+const LABEL: &str = sx!["shrink-0", mono, meta, "font-bold", muted_ink];
 const SEARCH_WRAP: &str = "relative flex min-w-[180px] flex-1 flex-row items-center";
 const SEARCH_ICON: &str = "pointer-events-none absolute left-2 z-10 flex items-center";
-const INPUT: &str = "h-8 w-full min-w-0 border border-input bg-card px-2 pl-7 font-mono \
-    text-[13px] text-foreground outline-none placeholder:text-muted-foreground \
-    focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-ring";
-const COUNT_BADGE: &str = "inline-flex h-5 min-w-5 items-center justify-center border \
-    border-border bg-card px-1 font-mono text-[11px] font-bold tabular-nums \
-    text-muted-foreground";
-const EMPTY: &str = "flex min-w-0 flex-row flex-wrap items-center gap-2 px-1 py-1 \
-    font-mono text-[11px] text-muted-foreground";
+const INPUT: &str = sx![
+    "h-8 w-full min-w-0 border",
+    input_line,
+    card_bg,
+    "px-2 pl-7",
+    mono,
+    body,
+    ink,
+    "outline-none",
+    placeholder_muted,
+    focus_ring_primary,
+];
+const COUNT_BADGE: &str = sx![
+    "inline-flex h-5 min-w-5 items-center justify-center border",
+    line,
+    card_bg,
+    "px-1",
+    mono,
+    meta,
+    "font-bold tabular-nums",
+    muted_ink,
+];
+const EMPTY: &str = sx![
+    "flex min-w-0 flex-row flex-wrap items-center gap-2 px-1 py-1",
+    mono,
+    meta,
+    muted_ink
+];
 
 /// One value/label pair for filter segments.
 #[derive(Debug, Clone, Default, PartialEq, JsObject)]

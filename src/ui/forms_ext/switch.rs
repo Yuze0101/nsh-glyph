@@ -10,25 +10,34 @@ use nsh_core::prelude::*;
 
 use crate::cn::cn;
 use crate::ui::foundation::motion::{TickRun, motion_active};
+use crate::ui::foundation::style::sx;
 
-const ROOT: &str = "flex flex-row cursor-pointer items-center gap-3 border-0 bg-transparent p-0 \
-    font-mono text-[13px] font-bold text-foreground \
-    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring \
-    disabled:pointer-events-none disabled:text-muted-foreground";
+const ROOT: &str = sx![
+    "flex flex-row cursor-pointer items-center gap-3 border-0",
+    clear_bg,
+    "p-0",
+    mono,
+    body,
+    "font-bold",
+    ink,
+    focus_ring,
+    disabled_none,
+    disabled_ink,
+];
 const TRACK_MD: &str = "flex h-5 w-10 shrink-0 items-center justify-center border";
 const TRACK_SM: &str = "flex h-4 w-8 shrink-0 items-center justify-center border";
-const TRACK_OFF: &str = "border-input bg-muted";
-const TRACK_ON: &str = "border-primary bg-primary";
+const TRACK_OFF: &str = sx![input_line, muted_bg];
+const TRACK_ON: &str = sx![signal_line, signal_bg];
 const GRID_MD: &str = "flex flex-col gap-0.5";
 const ROW_MD: &str = "flex flex-row gap-0.5";
 const GRID_SM: &str = "flex flex-col gap-0.5";
 const ROW_SM: &str = "flex flex-row gap-0.5";
 const CELL: &str = "size-0.5 shrink-0";
-const CELL_OFF: &str = "bg-border";
-const CELL_ON: &str = "bg-primary";
-const THUMB_OFF: &str = "bg-foreground";
-const THUMB_ON: &str = "bg-primary-foreground";
-const THUMB_HOT: &str = "bg-primary";
+const CELL_OFF: &str = sx![line_bg];
+const CELL_ON: &str = sx![signal_bg];
+const THUMB_OFF: &str = sx![ink_bg];
+const THUMB_ON: &str = sx![on_signal_bg];
+const THUMB_HOT: &str = sx![signal_bg];
 const HIDDEN: &str = "hidden";
 const TRACK_CELLS: usize = 7;
 const THUMB_CELLS: usize = 3;

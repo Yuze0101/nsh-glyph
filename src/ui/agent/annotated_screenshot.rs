@@ -10,49 +10,116 @@ use crate::cn::cn;
 use crate::ui::button::{ButtonSize, ButtonVariant, button};
 use crate::ui::foundation::dialect::Dialect;
 use crate::ui::foundation::pixel_icon::{PixelIconSize, PixelIconTone, pixel_icon_inline};
+use crate::ui::foundation::style::sx;
 use crate::ui::kbd::kbd;
 
-const ROOT: &str = "flex w-full min-w-0 flex-col gap-2 font-mono text-foreground";
-const IMAGE_BOX: &str = "relative w-fit max-w-full self-center overflow-hidden \
-    border border-border bg-secondary";
+const ROOT: &str = sx!["flex w-full min-w-0 flex-col gap-2", mono, ink];
+const IMAGE_BOX: &str = sx![
+    "relative w-fit max-w-full self-center overflow-hidden border",
+    line,
+    well_bg
+];
 const IMAGE: &str = "block h-auto max-h-[360px] w-auto max-w-full";
-const PLACE_OVERLAY: &str = "absolute inset-0 z-0 cursor-crosshair border border-primary \
-    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
-const MARKER: &str = "absolute z-10 flex size-5 cursor-pointer items-center justify-center \
-    border border-background bg-primary font-mono text-[11px] font-bold text-primary-foreground \
-    hover:border-foreground focus-visible:outline-none focus-visible:ring-2 \
-    focus-visible:ring-ring";
-const MARKER_SELECTED: &str = "absolute z-10 flex size-5 cursor-pointer items-center justify-center \
-    border border-foreground bg-foreground font-mono text-[11px] font-bold text-background \
-    hover:border-foreground focus-visible:outline-none focus-visible:ring-2 \
-    focus-visible:ring-ring";
-const PLACE_HINT: &str = "flex min-w-0 flex-row flex-wrap items-center gap-2 font-mono \
-    text-[11px] font-bold text-accent-foreground";
+const PLACE_OVERLAY: &str = sx![
+    "absolute inset-0 z-0 cursor-crosshair border",
+    signal_line,
+    focus_ring
+];
+const MARKER: &str = sx![
+    "absolute z-10 flex size-5 cursor-pointer items-center justify-center border",
+    border_canvas,
+    signal_bg,
+    mono,
+    meta,
+    "font-bold",
+    on_signal,
+    hover_border_ink,
+    focus_ring,
+];
+const MARKER_SELECTED: &str = sx![
+    "absolute z-10 flex size-5 cursor-pointer items-center justify-center border",
+    ink_line,
+    ink_bg,
+    mono,
+    meta,
+    "font-bold",
+    on_ink,
+    hover_border_ink,
+    focus_ring,
+];
+const PLACE_HINT: &str = sx![
+    "flex min-w-0 flex-row flex-wrap items-center gap-2",
+    mono,
+    meta,
+    "font-bold",
+    signal_ink
+];
 const LIST: &str = "flex w-full min-w-0 flex-col";
-const ROW: &str = "flex min-h-9 min-w-0 flex-row items-center gap-2 border-b border-border \
-    px-0.5 py-1 last:border-b-0";
-const ROW_SELECTED: &str = "bg-secondary";
-const NUMBER: &str = "inline-flex size-5 shrink-0 cursor-pointer items-center justify-center \
-    border border-border bg-card font-mono text-[11px] font-bold text-foreground \
-    hover:border-primary hover:text-accent-foreground focus-visible:outline-none \
-    focus-visible:ring-2 focus-visible:ring-ring";
-const NUMBER_SELECTED: &str = "inline-flex size-5 shrink-0 cursor-pointer items-center justify-center \
-    border border-primary bg-card font-mono text-[11px] font-bold text-accent-foreground \
-    hover:border-primary hover:text-accent-foreground focus-visible:outline-none \
-    focus-visible:ring-2 focus-visible:ring-ring";
-const INPUT: &str = "h-8 min-w-0 flex-1 border border-input bg-card px-2 font-mono text-[13px] \
-    text-foreground outline-none placeholder:text-muted-foreground \
-    focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-ring";
-const ROW_TEXT: &str = "min-w-0 flex-1 truncate font-mono text-[13px] text-foreground";
-const ROW_TEXT_MUTED: &str = "min-w-0 flex-1 truncate font-mono text-[13px] text-muted-foreground";
+const ROW: &str = sx![
+    "flex min-h-9 min-w-0 flex-row items-center gap-2 border-b",
+    line,
+    "px-0.5 py-1 last:border-b-0",
+];
+const ROW_SELECTED: &str = sx![well_bg];
+const NUMBER: &str = sx![
+    "inline-flex size-5 shrink-0 cursor-pointer items-center justify-center border",
+    line,
+    card_bg,
+    mono,
+    meta,
+    "font-bold",
+    ink,
+    hover_border_signal,
+    hover_signal_ink,
+    focus_ring,
+];
+const NUMBER_SELECTED: &str = sx![
+    "inline-flex size-5 shrink-0 cursor-pointer items-center justify-center border",
+    signal_line,
+    card_bg,
+    mono,
+    meta,
+    "font-bold",
+    signal_ink,
+    hover_border_signal,
+    hover_signal_ink,
+    focus_ring,
+];
+const INPUT: &str = sx![
+    "h-8 min-w-0 flex-1 border",
+    input_line,
+    card_bg,
+    "px-2",
+    mono,
+    body,
+    ink,
+    "outline-none",
+    placeholder_muted,
+    focus_ring_primary,
+];
+const ROW_TEXT: &str = sx!["min-w-0 flex-1 truncate", mono, body, ink];
+const ROW_TEXT_MUTED: &str = sx!["min-w-0 flex-1 truncate", mono, body, muted_ink];
 const ACTIONS: &str = "flex min-w-0 flex-row flex-wrap items-center gap-2";
-const STATUS_OK: &str = "font-mono text-[11px] font-bold text-accent-foreground";
-const STATUS_BAD: &str = "font-mono text-[11px] font-bold text-destructive";
-const EMPTY_IMAGE: &str = "flex h-[180px] w-full flex-col items-center justify-center gap-1 \
-    border border-border bg-secondary px-3 text-center font-mono text-muted-foreground";
-const TUI_HEADER: &str = "flex min-w-0 flex-row flex-wrap items-center gap-2 border border-border \
-    bg-secondary px-2 py-1 font-mono text-[11px] text-secondary-foreground";
-const TUI_TAG: &str = "shrink-0 font-mono text-[11px] font-bold text-accent-foreground";
+const STATUS_OK: &str = sx![mono, meta, "font-bold", signal_ink];
+const STATUS_BAD: &str = sx![mono, meta, "font-bold", danger_ink];
+const EMPTY_IMAGE: &str = sx![
+    "flex h-[180px] w-full flex-col items-center justify-center gap-1 border",
+    line,
+    well_bg,
+    "px-3 text-center",
+    mono,
+    muted_ink,
+];
+const TUI_HEADER: &str = sx![
+    "flex min-w-0 flex-row flex-wrap items-center gap-2 border",
+    line,
+    well_bg,
+    "px-2 py-1",
+    mono,
+    meta,
+    secondary_ink,
+];
+const TUI_TAG: &str = sx!["shrink-0", mono, meta, "font-bold", signal_ink];
 
 /// One numbered annotation placed on a screenshot with normalized coordinates
 /// from 0 to 1.
@@ -431,11 +498,13 @@ pub fn AnnotatedScreenshot(
                                 .label(format!("Delete annotation {number}"))
                                 .focusable(true)
                                 .app_class(Some(SharedString::from(
-                                    "flex size-7 shrink-0 cursor-pointer items-center justify-center \
-                                     border-0 bg-transparent text-muted-foreground \
-                                     hover:bg-secondary hover:text-foreground \
-                                     focus-visible:outline-none focus-visible:ring-2 \
-                                     focus-visible:ring-ring",
+                                    sx![
+                                        "flex size-7 shrink-0 cursor-pointer items-center justify-center border-0",
+                                        clear_bg,
+                                        muted_ink,
+                                        hover_well,
+                                        focus_ring,
+                                    ],
                                 )))
                                 .on_press(move |_: &()| {
                                     if props.readonly.get_untracked() {

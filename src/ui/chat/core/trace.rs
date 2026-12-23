@@ -5,32 +5,49 @@ use nsh_core::prelude::*;
 use crate::ui::foundation::dialect::Dialect;
 use crate::ui::foundation::motion::{Blink, TickRun, motion_active};
 use crate::ui::foundation::pixel_icon::{PixelIconSize, PixelIconTone, pixel_icon_inline};
+use crate::ui::foundation::style::sx;
 use crate::ui::overlays::modal::OpenContext;
 
 const ROOT: &str = "flex w-full min-w-0 flex-col items-stretch";
-const LINE: &str = "flex min-h-10 max-w-full min-w-0 flex-row items-center gap-2 \
-    self-start text-[13px] text-muted-foreground";
-const LINE_PENDING: &str = "text-muted-foreground";
-const LINE_RUNNING: &str = "text-foreground";
-const LINE_ERROR: &str = "text-destructive";
+const LINE: &str = sx![
+    "flex min-h-10 max-w-full min-w-0 flex-row items-center gap-2 self-start",
+    body,
+    muted_ink
+];
+const LINE_PENDING: &str = sx![muted_ink];
+const LINE_RUNNING: &str = sx![ink];
+const LINE_ERROR: &str = sx![danger_ink];
 const ICON: &str = "flex size-4 shrink-0 items-center justify-center";
-const TITLE: &str = "min-w-0 shrink font-mono text-[13px]";
-const DESCRIPTION: &str = "shrink-0 font-mono text-[11px] tabular-nums text-muted-foreground";
-const TRIGGER: &str = "flex max-w-full min-w-0 flex-row items-center gap-2 self-start \
-    rounded-none cursor-pointer hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring";
-const CONTENT: &str = "flex flex-col items-stretch gap-1 pt-1 pl-6 text-[13px] \
-    text-muted-foreground";
-const GROUP_HEADER: &str = "flex min-h-7 min-w-0 cursor-pointer flex-row items-center gap-2 \
-    border-t border-border py-1 font-mono text-[13px] \
-    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
-const GROUP_CHEVRON: &str = "shrink-0 font-mono text-[11px] text-muted-foreground";
-const GROUP_SUMMARY: &str =
-    "min-w-0 flex-1 truncate font-mono text-[13px] font-bold text-foreground";
-const GROUP_META: &str = "shrink-0 font-mono text-[11px] tabular-nums text-muted-foreground";
-const GROUP_MARK_RUNNING: &str = "shrink-0 font-mono text-[11px] text-accent-foreground";
-const GROUP_MARK_DONE: &str = "shrink-0 font-mono text-[11px] text-accent-foreground";
-const GROUP_MARK_ERROR: &str = "shrink-0 font-mono text-[11px] font-bold text-destructive";
-const GROUP_MARK_PENDING: &str = "shrink-0 font-mono text-[11px] text-muted-foreground";
+const TITLE: &str = sx!["min-w-0 shrink", mono, body];
+const DESCRIPTION: &str = sx!["shrink-0", mono, meta, "tabular-nums", muted_ink];
+const TRIGGER: &str = sx![
+    "flex max-w-full min-w-0 flex-row items-center gap-2 self-start",
+    square,
+    "cursor-pointer",
+    hover_ink,
+    focus_ring_2,
+    focus_ring_ring,
+];
+const CONTENT: &str = sx![
+    "flex flex-col items-stretch gap-1 pt-1 pl-6",
+    body,
+    muted_ink
+];
+const GROUP_HEADER: &str = sx![
+    "flex min-h-7 min-w-0 cursor-pointer flex-row items-center gap-2 border-t",
+    line,
+    "py-1",
+    mono,
+    body,
+    focus_ring,
+];
+const GROUP_CHEVRON: &str = sx!["shrink-0", mono, meta, muted_ink];
+const GROUP_SUMMARY: &str = sx!["min-w-0 flex-1 truncate", mono, body, "font-bold", ink];
+const GROUP_META: &str = sx!["shrink-0", mono, meta, "tabular-nums", muted_ink];
+const GROUP_MARK_RUNNING: &str = sx!["shrink-0", mono, meta, signal_ink];
+const GROUP_MARK_DONE: &str = sx!["shrink-0", mono, meta, signal_ink];
+const GROUP_MARK_ERROR: &str = sx!["shrink-0", mono, meta, "font-bold", danger_ink];
+const GROUP_MARK_PENDING: &str = sx!["shrink-0", mono, meta, muted_ink];
 
 /// The state of a trace line.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, PropEnum)]
@@ -252,8 +269,7 @@ pub fn TraceTitle(props: TraceTitleProps, _cx: Scope<NoEvent>) -> impl IntoEleme
             let prefix: String = value.chars().take(shown).collect();
             let mut line = text(prefix);
             if motion_active(true) && blink.lit() {
-                line = line
-                    .child(text("█").app_class(Some(SharedString::from("text-accent-foreground"))));
+                line = line.child(text("█").app_class(Some(SharedString::from(sx![signal_ink]))));
             }
             Some(line.into_element())
         }))
@@ -409,7 +425,7 @@ pub fn TraceCollapsibleTrigger(
             if Dialect::current().has_pixel() {
                 if open {
                     view()
-                        .app_class(Some(SharedString::from("text-accent-foreground")))
+                        .app_class(Some(SharedString::from(sx![signal_ink])))
                         .child(pixel_icon_inline(
                             "chevron-down",
                             PixelIconSize::Xs,

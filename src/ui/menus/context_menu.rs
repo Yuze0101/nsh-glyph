@@ -4,14 +4,28 @@ use nsh_base::ContextMenuEvents;
 use nsh_core::prelude::*;
 
 use super::common::{self, MenuItemVariant};
+use crate::ui::foundation::style::sx;
 
-const TRIGGER: &str = "flex min-h-20 items-center justify-center border border-dashed \
-    border-border bg-background p-4 font-mono text-[11px] text-muted-foreground \
-    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
-const CHECKABLE: &str = "flex w-full cursor-default flex-row items-center gap-2 px-2 py-1.5 \
-    font-mono text-[13px] font-bold hover:bg-accent hover:text-accent-foreground \
-    focus:bg-accent focus:text-accent-foreground disabled:pointer-events-none \
-    disabled:text-muted-foreground";
+const TRIGGER: &str = sx![
+    "flex min-h-20 items-center justify-center border border-dashed",
+    line,
+    canvas_bg,
+    "p-4",
+    mono,
+    meta,
+    muted_ink,
+    focus_ring,
+];
+const CHECKABLE: &str = sx![
+    "flex w-full cursor-default flex-row items-center gap-2 px-2 py-1.5",
+    mono,
+    body,
+    "font-bold",
+    hover_accent,
+    focus_accent,
+    disabled_none,
+    disabled_ink,
+];
 
 /// Props for [`ContextMenu`].
 #[derive(Debug, Clone, PartialEq, Props)]
@@ -246,9 +260,13 @@ pub struct ContextMenuLabelProps {
 /// A context menu section heading.
 #[component]
 pub fn ContextMenuLabel(props: ContextMenuLabelProps, _cx: Scope<NoEvent>) -> impl IntoElement {
-    text(props.label).app_class(Some(SharedString::from(
-        "px-2 py-1.5 font-mono text-[11px] font-bold text-muted-foreground",
-    )))
+    text(props.label).app_class(Some(SharedString::from(sx![
+        "px-2 py-1.5",
+        mono,
+        meta,
+        "font-bold",
+        muted_ink
+    ])))
 }
 
 /// Props for [`ContextMenuSeparator`].

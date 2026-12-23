@@ -8,23 +8,39 @@ use nsh_core::prelude::*;
 use crate::cn::cn;
 
 use super::accepts;
+use crate::ui::foundation::style::sx;
 
 const SOURCE: &str = "flex flex-col";
 const DRAGGABLE: &str = "cursor-grab data-dragging:cursor-grabbing \
     data-dragging:border-dashed data-dragging:border-primary \
     data-dragging:bg-secondary data-dragging:text-foreground";
-const DISABLED: &str = "bg-muted text-muted-foreground";
-const PREVIEW: &str = "flex w-fit flex-row items-center gap-2 border border-primary \
-    bg-background px-2 py-1 font-mono text-[13px] font-bold text-foreground";
-const PREVIEW_GRIP: &str = "font-mono text-[13px] text-muted-foreground";
-const ZONE: &str = "relative flex min-h-24 w-full flex-col items-center justify-center gap-2 \
-    border border-dashed p-4 font-mono \
-    data-drag-over:border-primary data-drag-over:bg-secondary data-drag-over:text-foreground";
-const IDLE: &str = "border-border bg-card text-foreground";
-const OVER: &str = "border-primary bg-secondary text-foreground";
-const HINT: &str = "font-mono text-[11px] font-bold text-muted-foreground";
-const RELEASE: &str = "pointer-events-none absolute right-2 top-2 font-mono text-[11px] \
-    font-bold text-accent-foreground";
+const DISABLED: &str = sx![muted_bg, muted_ink];
+const PREVIEW: &str = sx![
+    "flex w-fit flex-row items-center gap-2 border",
+    signal_line,
+    canvas_bg,
+    "px-2 py-1",
+    mono,
+    body,
+    "font-bold",
+    ink,
+];
+const PREVIEW_GRIP: &str = sx![mono, body, muted_ink];
+const ZONE: &str = sx![
+    "relative flex min-h-24 w-full flex-col items-center justify-center gap-2 border border-dashed p-4",
+    mono,
+    "data-drag-over:border-primary data-drag-over:bg-secondary data-drag-over:text-foreground",
+];
+const IDLE: &str = sx![line, card_bg, ink];
+const OVER: &str = sx![signal_line, well_bg, ink];
+const HINT: &str = sx![mono, meta, "font-bold", muted_ink];
+const RELEASE: &str = sx![
+    "pointer-events-none absolute right-2 top-2",
+    mono,
+    meta,
+    "font-bold",
+    signal_ink
+];
 
 /// Props for [`DragDrop`].
 #[derive(Debug, Clone, PartialEq, Props)]

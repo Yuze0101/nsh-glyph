@@ -4,16 +4,29 @@ use nsh_core::prelude::*;
 
 use crate::cn::cn;
 use crate::ui::foundation::dialect::Dialect;
+use crate::ui::foundation::style::sx;
 
-const BASE: &str = "inline-flex flex-col border border-border bg-card p-2 \
-    font-mono text-[11px] leading-none text-foreground";
+const BASE: &str = sx![
+    "inline-flex flex-col border",
+    line,
+    card_bg,
+    "p-2",
+    mono,
+    meta,
+    "leading-none",
+    ink
+];
 const ROW: &str = "flex flex-row";
 const CELL: &str = "w-[7px] text-center";
-const BRAILLE_ROW: &str = "whitespace-nowrap font-mono text-xs leading-none tracking-normal";
+const BRAILLE_ROW: &str = sx![
+    "whitespace-nowrap",
+    mono,
+    "text-xs leading-none tracking-normal"
+];
 const LED_GRID: &str = "flex flex-col gap-[2px]";
 const LED_ROW: &str = "flex flex-row gap-[2px]";
-const LED_DOT_BASE: &str = "size-[5px] shrink-0 rounded-none";
-const LED_OFF: &str = "bg-muted";
+const LED_DOT_BASE: &str = sx!["size-[5px] shrink-0", square];
+const LED_OFF: &str = sx![muted_bg];
 
 /// The rendering mode of a [`DotMatrix`].
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, PropEnum)]
@@ -47,27 +60,27 @@ pub enum DotMatrixTone {
 impl DotMatrixTone {
     fn text_class(self) -> &'static str {
         match self {
-            DotMatrixTone::Default => "text-foreground",
-            DotMatrixTone::Accent => "text-accent-foreground",
-            DotMatrixTone::Danger => "text-destructive",
-            DotMatrixTone::Muted => "text-muted-foreground",
+            DotMatrixTone::Default => sx![ink],
+            DotMatrixTone::Accent => sx![signal_ink],
+            DotMatrixTone::Danger => sx![danger_ink],
+            DotMatrixTone::Muted => sx![muted_ink],
         }
     }
 
     fn led_on_class(self) -> &'static str {
         match self {
-            DotMatrixTone::Default => "bg-foreground",
-            DotMatrixTone::Accent => "bg-primary",
-            DotMatrixTone::Danger => "bg-destructive",
-            DotMatrixTone::Muted => "bg-muted-foreground",
+            DotMatrixTone::Default => sx![ink_bg],
+            DotMatrixTone::Accent => sx![signal_bg],
+            DotMatrixTone::Danger => sx![danger_bg],
+            DotMatrixTone::Muted => sx![muted_ink_bg],
         }
     }
 
     fn border_class(self) -> &'static str {
         match self {
-            DotMatrixTone::Default | DotMatrixTone::Muted => "border-border",
-            DotMatrixTone::Accent => "border-primary",
-            DotMatrixTone::Danger => "border-destructive",
+            DotMatrixTone::Default | DotMatrixTone::Muted => sx![line],
+            DotMatrixTone::Accent => sx![signal_line],
+            DotMatrixTone::Danger => sx![danger_line],
         }
     }
 }

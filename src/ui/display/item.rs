@@ -3,29 +3,39 @@
 use nsh_core::prelude::*;
 
 use crate::cn::cn;
+use crate::ui::foundation::style::sx;
 
 const GROUP: &str = "flex flex-col";
-const ITEM: &str = "flex w-full min-w-0 flex-row items-center border-border";
-const ITEM_ROW: &str = "border-b border-l-2 border-l-transparent bg-background";
-const ITEM_CARD: &str = "border border-l-2 border-l-transparent bg-card";
+const ITEM: &str = sx!["flex w-full min-w-0 flex-row items-center", line];
+const ITEM_ROW: &str = sx!["border-b border-l-2", left_clear, canvas_bg];
+const ITEM_CARD: &str = sx!["border border-l-2", left_clear, card_bg];
 const ITEM_DEFAULT: &str = "gap-3 px-3 py-2.5";
 const ITEM_COMPACT: &str = "gap-2 px-2 py-1.5";
-const ITEM_SELECTED: &str = "bg-secondary border-l-2 border-l-primary";
-const ITEM_DISABLED: &str = "bg-muted text-muted-foreground";
-const ITEM_PRESSABLE: &str = "cursor-pointer hover:border-l-2 hover:border-l-foreground \
-    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
-const MEDIA: &str = "flex shrink-0 items-center justify-center border border-border bg-card \
-    font-mono text-[11px] font-bold";
+const ITEM_SELECTED: &str = sx![well_bg, signal_rule];
+const ITEM_DISABLED: &str = sx![muted_bg, muted_ink];
+const ITEM_PRESSABLE: &str = sx!["cursor-pointer", hover_left_2_ink, focus_ring];
+const MEDIA: &str = sx![
+    "flex shrink-0 items-center justify-center border",
+    line,
+    card_bg,
+    mono,
+    meta,
+    "font-bold"
+];
 const MEDIA_DEFAULT: &str = "size-9";
 const MEDIA_COMPACT: &str = "size-7";
 const CONTENT: &str = "flex min-w-0 flex-1 flex-col gap-1";
-const TITLE: &str = "min-w-0 font-mono text-[13px] font-bold text-foreground";
-const DESCRIPTION: &str = "min-w-0 font-mono text-[13px] leading-relaxed text-muted-foreground";
+const TITLE: &str = sx!["min-w-0", mono, body, "font-bold", ink];
+const DESCRIPTION: &str = sx!["min-w-0", mono, body, "leading-relaxed", muted_ink];
 const TRUNCATE: &str = "min-w-0 truncate";
 const ACTIONS: &str = "flex shrink-0 flex-row items-center gap-2";
-const SEPARATOR: &str = "h-px w-full bg-border";
-const HEADER: &str = "flex flex-row items-center gap-2 text-[11px] font-bold \
-    text-muted-foreground";
+const SEPARATOR: &str = sx!["h-px w-full", line_bg];
+const HEADER: &str = sx![
+    "flex flex-row items-center gap-2",
+    meta,
+    "font-bold",
+    muted_ink
+];
 const FOOTER: &str = "flex flex-row flex-wrap items-center gap-2 pt-1";
 
 /// The visual container of an [`Item`].

@@ -8,15 +8,22 @@ use nsh_core::time::{Instant, now};
 use crate::cn::cn;
 use crate::ui::foundation::dialect::Dialect;
 use crate::ui::foundation::pixel_icon::{PixelIconSize, PixelIconTone, pixel_icon_inline};
+use crate::ui::foundation::style::sx;
 
-const TOAST: &str = "flex w-full flex-row items-start gap-2 border border-border bg-popover p-3 \
-    font-mono text-popover-foreground transition";
+const TOAST: &str = sx![
+    "flex w-full flex-row items-start gap-2 border",
+    line,
+    popover_bg,
+    "p-3",
+    mono,
+    popover_ink,
+    "transition",
+];
 const CONTENT: &str = "flex min-w-0 flex-1 flex-col gap-1";
-const TITLE: &str = "font-mono text-[13px] font-bold";
-const DESCRIPTION: &str = "text-[13px] leading-relaxed text-muted-foreground";
+const TITLE: &str = sx![mono, body, "font-bold"];
+const DESCRIPTION: &str = sx![body, "leading-relaxed", muted_ink];
 const ACTION: &str = "ml-auto flex shrink-0 flex-row items-center gap-2";
-const CLOSE: &str = "cursor-pointer focus-visible:outline-none focus-visible:ring-2 \
-    focus-visible:ring-ring";
+const CLOSE: &str = sx!["cursor-pointer", focus_ring];
 const HOST: &str = "fixed z-50 flex w-80 flex-col gap-2";
 const STARTING: &str = "opacity-0 translate-y-2";
 const ENDING: &str = "opacity-0 translate-y-2";
@@ -60,20 +67,20 @@ impl ToastTone {
 
     pub(crate) fn text_class(self) -> &'static str {
         match self {
-            ToastTone::Default => "text-foreground",
-            ToastTone::Success | ToastTone::Warning => "text-accent-foreground",
-            ToastTone::Info => "text-muted-foreground",
-            ToastTone::Danger => "text-destructive",
+            ToastTone::Default => sx![ink],
+            ToastTone::Success | ToastTone::Warning => sx![signal_ink],
+            ToastTone::Info => sx![muted_ink],
+            ToastTone::Danger => sx![danger_ink],
         }
     }
 
     pub(crate) fn classes(self) -> &'static str {
         match self {
-            ToastTone::Default => "border-foreground",
-            ToastTone::Success => "border-primary",
-            ToastTone::Info => "border-foreground",
-            ToastTone::Warning => "border-primary",
-            ToastTone::Danger => "border-destructive",
+            ToastTone::Default => sx![ink_line],
+            ToastTone::Success => sx![signal_line],
+            ToastTone::Info => sx![ink_line],
+            ToastTone::Warning => sx![signal_line],
+            ToastTone::Danger => sx![danger_line],
         }
     }
 }

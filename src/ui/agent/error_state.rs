@@ -8,26 +8,47 @@ use nsh_core::prelude::*;
 use crate::cn::cn;
 use crate::ui::button::{ButtonSize, ButtonVariant, button};
 use crate::ui::document::code_text::code_text;
+use crate::ui::foundation::style::sx;
 
-const ROOT: &str = "flex w-full min-w-0 flex-col rounded-none border-l-2 bg-card font-mono \
-    text-foreground";
-const ROOT_DANGER: &str = "border-l-destructive";
-const ROOT_ACCENT: &str = "border-l-primary";
+const ROOT: &str = sx![
+    "flex w-full min-w-0 flex-col",
+    square,
+    "border-l-2",
+    card_bg,
+    mono,
+    ink
+];
+const ROOT_DANGER: &str = sx![left_danger];
+const ROOT_ACCENT: &str = sx![left_signal];
 const HEADER: &str = "flex min-w-0 flex-row flex-wrap items-center gap-2 px-3 py-2";
-const CODE: &str = "shrink-0 font-mono text-[11px] font-bold tabular-nums";
+const CODE: &str = sx!["shrink-0", mono, meta, "font-bold tabular-nums"];
 const BODY: &str = "flex min-w-0 flex-col gap-2 p-3";
-const MESSAGE: &str = "font-mono text-[13px] leading-relaxed text-foreground";
-const DETAIL_TOGGLE: &str = "w-fit cursor-pointer border-0 bg-transparent p-0 font-mono \
-    text-[11px] font-bold text-muted-foreground hover:text-foreground \
-    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
-const DETAILS: &str = "min-w-0 bg-background px-2 py-1.5";
-const COUNTDOWN: &str = "font-mono text-[11px] tabular-nums text-accent-foreground";
-const RECOVERED: &str = "flex min-h-7 w-full min-w-0 flex-row items-center gap-2 \
-    bg-card px-3 py-1.5 font-mono text-[13px] text-accent-foreground";
-const RECOVERED_NOTE: &str = "min-w-0 truncate text-muted-foreground";
+const MESSAGE: &str = sx![mono, body, "leading-relaxed", ink];
+const DETAIL_TOGGLE: &str = sx![
+    "w-fit cursor-pointer border-0",
+    clear_bg,
+    "p-0",
+    mono,
+    meta,
+    "font-bold",
+    muted_ink,
+    hover_ink,
+    focus_ring,
+];
+const DETAILS: &str = sx!["min-w-0", canvas_bg, "px-2 py-1.5"];
+const COUNTDOWN: &str = sx![mono, meta, "tabular-nums", signal_ink];
+const RECOVERED: &str = sx![
+    "flex min-h-7 w-full min-w-0 flex-row items-center gap-2",
+    card_bg,
+    "px-3 py-1.5",
+    mono,
+    body,
+    signal_ink,
+];
+const RECOVERED_NOTE: &str = sx!["min-w-0 truncate", muted_ink];
 const ACTIONS: &str = "flex min-w-0 flex-row flex-wrap items-center gap-2 px-3 py-2";
-const RECEIPT: &str = "font-mono text-[11px] font-bold text-accent-foreground";
-const HINT: &str = "font-mono text-[11px] text-muted-foreground";
+const RECEIPT: &str = sx![mono, meta, "font-bold", signal_ink];
+const HINT: &str = sx![mono, meta, muted_ink];
 
 /// High-level category of an [`ErrorState`].
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, PropEnum)]
@@ -292,7 +313,7 @@ pub fn ErrorState(props: ErrorStateProps, cx: Scope<ErrorStateEvent>) -> impl In
                         .gap_1()
                         .child(
                             text("[OK] Recovered")
-                                .app_class(Some(SharedString::from("text-accent-foreground"))),
+                                .app_class(Some(SharedString::from(sx![signal_ink]))),
                         )
                         .child(
                             text(format!("· {recovered}"))
@@ -309,9 +330,9 @@ pub fn ErrorState(props: ErrorStateProps, cx: Scope<ErrorStateEvent>) -> impl In
                 format!("[ERR] {code} · {}", tone.word())
             };
             let header_class = if tone.destructive() {
-                cn([CODE, "text-destructive"])
+                cn([CODE, sx![danger_ink]])
             } else {
-                cn([CODE, "text-accent-foreground"])
+                cn([CODE, sx![signal_ink]])
             };
             let mut root = view()
                 .app_class(Some(cn([

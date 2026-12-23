@@ -6,26 +6,40 @@ use nsh_core::prelude::*;
 
 use crate::cn::cn;
 use crate::ui::foundation::dialect::Dialect;
+use crate::ui::foundation::style::sx;
 
-const ROOT: &str = "absolute inset-y-0 z-10 flex w-3 flex-col items-center justify-center \
-    gap-1.5 bg-transparent";
+const ROOT: &str = sx![
+    "absolute inset-y-0 z-10 flex w-3 flex-col items-center justify-center gap-1.5",
+    clear_bg
+];
 const POSITION_RIGHT: &str = "right-1";
 const POSITION_LEFT: &str = "left-1";
-const ITEM: &str = "flex h-4 w-3 shrink-0 cursor-pointer items-center justify-center border-0 \
-    bg-transparent p-0 font-mono text-[11px] focus-visible:outline-none \
-    focus-visible:ring-2 focus-visible:ring-ring";
-const CURRENT: &str = "font-mono text-[11px] font-bold text-accent-foreground";
-const DONE: &str = "font-mono text-[11px] text-foreground";
-const FAILED: &str = "font-mono text-[11px] font-bold text-destructive";
-const CANCELLED: &str = "font-mono text-[11px] text-muted-foreground";
-const FLASH: &str = "h-[2px] w-3 bg-primary";
-const TOOLTIP: &str = "pointer-events-none absolute top-1/2 w-fit max-w-[220px] \
-    -translate-y-1/2 whitespace-nowrap border border-border bg-card px-2 py-1 \
-    font-mono text-[11px] text-foreground";
+const ITEM: &str = sx![
+    "flex h-4 w-3 shrink-0 cursor-pointer items-center justify-center border-0",
+    clear_bg,
+    "p-0",
+    mono,
+    meta,
+    focus_ring,
+];
+const CURRENT: &str = sx![mono, meta, "font-bold", signal_ink];
+const DONE: &str = sx![mono, meta, ink];
+const FAILED: &str = sx![mono, meta, "font-bold", danger_ink];
+const CANCELLED: &str = sx![mono, meta, muted_ink];
+const FLASH: &str = sx!["h-[2px] w-3", signal_bg];
+const TOOLTIP: &str = sx![
+    "pointer-events-none absolute top-1/2 w-fit max-w-[220px] -translate-y-1/2 whitespace-nowrap border",
+    line,
+    card_bg,
+    "px-2 py-1",
+    mono,
+    meta,
+    ink,
+];
 const TOOLTIP_RIGHT: &str = "right-4";
 const TOOLTIP_LEFT: &str = "left-4";
 const TOOLTIP_LABEL: &str = "font-bold";
-const TOOLTIP_META: &str = "ml-1 text-muted-foreground";
+const TOOLTIP_META: &str = sx!["ml-1", muted_ink];
 
 /// State of one message anchor.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, PropEnum)]

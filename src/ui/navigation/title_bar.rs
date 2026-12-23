@@ -3,20 +3,26 @@
 use nsh_core::prelude::*;
 
 mod component {
+    use crate::ui::foundation::style::sx;
     use nsh_core::prelude::*;
 
-    const ROOT: &str = "w-full rounded-none border border-border bg-card font-mono text-foreground";
+    const ROOT: &str = sx!["w-full", square, "border", line, card_bg, mono, ink];
     const INNER: &str = "flex w-full flex-row items-center gap-3 px-3 py-2";
     const SLOT: &str = "flex shrink-0 flex-row items-center gap-2";
     const MIDDLE: &str = "flex min-w-0 flex-1 flex-row items-center gap-2 overflow-hidden";
     const TITLE_ROW: &str = "flex min-w-0 flex-1 flex-row items-center gap-2";
     const TITLE_WRAP: &str = "flex min-w-0 flex-1 overflow-hidden";
-    const MARKER: &str = "font-mono text-xs font-bold text-muted-foreground";
-    const TITLE: &str = "min-w-0 truncate font-mono text-[13px] font-bold \
-        text-foreground";
-    const STATUS: &str = "inline-flex shrink-0 flex-row items-center \
-        bg-foreground px-2 py-1 font-mono text-xs font-bold \
-        text-background";
+    const MARKER: &str = sx![mono, meta, "font-bold", muted_ink];
+    const TITLE: &str = sx!["min-w-0 truncate", mono, body, "font-bold", ink];
+    const STATUS: &str = sx![
+        "inline-flex shrink-0 flex-row items-center",
+        ink_bg,
+        "px-2 py-1",
+        mono,
+        meta,
+        "font-bold",
+        on_ink,
+    ];
 
     /// Props for [`TitleBar`].
     #[derive(Debug, Clone, PartialEq, Props)]

@@ -7,13 +7,25 @@ use crate::ui::foundation::motion::{BLINK_TICKS, Receipt, motion_active};
 use crate::ui::foundation::pixel_icon::{PixelIconSize, PixelIconTone, pixel_icon_inline};
 
 use crate::cn::cn;
+use crate::ui::foundation::style::sx;
 
-const ROOT: &str = "flex min-w-0 flex-col overflow-hidden rounded-none border border-border \
-    bg-card font-mono text-card-foreground";
-const ROOT_DESTRUCTIVE: &str = "border-destructive";
-const HEADER: &str = "flex flex-row items-center justify-between gap-2 border-b border-border \
-    bg-background px-3 py-2";
-const TITLE: &str = "min-w-0 truncate font-mono text-[13px] font-bold text-foreground";
+const ROOT: &str = sx![
+    "flex min-w-0 flex-col overflow-hidden",
+    square,
+    "border",
+    line,
+    card_bg,
+    mono,
+    card_ink
+];
+const ROOT_DESTRUCTIVE: &str = sx![danger_line];
+const HEADER: &str = sx![
+    "flex flex-row items-center justify-between gap-2 border-b",
+    line,
+    canvas_bg,
+    "px-3 py-2"
+];
+const TITLE: &str = sx!["min-w-0 truncate", mono, body, "font-bold", ink];
 const ACTIONS: &str = "flex shrink-0 flex-row items-center gap-1";
 use nsh_base::editor::EditorClasses;
 use nsh_base::text_view::{
@@ -21,32 +33,54 @@ use nsh_base::text_view::{
 };
 
 const CONTENT: &str = "min-w-0 flex-col overflow-hidden p-3";
-const HIGHLIGHT_BLOCK: &str = "w-full min-w-0 rounded-none border-0 bg-transparent p-0";
-const HIGHLIGHT_CODE: &str = "p-0 font-mono text-[13px] leading-relaxed text-foreground";
+const HIGHLIGHT_BLOCK: &str = sx!["w-full min-w-0", square, "border-0", clear_bg, "p-0"];
+const HIGHLIGHT_CODE: &str = sx!["p-0", mono, body, "leading-relaxed", ink];
 const HIGHLIGHT_SCROLL: &str = "w-full min-w-0";
 const EDITOR_FLAT: &str = "w-full min-w-0";
-const EDITOR_GUTTER: &str = "bg-transparent pl-2 pr-1";
-const EDITOR_CONTENT: &str = "bg-transparent pl-1 pr-2";
-const EDITOR_LINE_NUMBER: &str = "font-mono text-[11px] text-muted-foreground";
+const EDITOR_GUTTER: &str = sx![clear_bg, "pl-2 pr-1"];
+const EDITOR_CONTENT: &str = sx![clear_bg, "pl-1 pr-2"];
+const EDITOR_LINE_NUMBER: &str = sx![mono, meta, muted_ink];
 const CONTENT_SM: &str = "p-2";
-const CODE: &str = "font-mono text-[13px] leading-relaxed text-foreground";
-const CODE_SM: &str = "text-[13px]";
+const CODE: &str = sx![mono, body, "leading-relaxed", ink];
+const CODE_SM: &str = sx![body];
 const LINE: &str = "flex w-full flex-row items-baseline gap-3";
-const LINE_HIGHLIGHTED: &str = "bg-muted";
-const LINE_ADDED: &str = "bg-accent text-accent-foreground";
-const LINE_REMOVED: &str = "text-muted-foreground";
-const GUTTER: &str = "w-8 shrink-0 select-none text-right font-mono text-[11px] \
-    tabular-nums text-muted-foreground";
-const MARKER: &str = "w-4 shrink-0 select-none font-mono text-[11px] font-bold";
-const TEXT: &str = "min-w-0 flex-1 font-mono text-[13px] leading-relaxed";
-const FOOTER: &str = "flex flex-row items-center gap-2 border-t border-border bg-background \
-    px-3 py-2 font-mono text-[11px] text-muted-foreground";
-const COPY_BUTTON: &str = "inline-flex h-7 items-center justify-center gap-1 px-2 \
-    font-mono text-[11px] font-bold \
-    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
-const COPY_REST: &str = "border border-border bg-card text-foreground \
-    hover:border-foreground hover:bg-secondary hover:text-foreground active:translate-y-px";
-const COPY_COPIED: &str = "bg-primary text-primary-foreground";
+const LINE_HIGHLIGHTED: &str = sx![muted_bg];
+const LINE_ADDED: &str = sx![accent_fill];
+const LINE_REMOVED: &str = sx![muted_ink];
+const GUTTER: &str = sx![
+    "w-8 shrink-0 select-none text-right",
+    mono,
+    meta,
+    "tabular-nums",
+    muted_ink
+];
+const MARKER: &str = sx!["w-4 shrink-0 select-none", mono, meta, "font-bold"];
+const TEXT: &str = sx!["min-w-0 flex-1", mono, body, "leading-relaxed"];
+const FOOTER: &str = sx![
+    "flex flex-row items-center gap-2 border-t",
+    line,
+    canvas_bg,
+    "px-3 py-2",
+    mono,
+    meta,
+    muted_ink,
+];
+const COPY_BUTTON: &str = sx![
+    "inline-flex h-7 items-center justify-center gap-1 px-2",
+    mono,
+    meta,
+    "font-bold",
+    focus_ring
+];
+const COPY_REST: &str = sx![
+    "border",
+    line,
+    card_bg,
+    ink,
+    hover_surface,
+    "active:translate-y-px"
+];
+const COPY_COPIED: &str = sx![signal_fill];
 
 /// The variant of a [`CodeBlock`].
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, PropEnum)]

@@ -7,14 +7,25 @@ use nsh_core::prelude::*;
 use crate::ui::foundation::pixel_icon::{PixelIconSize, PixelIconTone, pixel_icon_inline};
 
 use crate::cn::cn;
+use crate::ui::foundation::style::sx;
 
 const ROOT: &str = "flex flex-col";
-const TRIGGER: &str = "flex flex-row cursor-pointer items-center justify-between gap-3 \
-    border-b border-border bg-background py-3 text-left font-mono text-[13px] font-bold \
-    text-foreground hover:bg-secondary hover:text-foreground \
-    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring \
-    disabled:pointer-events-none disabled:bg-muted disabled:text-muted-foreground";
-const CONTENT: &str = "overflow-hidden font-mono text-[13px]";
+const TRIGGER: &str = sx![
+    "flex flex-row cursor-pointer items-center justify-between gap-3 border-b",
+    line,
+    canvas_bg,
+    "py-3 text-left",
+    mono,
+    body,
+    "font-bold",
+    ink,
+    hover_well,
+    focus_ring,
+    disabled_none,
+    disabled_bg,
+    disabled_ink,
+];
+const CONTENT: &str = sx!["overflow-hidden", mono, body];
 const INNER: &str = "pb-3";
 
 #[derive(Clone)]
@@ -107,7 +118,7 @@ pub fn CollapsibleTrigger(props: CollapsibleTriggerProps, _cx: Scope<NoEvent>) -
                 .child(dynamic(move || {
                     if open.get() {
                         view()
-                            .app_class(Some(SharedString::from("text-accent-foreground")))
+                            .app_class(Some(SharedString::from(sx![signal_ink])))
                             .child(pixel_icon_inline(
                                 "chevron-down",
                                 PixelIconSize::Sm,

@@ -9,46 +9,97 @@ use crate::cn::cn;
 use crate::ui::drag_drop::{accepts, drag_payload, payload_id};
 use crate::ui::foundation::dialect::Dialect;
 use crate::ui::foundation::motion::motion_active;
+use crate::ui::foundation::style::sx;
 
 const QUEUE_KIND: &str = "queue-item";
 
-const ROOT: &str = "flex w-full min-w-0 flex-col bg-card font-mono text-foreground";
+const ROOT: &str = sx!["flex w-full min-w-0 flex-col", card_bg, mono, ink];
 const LIST: &str = "flex min-w-0 flex-col";
-const EMPTY: &str = "px-3 py-3 font-mono text-[11px] text-muted-foreground";
-const ROW: &str = "group flex min-h-7 min-w-0 flex-row items-center gap-2 \
-    bg-transparent px-2.5 py-1.5 font-mono text-[13px] \
-    hover:bg-accent hover:text-accent-foreground \
-    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring \
-    data-dragging:border-dashed data-dragging:border-primary \
-    data-dragging:bg-secondary data-dragging:text-foreground";
-const ROW_EDITING: &str = "border-l-2 border-l-primary bg-secondary";
+const EMPTY: &str = sx!["px-3 py-3", mono, meta, muted_ink];
+const ROW: &str = sx![
+    "group flex min-h-7 min-w-0 flex-row items-center gap-2",
+    clear_bg,
+    "px-2.5 py-1.5",
+    mono,
+    body,
+    hover_accent,
+    focus_ring,
+    "data-dragging:border-dashed data-dragging:border-primary data-dragging:bg-secondary data-dragging:text-foreground",
+];
+const ROW_EDITING: &str = sx![signal_rule, well_bg];
 const ROW_DRAG_OVER: &str = "border-t-2 border-t-primary";
-const ROW_OFF: &str = "bg-muted text-muted-foreground";
-const PROMPT: &str = "shrink-0 font-mono text-[13px] font-bold text-muted-foreground";
-const STATUS: &str = "shrink-0 font-mono text-[13px] text-muted-foreground";
-const STATUS_INSERTED: &str = "text-accent-foreground";
-const TEXT: &str =
-    "min-w-0 flex-1 cursor-text truncate text-left font-mono text-[13px] text-foreground";
-const EDIT_BADGE: &str = "shrink-0 border border-primary px-1 font-mono text-[11px] \
-    font-bold text-accent-foreground";
-const NOTE: &str = "shrink-0 font-mono text-[11px] font-bold text-accent-foreground";
-const INSERTED_NUMBER: &str = "shrink-0 border border-primary px-1 font-mono text-[11px] \
-    font-bold tabular-nums text-accent-foreground";
+const ROW_OFF: &str = sx![muted_bg, muted_ink];
+const PROMPT: &str = sx!["shrink-0", mono, body, "font-bold", muted_ink];
+const STATUS: &str = sx!["shrink-0", mono, body, muted_ink];
+const STATUS_INSERTED: &str = sx![signal_ink];
+const TEXT: &str = sx![
+    "min-w-0 flex-1 cursor-text truncate text-left",
+    mono,
+    body,
+    ink
+];
+const EDIT_BADGE: &str = sx![
+    "shrink-0 border",
+    signal_line,
+    "px-1",
+    mono,
+    meta,
+    "font-bold",
+    signal_ink
+];
+const NOTE: &str = sx!["shrink-0", mono, meta, "font-bold", signal_ink];
+const INSERTED_NUMBER: &str = sx![
+    "shrink-0 border",
+    signal_line,
+    "px-1",
+    mono,
+    meta,
+    "font-bold tabular-nums",
+    signal_ink
+];
 const ACTIONS: &str = "flex shrink-0 flex-row items-center gap-1";
-const ACTION: &str = "flex h-6 shrink-0 cursor-pointer items-center justify-center border-0 \
-    bg-transparent px-1 font-mono text-[11px] text-muted-foreground \
-    hover:bg-secondary hover:text-foreground \
-    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring \
-    disabled:pointer-events-none disabled:bg-transparent disabled:text-muted-foreground";
-const FOOTER: &str = "flex min-w-0 flex-row flex-wrap items-center justify-between gap-2 \
-    px-2.5 py-1.5 font-mono text-[11px] text-muted-foreground";
+const ACTION: &str = sx![
+    "flex h-6 shrink-0 cursor-pointer items-center justify-center border-0",
+    clear_bg,
+    "px-1",
+    mono,
+    meta,
+    muted_ink,
+    hover_well,
+    focus_ring,
+    disabled_none,
+    disabled_clear,
+    disabled_ink,
+];
+const FOOTER: &str = sx![
+    "flex min-w-0 flex-row flex-wrap items-center justify-between gap-2 px-2.5 py-1.5",
+    mono,
+    meta,
+    muted_ink,
+];
 const FOOTER_NOTE: &str = "min-w-0 truncate";
-const TOGGLE: &str = "cursor-pointer border-0 bg-transparent p-0 font-mono text-[11px] \
-    font-bold text-foreground hover:text-accent-foreground \
-    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
-const DRAG_PREVIEW: &str = "flex w-fit flex-row items-center gap-2 border border-primary \
-    bg-background px-2 py-1 font-mono text-[13px] font-bold text-foreground";
-const DRAG_MARK: &str = "font-mono text-[11px] text-muted-foreground";
+const TOGGLE: &str = sx![
+    "cursor-pointer border-0",
+    clear_bg,
+    "p-0",
+    mono,
+    meta,
+    "font-bold",
+    ink,
+    hover_signal_ink,
+    focus_ring,
+];
+const DRAG_PREVIEW: &str = sx![
+    "flex w-fit flex-row items-center gap-2 border",
+    signal_line,
+    canvas_bg,
+    "px-2 py-1",
+    mono,
+    body,
+    "font-bold",
+    ink,
+];
+const DRAG_MARK: &str = sx![mono, meta, muted_ink];
 
 const DEFAULT_MAX_VISIBLE: u32 = 2;
 

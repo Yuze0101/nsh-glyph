@@ -8,13 +8,21 @@ use crate::ui::actions::button_group::{ButtonGroupContext, joined_classes};
 use crate::ui::display::SpinnerSize;
 use crate::ui::foundation::motion::{BLINK_TICKS, Glow, Receipt, motion_active};
 use crate::ui::foundation::pixel_icon::{PixelIconSize, PixelIconTone};
+use crate::ui::foundation::style::sx;
 
-const BASE: &str = "inline-flex select-none items-center justify-center gap-2 \
-    whitespace-nowrap rounded-none border font-mono text-[13px] font-semibold \
-    active:translate-y-px \
-    focus-visible:outline-none \
-    focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none \
-    disabled:border-border disabled:bg-muted disabled:text-muted-foreground";
+const BASE: &str = sx![
+    "inline-flex select-none items-center justify-center gap-2 whitespace-nowrap",
+    square,
+    "border",
+    mono,
+    body,
+    "font-semibold active:translate-y-px",
+    focus_ring,
+    disabled_none,
+    disabled_line,
+    disabled_bg,
+    disabled_ink,
+];
 const TRUNCATE_LABEL: &str = "min-w-0 shrink truncate text-left";
 const COPY_RECEIPT_TICKS: u32 = BLINK_TICKS * 3;
 
@@ -43,32 +51,38 @@ impl ButtonVariant {
     fn classes(self) -> &'static str {
         match self {
             ButtonVariant::Default => {
-                "border-foreground bg-foreground text-background \
-                 hover:border-primary hover:bg-primary hover:text-primary-foreground"
+                sx![ink_line, reverse_video, hover_signal]
             }
             ButtonVariant::Outline => {
-                "border-border bg-card text-foreground \
-                 hover:border-foreground hover:bg-secondary hover:text-foreground"
+                sx![line, card_bg, ink, hover_surface]
             }
             ButtonVariant::Ghost => {
-                "border-dashed border-border bg-transparent text-foreground \
-                 hover:border-foreground hover:bg-secondary hover:text-foreground"
+                sx!["border-dashed", line, clear_bg, ink, hover_surface]
             }
             ButtonVariant::Destructive => {
-                "border-destructive bg-destructive text-background \
-                 hover:border-destructive hover:bg-card hover:text-destructive"
+                sx![
+                    danger_line,
+                    danger_fill,
+                    hover_border_danger,
+                    hover_bg_card,
+                    hover_danger_ink
+                ]
             }
             ButtonVariant::Secondary => {
-                "border-border bg-secondary text-secondary-foreground \
-                 hover:border-foreground hover:bg-card hover:text-foreground"
+                sx![line, quiet_fill, hover_border_ink, hover_bg_card, hover_ink]
             }
             ButtonVariant::Link => {
-                "border-transparent bg-transparent px-0 text-accent-foreground underline \
-                 underline-offset-4 hover:text-foreground"
+                sx![
+                    clear_line,
+                    clear_bg,
+                    "px-0",
+                    signal_ink,
+                    "underline underline-offset-4",
+                    hover_ink
+                ]
             }
             ButtonVariant::Ascii => {
-                "border-transparent bg-transparent px-0 text-foreground \
-                 hover:text-accent-foreground"
+                sx![clear_line, clear_bg, "px-0", ink, hover_signal_ink]
             }
         }
     }
@@ -112,8 +126,8 @@ impl ButtonSize {
         match (self, has_icon) {
             (ButtonSize::Default, false) => "h-9 px-4 py-2",
             (ButtonSize::Default, true) => "h-9 px-3 py-2",
-            (ButtonSize::Xs, false) => "h-6 gap-1 px-2 text-[11px]",
-            (ButtonSize::Xs, true) => "h-6 gap-1 px-1.5 text-[11px]",
+            (ButtonSize::Xs, false) => sx!["h-6 gap-1 px-2", meta],
+            (ButtonSize::Xs, true) => sx!["h-6 gap-1 px-1.5", meta],
             (ButtonSize::Sm, false) => "h-8 gap-1.5 px-3",
             (ButtonSize::Sm, true) => "h-8 gap-1.5 px-2.5",
             (ButtonSize::Lg, false) => "h-10 px-6",

@@ -5,32 +5,56 @@ use nsh_core::prelude::*;
 use crate::ui::foundation::dialect::Dialect;
 use crate::ui::foundation::motion::{Blink, motion_active};
 use crate::ui::foundation::pixel_icon::{PixelIconSize, PixelIconTone, pixel_icon};
+use crate::ui::foundation::style::sx;
 
-const ROOT: &str = "flex w-full min-w-0 flex-col bg-card font-mono text-foreground";
-const HEADER: &str = "flex min-h-7 min-w-0 flex-row items-center gap-2 border-t border-border \
-    px-2 py-1 font-mono text-[13px] focus-visible:outline-none focus-visible:ring-2 \
-    focus-visible:ring-ring";
-const CHEVRON: &str = "shrink-0 font-mono text-[13px] text-muted-foreground";
-const SUMMARY: &str = "min-w-0 flex-1 truncate font-mono text-[13px] font-bold text-foreground";
-const META: &str = "shrink-0 font-mono text-[11px] tabular-nums text-muted-foreground";
-const MARK_RUNNING: &str = "shrink-0 font-mono text-[11px] text-accent-foreground";
-const MARK_DONE: &str = "shrink-0 font-mono text-[11px] text-accent-foreground";
-const MARK_ERROR: &str = "shrink-0 font-mono text-[11px] font-bold text-destructive";
-const MARK_PENDING: &str = "shrink-0 font-mono text-[11px] text-muted-foreground";
+const ROOT: &str = sx!["flex w-full min-w-0 flex-col", card_bg, mono, ink];
+const HEADER: &str = sx![
+    "flex min-h-7 min-w-0 flex-row items-center gap-2 border-t",
+    line,
+    "px-2 py-1",
+    mono,
+    body,
+    focus_ring,
+];
+const CHEVRON: &str = sx!["shrink-0", mono, body, muted_ink];
+const SUMMARY: &str = sx!["min-w-0 flex-1 truncate", mono, body, "font-bold", ink];
+const META: &str = sx!["shrink-0", mono, meta, "tabular-nums", muted_ink];
+const MARK_RUNNING: &str = sx!["shrink-0", mono, meta, signal_ink];
+const MARK_DONE: &str = sx!["shrink-0", mono, meta, signal_ink];
+const MARK_ERROR: &str = sx!["shrink-0", mono, meta, "font-bold", danger_ink];
+const MARK_PENDING: &str = sx!["shrink-0", mono, meta, muted_ink];
 const LIST: &str = "flex min-w-0 flex-col";
-const STEP: &str = "flex min-h-7 min-w-0 cursor-pointer flex-row items-center gap-2 \
-    border-0 bg-transparent px-2 py-1.5 text-left font-mono text-[13px] \
-    hover:bg-secondary hover:text-foreground focus-visible:outline-none focus-visible:ring-2 \
-    focus-visible:ring-ring";
-const PREFIX: &str = "shrink-0 font-mono text-[13px] text-muted-foreground";
-const TITLE: &str = "min-w-0 shrink truncate font-mono text-[13px] text-foreground";
-const RESULT: &str = "min-w-0 flex-1 truncate font-mono text-[11px] text-muted-foreground";
-const RESULT_ERROR: &str = "min-w-0 flex-1 truncate font-mono text-[11px] font-bold \
-    text-destructive";
-const DURATION: &str = "shrink-0 font-mono text-[11px] tabular-nums text-muted-foreground";
-const SHOW_ALL: &str = "cursor-pointer border-0 bg-transparent p-1 text-left font-mono \
-    text-[11px] font-bold text-accent-foreground hover:text-foreground \
-    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
+const STEP: &str = sx![
+    "flex min-h-7 min-w-0 cursor-pointer flex-row items-center gap-2 border-0",
+    clear_bg,
+    "px-2 py-1.5 text-left",
+    mono,
+    body,
+    hover_well,
+    focus_ring,
+];
+const PREFIX: &str = sx!["shrink-0", mono, body, muted_ink];
+const TITLE: &str = sx!["min-w-0 shrink truncate", mono, body, ink];
+const RESULT: &str = sx!["min-w-0 flex-1 truncate", mono, meta, muted_ink];
+const RESULT_ERROR: &str = sx![
+    "min-w-0 flex-1 truncate",
+    mono,
+    meta,
+    "font-bold",
+    danger_ink
+];
+const DURATION: &str = sx!["shrink-0", mono, meta, "tabular-nums", muted_ink];
+const SHOW_ALL: &str = sx![
+    "cursor-pointer border-0",
+    clear_bg,
+    "p-1 text-left",
+    mono,
+    meta,
+    "font-bold",
+    signal_ink,
+    hover_ink,
+    focus_ring,
+];
 
 /// Lifecycle state of one [`StepItem`].
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, PropEnum)]

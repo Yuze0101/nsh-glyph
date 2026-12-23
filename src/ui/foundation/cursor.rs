@@ -1,13 +1,19 @@
 //! A hard-cut Unicode / matrix-dot terminal cursor.
 
+use crate::ui::foundation::style::sx;
 use nsh_core::prelude::*;
 
 #[cfg(test)]
 use crate::cn::cn;
 use crate::ui::foundation::motion::{BLINK_INTERVAL, motion_active};
 
-const BASE: &str = "inline-flex shrink-0 items-center justify-center font-mono text-[13px] \
-    font-bold leading-none text-foreground";
+const BASE: &str = sx![
+    "inline-flex shrink-0 items-center justify-center",
+    mono,
+    body,
+    "font-bold leading-none",
+    ink
+];
 /// The cursor shape.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, PropEnum)]
 #[non_exhaustive]

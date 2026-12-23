@@ -5,12 +5,25 @@ use nsh_core::prelude::*;
 use crate::cn::cn;
 use crate::ui::foundation::motion::{Glow, Rung, motion_active};
 use crate::ui::foundation::pixel_icon::PixelIconTone;
+use crate::ui::foundation::style::sx;
 
-const BASE: &str =
-    "flex flex-col gap-1.5 rounded-none border border-border border-l-2 bg-card p-3 font-mono";
-const TITLE_BASE: &str = "flex flex-row items-center gap-2 text-[13px] font-semibold";
-const DESCRIPTION: &str = "flex flex-col gap-1 text-[13px] leading-relaxed text-muted-foreground";
-const ACTIONS: &str = "flex flex-row flex-wrap items-center gap-2 border-t border-border pt-2";
+const BASE: &str = sx![
+    "flex flex-col gap-1.5",
+    square,
+    "border",
+    line,
+    "border-l-2",
+    card_bg,
+    "p-3",
+    mono
+];
+const TITLE_BASE: &str = sx!["flex flex-row items-center gap-2", body, "font-semibold"];
+const DESCRIPTION: &str = sx!["flex flex-col gap-1", body, "leading-relaxed", muted_ink];
+const ACTIONS: &str = sx![
+    "flex flex-row flex-wrap items-center gap-2 border-t",
+    line,
+    "pt-2"
+];
 
 /// The semantic tone of an [`Alert`].
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, PropEnum)]
@@ -40,26 +53,26 @@ impl AlertTone {
     fn classes(self) -> (&'static str, &'static str, &'static str, PixelIconTone) {
         match self {
             AlertTone::Info => (
-                "border-l-foreground",
-                "text-foreground",
+                sx![left_ink],
+                sx![ink],
                 "circle-info",
                 PixelIconTone::Default,
             ),
             AlertTone::Success => (
-                "border-l-primary",
-                "text-accent-foreground",
+                sx![left_signal],
+                sx![signal_ink],
                 "check",
                 PixelIconTone::Primary,
             ),
             AlertTone::Warning => (
-                "border-l-primary",
-                "text-accent-foreground",
+                sx![left_signal],
+                sx![signal_ink],
                 "warning-diamond",
                 PixelIconTone::Primary,
             ),
             AlertTone::Danger => (
-                "border-l-destructive",
-                "text-destructive",
+                sx![left_danger],
+                sx![danger_ink],
                 "square-alert",
                 PixelIconTone::Danger,
             ),
@@ -70,9 +83,9 @@ impl AlertTone {
 /// The left-rule ink of a tone change: accent front, ink, shade, then rest.
 fn rung_border(rung: Rung) -> &'static str {
     match rung {
-        Rung::Hot => "border-l-primary",
-        Rung::Lit => "border-l-foreground",
-        Rung::Cool => "border-l-muted-foreground",
+        Rung::Hot => sx![left_signal],
+        Rung::Lit => sx![left_ink],
+        Rung::Cool => sx![left_muted],
         Rung::Rest => "",
     }
 }

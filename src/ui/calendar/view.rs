@@ -8,6 +8,7 @@ use nsh_core::prelude::*;
 use crate::ui::foundation::pixel_icon::{PixelIconSize, PixelIconTone, pixel_icon_inline};
 
 use crate::cn::cn;
+use crate::ui::foundation::style::sx;
 
 const MONTHS: [&str; 12] = [
     "January",
@@ -25,37 +26,54 @@ const MONTHS: [&str; 12] = [
 ];
 const WEEKDAYS: [&str; 7] = ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"];
 
-const ROOT: &str = "flex w-fit min-w-0 flex-col gap-3 p-3 \
-    font-mono text-foreground";
+const ROOT: &str = sx!["flex w-fit min-w-0 flex-col gap-3 p-3", mono, ink];
 const HEADER: &str = "flex h-8 w-full items-center justify-center";
 const BODY: &str = "relative flex w-full flex-col gap-4";
 const MONTH: &str = "flex w-full flex-col -mt-2";
 const ROW: &str = "mt-2 w-full";
-const NAV: &str = "inline-flex size-8 shrink-0 cursor-pointer select-none items-center \
-    justify-center rounded-none p-0 text-foreground \
-    hover:bg-accent hover:text-accent-foreground focus-visible:z-10 focus-visible:outline-none \
-    focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none \
-    disabled:bg-muted disabled:text-muted-foreground";
-const CAPTION: &str = "px-1 font-mono text-[13px] font-bold";
-const WEEKDAY: &str = "min-w-0 flex-1 py-1 text-center font-mono text-[11px] font-normal \
-    uppercase tracking-[0.12em] text-muted-foreground select-none";
-const DAY: &str = "inline-flex aspect-square w-full min-w-8 shrink-0 items-center \
-    justify-center font-mono text-[13px] font-bold leading-none outline-none \
-    group-hover:bg-accent group-hover:text-accent-foreground \
-    group-selected:bg-primary group-selected:text-primary-foreground \
-    group-data-range-start:bg-primary group-data-range-start:text-primary-foreground \
-    group-data-range-end:bg-primary group-data-range-end:text-primary-foreground \
-    group-data-range-middle:bg-accent group-data-range-middle:text-accent-foreground \
-    group-data-range-preview-start:bg-primary group-data-range-preview-start:text-primary-foreground \
-    group-data-range-preview-end:bg-primary group-data-range-preview-end:text-primary-foreground \
-    group-data-range-preview-middle:bg-accent group-data-range-preview-middle:text-accent-foreground \
-    focus-visible:z-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
-const PICKER: &str = "inline-flex h-8 w-full items-center justify-center gap-2 rounded-none \
-    px-2 font-mono text-[13px] font-bold text-foreground \
-    hover:bg-accent hover:text-accent-foreground focus-visible:outline-none \
-    focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none \
-    disabled:bg-muted disabled:text-muted-foreground group-selected:bg-primary \
-    group-selected:text-primary-foreground";
+const NAV: &str = sx![
+    "inline-flex size-8 shrink-0 cursor-pointer select-none items-center justify-center",
+    square,
+    "p-0",
+    ink,
+    hover_accent,
+    "focus-visible:z-10",
+    focus_ring,
+    disabled_none,
+    disabled_bg,
+    disabled_ink,
+];
+const CAPTION: &str = sx!["px-1", mono, body, "font-bold"];
+const WEEKDAY: &str = sx![
+    "min-w-0 flex-1 py-1 text-center",
+    mono,
+    meta,
+    "font-normal uppercase tracking-[0.12em]",
+    muted_ink,
+    "select-none",
+];
+const DAY: &str = sx![
+    "inline-flex aspect-square w-full min-w-8 shrink-0 items-center justify-center",
+    mono,
+    body,
+    "font-bold leading-none outline-none group-hover:bg-accent group-hover:text-accent-foreground group-selected:bg-primary group-selected:text-primary-foreground group-data-range-start:bg-primary group-data-range-start:text-primary-foreground group-data-range-end:bg-primary group-data-range-end:text-primary-foreground group-data-range-middle:bg-accent group-data-range-middle:text-accent-foreground group-data-range-preview-start:bg-primary group-data-range-preview-start:text-primary-foreground group-data-range-preview-end:bg-primary group-data-range-preview-end:text-primary-foreground group-data-range-preview-middle:bg-accent group-data-range-preview-middle:text-accent-foreground focus-visible:z-10",
+    focus_ring,
+];
+const PICKER: &str = sx![
+    "inline-flex h-8 w-full items-center justify-center gap-2",
+    square,
+    "px-2",
+    mono,
+    body,
+    "font-bold",
+    ink,
+    hover_accent,
+    focus_ring,
+    disabled_none,
+    disabled_bg,
+    disabled_ink,
+    "group-selected:bg-primary group-selected:text-primary-foreground",
+];
 
 /// What a press picks.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, PropEnum)]
@@ -121,17 +139,12 @@ pub enum CalendarEvent {
 
 pub(crate) fn item_classes(show_outside_days: bool) -> SharedString {
     cn([
-        "group relative flex items-center justify-center p-0 text-center select-none \
-         first:mr-auto last:ml-auto \
-         disabled:text-muted-foreground \
-         data-range-start:bg-accent data-range-start:text-accent-foreground \
-         data-range-middle:bg-accent data-range-middle:text-accent-foreground \
-         data-range-end:bg-accent data-range-end:text-accent-foreground \
-         data-range-preview-start:bg-accent data-range-preview-start:text-accent-foreground \
-         data-range-preview-middle:bg-accent data-range-preview-middle:text-accent-foreground \
-         data-range-preview-end:bg-accent data-range-preview-end:text-accent-foreground \
-         focus-visible:z-10 focus-visible:outline-none focus-visible:ring-2 \
-         focus-visible:ring-ring",
+        sx![
+            "group relative flex items-center justify-center p-0 text-center select-none first:mr-auto last:ml-auto",
+            disabled_ink,
+            "data-range-start:bg-accent data-range-start:text-accent-foreground data-range-middle:bg-accent data-range-middle:text-accent-foreground data-range-end:bg-accent data-range-end:text-accent-foreground data-range-preview-start:bg-accent data-range-preview-start:text-accent-foreground data-range-preview-middle:bg-accent data-range-preview-middle:text-accent-foreground data-range-preview-end:bg-accent data-range-preview-end:text-accent-foreground focus-visible:z-10",
+            focus_ring,
+        ],
         if show_outside_days {
             "data-outside:text-muted-foreground"
         } else {

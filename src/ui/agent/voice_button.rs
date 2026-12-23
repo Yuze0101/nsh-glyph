@@ -10,41 +10,96 @@ use crate::ui::button::{ButtonSize, ButtonVariant, button};
 use crate::ui::foundation::dialect::Dialect;
 use crate::ui::foundation::motion::{Blink, motion_active};
 use crate::ui::foundation::pixel_icon::{PixelIconSize, PixelIconTone, pixel_icon_inline};
+use crate::ui::foundation::style::sx;
 
-const ROOT: &str = "inline-flex max-w-full flex-row flex-wrap items-center gap-2 \
-    font-mono text-[13px] text-foreground";
+const ROOT: &str = sx![
+    "inline-flex max-w-full flex-row flex-wrap items-center gap-2",
+    mono,
+    body,
+    ink
+];
 const STATUS_ROW: &str = "inline-flex min-w-0 flex-row flex-wrap items-center gap-1.5";
-const RECORDING: &str = "inline-flex shrink-0 flex-row items-center gap-1.5 font-mono text-[13px] \
-    font-bold tabular-nums text-foreground";
-const RECORDING_MARK: &str = "shrink-0 font-mono text-[13px] font-bold text-accent-foreground";
-const TIMER: &str = "font-mono text-[13px] font-bold tabular-nums text-foreground";
-const PULSE: &str = "size-1.5 shrink-0 bg-primary";
-const PULSE_OFF: &str = "size-1.5 shrink-0 bg-transparent";
+const RECORDING: &str = sx![
+    "inline-flex shrink-0 flex-row items-center gap-1.5",
+    mono,
+    body,
+    "font-bold tabular-nums",
+    ink
+];
+const RECORDING_MARK: &str = sx!["shrink-0", mono, body, "font-bold", signal_ink];
+const TIMER: &str = sx![mono, body, "font-bold tabular-nums", ink];
+const PULSE: &str = sx!["size-1.5 shrink-0", signal_bg];
+const PULSE_OFF: &str = sx!["size-1.5 shrink-0", clear_bg];
 const WAVE: &str = "inline-flex h-4 shrink-0 flex-row items-center gap-0.5";
-const WAVE_BAR: &str = "w-0.5 shrink-0 bg-primary";
-const HINT: &str = "min-w-0 truncate font-mono text-[11px] text-muted-foreground";
-const STATUS_OK: &str = "inline-flex shrink-0 items-center gap-1 font-mono text-[13px] font-bold \
-    text-accent-foreground";
-const STATUS_WARN: &str = "inline-flex shrink-0 items-center gap-1.5 font-mono text-[13px] \
-    text-muted-foreground";
-const STATUS_BAD: &str = "inline-flex min-w-0 flex-wrap items-center gap-2 font-mono text-[13px] \
-    font-bold text-destructive";
-const STATUS_OFF: &str = "inline-flex min-w-0 flex-wrap items-center gap-2 font-mono text-[13px] \
-    text-muted-foreground";
-const REASON_MUTED: &str = "min-w-0 font-mono text-[11px] text-muted-foreground";
-const SQUARE_DISABLED: &str = "inline-flex size-7 shrink-0 items-center justify-center \
-    border border-border bg-card text-muted-foreground";
-const PRIMARY_BUTTON: &str = "inline-flex h-8 shrink-0 cursor-pointer flex-row items-center \
-    justify-center gap-1.5 border border-border bg-card px-2.5 font-mono text-[13px] font-bold \
-    text-foreground hover:border-foreground hover:bg-secondary hover:text-foreground \
-    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
-const PRIMARY_BUTTON_ON: &str = "inline-flex h-8 shrink-0 cursor-pointer flex-row items-center \
-    justify-center gap-1.5 border border-primary bg-primary px-2.5 font-mono text-[13px] \
-    font-bold text-primary-foreground hover:border-primary hover:bg-primary hover:text-primary-foreground \
-    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
-const PRIMARY_BUTTON_DISABLED: &str = "inline-flex h-8 shrink-0 items-center justify-center \
-    gap-1.5 border border-border bg-muted px-2.5 font-mono text-[13px] font-bold \
-    text-muted-foreground";
+const WAVE_BAR: &str = sx!["w-0.5 shrink-0", signal_bg];
+const HINT: &str = sx!["min-w-0 truncate", mono, meta, muted_ink];
+const STATUS_OK: &str = sx![
+    "inline-flex shrink-0 items-center gap-1",
+    mono,
+    body,
+    "font-bold",
+    signal_ink
+];
+const STATUS_WARN: &str = sx![
+    "inline-flex shrink-0 items-center gap-1.5",
+    mono,
+    body,
+    muted_ink
+];
+const STATUS_BAD: &str = sx![
+    "inline-flex min-w-0 flex-wrap items-center gap-2",
+    mono,
+    body,
+    "font-bold",
+    danger_ink
+];
+const STATUS_OFF: &str = sx![
+    "inline-flex min-w-0 flex-wrap items-center gap-2",
+    mono,
+    body,
+    muted_ink
+];
+const REASON_MUTED: &str = sx!["min-w-0", mono, meta, muted_ink];
+const SQUARE_DISABLED: &str = sx![
+    "inline-flex size-7 shrink-0 items-center justify-center border",
+    line,
+    card_bg,
+    muted_ink
+];
+const PRIMARY_BUTTON: &str = sx![
+    "inline-flex h-8 shrink-0 cursor-pointer flex-row items-center justify-center gap-1.5 border",
+    line,
+    card_bg,
+    "px-2.5",
+    mono,
+    body,
+    "font-bold",
+    ink,
+    hover_surface,
+    focus_ring,
+];
+const PRIMARY_BUTTON_ON: &str = sx![
+    "inline-flex h-8 shrink-0 cursor-pointer flex-row items-center justify-center gap-1.5 border",
+    signal_line,
+    signal_bg,
+    "px-2.5",
+    mono,
+    body,
+    "font-bold",
+    on_signal,
+    hover_signal,
+    focus_ring,
+];
+const PRIMARY_BUTTON_DISABLED: &str = sx![
+    "inline-flex h-8 shrink-0 items-center justify-center gap-1.5 border",
+    line,
+    muted_bg,
+    "px-2.5",
+    mono,
+    body,
+    "font-bold",
+    muted_ink,
+];
 
 /// The lifecycle state of a [`VoiceButton`].
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, PropEnum)]

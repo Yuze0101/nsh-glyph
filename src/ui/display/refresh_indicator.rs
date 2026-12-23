@@ -8,6 +8,7 @@
 //! pulling, a stepped orbit bracket while refreshing, and stays out of the way of
 //! presses otherwise.
 
+use crate::ui::foundation::style::sx;
 use nsh_core::prelude::*;
 
 #[cfg(test)]
@@ -22,9 +23,16 @@ use crate::ui::foundation::pixel_motion::{
 
 const ROOT: &str =
     "pointer-events-none absolute inset-x-0 top-0 flex items-center justify-center py-2";
-const CHIP: &str = "inline-flex items-center justify-center gap-2 border border-border \
-    bg-card px-2 py-1 font-mono text-[13px] font-bold \
-    text-foreground";
+const CHIP: &str = sx![
+    "inline-flex items-center justify-center gap-2 border",
+    line,
+    card_bg,
+    "px-2 py-1",
+    mono,
+    body,
+    "font-bold",
+    ink,
+];
 
 /// Props for [`RefreshIndicator`].
 #[derive(Debug, Clone, PartialEq, Props)]

@@ -4,16 +4,33 @@ use nsh_core::prelude::*;
 
 use crate::ui::foundation::dialect::Dialect;
 use crate::ui::foundation::pixel_icon::{PixelIconSize, PixelIconTone, pixel_icon_inline};
+use crate::ui::foundation::style::sx;
 
-const ROOT: &str = "flex w-full flex-col overflow-hidden rounded-none border \
-    border-border bg-card font-mono text-foreground";
-const BAR: &str = "flex flex-row items-center justify-between gap-3 border-b \
-    border-border bg-foreground px-3 py-2 text-background";
-const TITLE: &str = "font-mono text-[13px] font-bold";
-const STATUS: &str = "font-mono text-[11px] font-bold text-background";
+const ROOT: &str = sx![
+    "flex w-full flex-col overflow-hidden",
+    square,
+    "border",
+    line,
+    card_bg,
+    mono,
+    ink
+];
+const BAR: &str = sx![
+    "flex flex-row items-center justify-between gap-3 border-b",
+    line,
+    ink_bg,
+    "px-3 py-2",
+    on_ink
+];
+const TITLE: &str = sx![mono, body, "font-bold"];
+const STATUS: &str = sx![mono, meta, "font-bold", on_ink];
 const CONTENT: &str = "flex min-h-32 flex-col gap-3 p-4";
-const FOOTER: &str = "flex flex-row items-center justify-between gap-3 border-t \
-    border-border bg-card px-3 py-2";
+const FOOTER: &str = sx![
+    "flex flex-row items-center justify-between gap-3 border-t",
+    line,
+    card_bg,
+    "px-3 py-2"
+];
 
 fn status_label(status: &SharedString) -> SharedString {
     SharedString::from(format!("[OK] {status}"))
@@ -91,7 +108,7 @@ pub fn TerminalWindow(props: TerminalWindowProps, _cx: Scope<NoEvent>) -> impl I
                             } else {
                                 text(">")
                                     .accessibility_elements_hidden(true)
-                                    .app_class(Some(SharedString::from("text-accent-foreground")))
+                                    .app_class(Some(SharedString::from(sx![signal_ink])))
                                     .into_element()
                             })
                             .child(text(value)),

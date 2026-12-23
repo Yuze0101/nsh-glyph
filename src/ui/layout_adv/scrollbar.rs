@@ -1,13 +1,14 @@
 //! A square ASCII scroll bar on `nsh/base`'s native scroll behavior.
 
+use crate::ui::foundation::style::sx;
 use nsh_base::{ScrollbarMode, ScrollbarMotion, ScrollbarTarget, scrollbar as base_scrollbar};
 use nsh_core::geometry::Axis;
 use nsh_core::prelude::*;
 
-const VERTICAL_TRACK: &str = "absolute inset-y-0 right-0 w-1.5 bg-transparent p-px";
-const HORIZONTAL_TRACK: &str = "absolute inset-x-0 bottom-0 h-1.5 bg-transparent p-px";
-const VERTICAL_THUMB: &str = "w-full rounded-none bg-foreground";
-const HORIZONTAL_THUMB: &str = "h-full rounded-none bg-foreground";
+const VERTICAL_TRACK: &str = sx!["absolute inset-y-0 right-0 w-1.5", clear_bg, "p-px"];
+const HORIZONTAL_TRACK: &str = sx!["absolute inset-x-0 bottom-0 h-1.5", clear_bg, "p-px"];
+const VERTICAL_THUMB: &str = sx!["w-full", square, ink_bg];
+const HORIZONTAL_THUMB: &str = sx!["h-full", square, ink_bg];
 
 /// The direction of a [`Scrollbar`].
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, PropEnum)]

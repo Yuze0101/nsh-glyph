@@ -13,6 +13,7 @@ pub mod pixel_grid;
 pub mod pixel_icon;
 mod pixel_icon_data;
 pub mod pixel_motion;
+pub mod style;
 
 use nsh_core::prelude::*;
 

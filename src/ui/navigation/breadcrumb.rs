@@ -6,30 +6,65 @@ use nsh_core::prelude::*;
 
 use crate::ui::foundation::dialect::Dialect;
 use crate::ui::foundation::pixel_icon::{PixelIconSize, PixelIconTone, pixel_icon_inline};
+use crate::ui::foundation::style::sx;
 
 const ROOT: &str = "flex";
-const LIST: &str = "flex flex-row flex-wrap items-center gap-2 font-mono text-[13px]";
+const LIST: &str = sx!["flex flex-row flex-wrap items-center gap-2", mono, body];
 const ITEM: &str = "inline-flex items-center gap-2";
-const LINK: &str = "cursor-pointer font-mono text-[13px] text-muted-foreground \
-    hover:text-foreground hover:underline focus-visible:outline-none \
-    focus-visible:ring-2 focus-visible:ring-ring";
-const PAGE: &str = "font-mono text-[13px] font-bold text-foreground";
-const SEPARATOR: &str = "font-mono text-[13px] text-muted-foreground";
-const ELLIPSIS: &str = "font-mono text-[13px] text-muted-foreground";
-const LINK_UNREACHABLE: &str = "cursor-pointer font-mono text-[13px] text-destructive \
-    hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
-const SEGMENT_BUTTON: &str = "cursor-pointer border-0 bg-transparent p-0 font-mono text-[13px] \
-    text-muted-foreground hover:text-foreground hover:underline \
-    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
-const ELLIPSIS_BUTTON: &str = "cursor-pointer border-0 bg-transparent p-0 font-mono text-[13px] \
-    text-muted-foreground hover:text-foreground \
-    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
-const COPY_BUTTON: &str = "inline-flex cursor-pointer flex-row items-center gap-1 border-0 \
-    bg-transparent p-0 font-mono text-[11px] text-muted-foreground hover:text-foreground \
-    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
-const COPIED: &str = "font-mono text-[11px] font-bold text-accent-foreground";
-const UNREACHABLE_MARK: &str = "font-mono text-[11px] font-bold text-destructive";
-const PATH_BAD: &str = "font-mono text-[13px] font-bold text-destructive";
+const LINK: &str = sx![
+    "cursor-pointer",
+    mono,
+    body,
+    muted_ink,
+    hover_ink,
+    "hover:underline",
+    focus_ring
+];
+const PAGE: &str = sx![mono, body, "font-bold", ink];
+const SEPARATOR: &str = sx![mono, body, muted_ink];
+const ELLIPSIS: &str = sx![mono, body, muted_ink];
+const LINK_UNREACHABLE: &str = sx![
+    "cursor-pointer",
+    mono,
+    body,
+    danger_ink,
+    "hover:underline",
+    focus_ring
+];
+const SEGMENT_BUTTON: &str = sx![
+    "cursor-pointer border-0",
+    clear_bg,
+    "p-0",
+    mono,
+    body,
+    muted_ink,
+    hover_ink,
+    "hover:underline",
+    focus_ring,
+];
+const ELLIPSIS_BUTTON: &str = sx![
+    "cursor-pointer border-0",
+    clear_bg,
+    "p-0",
+    mono,
+    body,
+    muted_ink,
+    hover_ink,
+    focus_ring
+];
+const COPY_BUTTON: &str = sx![
+    "inline-flex cursor-pointer flex-row items-center gap-1 border-0",
+    clear_bg,
+    "p-0",
+    mono,
+    meta,
+    muted_ink,
+    hover_ink,
+    focus_ring,
+];
+const COPIED: &str = sx![mono, meta, "font-bold", signal_ink];
+const UNREACHABLE_MARK: &str = sx![mono, meta, "font-bold", danger_ink];
+const PATH_BAD: &str = sx![mono, body, "font-bold", danger_ink];
 
 /// Props shared by breadcrumb containers.
 #[derive(Debug, Clone, PartialEq, Props)]

@@ -5,35 +5,86 @@ use nsh_core::{Checked, LiveRegion};
 
 use crate::ui::button::{ButtonSize, ButtonVariant, button};
 use crate::ui::foundation::pixel_icon::{PixelIconSize, PixelIconTone, pixel_icon_inline};
+use crate::ui::foundation::style::sx;
 
-const ROOT: &str = "flex w-full min-w-0 flex-col border-b border-border bg-background \
-    font-mono text-foreground";
+const ROOT: &str = sx![
+    "flex w-full min-w-0 flex-col border-b",
+    line,
+    canvas_bg,
+    mono,
+    ink
+];
 const ROW: &str = "flex min-w-0 flex-row flex-wrap items-center gap-2 px-3 py-2";
 const INPUT_WRAP: &str = "flex min-w-[180px] flex-1 flex-row items-center";
-const INPUT: &str = "h-8 w-full min-w-0 border border-input bg-card px-2 font-mono text-[13px] \
-    text-foreground outline-none placeholder:text-muted-foreground \
-    focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-ring";
-const INPUT_BAD: &str = "h-8 w-full min-w-0 border border-destructive bg-card px-2 font-mono \
-    text-[13px] text-foreground outline-none placeholder:text-muted-foreground \
-    focus-visible:border-destructive focus-visible:ring-2 focus-visible:ring-destructive";
-const COUNT: &str = "shrink-0 font-mono text-[11px] tabular-nums text-muted-foreground";
-const COUNT_BAD: &str = "shrink-0 font-mono text-[11px] font-bold tabular-nums \
-    text-destructive";
-const ICON_ACTION: &str = "flex size-8 shrink-0 cursor-pointer items-center justify-center \
-    border border-border bg-card text-foreground hover:border-foreground hover:bg-secondary hover:text-foreground \
-    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring \
-    disabled:pointer-events-none disabled:border-border disabled:bg-muted disabled:text-muted-foreground";
-const TOGGLE: &str = "flex h-8 min-w-8 shrink-0 cursor-pointer items-center justify-center \
-    border border-input bg-card px-1 font-mono text-[11px] font-bold text-foreground \
-    hover:border-foreground focus-visible:outline-none focus-visible:ring-2 \
-    focus-visible:ring-ring";
-const TOGGLE_ON: &str = "flex h-8 min-w-8 shrink-0 cursor-pointer items-center justify-center \
-    border border-foreground bg-foreground px-1 font-mono text-[11px] font-bold text-background \
-    hover:border-primary hover:bg-primary hover:text-primary-foreground \
-    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
-const ERROR_ROW: &str = "flex min-w-0 flex-row flex-wrap items-center gap-2 px-3 pb-2 \
-    font-mono text-[11px] text-destructive";
-const SUGGESTION: &str = "px-3 pb-2 font-mono text-[11px] text-muted-foreground";
+const INPUT: &str = sx![
+    "h-8 w-full min-w-0 border",
+    input_line,
+    card_bg,
+    "px-2",
+    mono,
+    body,
+    ink,
+    "outline-none",
+    placeholder_muted,
+    focus_ring_primary,
+];
+const INPUT_BAD: &str = sx![
+    "h-8 w-full min-w-0 border",
+    danger_line,
+    card_bg,
+    "px-2",
+    mono,
+    body,
+    ink,
+    "outline-none",
+    placeholder_muted,
+    focus_ring_danger,
+];
+const COUNT: &str = sx!["shrink-0", mono, meta, "tabular-nums", muted_ink];
+const COUNT_BAD: &str = sx!["shrink-0", mono, meta, "font-bold tabular-nums", danger_ink];
+const ICON_ACTION: &str = sx![
+    "flex size-8 shrink-0 cursor-pointer items-center justify-center border",
+    line,
+    card_bg,
+    ink,
+    hover_surface,
+    focus_ring,
+    disabled_none,
+    disabled_line,
+    disabled_bg,
+    disabled_ink,
+];
+const TOGGLE: &str = sx![
+    "flex h-8 min-w-8 shrink-0 cursor-pointer items-center justify-center border",
+    input_line,
+    card_bg,
+    "px-1",
+    mono,
+    meta,
+    "font-bold",
+    ink,
+    hover_border_ink,
+    focus_ring,
+];
+const TOGGLE_ON: &str = sx![
+    "flex h-8 min-w-8 shrink-0 cursor-pointer items-center justify-center border",
+    ink_line,
+    ink_bg,
+    "px-1",
+    mono,
+    meta,
+    "font-bold",
+    on_ink,
+    hover_signal,
+    focus_ring,
+];
+const ERROR_ROW: &str = sx![
+    "flex min-w-0 flex-row flex-wrap items-center gap-2 px-3 pb-2",
+    mono,
+    meta,
+    danger_ink
+];
+const SUGGESTION: &str = sx!["px-3 pb-2", mono, meta, muted_ink];
 
 /// Props for [`FindBar`].
 #[derive(Debug, Clone, PartialEq, Props)]

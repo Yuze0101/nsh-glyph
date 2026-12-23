@@ -5,16 +5,29 @@ use nsh_core::prelude::*;
 
 use crate::cn::cn;
 use crate::ui::foundation::pixel_icon::{PixelIconSize, PixelIconTone, pixel_icon_inline};
+use crate::ui::foundation::style::sx;
 
-const ROOT: &str = "flex flex-row flex-wrap items-center gap-2 font-mono";
-const ITEM: &str = "inline-flex h-8 min-w-8 shrink-0 cursor-pointer items-center justify-center \
-    rounded-none border border-border bg-card px-2 font-mono text-[13px] font-bold \
-    text-foreground hover:border-foreground hover:bg-secondary \
-    hover:text-foreground disabled:pointer-events-none disabled:border-border disabled:bg-muted \
-    disabled:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 \
-    focus-visible:ring-ring";
-const LINK_ACTIVE: &str = "border-primary bg-primary text-primary-foreground";
-const ELLIPSIS: &str = "font-mono text-[11px] text-muted-foreground";
+const ROOT: &str = sx!["flex flex-row flex-wrap items-center gap-2", mono];
+const ITEM: &str = sx![
+    "inline-flex h-8 min-w-8 shrink-0 cursor-pointer items-center justify-center",
+    square,
+    "border",
+    line,
+    card_bg,
+    "px-2",
+    mono,
+    body,
+    "font-bold",
+    ink,
+    hover_surface,
+    disabled_none,
+    disabled_line,
+    disabled_bg,
+    disabled_ink,
+    focus_ring,
+];
+const LINK_ACTIVE: &str = sx![signal_line, signal_fill];
+const ELLIPSIS: &str = sx![mono, meta, muted_ink];
 
 /// Props for [`Pagination`].
 #[derive(Debug, Clone, PartialEq, Props)]

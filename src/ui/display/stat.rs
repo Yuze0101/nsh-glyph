@@ -5,17 +5,17 @@ use nsh_core::prelude::*;
 use crate::cn::cn;
 use crate::ui::foundation::dot_digits::{DotDigitsSize, DotDigitsStyle, DotDigitsTone, dot_digits};
 use crate::ui::foundation::motion::{Glow, Rung, motion_active};
+use crate::ui::foundation::style::sx;
 
 const STAT: &str = "flex min-w-0 flex-col gap-1 py-1";
 const GROUPED: &str = "min-w-[108px] flex-[1_0_108px]";
-const LABEL: &str = "font-mono text-[11px] font-bold \
-    text-muted-foreground";
+const LABEL: &str = sx![mono, meta, "font-bold", muted_ink];
 const VALUE_ROW: &str = "flex flex-row items-baseline gap-1";
-const VALUE: &str = "font-[family-name:Doto,monospace] text-2xl font-bold leading-none tabular-nums text-foreground";
-const UNIT: &str = "font-mono text-[11px] font-bold text-muted-foreground";
-const NOTE: &str = "font-mono text-[11px] leading-relaxed text-muted-foreground";
+const VALUE: &str = sx![display_hero, ink];
+const UNIT: &str = sx![mono, meta, "font-bold", muted_ink];
+const NOTE: &str = sx![mono, meta, "leading-relaxed", muted_ink];
 const GROUP: &str = "flex flex-row flex-wrap gap-3";
-const ACCENT_RULE: &str = "border-l-2 border-primary pl-2";
+const ACCENT_RULE: &str = sx![signal_rule_end, "pl-2"];
 
 /// The tone of a [`Stat`] value.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, PropEnum)]
@@ -46,9 +46,9 @@ pub enum StatDisplay {
 impl StatTone {
     fn classes(self) -> &'static str {
         match self {
-            StatTone::Default | StatTone::Accent => "text-foreground",
-            StatTone::Danger => "text-destructive",
-            StatTone::Muted => "text-muted-foreground",
+            StatTone::Default | StatTone::Accent => sx![ink],
+            StatTone::Danger => sx![danger_ink],
+            StatTone::Muted => sx![muted_ink],
         }
     }
 

@@ -13,6 +13,7 @@ use crate::ui::drag_drop::{accepts, drag_payload, payload_id};
 use crate::ui::foundation::dialect::Dialect;
 use crate::ui::foundation::motion::{Rung, TickRun, motion_active};
 use crate::ui::foundation::pixel_icon::{PixelIconSize, PixelIconTone, pixel_icon_inline};
+use crate::ui::foundation::style::sx;
 
 /// The direction a tab list runs.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, PropEnum)]
@@ -47,32 +48,63 @@ const LABEL_ROW: &str = "flex flex-row items-center gap-1.5";
 const TAB_KIND: &str = "tabs";
 const DEFAULT_MAX_VISIBLE: u32 = 6;
 const TRIGGER_WRAP: &str = "flex flex-row items-center";
-const STATUS_GLYPH: &str = "shrink-0 font-mono text-[11px] text-accent-foreground";
-const TAB_BADGE: &str = "shrink-0 border border-border px-1 font-mono text-[11px] \
-    font-bold tabular-nums text-muted-foreground";
-const CLOSE: &str = "flex size-5 shrink-0 cursor-pointer items-center justify-center \
-    border-0 bg-transparent text-muted-foreground hover:bg-secondary \
-    hover:text-foreground \
-    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
+const STATUS_GLYPH: &str = sx!["shrink-0", mono, meta, signal_ink];
+const TAB_BADGE: &str = sx![
+    "shrink-0 border",
+    line,
+    "px-1",
+    mono,
+    meta,
+    "font-bold tabular-nums",
+    muted_ink
+];
+const CLOSE: &str = sx![
+    "flex size-5 shrink-0 cursor-pointer items-center justify-center border-0",
+    clear_bg,
+    muted_ink,
+    hover_well,
+    focus_ring,
+];
 const CLOSE_HIDDEN: &str = "opacity-100";
 const CLOSE_SHOWN: &str = "opacity-100";
-const OVERFLOW_TRIGGER: &str = "inline-flex h-8 shrink-0 cursor-pointer items-center \
-    gap-1 border border-border bg-card px-2 font-mono text-[11px] font-bold text-foreground \
-    hover:border-foreground hover:bg-secondary hover:text-foreground \
-    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
-const OVERFLOW_ITEM: &str = "flex w-full cursor-default flex-row items-center gap-2 px-2 py-1.5 \
-    font-mono text-[13px] font-bold hover:bg-accent hover:text-accent-foreground \
-    focus:bg-accent focus:text-accent-foreground";
-const OVERFLOW_POPUP: &str = "border border-border bg-popover font-mono text-popover-foreground";
-const DROP_BEFORE: &str = "border-l-2 border-l-primary";
+const OVERFLOW_TRIGGER: &str = sx![
+    "inline-flex h-8 shrink-0 cursor-pointer items-center gap-1 border",
+    line,
+    card_bg,
+    "px-2",
+    mono,
+    meta,
+    "font-bold",
+    ink,
+    hover_surface,
+    focus_ring,
+];
+const OVERFLOW_ITEM: &str = sx![
+    "flex w-full cursor-default flex-row items-center gap-2 px-2 py-1.5",
+    mono,
+    body,
+    "font-bold",
+    hover_accent,
+    focus_accent,
+];
+const OVERFLOW_POPUP: &str = sx!["border", line, popover_bg, mono, popover_ink];
+const DROP_BEFORE: &str = sx![signal_rule];
 const ADD_WRAP: &str = "flex shrink-0 flex-row items-center gap-1";
-const ADD_TRIGGER: &str = "inline-flex size-8 shrink-0 cursor-pointer items-center justify-center \
-    border border-border bg-card text-foreground hover:border-foreground hover:bg-secondary \
-    hover:text-foreground focus-visible:outline-none focus-visible:ring-2 \
-    focus-visible:ring-ring";
-const ADD_AT_LIMIT: &str = "inline-flex size-8 shrink-0 items-center justify-center \
-    border border-border bg-muted text-muted-foreground";
-const ADD_REASON: &str = "shrink-0 font-mono text-[11px] text-muted-foreground";
+const ADD_TRIGGER: &str = sx![
+    "inline-flex size-8 shrink-0 cursor-pointer items-center justify-center border",
+    line,
+    card_bg,
+    ink,
+    hover_surface,
+    focus_ring,
+];
+const ADD_AT_LIMIT: &str = sx![
+    "inline-flex size-8 shrink-0 items-center justify-center border",
+    line,
+    muted_bg,
+    muted_ink
+];
+const ADD_REASON: &str = sx!["shrink-0", mono, meta, muted_ink];
 
 #[derive(Clone)]
 struct TabEntry {
@@ -253,16 +285,16 @@ fn root_classes(orientation: TabsOrientation) -> &'static str {
 
 fn list_classes(variant: TabsListVariant, orientation: TabsOrientation) -> SharedString {
     cn([
-        "inline-flex w-fit items-center gap-1 font-mono",
+        sx!["inline-flex w-fit items-center gap-1", mono],
         match orientation {
             TabsOrientation::Horizontal => "h-10 flex-row",
             TabsOrientation::Vertical => "flex-col",
         },
         match variant {
-            TabsListVariant::Boxed => "border border-border bg-secondary p-1",
+            TabsListVariant::Boxed => sx!["border", line, well_bg, "p-1"],
             TabsListVariant::Line => match orientation {
-                TabsOrientation::Horizontal => "gap-2 border-b border-border bg-transparent p-0",
-                TabsOrientation::Vertical => "gap-1 border-l border-border bg-transparent p-0",
+                TabsOrientation::Horizontal => sx!["gap-2 border-b", line, clear_bg, "p-0"],
+                TabsOrientation::Vertical => sx!["gap-1 border-l", line, clear_bg, "p-0"],
             },
         },
     ])
@@ -270,20 +302,31 @@ fn list_classes(variant: TabsListVariant, orientation: TabsOrientation) -> Share
 
 fn trigger_classes(variant: TabsListVariant, orientation: TabsOrientation) -> SharedString {
     cn([
-        "relative inline-flex flex-auto cursor-pointer flex-col items-center justify-center \
-         gap-1 overflow-hidden whitespace-nowrap rounded-none px-3 py-1 font-mono \
-         text-[13px] font-bold text-muted-foreground hover:text-foreground \
-         selected:text-foreground \
-         focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring \
-         disabled:pointer-events-none disabled:text-muted-foreground",
+        sx![
+            "relative inline-flex flex-auto cursor-pointer flex-col items-center justify-center gap-1 overflow-hidden whitespace-nowrap",
+            square,
+            "px-3 py-1",
+            mono,
+            body,
+            "font-bold",
+            muted_ink,
+            hover_ink,
+            "selected:text-foreground",
+            focus_ring,
+            disabled_none,
+            disabled_ink,
+        ],
         match orientation {
             TabsOrientation::Horizontal => "",
             TabsOrientation::Vertical => "w-full items-start",
         },
         match variant {
             TabsListVariant::Boxed => {
-                "px-3 border border-transparent selected:border-border selected:bg-background \
-                 selected:text-foreground"
+                sx![
+                    "px-3 border",
+                    clear_line,
+                    "selected:border-border selected:bg-background selected:text-foreground",
+                ]
             }
             TabsListVariant::Line => match orientation {
                 TabsOrientation::Horizontal => "px-2",
@@ -837,10 +880,16 @@ pub fn TabsTrigger(props: TabsTriggerProps, _cx: Scope<NoEvent>) -> impl IntoEle
             .drag_preview(
                 view()
                     .accessibility_elements_hidden(true)
-                    .app_class(Some(SharedString::from(
-                        "flex w-fit flex-row items-center gap-2 border border-primary \
-                         bg-background px-2 py-1 font-mono text-[13px] font-bold text-foreground",
-                    )))
+                    .app_class(Some(SharedString::from(sx![
+                        "flex w-fit flex-row items-center gap-2 border",
+                        signal_line,
+                        canvas_bg,
+                        "px-2 py-1",
+                        mono,
+                        body,
+                        "font-bold",
+                        ink,
+                    ])))
                     .child(text(move || {
                         preview_label.get().unwrap_or_else(|| preview_value.get())
                     })),

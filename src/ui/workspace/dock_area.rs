@@ -1,5 +1,6 @@
 //! A square dockable workspace on `nsh/base`.
 
+use crate::ui::foundation::style::sx;
 use nsh_base::ResizeHandleContext;
 #[cfg(test)]
 use nsh_core::element::Registry;
@@ -15,25 +16,44 @@ pub use nsh_base::dock::{
     PanelInfo, PanelKeys, PanelSource, PanelState, RootKind,
 };
 
-const ROOT: &str = "relative flex h-full min-h-48 w-full overflow-hidden rounded-none \
-    border border-border bg-background font-mono text-foreground";
-const GROUP: &str = "flex flex-col overflow-hidden bg-card";
-const DOCK: &str = "flex flex-col overflow-hidden bg-card";
-const TAB_BAR: &str = "flex h-9 w-full items-center gap-1 border-b border-border \
-    bg-background px-1";
-const TAB: &str = "relative flex h-8 shrink-0 cursor-pointer items-center gap-2 \
-    border border-transparent px-2.5 font-mono text-[11px] font-bold \
-    text-muted-foreground \
-    hover:bg-accent hover:text-accent-foreground \
-    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring \
-    selected:border-b-2 selected:border-b-primary selected:bg-accent \
-    selected:text-accent-foreground";
-const CONTENT: &str = "relative min-h-0 w-full flex-1 overflow-hidden bg-card";
-const HANDLE: &str = "flex items-center justify-center bg-border \
-    group-hover:bg-primary group-active:bg-primary";
-const DROP_INDICATOR: &str = "border-2 border-primary bg-accent";
-const DRAWER: &str = "border border-border bg-card";
-const SHEET: &str = "border-t border-border bg-card";
+const ROOT: &str = sx![
+    "relative flex h-full min-h-48 w-full overflow-hidden",
+    square,
+    "border",
+    line,
+    canvas_bg,
+    mono,
+    ink,
+];
+const GROUP: &str = sx!["flex flex-col overflow-hidden", card_bg];
+const DOCK: &str = sx!["flex flex-col overflow-hidden", card_bg];
+const TAB_BAR: &str = sx![
+    "flex h-9 w-full items-center gap-1 border-b",
+    line,
+    canvas_bg,
+    "px-1"
+];
+const TAB: &str = sx![
+    "relative flex h-8 shrink-0 cursor-pointer items-center gap-2 border",
+    clear_line,
+    "px-2.5",
+    mono,
+    meta,
+    "font-bold",
+    muted_ink,
+    hover_accent,
+    focus_ring,
+    "selected:border-b-2 selected:border-b-primary selected:bg-accent selected:text-accent-foreground",
+];
+const CONTENT: &str = sx!["relative min-h-0 w-full flex-1 overflow-hidden", card_bg];
+const HANDLE: &str = sx![
+    "flex items-center justify-center",
+    line_bg,
+    "group-hover:bg-primary group-active:bg-primary"
+];
+const DROP_INDICATOR: &str = sx!["border-2", signal_line, accent_bg];
+const DRAWER: &str = sx!["border", line, card_bg];
+const SHEET: &str = sx!["border-t", line, card_bg];
 const BACKDROP: &str = "bg-background/70";
 
 fn with_default(

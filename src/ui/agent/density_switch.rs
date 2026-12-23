@@ -7,19 +7,28 @@ use crate::ui::actions::{ToggleGroupType, toggle_group, toggle_group_item};
 use crate::ui::button::{ButtonSize, ButtonVariant, button};
 use crate::ui::forms_ext::toggle::{ToggleSize, ToggleVariant};
 use crate::ui::foundation::dialect::Dialect;
+use crate::ui::foundation::style::sx;
 
-const ROOT: &str = "flex w-full min-w-0 flex-col gap-2 px-2 py-2 font-mono text-foreground";
-const ROOT_OFF: &str =
-    "flex w-full min-w-0 flex-col gap-2 px-2 py-2 font-mono text-muted-foreground";
+const ROOT: &str = sx!["flex w-full min-w-0 flex-col gap-2 px-2 py-2", mono, ink];
+const ROOT_OFF: &str = sx![
+    "flex w-full min-w-0 flex-col gap-2 px-2 py-2",
+    mono,
+    muted_ink
+];
 const ROW: &str = "flex min-w-0 flex-row flex-wrap items-center gap-2";
-const LABEL: &str = "shrink-0 font-mono text-[11px] font-bold text-muted-foreground";
+const LABEL: &str = sx!["shrink-0", mono, meta, "font-bold", muted_ink];
 const STEPPER: &str = "inline-flex shrink-0 flex-row items-center gap-1";
-const READOUT: &str = "inline-flex h-8 min-w-[48px] shrink-0 items-center justify-center \
-    px-1.5 font-mono text-[13px] font-bold tabular-nums text-foreground";
-const DESCRIPTION: &str = "font-mono text-[11px] text-muted-foreground";
-const BOUND: &str = "shrink-0 font-mono text-[11px] text-muted-foreground";
-const HINT: &str = "font-mono text-[11px] text-muted-foreground";
-const REASON: &str = "font-mono text-[11px] text-muted-foreground";
+const READOUT: &str = sx![
+    "inline-flex h-8 min-w-[48px] shrink-0 items-center justify-center px-1.5",
+    mono,
+    body,
+    "font-bold tabular-nums",
+    ink,
+];
+const DESCRIPTION: &str = sx![mono, meta, muted_ink];
+const BOUND: &str = sx!["shrink-0", mono, meta, muted_ink];
+const HINT: &str = sx![mono, meta, muted_ink];
+const REASON: &str = sx![mono, meta, muted_ink];
 
 /// The three density tiers.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, PropEnum)]

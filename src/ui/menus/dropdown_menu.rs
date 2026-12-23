@@ -5,15 +5,30 @@ use nsh_core::prelude::*;
 
 use super::common::{self, MenuItemVariant};
 use crate::cn::cn;
+use crate::ui::foundation::style::sx;
 
-const TRIGGER: &str = "inline-flex h-9 cursor-pointer items-center justify-center gap-2 \
-    border border-border bg-card px-3 font-mono text-[13px] font-bold \
-    text-foreground hover:border-foreground hover:bg-secondary hover:text-foreground \
-    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
-const CHECKABLE: &str = "flex w-full cursor-default flex-row items-center gap-2 px-2 py-1.5 \
-    font-mono text-[13px] font-bold hover:bg-accent hover:text-accent-foreground \
-    focus:bg-accent focus:text-accent-foreground disabled:pointer-events-none \
-    disabled:text-muted-foreground";
+const TRIGGER: &str = sx![
+    "inline-flex h-9 cursor-pointer items-center justify-center gap-2 border",
+    line,
+    card_bg,
+    "px-3",
+    mono,
+    body,
+    "font-bold",
+    ink,
+    hover_surface,
+    focus_ring,
+];
+const CHECKABLE: &str = sx![
+    "flex w-full cursor-default flex-row items-center gap-2 px-2 py-1.5",
+    mono,
+    body,
+    "font-bold",
+    hover_accent,
+    focus_accent,
+    disabled_none,
+    disabled_ink,
+];
 
 /// Props for [`DropdownMenu`].
 #[derive(Debug, Clone, PartialEq, Props)]
@@ -261,9 +276,13 @@ pub struct DropdownMenuLabelProps {
 /// A menu section heading.
 #[component]
 pub fn DropdownMenuLabel(props: DropdownMenuLabelProps, _cx: Scope<NoEvent>) -> impl IntoElement {
-    text(props.label).app_class(Some(SharedString::from(
-        "px-2 py-1.5 font-mono text-[11px] font-bold text-muted-foreground",
-    )))
+    text(props.label).app_class(Some(SharedString::from(sx![
+        "px-2 py-1.5",
+        mono,
+        meta,
+        "font-bold",
+        muted_ink
+    ])))
 }
 
 /// Props for [`DropdownMenuSeparator`].

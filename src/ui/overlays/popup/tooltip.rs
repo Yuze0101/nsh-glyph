@@ -3,10 +3,18 @@
 use nsh_core::prelude::*;
 
 use crate::cn::cn;
+use crate::ui::foundation::style::sx;
 
-const CONTENT: &str = "relative z-50 w-fit max-w-72 border border-border \
-    bg-popover px-2 py-1 font-mono text-[11px] font-bold \
-    text-popover-foreground";
+const CONTENT: &str = sx![
+    "relative z-50 w-fit max-w-72 border",
+    line,
+    popover_bg,
+    "px-2 py-1",
+    mono,
+    meta,
+    "font-bold",
+    popover_ink,
+];
 
 /// Props for [`Tooltip`].
 #[derive(Debug, Clone, PartialEq, Props)]

@@ -32,7 +32,11 @@ to its black-and-white palette (`background` `#ffffff`, `foreground`
 never literal colors.
 
 The parenthetical names are design aliases used in prose, not extra Tailwind
-classes or theme keys.
+classes or theme keys. The class-level vocabulary for these roles lives in
+`src/ui/foundation/style.rs`: components compose `sx![...]` role idents (or the
+exported role constants through `cn`) instead of writing raw color, state, type
+or radius classes. Static class lists are composed at compile time, and a
+source test rejects raw design tokens outside that module.
 
 | Theme token (design alias) | Light | Dark | Job |
 |---|---|---|---|

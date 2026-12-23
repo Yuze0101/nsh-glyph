@@ -8,28 +8,51 @@ use nsh_core::prelude::*;
 use crate::ui::button::{ButtonSize, ButtonVariant, button};
 use crate::ui::foundation::dialect::Dialect;
 use crate::ui::foundation::motion::{Blink, motion_active};
+use crate::ui::foundation::style::sx;
 use crate::ui::kbd::kbd;
 
-const ROOT: &str = "flex w-full min-w-0 flex-col gap-1 border-b border-border py-1.5 \
-    font-mono text-foreground";
-const ROOT_OFF: &str = "flex w-full min-w-0 flex-col gap-1 border-b border-border py-1.5 \
-    font-mono text-muted-foreground";
+const ROOT: &str = sx![
+    "flex w-full min-w-0 flex-col gap-1 border-b",
+    line,
+    "py-1.5",
+    mono,
+    ink
+];
+const ROOT_OFF: &str = sx![
+    "flex w-full min-w-0 flex-col gap-1 border-b",
+    line,
+    "py-1.5",
+    mono,
+    muted_ink
+];
 const ROW: &str = "flex min-w-0 flex-row flex-wrap items-center gap-2";
-const ACTION: &str = "min-w-0 flex-1 truncate font-mono text-[13px] font-bold text-foreground";
+const ACTION: &str = sx!["min-w-0 flex-1 truncate", mono, body, "font-bold", ink];
 const COMBO: &str = "inline-flex shrink-0 flex-row flex-wrap items-center gap-1";
-const UNASSIGNED: &str = "shrink-0 font-mono text-[11px] text-muted-foreground";
+const UNASSIGNED: &str = sx!["shrink-0", mono, meta, muted_ink];
 const ACTIONS: &str = "inline-flex shrink-0 flex-row items-center gap-1";
-const RECORD_BOX: &str = "flex h-8 min-w-[200px] flex-1 cursor-text flex-row items-center gap-2 \
-    border border-input bg-card px-2 font-mono text-[13px] text-foreground \
-    focus-visible:border-primary focus-visible:outline-none focus-visible:ring-2 \
-    focus-visible:ring-ring";
-const WAIT: &str = "inline-flex shrink-0 flex-row items-center gap-1.5 font-mono text-[13px] \
-    font-bold text-accent-foreground";
-const PULSE: &str = "size-1.5 shrink-0 bg-primary";
-const PULSE_OFF: &str = "size-1.5 shrink-0 bg-transparent";
-const CONFLICT: &str = "min-w-0 font-mono text-[11px] font-bold text-destructive";
-const INVALID: &str = "min-w-0 font-mono text-[11px] font-bold text-destructive";
-const DISABLED_REASON: &str = "min-w-0 font-mono text-[11px] text-muted-foreground";
+const RECORD_BOX: &str = sx![
+    "flex h-8 min-w-[200px] flex-1 cursor-text flex-row items-center gap-2 border",
+    input_line,
+    card_bg,
+    "px-2",
+    mono,
+    body,
+    ink,
+    focus_border_signal,
+    focus_ring,
+];
+const WAIT: &str = sx![
+    "inline-flex shrink-0 flex-row items-center gap-1.5",
+    mono,
+    body,
+    "font-bold",
+    signal_ink
+];
+const PULSE: &str = sx!["size-1.5 shrink-0", signal_bg];
+const PULSE_OFF: &str = sx!["size-1.5 shrink-0", clear_bg];
+const CONFLICT: &str = sx!["min-w-0", mono, meta, "font-bold", danger_ink];
+const INVALID: &str = sx!["min-w-0", mono, meta, "font-bold", danger_ink];
+const DISABLED_REASON: &str = sx!["min-w-0", mono, meta, muted_ink];
 
 /// The platform whose modifier keys are displayed.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, PropEnum)]

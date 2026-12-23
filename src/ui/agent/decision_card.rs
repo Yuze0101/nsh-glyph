@@ -4,56 +4,99 @@ use nsh_core::prelude::*;
 
 use crate::cn::cn;
 use crate::ui::document::code_text::code_text;
+use crate::ui::foundation::style::sx;
 use crate::ui::kbd::kbd;
 
-const ROOT: &str = "flex w-full min-w-0 flex-col border-l-2 bg-card font-mono text-foreground";
-const TONE_NEUTRAL: &str = "border-l-foreground";
-const TONE_CAUTION: &str = "border-l-primary";
-const TONE_DANGER: &str = "border-l-destructive";
+const ROOT: &str = sx![
+    "flex w-full min-w-0 flex-col border-l-2",
+    card_bg,
+    mono,
+    ink
+];
+const TONE_NEUTRAL: &str = sx![left_ink];
+const TONE_CAUTION: &str = sx![left_signal];
+const TONE_DANGER: &str = sx![left_danger];
 const HEADER: &str = "flex min-w-0 flex-row flex-wrap items-center gap-2 px-3 py-2";
-const DOT: &str = "shrink-0 font-mono text-[13px] text-muted-foreground";
-const DOT_ACTIVE: &str = "shrink-0 font-mono text-[13px] text-accent-foreground";
-const DOT_DANGER: &str = "shrink-0 font-mono text-[13px] text-destructive";
-const TITLE: &str = "min-w-0 flex-1 truncate font-mono text-[13px] font-bold text-foreground";
-const BADGE: &str = "shrink-0 border border-border px-1.5 py-0.5 font-mono text-[11px] \
-    font-bold text-muted-foreground";
-const BADGE_DANGER: &str = "shrink-0 border border-destructive px-1.5 py-0.5 \
-    font-mono text-[11px] font-bold text-destructive";
+const DOT: &str = sx!["shrink-0", mono, body, muted_ink];
+const DOT_ACTIVE: &str = sx!["shrink-0", mono, body, signal_ink];
+const DOT_DANGER: &str = sx!["shrink-0", mono, body, danger_ink];
+const TITLE: &str = sx!["min-w-0 flex-1 truncate", mono, body, "font-bold", ink];
+const BADGE: &str = sx![
+    "shrink-0 border",
+    line,
+    "px-1.5 py-0.5",
+    mono,
+    meta,
+    "font-bold",
+    muted_ink
+];
+const BADGE_DANGER: &str = sx![
+    "shrink-0 border",
+    danger_line,
+    "px-1.5 py-0.5",
+    mono,
+    meta,
+    "font-bold",
+    danger_ink
+];
 const CONTENT: &str = "flex min-w-0 flex-col gap-2 p-3";
-const BODY: &str = "font-mono text-[13px] leading-relaxed text-muted-foreground";
-const PREVIEW: &str = "min-w-0 bg-background px-2 py-1.5";
+const BODY: &str = sx![mono, body, "leading-relaxed", muted_ink];
+const PREVIEW: &str = sx!["min-w-0", canvas_bg, "px-2 py-1.5"];
 const OPTIONS: &str = "flex min-w-0 flex-row flex-wrap items-stretch gap-2 px-3";
-const OPTION: &str = "flex min-h-8 min-w-0 max-w-full flex-auto cursor-pointer flex-row items-center \
-    justify-center gap-1.5 rounded-none border px-2.5 py-1.5 font-mono text-[13px] font-bold \
-    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring \
-    disabled:pointer-events-none disabled:bg-muted disabled:text-muted-foreground disabled:border-border";
+const OPTION: &str = sx![
+    "flex min-h-8 min-w-0 max-w-full flex-auto cursor-pointer flex-row items-center justify-center gap-1.5",
+    square,
+    "border px-2.5 py-1.5",
+    mono,
+    body,
+    "font-bold",
+    focus_ring,
+    disabled_none,
+    disabled_bg,
+    disabled_ink,
+    disabled_line,
+];
 const OPTION_LABEL: &str = "min-w-0 shrink truncate";
-const OPTION_DEFAULT: &str = "border-border bg-card text-foreground \
-    hover:border-foreground hover:bg-secondary hover:text-foreground";
-const OPTION_PRIMARY: &str = "border-foreground bg-foreground text-background \
-    hover:border-primary hover:bg-primary hover:text-primary-foreground";
-const OPTION_OUTLINE: &str = "border-border bg-card text-foreground \
-    hover:border-foreground hover:bg-secondary hover:text-foreground";
-const OPTION_DESTRUCTIVE: &str = "border-destructive bg-card text-destructive \
-    hover:bg-destructive hover:text-background";
-const OPTION_GHOST: &str = "border-transparent bg-transparent text-muted-foreground \
-    hover:border-border hover:bg-secondary hover:text-foreground";
-const OPTION_PICKED: &str = "border-primary bg-secondary text-foreground";
-const KEY: &str = "shrink-0 font-mono text-[11px] font-bold text-muted-foreground";
-const KEY_DARK: &str = "shrink-0 font-mono text-[11px] font-bold text-background";
-const PICKED: &str = "shrink-0 text-accent-foreground";
+const OPTION_DEFAULT: &str = sx![line, card_bg, ink, hover_surface];
+const OPTION_PRIMARY: &str = sx![ink_line, reverse_video, hover_signal];
+const OPTION_OUTLINE: &str = sx![line, card_bg, ink, hover_surface];
+const OPTION_DESTRUCTIVE: &str = sx![danger_line, card_bg, danger_ink, hover_destructive];
+const OPTION_GHOST: &str = sx![
+    clear_line,
+    clear_bg,
+    muted_ink,
+    hover_border_line,
+    hover_well
+];
+const OPTION_PICKED: &str = sx![signal_line, well_bg, ink];
+const KEY: &str = sx!["shrink-0", mono, meta, "font-bold", muted_ink];
+const KEY_DARK: &str = sx!["shrink-0", mono, meta, "font-bold", on_ink];
+const PICKED: &str = sx!["shrink-0", signal_ink];
 const NOTE: &str = "flex min-w-0 flex-col gap-1 px-3 pt-2";
-const NOTE_LABEL: &str = "font-mono text-[11px] font-bold text-muted-foreground";
-const NOTE_FIELD: &str = "h-9 w-full min-w-0 max-w-full border border-input bg-card px-2 font-mono text-[13px] \
-    text-foreground outline-none placeholder:text-muted-foreground \
-    focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-ring";
+const NOTE_LABEL: &str = sx![mono, meta, "font-bold", muted_ink];
+const NOTE_FIELD: &str = sx![
+    "h-9 w-full min-w-0 max-w-full border",
+    input_line,
+    card_bg,
+    "px-2",
+    mono,
+    body,
+    ink,
+    "outline-none",
+    placeholder_muted,
+    focus_ring_primary,
+];
 const FOOTER: &str = "flex min-w-0 flex-row flex-wrap items-center justify-between gap-2 \
     px-3 py-2";
-const HINTS: &str = "flex min-w-0 flex-1 flex-row flex-wrap items-center gap-1.5 font-mono text-[11px] \
-    text-muted-foreground";
-const STATUS_OK: &str = "font-mono text-[11px] font-bold text-accent-foreground";
-const STATUS_BAD: &str = "font-mono text-[11px] font-bold text-destructive";
-const STATUS_QUIET: &str = "font-mono text-[11px] text-muted-foreground";
+const HINTS: &str = sx![
+    "flex min-w-0 flex-1 flex-row flex-wrap items-center gap-1.5",
+    mono,
+    meta,
+    muted_ink
+];
+const STATUS_OK: &str = sx![mono, meta, "font-bold", signal_ink];
+const STATUS_BAD: &str = sx![mono, meta, "font-bold", danger_ink];
+const STATUS_QUIET: &str = sx![mono, meta, muted_ink];
 
 /// Visual risk tone of a [`DecisionCard`].
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, PropEnum)]

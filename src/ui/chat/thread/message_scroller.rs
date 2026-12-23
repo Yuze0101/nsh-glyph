@@ -7,19 +7,30 @@ use nsh_core::prelude::*;
 
 use crate::ui::foundation::dialect::Dialect;
 use crate::ui::foundation::pixel_icon::{PixelIconSize, PixelIconTone, pixel_icon_inline};
+use crate::ui::foundation::style::sx;
 
 const ROOT: &str = "relative flex h-full min-h-0 w-full flex-col";
 const VIEWPORT: &str = "min-h-0 flex-1";
 const CONTENT_WRAP: &str = "relative flex w-full flex-col gap-3 p-3";
 const CONTENT: &str = "flex w-full flex-col gap-3";
-const JUMP: &str = "mt-2 self-end border border-border bg-card px-2 py-1 \
-    font-mono text-[11px] font-bold text-foreground \
-    hover:border-foreground hover:bg-secondary hover:text-foreground \
-    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
+const JUMP: &str = sx![
+    "mt-2 self-end border",
+    line,
+    card_bg,
+    "px-2 py-1",
+    mono,
+    meta,
+    "font-bold",
+    ink,
+    hover_surface,
+    focus_ring,
+];
 const JUMP_ROW: &str = "flex flex-row items-center gap-1";
-const JUMP_COUNT: &str =
-    "shrink-0 font-mono text-[11px] font-bold tabular-nums text-accent-foreground";
-const FLASH: &str = "pointer-events-none absolute bottom-0 left-0 right-0 h-[2px] bg-primary";
+const JUMP_COUNT: &str = sx!["shrink-0", mono, meta, "font-bold tabular-nums", signal_ink];
+const FLASH: &str = sx![
+    "pointer-events-none absolute bottom-0 left-0 right-0 h-[2px]",
+    signal_bg
+];
 
 /// Props for [`MessageScroller`] and its parts.
 #[derive(Debug, Clone, PartialEq, Props)]

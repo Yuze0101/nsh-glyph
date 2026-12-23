@@ -4,26 +4,33 @@ use nsh_core::prelude::*;
 
 use crate::cn::cn;
 use crate::ui::foundation::dialect::Dialect;
+use crate::ui::foundation::style::sx;
 
-const ROOT: &str = "flex w-full min-w-0 flex-col bg-background font-mono text-foreground";
+const ROOT: &str = sx!["flex w-full min-w-0 flex-col", canvas_bg, mono, ink];
 const GROUP: &str = "flex min-w-0 flex-col";
-const GROUP_SEP: &str = "flex min-w-0 flex-col border-t border-border";
-const GROUP_TITLE: &str = "px-2 py-1 font-mono text-[11px] font-bold text-muted-foreground";
-const ROW: &str = "flex min-w-0 flex-row items-center gap-3 bg-transparent px-2 py-1";
-const ROW_DENSE: &str = "flex min-w-0 flex-row items-center gap-3 bg-transparent px-2 py-0.5";
-const ROW_INTERACTIVE: &str = "cursor-pointer hover:bg-secondary hover:text-foreground focus-visible:outline-none \
-    focus-visible:ring-2 focus-visible:ring-ring";
+const GROUP_SEP: &str = sx!["flex min-w-0 flex-col border-t", line];
+const GROUP_TITLE: &str = sx!["px-2 py-1", mono, meta, "font-bold", muted_ink];
+const ROW: &str = sx![
+    "flex min-w-0 flex-row items-center gap-3",
+    clear_bg,
+    "px-2 py-1"
+];
+const ROW_DENSE: &str = sx![
+    "flex min-w-0 flex-row items-center gap-3",
+    clear_bg,
+    "px-2 py-0.5"
+];
+const ROW_INTERACTIVE: &str = sx!["cursor-pointer", hover_well, focus_ring];
 const LABEL_WRAP: &str = "flex min-w-0 flex-1 flex-col";
-const LABEL: &str = "min-w-0 truncate font-mono text-[13px] text-foreground";
-const NOTE: &str = "min-w-0 truncate font-mono text-[11px] text-muted-foreground";
+const LABEL: &str = sx!["min-w-0 truncate", mono, body, ink];
+const NOTE: &str = sx!["min-w-0 truncate", mono, meta, muted_ink];
 const VALUE_WRAP: &str = "flex min-w-20 shrink-0 flex-row items-baseline justify-end gap-1 \
     text-right";
-const VALUE: &str = "font-mono text-[13px] tabular-nums text-foreground";
-const VALUE_UNKNOWN: &str = "font-mono text-[13px] tabular-nums text-muted-foreground";
-const UNIT: &str = "font-mono text-[11px] text-muted-foreground";
-const EMPTY: &str = "px-2 py-2 font-mono text-[11px] text-muted-foreground";
-const FOOTER: &str = "border-t border-border px-2 py-1.5 font-mono text-[11px] \
-    text-muted-foreground";
+const VALUE: &str = sx![mono, body, "tabular-nums", ink];
+const VALUE_UNKNOWN: &str = sx![mono, body, "tabular-nums", muted_ink];
+const UNIT: &str = sx![mono, meta, muted_ink];
+const EMPTY: &str = sx!["px-2 py-2", mono, meta, muted_ink];
+const FOOTER: &str = sx!["border-t", line, "px-2 py-1.5", mono, meta, muted_ink];
 
 /// One left-label, right-value row.
 #[derive(Debug, Clone, Default, PartialEq, JsObject)]

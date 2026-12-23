@@ -5,13 +5,14 @@ use nsh_core::prelude::*;
 use crate::cn::cn;
 use crate::ui::foundation::dialect::Dialect;
 use crate::ui::foundation::motion::{TickRun, motion_active};
+use crate::ui::foundation::style::sx;
 
 const ROOT: &str = "inline-flex flex-row items-center";
 const LED_CHAR: &str = "flex flex-col";
 const LED_ROW: &str = "flex flex-row";
-const DOT_BASE: &str = "shrink-0 rounded-none";
-const DOT_OFF: &str = "bg-muted";
-const BRAILLE_TEXT: &str = "whitespace-nowrap font-mono leading-none tracking-normal";
+const DOT_BASE: &str = sx!["shrink-0", square];
+const DOT_OFF: &str = sx![muted_bg];
+const BRAILLE_TEXT: &str = sx!["whitespace-nowrap", mono, "leading-none tracking-normal"];
 
 /// The rendering style of [`DotDigits`].
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, PropEnum)]
@@ -91,19 +92,19 @@ pub enum DotDigitsTone {
 impl DotDigitsTone {
     fn dot_on_class(self) -> &'static str {
         match self {
-            DotDigitsTone::Default => "bg-foreground",
-            DotDigitsTone::Accent => "bg-primary",
-            DotDigitsTone::Danger => "bg-destructive",
-            DotDigitsTone::Muted => "bg-muted-foreground",
+            DotDigitsTone::Default => sx![ink_bg],
+            DotDigitsTone::Accent => sx![signal_bg],
+            DotDigitsTone::Danger => sx![danger_bg],
+            DotDigitsTone::Muted => sx![muted_ink_bg],
         }
     }
 
     fn text_class(self) -> &'static str {
         match self {
-            DotDigitsTone::Default => "text-foreground",
-            DotDigitsTone::Accent => "text-accent-foreground",
-            DotDigitsTone::Danger => "text-destructive",
-            DotDigitsTone::Muted => "text-muted-foreground",
+            DotDigitsTone::Default => sx![ink],
+            DotDigitsTone::Accent => sx![signal_ink],
+            DotDigitsTone::Danger => sx![danger_ink],
+            DotDigitsTone::Muted => sx![muted_ink],
         }
     }
 }
@@ -382,7 +383,7 @@ pub fn DotDigits(props: DotDigitsProps, _cx: Scope<NoEvent>) -> impl IntoElement
                 }
                 DotDigitsStyle::Led => {
                     let dot_on = cn([DOT_BASE, size.dot_class(), tone.dot_on_class()]);
-                    let dot_hot = cn([DOT_BASE, size.dot_class(), "bg-primary"]);
+                    let dot_hot = cn([DOT_BASE, size.dot_class(), sx![signal_bg]]);
                     let dot_off = cn([DOT_BASE, size.dot_class(), DOT_OFF]);
                     let char_class = cn([LED_CHAR, size.gap_class()]);
                     let row_class = cn([LED_ROW, size.gap_class()]);

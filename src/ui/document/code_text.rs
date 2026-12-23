@@ -1,8 +1,9 @@
 //! Whitespace-preserving, selectable code and output text.
 
+use crate::ui::foundation::style::sx;
 use nsh_core::prelude::*;
 
-const CODE_TEXT: &str = "min-w-0 w-full font-mono text-[13px] leading-relaxed text-foreground";
+const CODE_TEXT: &str = sx!["min-w-0 w-full", mono, body, "leading-relaxed", ink];
 
 /// Props for [`CodeText`].
 #[derive(Debug, Clone, PartialEq, Props)]

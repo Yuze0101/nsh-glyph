@@ -5,6 +5,7 @@ use nsh_core::prelude::*;
 use super::message::MessageContext;
 use crate::cn::cn;
 use crate::ui::foundation::dialect::Dialect;
+use crate::ui::foundation::style::sx;
 
 /// How a bubble looks: shadcn's `variant`.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, PropEnum)]
@@ -65,14 +66,33 @@ const BUBBLE: &str = "group/bubble relative flex w-fit max-w-[72%] min-w-0 flex-
     group-data-align-end/message:self-end data-align-end:self-end data-variant-ghost:max-w-full";
 const BUBBLE_TERMINAL: &str = "group/bubble relative flex w-fit max-w-full min-w-0 flex-col gap-1 \
     group-data-align-end/message:self-end data-align-end:self-end data-variant-ghost:max-w-full";
-const CONTENT: &str = "w-fit max-w-full min-w-0 overflow-hidden rounded-none border \
-    border-transparent px-3 py-2 font-mono text-[13px] leading-relaxed \
-    group-data-align-end/bubble:self-end";
-const CONTENT_PRESSABLE: &str = "cursor-pointer text-left outline-none \
-    focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring";
-const REACTIONS: &str = "absolute z-10 flex w-fit shrink-0 items-center justify-center gap-1 \
-    rounded-none border border-border bg-secondary px-1.5 py-0.5 font-mono text-[13px] \
-    text-foreground";
+const CONTENT: &str = sx![
+    "w-fit max-w-full min-w-0 overflow-hidden",
+    square,
+    "border",
+    clear_line,
+    "px-3 py-2",
+    mono,
+    body,
+    "leading-relaxed group-data-align-end/bubble:self-end",
+];
+const CONTENT_PRESSABLE: &str = sx![
+    "cursor-pointer text-left outline-none",
+    focus_border_ring,
+    focus_ring_2,
+    focus_ring_ring
+];
+const REACTIONS: &str = sx![
+    "absolute z-10 flex w-fit shrink-0 items-center justify-center gap-1",
+    square,
+    "border",
+    line,
+    well_bg,
+    "px-1.5 py-0.5",
+    mono,
+    body,
+    ink,
+];
 
 impl BubbleVariant {
     fn bubble_classes(self) -> &'static str {
@@ -84,22 +104,22 @@ impl BubbleVariant {
 
     fn content_classes(self) -> &'static str {
         match self {
-            BubbleVariant::Default => "border-border bg-secondary text-foreground",
-            BubbleVariant::Secondary => "bg-secondary text-secondary-foreground",
-            BubbleVariant::Muted => "bg-muted text-foreground",
-            BubbleVariant::Tinted => "bg-accent text-accent-foreground",
-            BubbleVariant::Outline => "border-border bg-background",
-            BubbleVariant::Ghost => "rounded-none bg-transparent p-0",
-            BubbleVariant::Destructive => "border-destructive bg-background text-destructive",
+            BubbleVariant::Default => sx![line, well_bg, ink],
+            BubbleVariant::Secondary => sx![quiet_fill],
+            BubbleVariant::Muted => sx![muted_bg, ink],
+            BubbleVariant::Tinted => sx![accent_fill],
+            BubbleVariant::Outline => sx![line, canvas_bg],
+            BubbleVariant::Ghost => sx![square, clear_bg, "p-0"],
+            BubbleVariant::Destructive => sx![danger_line, canvas_bg, danger_ink],
         }
     }
 
     fn hover_classes(self) -> &'static str {
         match self {
             BubbleVariant::Default | BubbleVariant::Outline | BubbleVariant::Ghost => {
-                "hover:bg-muted hover:text-foreground"
+                sx![hover_bg_muted, hover_ink]
             }
-            BubbleVariant::Destructive => "hover:bg-muted hover:text-destructive",
+            BubbleVariant::Destructive => sx![hover_bg_muted, hover_danger_ink],
             BubbleVariant::Secondary | BubbleVariant::Muted | BubbleVariant::Tinted => "",
         }
     }

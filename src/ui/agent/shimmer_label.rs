@@ -4,19 +4,29 @@ use nsh_core::LiveRegion;
 use nsh_core::prelude::*;
 
 use crate::ui::foundation::motion::{FRAME_INTERVAL, motion_active};
+use crate::ui::foundation::style::sx;
 
-const ROOT: &str =
-    "inline-flex min-w-0 flex-row items-center gap-2 font-mono text-[13px] text-foreground";
-const GLYPH: &str = "shrink-0 font-mono text-[13px] font-bold text-foreground";
-const GLYPH_SUCCESS: &str = "shrink-0 font-mono text-[13px] font-bold text-accent-foreground";
-const GLYPH_ERROR: &str = "shrink-0 font-mono text-[13px] font-bold text-destructive";
-const GLYPH_MUTED: &str = "shrink-0 font-mono text-[13px] font-bold text-muted-foreground";
-const SHADE: &str = "shrink-0 font-mono text-[13px] text-muted-foreground";
-const LABEL: &str = "min-w-0 shrink truncate font-mono text-[13px] text-foreground";
-const LABEL_BOLD: &str = "min-w-0 shrink truncate font-mono text-[13px] font-bold text-foreground";
-const LABEL_ERROR: &str =
-    "min-w-0 shrink truncate font-mono text-[13px] font-bold text-destructive";
-const COUNT: &str = "ml-auto shrink-0 font-mono text-[11px] tabular-nums text-muted-foreground";
+const ROOT: &str = sx![
+    "inline-flex min-w-0 flex-row items-center gap-2",
+    mono,
+    body,
+    ink
+];
+const GLYPH: &str = sx!["shrink-0", mono, body, "font-bold", ink];
+const GLYPH_SUCCESS: &str = sx!["shrink-0", mono, body, "font-bold", signal_ink];
+const GLYPH_ERROR: &str = sx!["shrink-0", mono, body, "font-bold", danger_ink];
+const GLYPH_MUTED: &str = sx!["shrink-0", mono, body, "font-bold", muted_ink];
+const SHADE: &str = sx!["shrink-0", mono, body, muted_ink];
+const LABEL: &str = sx!["min-w-0 shrink truncate", mono, body, ink];
+const LABEL_BOLD: &str = sx!["min-w-0 shrink truncate", mono, body, "font-bold", ink];
+const LABEL_ERROR: &str = sx![
+    "min-w-0 shrink truncate",
+    mono,
+    body,
+    "font-bold",
+    danger_ink
+];
+const COUNT: &str = sx!["ml-auto shrink-0", mono, meta, "tabular-nums", muted_ink];
 
 const BRAILLE_FRAMES: [&str; 10] = ["⠋", "⠙", "⠹", "⠸", "⠼", "⠴", "⠦", "⠧", "⠇", "⠏"];
 const SHADE_FRAMES: [&str; 6] = ["░░░", "▒░░", "▓▒░", "█▓▒", "░█▓", "░░█"];

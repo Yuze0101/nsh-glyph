@@ -7,28 +7,35 @@
 use nsh_core::prelude::*;
 
 use crate::cn::cn;
+use crate::ui::foundation::style::sx;
 
 /// Standard 10-frame Braille stepped spinner sequence.
 pub(crate) const BRAILLE_FRAMES: [&str; 10] = ["⠋", "⠙", "⠹", "⠸", "⠼", "⠴", "⠦", "⠧", "⠇", "⠏"];
 
-const LIT_DEFAULT: &str = "bg-foreground";
-const LIT_PRIMARY: &str = "bg-primary";
-const LIT_DANGER: &str = "bg-destructive";
-const LIT_INVERSE: &str = "bg-background";
+const LIT_DEFAULT: &str = sx![ink_bg];
+const LIT_PRIMARY: &str = sx![signal_bg];
+const LIT_DANGER: &str = sx![danger_bg];
+const LIT_INVERSE: &str = sx![canvas_bg];
 
 const SEG_TRACK: &str = "flex h-full w-full flex-row items-center gap-0.5";
 const SEG_CELL: &str = "h-full min-w-0 flex-1";
-const SEG_DIM: &str = "bg-border";
-const SEG_GHOST: &str = "bg-muted-foreground";
+const SEG_DIM: &str = sx![line_bg];
+const SEG_GHOST: &str = sx![muted_ink_bg];
 
-const WELL_BOX_IDLE: &str =
-    "flex size-4 shrink-0 items-center justify-center border border-input bg-secondary";
-const WELL_BOX_LIT: &str =
-    "flex size-4 shrink-0 items-center justify-center border border-primary bg-card";
+const WELL_BOX_IDLE: &str = sx![
+    "flex size-4 shrink-0 items-center justify-center border",
+    input_line,
+    well_bg
+];
+const WELL_BOX_LIT: &str = sx![
+    "flex size-4 shrink-0 items-center justify-center border",
+    signal_line,
+    card_bg
+];
 const WELL_3X3: &str = "inline-flex shrink-0 flex-col items-center justify-center gap-0.5";
 const WELL_ROW: &str = "flex flex-row gap-0.5";
 const WELL_PX: &str = "size-0.5 shrink-0";
-const WELL_DIM: &str = "bg-border";
+const WELL_DIM: &str = sx![line_bg];
 
 /// Ticks a control's 3×3 well takes to bloom to its new state.
 pub(crate) const BLOOM_TICKS: u32 = 2;

@@ -5,37 +5,81 @@ use nsh_core::prelude::*;
 use crate::ui::button::{ButtonSize, ButtonVariant, button};
 use crate::ui::foundation::dialect::Dialect;
 use crate::ui::foundation::pixel_icon::{PixelIconSize, PixelIconTone, pixel_icon_inline};
+use crate::ui::foundation::style::sx;
 use crate::ui::kbd::kbd;
 
-const ROOT: &str = "flex w-full min-w-0 flex-col gap-1.5 border-b border-border \
-    bg-background px-3 py-2.5 font-mono text-foreground focus-visible:outline-none \
-    focus-visible:ring-2 focus-visible:ring-ring";
-const DESCRIPTION: &str = "font-mono text-[13px] leading-snug text-muted-foreground";
+const ROOT: &str = sx![
+    "flex w-full min-w-0 flex-col gap-1.5 border-b",
+    line,
+    canvas_bg,
+    "px-3 py-2.5",
+    mono,
+    ink,
+    focus_ring,
+];
+const DESCRIPTION: &str = sx![mono, body, "leading-snug", muted_ink];
 const COMMAND_ROW: &str = "flex min-w-0 flex-row items-start gap-2";
-const PROMPT: &str = "shrink-0 font-mono text-[13px] font-bold text-muted-foreground";
-const COMMAND: &str = "min-w-0 flex-1 font-mono text-[13px] leading-relaxed text-foreground";
-const META_ROW: &str = "flex min-w-0 flex-row flex-wrap items-center gap-2 font-mono text-[11px] \
-    text-muted-foreground";
+const PROMPT: &str = sx!["shrink-0", mono, body, "font-bold", muted_ink];
+const COMMAND: &str = sx!["min-w-0 flex-1", mono, body, "leading-relaxed", ink];
+const META_ROW: &str = sx![
+    "flex min-w-0 flex-row flex-wrap items-center gap-2",
+    mono,
+    meta,
+    muted_ink
+];
 const CWD: &str = "min-w-0 truncate";
 const DURATION: &str = "shrink-0 tabular-nums";
-const STATUS_OK: &str = "font-mono text-[11px] font-bold text-accent-foreground";
-const STATUS_BAD: &str = "font-mono text-[11px] font-bold text-destructive";
-const STATUS_MUTED: &str = "font-mono text-[11px] text-muted-foreground";
-const STATUS_RUNNING: &str = "font-mono text-[11px] font-bold text-accent-foreground";
-const BG_BADGE: &str = "shrink-0 border border-primary px-1 font-mono text-[11px] \
-    font-bold text-accent-foreground";
+const STATUS_OK: &str = sx![mono, meta, "font-bold", signal_ink];
+const STATUS_BAD: &str = sx![mono, meta, "font-bold", danger_ink];
+const STATUS_MUTED: &str = sx![mono, meta, muted_ink];
+const STATUS_RUNNING: &str = sx![mono, meta, "font-bold", signal_ink];
+const BG_BADGE: &str = sx![
+    "shrink-0 border",
+    signal_line,
+    "px-1",
+    mono,
+    meta,
+    "font-bold",
+    signal_ink
+];
 const ACTIONS: &str = "ml-auto flex shrink-0 flex-row flex-wrap items-center gap-1.5";
-const ACTION: &str = "inline-flex h-6 shrink-0 cursor-pointer flex-row items-center gap-1 \
-    border border-border bg-card px-1.5 font-mono text-[11px] font-bold text-foreground \
-    hover:border-foreground hover:bg-secondary hover:text-foreground focus-visible:outline-none \
-    focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:border-border \
-    disabled:bg-muted disabled:text-muted-foreground";
-const ACTION_DANGER: &str = "inline-flex h-6 shrink-0 cursor-pointer flex-row items-center gap-1 \
-    border border-destructive bg-card px-1.5 font-mono text-[11px] font-bold text-destructive \
-    hover:bg-destructive hover:text-background focus-visible:outline-none \
-    focus-visible:ring-2 focus-visible:ring-ring";
-const CONFIRM: &str = "flex min-w-0 flex-row flex-wrap items-center gap-2 border border-destructive \
-    bg-card px-2 py-1 font-mono text-[11px] text-destructive";
+const ACTION: &str = sx![
+    "inline-flex h-6 shrink-0 cursor-pointer flex-row items-center gap-1 border",
+    line,
+    card_bg,
+    "px-1.5",
+    mono,
+    meta,
+    "font-bold",
+    ink,
+    hover_surface,
+    focus_ring,
+    disabled_none,
+    disabled_line,
+    disabled_bg,
+    disabled_ink,
+];
+const ACTION_DANGER: &str = sx![
+    "inline-flex h-6 shrink-0 cursor-pointer flex-row items-center gap-1 border",
+    danger_line,
+    card_bg,
+    "px-1.5",
+    mono,
+    meta,
+    "font-bold",
+    danger_ink,
+    hover_destructive,
+    focus_ring,
+];
+const CONFIRM: &str = sx![
+    "flex min-w-0 flex-row flex-wrap items-center gap-2 border",
+    danger_line,
+    card_bg,
+    "px-2 py-1",
+    mono,
+    meta,
+    danger_ink,
+];
 
 /// Lifecycle state of an [`CommandMeta`] row.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, PropEnum)]

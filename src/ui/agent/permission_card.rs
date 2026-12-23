@@ -9,28 +9,38 @@ use crate::cn::cn;
 use crate::ui::button::{ButtonSize, ButtonVariant, button};
 use crate::ui::display::spinner::{SpinnerSize, spinner};
 use crate::ui::foundation::pixel_icon::{PixelIconSize, PixelIconTone, pixel_icon_inline};
+use crate::ui::foundation::style::sx;
 
-const ROOT: &str = "flex w-full min-w-0 flex-col gap-2.5 border-l-2 bg-card px-3 py-2.5 \
-    font-mono text-foreground";
-const EDGE_GRANTED: &str = "border-l-primary";
-const EDGE_DENIED: &str = "border-l-destructive";
-const EDGE_IDLE: &str = "border-l-muted-foreground";
+const ROOT: &str = sx![
+    "flex w-full min-w-0 flex-col gap-2.5 border-l-2",
+    card_bg,
+    "px-3 py-2.5",
+    mono,
+    ink
+];
+const EDGE_GRANTED: &str = sx![left_signal];
+const EDGE_DENIED: &str = sx![left_danger];
+const EDGE_IDLE: &str = sx![left_muted];
 const HEADER: &str = "flex min-w-0 flex-row flex-wrap items-center gap-2";
-const TITLE: &str = "min-w-0 flex-1 font-mono text-[13px] font-bold text-foreground";
-const STATUS_OK: &str = "shrink-0 font-mono text-[11px] font-bold text-accent-foreground";
-const STATUS_BAD: &str = "shrink-0 font-mono text-[11px] font-bold text-destructive";
-const STATUS_IDLE: &str = "shrink-0 font-mono text-[11px] text-muted-foreground";
-const DESCRIPTION: &str = "font-mono text-[13px] leading-relaxed text-muted-foreground";
-const REASON: &str = "font-mono text-[11px] text-muted-foreground";
-const EVENTS: &str = "flex min-w-0 flex-col gap-1 border-t border-border pt-2";
-const EVENT: &str = "flex min-w-0 flex-row items-start gap-2 font-mono text-[11px]";
-const EVENT_MARK: &str = "shrink-0 font-mono text-[11px] text-muted-foreground";
-const EVENT_TEXT: &str = "min-w-0 flex-1 text-foreground";
-const EVENT_NOTE: &str = "min-w-0 flex-1 text-muted-foreground";
+const TITLE: &str = sx!["min-w-0 flex-1", mono, body, "font-bold", ink];
+const STATUS_OK: &str = sx!["shrink-0", mono, meta, "font-bold", signal_ink];
+const STATUS_BAD: &str = sx!["shrink-0", mono, meta, "font-bold", danger_ink];
+const STATUS_IDLE: &str = sx!["shrink-0", mono, meta, muted_ink];
+const DESCRIPTION: &str = sx![mono, body, "leading-relaxed", muted_ink];
+const REASON: &str = sx![mono, meta, muted_ink];
+const EVENTS: &str = sx!["flex min-w-0 flex-col gap-1 border-t", line, "pt-2"];
+const EVENT: &str = sx!["flex min-w-0 flex-row items-start gap-2", mono, meta];
+const EVENT_MARK: &str = sx!["shrink-0", mono, meta, muted_ink];
+const EVENT_TEXT: &str = sx!["min-w-0 flex-1", ink];
+const EVENT_NOTE: &str = sx!["min-w-0 flex-1", muted_ink];
 const ACTIONS: &str = "flex min-w-0 flex-row flex-wrap items-center gap-2 pt-0.5";
-const TEST_STATE: &str = "flex min-w-0 flex-row items-center gap-1.5 font-mono text-[11px] \
-    text-muted-foreground";
-const TEST_OK: &str = "font-mono text-[11px] font-bold text-accent-foreground";
+const TEST_STATE: &str = sx![
+    "flex min-w-0 flex-row items-center gap-1.5",
+    mono,
+    meta,
+    muted_ink
+];
+const TEST_OK: &str = sx![mono, meta, "font-bold", signal_ink];
 
 /// The notification permission state supplied by the host.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, PropEnum)]

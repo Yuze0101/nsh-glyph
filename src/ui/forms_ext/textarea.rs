@@ -5,18 +5,29 @@ use nsh_core::prelude::*;
 use super::paste::PasteEventPayload;
 use crate::cn::cn;
 use crate::ui::foundation::motion::Refusal;
+use crate::ui::foundation::style::sx;
 use crate::ui::input::InputAutoFill;
 
-const TEXTAREA: &str = "flex min-h-16 w-full shrink rounded-none border border-input \
-    bg-card p-3 font-mono text-[13px] leading-relaxed text-foreground outline-none \
-    placeholder:text-muted-foreground focus-visible:border-primary focus-visible:ring-2 \
-    focus-visible:ring-ring disabled:pointer-events-none";
-const INVALID: &str = "border-destructive focus-visible:border-destructive \
-    focus-visible:ring-destructive";
-const INVALID_INK: &str = "border-destructive focus-visible:border-destructive \
-    focus-visible:ring-destructive";
-const DISABLED: &str = "border-border bg-muted text-muted-foreground";
-const READONLY: &str = "border-border bg-muted text-foreground";
+const TEXTAREA: &str = sx![
+    "flex min-h-16 w-full shrink",
+    square,
+    "border",
+    input_line,
+    card_bg,
+    "p-3",
+    mono,
+    body,
+    "leading-relaxed",
+    ink,
+    "outline-none",
+    placeholder_muted,
+    focus_ring_primary,
+    disabled_none,
+];
+const INVALID: &str = sx![danger_line, focus_border_danger, focus_ring_danger_ink];
+const INVALID_INK: &str = sx![danger_line, focus_border_danger, focus_ring_danger_ink];
+const DISABLED: &str = sx![line, muted_bg, muted_ink];
+const READONLY: &str = sx![line, muted_bg, ink];
 
 /// Props for [`Textarea`].
 #[derive(Debug, Clone, PartialEq, Props)]

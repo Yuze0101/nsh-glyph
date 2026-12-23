@@ -5,6 +5,7 @@ use nsh_core::prelude::*;
 use crate::ui::foundation::pixel_icon::{PixelIconSize, PixelIconTone, pixel_icon_inline};
 
 use crate::cn::cn;
+use crate::ui::foundation::style::sx;
 
 /// The direction of a [`Stepper`].
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, PropEnum)]
@@ -64,19 +65,15 @@ pub fn Stepper(props: StepperProps, _cx: Scope<NoEvent>) -> impl IntoElement {
                 } else {
                     PixelIconTone::Muted
                 };
-                let color = if active {
-                    "text-foreground"
-                } else {
-                    "text-muted-foreground"
-                };
+                let color = if active { sx![ink] } else { sx![muted_ink] };
                 let step_label = format!("Step {}: {label}", index + 1);
                 let icon = view()
                     .when(active, |view| {
-                        view.app_class(Some(SharedString::from("text-accent-foreground")))
+                        view.app_class(Some(SharedString::from(sx![signal_ink])))
                     })
                     .child(pixel_icon_inline(icon_name, PixelIconSize::Sm, icon_tone));
                 let label_el =
-                    text(label).app_class(Some(cn(["font-mono text-[13px] font-bold", color])));
+                    text(label).app_class(Some(cn([sx![mono, body, "font-bold"], color])));
                 if orientation == StepperOrientation::Vertical {
                     let mut column = view()
                         .app_class(Some(SharedString::from(

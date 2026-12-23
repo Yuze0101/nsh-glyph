@@ -4,6 +4,7 @@
 use std::cell::Cell;
 use std::rc::Rc;
 
+use crate::ui::foundation::style::sx;
 use nsh_core::prelude::*;
 
 /// What a message knows of the parts inside it, for the classes shadcn
@@ -72,16 +73,31 @@ pub enum MessageAlign {
 }
 
 const GROUP: &str = "flex min-w-0 flex-col gap-2";
-const MESSAGE: &str = "group/message relative flex w-full min-w-0 gap-2 font-mono text-[13px] \
-    data-align-end:flex-row-reverse";
-const AVATAR: &str = "flex w-fit min-w-8 shrink-0 items-center justify-center self-start \
-    overflow-hidden bg-muted";
+const MESSAGE: &str = sx![
+    "group/message relative flex w-full min-w-0 gap-2",
+    mono,
+    body,
+    "data-align-end:flex-row-reverse",
+];
+const AVATAR: &str = sx![
+    "flex w-fit min-w-8 shrink-0 items-center justify-center self-start overflow-hidden",
+    muted_bg
+];
 const CONTENT: &str = "flex w-full min-w-0 flex-col gap-2 group-data-align-end/message:items-end";
-const HEADER: &str = "flex max-w-full min-w-0 items-center px-3 text-[11px] font-medium \
-    text-muted-foreground group-data-has-ghost/message:px-0";
-const FOOTER: &str = "flex max-w-full min-w-0 items-center px-3 text-[11px] font-medium \
-    text-muted-foreground group-data-has-ghost/message:px-0 \
-    group-data-align-end/message:justify-end";
+const HEADER: &str = sx![
+    "flex max-w-full min-w-0 items-center px-3",
+    meta,
+    "font-medium",
+    muted_ink,
+    "group-data-has-ghost/message:px-0",
+];
+const FOOTER: &str = sx![
+    "flex max-w-full min-w-0 items-center px-3",
+    meta,
+    "font-medium",
+    muted_ink,
+    "group-data-has-ghost/message:px-0 group-data-align-end/message:justify-end",
+];
 
 /// Props for [`MessageGroup`].
 #[derive(Debug, Clone, PartialEq, Props)]

@@ -8,19 +8,35 @@ use nsh_core::prelude::*;
 use crate::cn::cn;
 use crate::ui::button::{ButtonSize, ButtonVariant, button};
 use crate::ui::foundation::motion::{FRAME_INTERVAL, motion_active};
+use crate::ui::foundation::style::sx;
 
-const ROOT: &str = "flex w-full flex-row flex-wrap items-center gap-2 rounded-none \
-    border-l-2 border-l-primary bg-card px-3 py-2 font-mono text-[13px] text-foreground";
+const ROOT: &str = sx![
+    "flex w-full flex-row flex-wrap items-center gap-2",
+    square,
+    signal_rule,
+    card_bg,
+    "px-3 py-2",
+    mono,
+    body,
+    ink,
+];
 const COMPACT: &str = "py-1";
-const RECOVERED: &str = "border-primary";
-const DOT: &str = "shrink-0 font-mono text-[13px] font-bold text-muted-foreground";
-const PRIMARY: &str = "shrink-0 font-mono text-[13px] font-bold text-accent-foreground";
-const ERROR: &str = "shrink-0 font-mono text-[13px] font-bold text-destructive";
-const MESSAGE: &str = "min-w-0 flex-1 truncate font-mono text-[13px] text-foreground";
-const NOTE: &str = "min-w-0 font-mono text-[13px] text-muted-foreground";
+const RECOVERED: &str = sx![signal_line];
+const DOT: &str = sx!["shrink-0", mono, body, "font-bold", muted_ink];
+const PRIMARY: &str = sx!["shrink-0", mono, body, "font-bold", signal_ink];
+const ERROR: &str = sx!["shrink-0", mono, body, "font-bold", danger_ink];
+const MESSAGE: &str = sx!["min-w-0 flex-1 truncate", mono, body, ink];
+const NOTE: &str = sx!["min-w-0", mono, body, muted_ink];
 const ACTIONS: &str = "ml-auto flex shrink-0 flex-row flex-wrap items-center gap-2";
-const TOGGLE: &str = "cursor-pointer font-mono text-[11px] font-bold text-muted-foreground \
-    hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
+const TOGGLE: &str = sx![
+    "cursor-pointer",
+    mono,
+    meta,
+    "font-bold",
+    muted_ink,
+    hover_ink,
+    focus_ring
+];
 
 const BRAILLE_FRAMES: [&str; 10] = ["⠋", "⠙", "⠹", "⠸", "⠼", "⠴", "⠦", "⠧", "⠇", "⠏"];
 

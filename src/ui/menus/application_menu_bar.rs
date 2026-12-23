@@ -3,20 +3,33 @@
 use nsh_core::prelude::*;
 
 use crate::cn::cn;
+use crate::ui::foundation::style::sx;
 
-const TITLE: &str = "px-3 py-1.5 font-mono text-[13px] font-bold text-foreground \
-    hover:bg-accent hover:text-accent-foreground \
-    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring \
-    focus-visible:bg-accent focus-visible:text-accent-foreground \
-    aria-expanded:bg-accent aria-expanded:text-accent-foreground";
-const POPUP: &str = "border border-border bg-popover p-1 font-mono text-popover-foreground";
-const ITEM: &str = "flex w-full cursor-default flex-row items-center gap-2 px-2 py-1.5 pl-6 \
-    font-mono text-[13px] font-bold hover:bg-accent hover:text-accent-foreground \
-    focus:bg-accent focus:text-accent-foreground disabled:pointer-events-none \
-    disabled:text-muted-foreground";
-const SHORTCUT: &str = "ml-auto font-mono text-[11px] font-bold text-muted-foreground";
+const TITLE: &str = sx![
+    "px-3 py-1.5",
+    mono,
+    body,
+    "font-bold",
+    ink,
+    hover_accent,
+    focus_ring,
+    focus_visible_accent,
+    "aria-expanded:bg-accent aria-expanded:text-accent-foreground",
+];
+const POPUP: &str = sx!["border", line, popover_bg, "p-1", mono, popover_ink];
+const ITEM: &str = sx![
+    "flex w-full cursor-default flex-row items-center gap-2 px-2 py-1.5 pl-6",
+    mono,
+    body,
+    "font-bold",
+    hover_accent,
+    focus_accent,
+    disabled_none,
+    disabled_ink,
+];
+const SHORTCUT: &str = sx!["ml-auto", mono, meta, "font-bold", muted_ink];
 const CHECK: &str = "w-5 shrink-0 whitespace-nowrap";
-const SEPARATOR: &str = "my-1 h-px bg-border";
+const SEPARATOR: &str = sx!["my-1 h-px", line_bg];
 
 /// Props for [`ApplicationMenuBar`], matching `nsh_base::MenuBar`.
 #[derive(Debug, Clone, PartialEq, Props)]
