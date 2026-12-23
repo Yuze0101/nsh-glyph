@@ -901,7 +901,7 @@ import { MessageScroller } from "nsh-glyph";
 } from "nsh-glyph";
 
 <TextView
-  markdown={"Inline $e^{i\\\\pi}+1=0$\\n\\n\\\\(a^2+b^2=c^2\\\\)\\n\\n\`\`\`rust\\nfn main() { run(); }\\n\`\`\`"}
+  markdown={"Inline $e^{i\\\\pi}+1=0$\\n\\n\\\\(a^2+b^2=c^2\\\\)\\n\\n\\\\begin{aligned}x &= 1 \\\\\\\\ y &= 2\\\\end{aligned}\\n\\n\`\`\`rust\\nfn main() { run(); }\\n\`\`\`"}
   selectable
   links="report"
   options={{ streaming: true }}

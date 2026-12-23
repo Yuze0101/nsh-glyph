@@ -133,6 +133,13 @@ $$
 \\sum_{i=1}^n i = \\frac{n(n+1)}{2}
 \\]
 
+Direct environment:
+
+\\begin{aligned}
+a &= b + c \\\\
+d &= e - f
+\\end{aligned}
+
 Broken formula: $\\definitelynotacommand{$ still shows its TeX source.
 
 ## Checks
