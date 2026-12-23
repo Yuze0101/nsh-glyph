@@ -23,7 +23,7 @@ const CONTENT: &str = sx![
 ];
 const HEADER: &str = "flex flex-col gap-1";
 const FOOTER: &str = "flex flex-row flex-wrap items-center justify-end gap-2 pt-2";
-const TITLE: &str = sx![display, "text-lg font-bold tracking-tight"];
+const TITLE: &str = sx![display, "text-lg tracking-tight"];
 const DESCRIPTION: &str = sx![body, "leading-relaxed", muted_ink];
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, PropEnum)]

@@ -65,10 +65,11 @@ Rust component implementations.
 (SIL Open Font License, [docs/licenses/Doto-OFL.txt](docs/licenses/Doto-OFL.txt)).
 The bundled TrueType hints keep Doto's dot-matrix glyphs, including the
 small uppercase `T` crossbar, legible through Linux's FreeType and Pango
-rasterizer. `font-display` names `Doto` first and falls back to the system
-monospace stack; the static cut renders at Black weight, so weight utilities
-do not select lighter Doto instances. Use `font-display` for display headings
-and keep small uppercase labels on `font-mono`.
+rasterizer. `font-display` names `Doto` (with a `Doto Black` family fallback) first and
+falls back to the system monospace stack; the static cut renders at Black
+weight, so weight utilities do not select lighter Doto instances and
+display headings omit `font-bold`. Use `font-display` for display headings at
+15px or larger and keep small uppercase labels on `font-mono`.
 
 Pixel icons come from Pixelarticons (MIT,
 [docs/licenses/Pixelarticons-MIT.txt](docs/licenses/Pixelarticons-MIT.txt)).

@@ -120,7 +120,7 @@ export function LoginBlock(props: { onSwitch?: () => void }) {
               class={
                 terminal
                   ? "font-mono text-base font-bold text-foreground"
-                  : "font-display text-2xl font-bold tracking-tight text-foreground"
+                  : "font-display text-2xl tracking-tight text-foreground"
               }
             >
               Welcome back
@@ -233,7 +233,7 @@ export function LoginBlock(props: { onSwitch?: () => void }) {
               class={
                 terminal
                   ? "font-mono text-sm font-bold text-foreground"
-                  : "font-display text-2xl font-bold tracking-tight text-foreground"
+                  : "font-display text-2xl tracking-tight text-foreground"
               }
             >
               Run your SaaS from one command line.
@@ -337,7 +337,7 @@ export function SignupBlock(props: { onSwitch?: () => void }) {
               class={
                 terminal
                   ? "font-mono text-base font-bold text-foreground"
-                  : "font-display text-2xl font-bold tracking-tight text-foreground"
+                  : "font-display text-2xl tracking-tight text-foreground"
               }
             >
               Create your workspace
@@ -458,7 +458,7 @@ export function SignupBlock(props: { onSwitch?: () => void }) {
               class={
                 terminal
                   ? "font-mono text-sm font-bold text-foreground"
-                  : "font-display text-2xl font-bold tracking-tight text-foreground"
+                  : "font-display text-2xl tracking-tight text-foreground"
               }
             >
               From zero to production in minutes.

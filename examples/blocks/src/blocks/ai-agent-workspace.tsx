@@ -281,7 +281,7 @@ export function AiAgentWorkspace() {
                   class={
                     terminal
                       ? "font-mono text-base font-bold text-foreground"
-                      : "font-display text-2xl font-bold tracking-tight text-foreground"
+                      : "font-display text-2xl tracking-tight text-foreground"
                   }
                 >
                   Checkout latency investigation

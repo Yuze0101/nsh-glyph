@@ -121,7 +121,7 @@ export function Section(props: {
     <View class="gap-4">
       <View class="gap-1">
         <Eyebrow>{`${props.index} / ${props.title}`}</Eyebrow>
-        <Text role="header" accessibilityLevel={2} class="font-display text-2xl font-bold tracking-tight">
+        <Text role="header" accessibilityLevel={2} class="font-display text-2xl tracking-tight">
           {props.title}
         </Text>
         <Muted>{props.description}</Muted>
@@ -139,7 +139,7 @@ export function Metric(props: { label: string; value: string; note: string }) {
       {isMatrixNumeric ? (
         <DotDigits value={props.value} style="led" size="sm" tone="default" />
       ) : (
-        <Text class="font-display text-3xl font-bold tracking-tight text-foreground">{props.value}</Text>
+        <Text class="font-display text-3xl tracking-tight text-foreground">{props.value}</Text>
       )}
       <Muted>{props.note}</Muted>
     </Card>

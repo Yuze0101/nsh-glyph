@@ -255,7 +255,7 @@ function ComponentCard(props: {
       <ComponentPreview item={props.item} index={props.index} />
       <View class="gap-2 p-4">
         <View class="flex-row items-baseline justify-between gap-3">
-          <Text class="font-display text-base font-bold tracking-tight text-foreground">{props.item.title}</Text>
+          <Text class="font-display text-base tracking-tight text-foreground">{props.item.title}</Text>
           <Text class="font-mono text-[11px] font-bold tracking-[0.16em] text-muted-foreground">
             {props.item.family}
           </Text>
@@ -499,7 +499,7 @@ function Header(props: {
       >
         <Image src={brandIcon} class="h-7 w-7" accessibilityElementsHidden />
         <View class="hidden sm:flex flex-row items-baseline gap-1.5">
-          <Text class="font-display text-base font-bold tracking-tight">NSH</Text>
+          <Text class="font-display text-base tracking-tight">NSH</Text>
           <Text class="font-mono text-[11px] font-bold tracking-[0.2em] text-muted-foreground">ASCII</Text>
         </View>
       </View>
@@ -887,7 +887,7 @@ import { Button } from "nsh-glyph";
         <Text
           role="header"
           accessibilityLevel={1}
-          class="max-w-[740px] font-display text-4xl font-bold leading-tight tracking-tight sm:text-5xl lg:text-6xl"
+          class="max-w-[740px] font-display text-4xl leading-tight tracking-tight sm:text-5xl lg:text-6xl"
         >
           Native UI components for Rust and TSX.
         </Text>
@@ -906,7 +906,7 @@ import { Button } from "nsh-glyph";
       <View class="gap-6 px-6 py-10 sm:px-10 sm:py-12 lg:px-12">
         <View class="flex-row flex-wrap items-end justify-between gap-3">
           <View class="gap-1">
-            <Text class="font-display text-2xl font-bold tracking-tight">Interactive examples</Text>
+            <Text class="font-display text-2xl tracking-tight">Interactive examples</Text>
             <Muted>Real components rendered by the Rust module. Try them directly.</Muted>
           </View>
           <Button label="All components" size="sm" variant="outline" onPress={props.onComponents} />
@@ -916,7 +916,7 @@ import { Button } from "nsh-glyph";
           {/* Panel 1: Audio mixer */}
           <View class="min-w-[280px] flex-1 justify-between gap-5 border border-border bg-card p-6">
             <View class="flex-row items-center justify-between gap-2">
-              <Text class="font-display text-base font-bold tracking-tight text-foreground">Audio mixer</Text>
+              <Text class="font-display text-base tracking-tight text-foreground">Audio mixer</Text>
               <Badge label={outputOn() ? "Active" : "Muted"} variant={outputOn() ? "accent" : "outline"} />
             </View>
 
@@ -960,7 +960,7 @@ import { Button } from "nsh-glyph";
 
           {/* Panel 2: Sign in */}
           <View class="min-w-[280px] flex-1 justify-between gap-5 border border-border bg-card p-6">
-            <Text class="font-display text-base font-bold tracking-tight text-foreground">Sign in</Text>
+            <Text class="font-display text-base tracking-tight text-foreground">Sign in</Text>
 
             <View class="gap-3">
               <View class="gap-1.5">
@@ -994,7 +994,7 @@ import { Button } from "nsh-glyph";
           <View class="min-w-[280px] flex-1 justify-between gap-5 border border-border bg-card p-6">
             <View class="gap-3">
               <View class="flex-row items-center justify-between gap-2">
-                <Text class="font-display text-base font-bold tracking-tight text-foreground">Pixel icons</Text>
+                <Text class="font-display text-base tracking-tight text-foreground">Pixel icons</Text>
                 <Text class="font-mono text-xs text-muted-foreground">
                   {String(PIXEL_ICON_CATALOG.length)}
                 </Text>
@@ -1023,7 +1023,7 @@ import { Button } from "nsh-glyph";
       {/* Quickstart */}
       <View class="gap-6 px-6 py-10 sm:px-10 sm:py-12 lg:px-12 lg:py-14">
         <View class="gap-1">
-          <Text class="font-display text-2xl font-bold tracking-tight">Quickstart</Text>
+          <Text class="font-display text-2xl tracking-tight">Quickstart</Text>
           <Muted>Add the crate to a Rust project or an NSH TSX app.</Muted>
         </View>
         <View class="flex-row flex-wrap gap-4">
@@ -1091,7 +1091,7 @@ function ComponentsPage(props: {
       ) : (
         <View class="gap-8 px-6 py-8 sm:px-8 lg:px-10 lg:py-10">
           <View class="gap-3">
-            <Text role="header" accessibilityLevel={1} class="font-display text-3xl font-bold tracking-tight sm:text-4xl">
+            <Text role="header" accessibilityLevel={1} class="font-display text-3xl tracking-tight sm:text-4xl">
               Components
             </Text>
             <Muted class="max-w-[640px]">
@@ -1478,7 +1478,7 @@ function ComponentPage(props: {
           <Text
             role="header"
             accessibilityLevel={1}
-            class="font-display text-3xl font-bold tracking-tight sm:text-4xl"
+            class="font-display text-3xl tracking-tight sm:text-4xl"
           >
             {family().title}
           </Text>
@@ -1696,7 +1696,7 @@ function Footer(props: { onIntro: () => void; onComponents: () => void; onIcons:
           <View class="max-w-[340px] gap-2.5">
             <View class="flex-row items-center gap-2.5">
               <Image src={brandIcon} class="h-6 w-6" accessibilityElementsHidden />
-              <Text class="font-display text-base font-bold tracking-tight text-foreground">NSH Glyph</Text>
+              <Text class="font-display text-base tracking-tight text-foreground">NSH Glyph</Text>
             </View>
             <Text class="font-mono text-xs leading-relaxed text-muted-foreground">
               Native UI components for Rust and TSX on NSH 0.10.
@@ -1949,7 +1949,7 @@ function App() {
               </View>
               <View class="gap-2 border-b border-border pb-5">
                 <Eyebrow>00 / MOTION LAB</Eyebrow>
-                <Text role="header" accessibilityLevel={1} class="font-display text-4xl font-bold tracking-tight">
+                <Text role="header" accessibilityLevel={1} class="font-display text-4xl tracking-tight">
                   Motion
                 </Text>
                 <Muted class="max-w-[720px]">
@@ -2029,7 +2029,7 @@ function App() {
               </View>
               <View class="gap-2 border-b border-border pb-5">
                 <Eyebrow>01 / BLOCKS</Eyebrow>
-                <Text role="header" accessibilityLevel={1} class="font-display text-4xl font-bold tracking-tight">
+                <Text role="header" accessibilityLevel={1} class="font-display text-4xl tracking-tight">
                   Blocks
                 </Text>
                 <Muted class="max-w-[720px]">{block().description}</Muted>

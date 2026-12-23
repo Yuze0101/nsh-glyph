@@ -302,7 +302,7 @@ export function SaasDashboard() {
                   class={
                     terminal
                       ? "font-mono text-base font-bold text-foreground"
-                      : "font-display text-2xl font-bold tracking-tight text-foreground"
+                      : "font-display text-2xl tracking-tight text-foreground"
                   }
                 >
                   {copy().title}
@@ -465,7 +465,7 @@ export function SaasDashboard() {
                             class={
                               terminal
                                 ? "font-mono text-base font-bold tabular-nums text-foreground"
-                                : "font-display text-3xl font-bold leading-none tabular-nums text-foreground"
+                                : "font-display text-3xl leading-none tabular-nums text-foreground"
                             }
                           >
                             $284.6K

@@ -964,12 +964,12 @@ function PreviewBody(props: { name: string }): JSX.Element {
           <CarouselContent>
             <CarouselItem accessibilityLabel="Slide 1">
               <View class="h-[54px] w-full items-center justify-center border border-border bg-card">
-                <Text class="font-display text-xl font-bold">01</Text>
+                <Text class="font-display text-xl">01</Text>
               </View>
             </CarouselItem>
             <CarouselItem accessibilityLabel="Slide 2">
               <View class="h-[54px] w-full items-center justify-center border border-border bg-card">
-                <Text class="font-display text-xl font-bold">02</Text>
+                <Text class="font-display text-xl">02</Text>
               </View>
             </CarouselItem>
           </CarouselContent>
@@ -1108,7 +1108,7 @@ function PreviewBody(props: { name: string }): JSX.Element {
       return (
         <CollapsingHeader collapsed={false} class="w-full">
           <View class="h-12 w-full items-center justify-center border border-border bg-muted">
-            <Text class="font-display text-sm font-bold">BACKDROP</Text>
+            <Text class="font-display text-[15px]">BACKDROP</Text>
           </View>
           <CollapsingHeaderBar>
             <CollapsingHeaderTitle text="Recent" />
@@ -1383,7 +1383,7 @@ function PreviewBody(props: { name: string }): JSX.Element {
             <Badge label="I" variant="outline" />
             <Badge label="H2" variant="outline" />
           </View>
-          <Text class="font-display text-sm font-bold">Release notes</Text>
+          <Text class="font-display text-[15px]">Release notes</Text>
           <Text class="text-xs text-muted-foreground">Web bundle ready.</Text>
         </View>
       );
@@ -1928,7 +1928,7 @@ export function ComponentPreview(props: { item: CatalogEntry; index: number }) {
     >
       <View class="pointer-events-none absolute inset-0 overflow-hidden">
         <Text
-          class="absolute -right-2 -top-5 font-display text-[82px] font-bold leading-none text-foreground"
+          class="absolute -right-2 -top-5 font-display text-[82px] leading-none text-foreground"
           style={{ opacity: 0.075 }}
         >
           {FAMILY_GLYPH[props.item.family]}

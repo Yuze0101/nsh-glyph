@@ -42,7 +42,7 @@ const CLOSE: &str = sx![
 ];
 const HEADER: &str = "flex shrink-0 flex-col gap-1 pr-10";
 const FOOTER: &str = "flex shrink-0 flex-row flex-wrap items-center justify-end gap-2 pt-2";
-const TITLE: &str = sx![display, "text-lg font-bold tracking-tight"];
+const TITLE: &str = sx![display, "text-lg tracking-tight"];
 const DESCRIPTION: &str = sx![body, "leading-relaxed", muted_ink];
 const BODY_ROOT: &str = "flex min-h-0 w-full flex-none flex-col";
 const BODY_SCROLL: &str = "min-h-0 w-full";

@@ -105,7 +105,7 @@ export function PlotDemo() {
           <View class="gap-4">
             <View class="gap-1 border-b border-border pb-3">
               <Eyebrow>{`${group.index} / ${group.title}`}</Eyebrow>
-              <Text class="font-display text-2xl font-bold tracking-tight">{group.title}</Text>
+              <Text class="font-display text-2xl tracking-tight">{group.title}</Text>
               <Muted>{group.note}</Muted>
             </View>
             <View class="gap-6">
