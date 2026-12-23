@@ -3,7 +3,7 @@
   "packages": [
     {
       "name": "nsh-glyph",
-      "version": "0.13.2",
+      "version": "0.13.3",
       "path": "../..",
       "module": "nsh-glyph"
     }

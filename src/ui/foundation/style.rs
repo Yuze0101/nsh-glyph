@@ -32,8 +32,8 @@ macro_rules! sx {
     (@one display) => { "font-display" };
     (@one body) => { "text-[13px]" };
     (@one meta) => { "text-[11px]" };
-    (@one display_readout) => { "font-display text-[15px] font-bold leading-none tabular-nums" };
-    (@one display_hero) => { "font-display text-2xl font-bold leading-none tabular-nums" };
+    (@one display_readout) => { "font-display text-[15px] leading-none tabular-nums" };
+    (@one display_hero) => { "font-display text-2xl leading-none tabular-nums" };
     (@one ink) => { "text-foreground" };
     (@one muted_ink) => { "text-muted-foreground" };
     (@one signal_ink) => { "text-accent-foreground" };
@@ -174,10 +174,10 @@ pub const BODY: &str = sx!(@one body);
 /// `text-[11px]`
 pub const META: &str = sx!(@one meta);
 
-/// `font-display text-[15px] font-bold leading-none tabular-nums`
+/// `font-display text-[15px] leading-none tabular-nums`
 pub const DISPLAY_READOUT: &str = sx!(@one display_readout);
 
-/// `font-display text-2xl font-bold leading-none tabular-nums`
+/// `font-display text-2xl leading-none tabular-nums`
 pub const DISPLAY_HERO: &str = sx!(@one display_hero);
 
 // Text colors

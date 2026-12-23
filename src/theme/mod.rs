@@ -242,8 +242,8 @@ mod tests {
 
     #[test]
     fn built_in_themes_share_the_cross_platform_font_stacks() {
-        const MONO: &str = "\"JetBrains Mono\", \"JetBrainsMono Nerd Font\", Menlo, Consolas, \"SF Mono\", \"Noto Sans Mono CJK SC\", \"PingFang SC\", \"Microsoft YaHei\", \"Liberation Mono\", monospace";
-        const DISPLAY: &str = "\"Doto\", \"JetBrains Mono\", \"JetBrainsMono Nerd Font\", Menlo, Consolas, \"SF Mono\", \"Noto Sans Mono CJK SC\", \"PingFang SC\", \"Microsoft YaHei\", monospace";
+        const MONO: &str = "\"JetBrains Mono\", \"JetBrainsMono Nerd Font\", Menlo, Consolas, \"SF Mono\", \"Liberation Mono\", \"DejaVu Sans Mono\", \"Noto Sans Mono CJK SC\", \"PingFang SC\", \"Microsoft YaHei\", monospace";
+        const DISPLAY: &str = "\"Doto\", \"Doto Black\", \"JetBrains Mono\", \"JetBrainsMono Nerd Font\", Menlo, Consolas, \"SF Mono\", \"Liberation Mono\", \"DejaVu Sans Mono\", \"Noto Sans Mono CJK SC\", \"PingFang SC\", \"Microsoft YaHei\", monospace";
 
         for theme in THEMES {
             let parsed = nsh_base::Theme::from_json(theme.file)
@@ -271,10 +271,11 @@ mod tests {
                 nsh_core::FamilyName::Named("Menlo"),
                 nsh_core::FamilyName::Named("Consolas"),
                 nsh_core::FamilyName::Named("SF Mono"),
+                nsh_core::FamilyName::Named("Liberation Mono"),
+                nsh_core::FamilyName::Named("DejaVu Sans Mono"),
                 nsh_core::FamilyName::Named("Noto Sans Mono CJK SC"),
                 nsh_core::FamilyName::Named("PingFang SC"),
                 nsh_core::FamilyName::Named("Microsoft YaHei"),
-                nsh_core::FamilyName::Named("Liberation Mono"),
                 nsh_core::FamilyName::Monospace,
             ]
         );

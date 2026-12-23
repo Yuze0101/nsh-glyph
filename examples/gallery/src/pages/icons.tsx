@@ -180,7 +180,7 @@ export function IconsPage() {
           <Badge label={`${PIXEL_ICON_CATALOG.length} ICONS`} variant="accent" />
           <Badge label={ICON_SOURCE.license} variant="outline" />
         </View>
-        <Text role="header" accessibilityLevel={1} class="font-display text-4xl font-bold tracking-tight">
+        <Text role="header" accessibilityLevel={1} class="font-display text-4xl tracking-tight">
           Pixel Icons
         </Text>
         <Muted class="max-w-[740px]">
@@ -252,7 +252,7 @@ export function IconsPage() {
       {visible().length === 0 ? (
         <View class="items-center justify-center gap-2 border border-border bg-card p-10">
           <PixelIcon name="search" size="xl" tone="muted" />
-          <Text class="font-display text-lg font-bold">No matching icons</Text>
+          <Text class="font-display text-lg">No matching icons</Text>
           <Muted>Try a shorter keyword or switch back to the All category.</Muted>
         </View>
       ) : (

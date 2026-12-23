@@ -147,7 +147,7 @@ function App() {
             <View class="flex flex-row flex-wrap items-center justify-between gap-3 border-b border-border bg-card px-4 py-3">
               <View class="flex min-w-0 flex-row items-center gap-3">
                 <Badge label="NSH GLYPH" variant="accent" />
-                <Text class="font-display text-lg font-bold tracking-tight text-foreground">
+                <Text class="font-display text-lg tracking-tight text-foreground">
                   BLOCKS
                 </Text>
                 <Text class="hidden font-mono text-[11px] leading-relaxed text-muted-foreground md:block">

@@ -3,8 +3,8 @@
   "cssVars": {
     "theme": {
       "radius": "0px",
-      "font-mono": "\"JetBrains Mono\", \"JetBrainsMono Nerd Font\", Menlo, Consolas, \"SF Mono\", \"Noto Sans Mono CJK SC\", \"PingFang SC\", \"Microsoft YaHei\", \"Liberation Mono\", monospace",
-      "font-display": "\"Doto\", \"JetBrains Mono\", \"JetBrainsMono Nerd Font\", Menlo, Consolas, \"SF Mono\", \"Noto Sans Mono CJK SC\", \"PingFang SC\", \"Microsoft YaHei\", monospace"
+      "font-mono": "\"JetBrains Mono\", \"JetBrainsMono Nerd Font\", Menlo, Consolas, \"SF Mono\", \"Liberation Mono\", \"DejaVu Sans Mono\", \"Noto Sans Mono CJK SC\", \"PingFang SC\", \"Microsoft YaHei\", monospace",
+      "font-display": "\"Doto\", \"Doto Black\", \"JetBrains Mono\", \"JetBrainsMono Nerd Font\", Menlo, Consolas, \"SF Mono\", \"Liberation Mono\", \"DejaVu Sans Mono\", \"Noto Sans Mono CJK SC\", \"PingFang SC\", \"Microsoft YaHei\", monospace"
     },
     "light": {
       "background": "#1a1610",
