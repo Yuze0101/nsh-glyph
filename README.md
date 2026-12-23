@@ -127,8 +127,10 @@ page's usage snippet shows the chart and recipe components; see
 [docs/COMPONENTS.md](docs/COMPONENTS.md) for their APIs.
 
 The runtime theme module ships three built-in palettes (ASCII Terminal, Amber
-Phosphor and Monochrome) and switches them with `selectTheme(id)`,
-read through the same tokens `nsh/base` and the Tailwind classes name.
+Phosphor and Monochrome) and switches them with `selectTheme(id)`, with
+optional runtime font-family overrides via `selectTheme(id, { fontMono, fontDisplay, fontSans })`,
+`setFonts(fonts)` and `resetFonts()`; they are read through the same tokens
+`nsh/base` and the Tailwind classes name.
 
 `examples/gallery` is the TSX documentation showcase. Its landing page has
 install snippets, interactive examples and a quickstart; the component index

@@ -50,6 +50,42 @@ test("settings, themes, hints and inserted corrections respond", async () => {
   await app.waitFor("WITHDRAW / m1");
 }, 60000);
 
+test("Theme runtime font overrides preserve theme colors and reset cleanly", async () => {
+  const app = await open("../App.tsx", { platform: "linux" });
+  await app.setViewport(1440, 1000);
+  await openComponent(app, "theme swatches", "Appearance");
+  await app.waitFor("id:theme-font-mono");
+
+  await app.press("Select ASCII theme");
+  const monoBefore = app.spanStyle("text:Mono sample / code 0123");
+  expect(monoBefore.fontFamily ?? "").toContain("JetBrains Mono");
+  const color = monoBefore.color;
+
+  await app.press("Apply runtime fonts");
+  const mono = app.spanStyle("text:Mono sample / code 0123");
+  const display = app.spanStyle("text:Display sample");
+  const sans = app.spanStyle("text:Sans sample");
+  expect(mono.fontFamily ?? "").toContain("Menlo");
+  expect(display.fontFamily ?? "").toContain("Georgia");
+  expect(sans.fontFamily ?? "").toContain("system-ui");
+  expect(mono.color).toBe(color);
+  expect(app.shows("FONTS / Menlo + Georgia + system-ui")).toBe(true);
+
+  await app.press("Change mono font");
+  const monoAfter = app.spanStyle("text:Mono sample / code 0123");
+  const displayAfter = app.spanStyle("text:Display sample");
+  expect(monoAfter.fontFamily ?? "").toContain("Courier New");
+  expect(displayAfter.fontFamily ?? "").toContain("Georgia");
+  expect(monoAfter.color).toBe(color);
+
+  await app.press("Reset runtime fonts");
+  const monoReset = app.spanStyle("text:Mono sample / code 0123");
+  const displayReset = app.spanStyle("text:Display sample");
+  expect(monoReset.fontFamily ?? "").toContain("JetBrains Mono");
+  expect(displayReset.fontFamily ?? "").toContain("Doto");
+  expect(monoReset.color).toBe(color);
+}, 60000);
+
 test("ThemeSwatches cards wrap inside a 688px column without overflow", async () => {
   const app = await open("../App.tsx", { platform: "linux" });
   await app.setViewport(1440, 1000);

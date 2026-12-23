@@ -1359,6 +1359,20 @@ import { Button, Composer } from "nsh-glyph";
     selectTheme(event.id);
   }}
 />`,
+  Theme: `import { Theme } from "nsh-glyph";
+
+// Select a built-in palette and optionally override its font families.
+Theme.selectTheme("ascii", {
+  fontMono: "\"JetBrains Mono\", Menlo, monospace",
+  fontDisplay: "\"Doto\", \"JetBrains Mono\", monospace",
+  fontSans: "\"Inter\", system-ui, sans-serif",
+});
+
+// Change fonts later while keeping the active theme's colors.
+Theme.setFonts({ fontMono: "\"Menlo\", monospace" });
+
+// Restore the selected theme's own fonts.
+Theme.resetFonts();`,
   PermissionCard: `import { PermissionCard } from "nsh-glyph";
 
 <PermissionCard
