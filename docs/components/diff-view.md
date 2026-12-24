@@ -82,7 +82,7 @@ Wrapper additions:
 
 All `nsh/base` events remain (`onChange`, `onLineNumberPress`,
 `onStatsChange`, `onLineSelectionChange`, `onFileToggle`, `onScroll`,
-`onHunkBoundsChange`). Wrapper additions:
+`onHunkBoundsChange`, `onVisibleRangeChange`). Wrapper additions:
 
 - `onParseError({ message })`: emitted when a unified `patch` fails structural
   validation or the reported error changes. The message is the same

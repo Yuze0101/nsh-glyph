@@ -9,6 +9,7 @@ pub use nsh_base::{
     DiffAnnotation, DiffChange, DiffDecoration, DiffExpand, DiffFile, DiffFileStatus, DiffHunk,
     DiffHunkBounds, DiffIndicators, DiffInline, DiffLayout, DiffLine, DiffLineRange, DiffSeparator,
     DiffSide, DiffStats, DiffViewApi, DiffViewClasses, DiffViewPart, DiffViewStyles,
+    DiffVisibleRange,
 };
 
 use super::diff_patch::validate_patch;
@@ -358,6 +359,9 @@ pub enum DiffViewEvent {
     /// Where the changes are in the rows changed.
     #[args(hunk_bounds)]
     HunkBoundsChange(Vec<DiffHunkBounds>),
+    /// The lines in the viewport changed.
+    #[args(visible_range)]
+    VisibleRangeChange(DiffVisibleRange),
     /// A unified `patch` failed structural validation.
     #[args(message)]
     ParseError(SharedString),
@@ -387,6 +391,7 @@ impl From<nsh_base::DiffViewEvent> for DiffViewEvent {
                 Self::Scroll(offset, content_size, size)
             }
             nsh_base::DiffViewEvent::HunkBoundsChange(bounds) => Self::HunkBoundsChange(bounds),
+            nsh_base::DiffViewEvent::VisibleRangeChange(range) => Self::VisibleRangeChange(range),
         }
     }
 }
