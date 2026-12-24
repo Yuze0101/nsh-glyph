@@ -492,14 +492,9 @@ pub fn ResizablePanelGroup(
     let axis_for_layout = axis;
     let ctx_for_readout = context.clone();
     let context_for_keys = context.clone();
-    let handle_label = props.handle_accessibility_label;
     view()
         .role(AccessibilityRole::Group)
-        .label(move || {
-            handle_label
-                .get()
-                .unwrap_or_else(|| SharedString::from("Resizable panels"))
-        })
+        .label("Resizable panels")
         .focusable(move || !props.disabled.get())
         .app_class(Some(SharedString::from(GROUP)))
         .on_key_down(move |event: &KeyEvent| {
