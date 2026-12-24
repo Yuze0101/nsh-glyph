@@ -717,7 +717,7 @@ function IntroPage(props: {
             Native UI components for Rust and TSX.
           </Text>
           <Text class="font-mono text-[11px] leading-relaxed text-muted-foreground">
-            {`${catalog.length} square-edged components and ${PIXEL_ICON_CATALOG.length} pixel icons built on NSH 0.10. Write once in Rust, then use from Rust or TSX with generated types.`}
+            {`${catalog.length} square-edged components and ${PIXEL_ICON_CATALOG.length} pixel icons built on NSH 0.11. Write once in Rust, then use from Rust or TSX with generated types.`}
           </Text>
           <View class="flex-row flex-wrap items-center gap-2 pt-1">
             <Button label="Browse components" size="sm" onPress={props.onComponents} />
@@ -892,7 +892,7 @@ import { Button } from "nsh-glyph";
           Native UI components for Rust and TSX.
         </Text>
         <Text class="max-w-[600px] text-base leading-relaxed text-muted-foreground">
-          {`${catalog.length} square-edged components and ${PIXEL_ICON_CATALOG.length} pixel icons built on NSH 0.10. Write once in Rust, then use from Rust or TSX with generated types.`}
+          {`${catalog.length} square-edged components and ${PIXEL_ICON_CATALOG.length} pixel icons built on NSH 0.11. Write once in Rust, then use from Rust or TSX with generated types.`}
         </Text>
         <View class="flex-row flex-wrap items-center gap-3 pt-2">
           <Button label="Browse components" onPress={props.onComponents} />
@@ -1639,7 +1639,7 @@ function Footer(props: { onIntro: () => void; onComponents: () => void; onIcons:
             <Text class="font-mono text-[11px] font-bold text-foreground">NSH GLYPH</Text>
             {showDescription ? (
               <Text class="font-mono text-[11px] text-muted-foreground">
-                Native UI components for Rust and TSX on NSH 0.10.
+                Native UI components for Rust and TSX on NSH 0.11.
               </Text>
             ) : null}
           </View>
@@ -1699,7 +1699,7 @@ function Footer(props: { onIntro: () => void; onComponents: () => void; onIcons:
               <Text class="font-display text-base tracking-tight text-foreground">NSH Glyph</Text>
             </View>
             <Text class="font-mono text-xs leading-relaxed text-muted-foreground">
-              Native UI components for Rust and TSX on NSH 0.10.
+              Native UI components for Rust and TSX on NSH 0.11.
             </Text>
           </View>
 
@@ -1771,7 +1771,7 @@ function Footer(props: { onIntro: () => void; onComponents: () => void; onIcons:
 
         <View class="border-t border-border pt-5">
           <Text class="font-mono text-xs text-muted-foreground">
-            MIT License · Built with NSH 0.10
+            MIT License · Built with NSH 0.11
           </Text>
         </View>
       </View>

@@ -6,7 +6,7 @@ test("navigates the component docs and runs live demos", async () => {
   await app.setViewport(1440, 900);
   expect(app.texts()).toContain("Native UI components for Rust and TSX.");
   expect(app.texts()).toContain(
-    `${catalog.length} square-edged components and 704 pixel icons built on NSH 0.10. Write once in Rust, then use from Rust or TSX with generated types.`,
+    `${catalog.length} square-edged components and 704 pixel icons built on NSH 0.11. Write once in Rust, then use from Rust or TSX with generated types.`,
   );
 
   await app.press("All components");

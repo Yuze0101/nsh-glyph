@@ -171,7 +171,7 @@ examples/gallery/tools/preview-tui.sh
 examples/gallery/tools/serve-web.sh
 ```
 
-The library targets NSH 0.10.x. `serve-web.sh` builds and serves the static web
+The library targets NSH 0.11.x. `serve-web.sh` builds and serves the static web
 showcase at `http://127.0.0.1:4173/`. `preview-tui.sh` (or
 `nsh run examples/gallery --target tui`) opens the gallery in the terminal:
 the shell adapts from an 80×24 compact header and `Menu` navigation dialog

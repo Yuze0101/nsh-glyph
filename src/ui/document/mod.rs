@@ -156,7 +156,7 @@ mod tests {
             .register::<nsh_base::TextView>();
 
         let expected = [
-            ("Editor", 39, 18),
+            ("Editor", 40, 19),
             ("RichEditor", 24, 11),
             ("TextView", 24, 6),
         ];
