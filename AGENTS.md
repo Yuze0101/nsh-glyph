@@ -1,6 +1,6 @@
 # Working on nsh-glyph
 
-A dot-pixel and ASCII-art component library for NSH 0.11.x.
+A dot-pixel and ASCII-art component library for NSH 0.12.x.
 
 ## Read first
 
