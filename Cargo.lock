@@ -1097,7 +1097,7 @@ dependencies = [
 
 [[package]]
 name = "nsh-glyph"
-version = "0.13.4"
+version = "0.13.5"
 dependencies = [
  "log",
  "nsh-base",
